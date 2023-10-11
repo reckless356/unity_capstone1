@@ -4,15 +4,36 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public float speed = 5f;  // 움직이는 속도
+    private Rigidbody2D rb;
+
+    private void Start()
     {
-        
+        rb = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        MovePlayer();
+    }
+
+    private void MovePlayer()
+    {
+        float horizontal = 0f;
+        float vertical = 0f;
+
+        if (Input.GetKey(KeyCode.A))
+            horizontal = -1f;
+        else if (Input.GetKey(KeyCode.D))
+            horizontal = 1f;
+
+        if (Input.GetKey(KeyCode.W))
+            vertical = 1f;
+        else if (Input.GetKey(KeyCode.S))
+            vertical = -1f;
+            
+        Vector2 movement = new Vector2(horizontal, vertical).normalized * speed;
+
+        rb.velocity = movement;
     }
 }
