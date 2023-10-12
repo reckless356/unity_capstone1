@@ -6,8 +6,8 @@ public class EnemySpawner : MonoBehaviour
 {
     public GameObject enemyPrefab1;
 
+    public float spawnRadius = 12;
     // public int numberOfEnemies;
-    // public float spawnRadius;
     // public float spawnDelay;
     // public float spawnTime;
     // public float spawnTimeIncrease;
@@ -30,6 +30,8 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnEnemy(GameObject enemyPrefab)
     {
-        Instantiate(enemyPrefab, transform.position, Quaternion.identity);
+        int randomAngle = Random.Range(0, 360);
+        Vector3 randomPos = Util.CalculateCirclePos(transform.position, spawnRadius, randomAngle);
+        Instantiate(enemyPrefab, randomPos, Quaternion.identity);
     }
 }

@@ -137,7 +137,7 @@ GameObject:
   - component: {fileID: 448327939}
   - component: {fileID: 448327941}
   - component: {fileID: 448327940}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -218,8 +218,8 @@ Transform:
   m_GameObject: {fileID: 448327935}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.75, y: 0.3, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -1.48, y: 0, z: 0}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -239,7 +239,7 @@ MonoBehaviour:
   summonPrefab1: {fileID: 442871298458869299, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
   summons: []
   numOfSummons: 0
-  radius: 5
+  radius: 2
 --- !u!50 &448327940
 Rigidbody2D:
   serializedVersion: 4
@@ -248,7 +248,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 448327935}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -266,7 +266,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!58 &448327941
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -301,7 +301,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.3
 --- !u!1 &775147397
 GameObject:
   m_ObjectHideFlags: 0
@@ -332,6 +332,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefab1: {fileID: 2136695738737657701, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
+  spawnRadius: 12
 --- !u!4 &775147399
 Transform:
   m_ObjectHideFlags: 0

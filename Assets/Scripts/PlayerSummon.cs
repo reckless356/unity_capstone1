@@ -23,6 +23,8 @@ public class PlayerSummon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        CalculateSummonPositions();
+
         // N 을 눌러서 소환수 하나 추가
         if(Input.GetKeyDown(KeyCode.N))
         {
@@ -30,7 +32,7 @@ public class PlayerSummon : MonoBehaviour
         }
 
         // M 을 눌러서 마지막 소환수 제거
-        if(Input.GetKeyDown(KeyCode.M))
+        if(Input.GetKeyDown(KeyCode.M) && summons.Count > 0)
         {
             DeleteSummon(summons[summons.Count - 1]);
         }
@@ -47,16 +49,12 @@ public class PlayerSummon : MonoBehaviour
         for(int i = 0; i < numOfSummons; i++)
         {
             float angle = i * angleBetweenSummons;
-            float angleInRadians = angle * Mathf.Deg2Rad;
+            Vector3 pos = Util.CalculateCirclePos(transform.position, radius, angle);
 
-            float x = transform.position.x + radius * Mathf.Cos(angleInRadians);
-            float y = transform.position.y + radius * Mathf.Sin(angleInRadians);
-            float z = transform.position.z;
-
-            Vector3 pos = new Vector3(x, y, z);
-            summons[i].myOriginPos = pos; // 소환수들에게 자신의 위치 전달
+            summons[i].SetMyOriginPos(pos, radius * 2); // 소환수들에게 자신의 위치 전달
         }
     }
+
 
     /// <summary>
     /// 소환수를 한 마리 추가하는 함수
@@ -67,7 +65,6 @@ public class PlayerSummon : MonoBehaviour
         numOfSummons++;
         GameObject newSummon = Instantiate(summonPrefab, transform.position, Quaternion.identity);
         Summon summonScript = newSummon.GetComponent<Summon>();
-        summonScript.playerSummon = this;
         summons.Add(summonScript);
         
         CalculateSummonPositions();
