@@ -8,11 +8,12 @@ public static class Util
     /// 쿨타임 중인지 확인하는 함수
     /// </summary>
     /// <returns> 쿨타임 중이라면 True </returns>
-    public static bool Cooldown(float cooltime, ref float lastTime)
+    public static bool Cooldown(float cooltime, ref float endTime)
     {
-        if(Time.time - lastTime >= cooltime)
+        float nowTime = Time.time;
+        if(nowTime >= endTime)
         {
-            lastTime = Time.time;
+            endTime = nowTime += cooltime;
             return false;
         }
         else return true;

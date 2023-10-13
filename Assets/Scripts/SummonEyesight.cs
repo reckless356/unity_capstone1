@@ -45,8 +45,8 @@ public class SummonEyesight : MonoBehaviour
             (enemy.transform.position - Player.instance.transform.position).sqrMagnitude).FirstOrDefault();
             closestEnemy = closest;
 
-            // Summon에서 추격 시작
-            if (summon.state != Summon.State.comeback){
+            // 복귀 중에는 추격하지 않는다, 스턴 중인 적은 추격하지 않는다
+            if (summon.state != Summon.State.comeback && !closestEnemy.isStun){
                 summon.StartChasing(closestEnemy);
             }
         }

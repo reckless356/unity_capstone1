@@ -78,6 +78,7 @@ public class PlayerSummon : MonoBehaviour
     {
         numOfSummons--;
         summons.Remove(summon);
+        Destroy(summon.gameObject);
 
         CalculateSummonPositions();
     }

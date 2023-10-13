@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4877276303769385576}
   - component: {fileID: 3073538240925418333}
   - component: {fileID: 5937800595651885040}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -99,7 +99,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 969d9a1ceed0d874fbee57bceb82ab38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  isStun: 0
+  moveSpeed: 2
+  attackCooltime: 1
+  attackRange: 2
+  attackForce: 2
 --- !u!58 &3073538240925418333
 CircleCollider2D:
   m_ObjectHideFlags: 0
