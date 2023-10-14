@@ -100,10 +100,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isStun: 0
-  moveSpeed: 2
+  isImmune: 0
+  moveSpeed: 1.2
   attackCooltime: 1
   attackRange: 2
   attackForce: 2
+  hitColor: {r: 1, g: 0.5424528, b: 0.5424528, a: 1}
+  targetedMax: 1
+  targetList: []
 --- !u!58 &3073538240925418333
 CircleCollider2D:
   m_ObjectHideFlags: 0

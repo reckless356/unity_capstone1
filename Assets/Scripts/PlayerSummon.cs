@@ -51,7 +51,7 @@ public class PlayerSummon : MonoBehaviour
             float angle = i * angleBetweenSummons;
             Vector3 pos = Util.CalculateCirclePos(transform.position, radius, angle);
 
-            summons[i].SetMyOriginPos(pos, radius * 2); // 소환수들에게 자신의 위치 전달
+            summons[i].SetMyOriginPos(pos, radius); // 소환수들에게 자신의 위치 전달
         }
     }
 

@@ -9,9 +9,9 @@ public class Summon : Entity
     /// <summary> 나의 원래 위치 </summary>
     Vector3 myOriginPos;
     float originRange = 0.25f;
-    float originMaxRadius;
     //float decelerationStartDistance = 2f;
     float protectBoost = 1.5f;
+    public float originRadius;
 
     Vector3 direction;
     Enemy chasingEnemy = null;
@@ -56,12 +56,25 @@ public class Summon : Entity
         //         }
         //     }
         // }
+
+        // 디버깅용 코드
+        if (chasingEnemy) DrawDebugRay(Color.red);
+    }
+
+    /// <summary> 디버깅용 추적 적 확인 </summary>
+    void DrawDebugRay(Color color)
+    {
+        Debug.DrawRay(transform.position, chasingEnemy.transform.position - transform.position, color);
     }
 
     // 충돌시 공격
-    private void OnCollisionStay2D(Collision2D other) {
+    private void OnCollisionStay2D(Collision2D other)
+    {
         // 적과의 충돌만 감지
-        if(!other.gameObject.CompareTag("Enemy")) return;
+        if (!other.gameObject.CompareTag("Enemy")) return;
+
+        // 내가 추격중인 적이 아니라면 무시
+        //if (other.gameObject.GetComponent<Enemy>() != chasingEnemy) return;
 
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
@@ -72,6 +85,13 @@ public class Summon : Entity
         }
     }
 
+    /// <returns> 공격 쿨타임 중인가? </returns>
+    public bool IsAttackCooldown()
+    {
+        if (Time.time < endAttackCooltime) return true;
+        return false;
+    }
+
     // 피격 (외부에서 호출)
     public override void Attacked(Entity opponent)
     {
@@ -80,12 +100,11 @@ public class Summon : Entity
 
     protected override void Move()
     {
-        //float dotProduct = Vector3.Dot(rb.velocity.normalized, direction);
-        float originDistance = Vector3.Distance(myOriginPos, transform.position);
+        float playerSummonDistance = Vector3.Distance(Player.instance.transform.position, transform.position);
 
-        if (originDistance > originMaxRadius)
+        if (playerSummonDistance > originRadius * 1.5f)
         {
-            state = State.comeback;
+            StartComeback();
         }
 
         switch (state)
@@ -93,6 +112,7 @@ public class Summon : Entity
             case State.idle:
                 // 원래 자리를 향하는 방향
                 direction = (myOriginPos - transform.position).normalized;
+                float originDistance = Vector3.Distance(myOriginPos, transform.position);
                 if (originDistance < originRange)
                 {
                     rb.velocity = Vector3.zero;
@@ -107,36 +127,21 @@ public class Summon : Entity
 
                 float enemyPlayerDistance = (chasingEnemy.transform.position - Player.instance.transform.position).sqrMagnitude;
                 float summonPlayerDistance = (transform.position - Player.instance.transform.position).sqrMagnitude;
-                
+
                 // 따라잡히면 지키기 위해 플레이어와 적 사이로 부스트
-                if(chasingEnemy && (enemyPlayerDistance < summonPlayerDistance)){
+                if (chasingEnemy && (enemyPlayerDistance < summonPlayerDistance))
+                {
                     Vector3 protectDirection = (Player.instance.transform.position - transform.position
                     + chasingEnemy.transform.position - transform.position).normalized;
                     rb.velocity = protectDirection * moveSpeed * protectBoost;
                 }
-
-                // // 가야하는 방향과 현재 속도의 방향이 다를때
-                // if (dotProduct < 0)
-                // {
-                //     // 속도를 줄이고
-                //     rb.velocity *= 0.9f;
-                //     // 올바른 방향으로 속도 조정
-                //     rb.AddForce(direction * moveSpeed * 0.1f, ForceMode2D.Force);
-                // }
-                // // 최대 속도를 초과하지 않을때
-                // if (Vector3.Dot(rb.velocity, direction) < moveSpeed)
-                // {
-                //     // 가야하는 방향으로 힘을 가함
-                //     rb.AddForce(direction * moveSpeed * 0.1f, ForceMode2D.Impulse);
-                // }
                 break;
 
             case State.comeback:
                 // 원래 자리를 향하는 방향
                 direction = (myOriginPos - transform.position).normalized;
-                if (originDistance < originRange)
+                if (playerSummonDistance < originRadius * 1.1f)
                 {
-                    rb.velocity = Vector3.zero;
                     StartIdle();
                 }
                 else rb.velocity = direction * moveSpeed;
@@ -145,28 +150,46 @@ public class Summon : Entity
     }
 
 
-    public void SetMyOriginPos(Vector3 pos, float maxRadius)
+    public void SetMyOriginPos(Vector3 pos, float radius)
     {
         myOriginPos = pos;
-        originMaxRadius = maxRadius;
+        originRadius = radius;
     }
 
     // 추격
     public void StartChasing(Enemy chasing)
     {
+        // 현재 추격중인 적이 아닌 새로운 적이라면
         if (chasingEnemy != chasing)
         {
+            // 추격중인 적이 있었다면 이전 타겟을 해제
+            if (chasingEnemy) chasingEnemy.Untargeted(this);
             chasingEnemy = chasing;
-            //chasingRb = chasing.GetComponent<Rigidbody2D>();
+            chasingEnemy.Targeted(this);
+
             state = State.chasing;
         }
     }
 
-    // 복귀
+    // 위치 사수
     public void StartIdle()
     {
-        chasingEnemy = null;
-        //chasingRb = null;
+        if (chasingEnemy)
+        {
+            chasingEnemy.Untargeted(this);
+            chasingEnemy = null;
+        }
         state = State.idle;
+    }
+
+    // 강제 복귀
+    public void StartComeback()
+    {
+        if (chasingEnemy)
+        {
+            chasingEnemy.Untargeted(this);
+            chasingEnemy = null;
+        }
+        state = State.comeback;
     }
 }

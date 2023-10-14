@@ -9,14 +9,27 @@ public class Enemy : Entity
     public static event EnemyDiedEventHandler EnemyDied;
 
     Rigidbody2D rb;
+    CircleCollider2D cCollider;
+    SpriteRenderer sr;
+
+    public Color hitColor;
+    Color originColor;
+    WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
 
     Vector3 direction;
     float playerRange = 0.5f;
+
+    /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
+    public int targetedMax = 1;
+    public List<Summon> targetList = new List<Summon>();
 
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        cCollider = GetComponent<CircleCollider2D>();
+        sr = GetComponent<SpriteRenderer>();
+        originColor = sr.color;
     }
 
     // Update is called once per frame
@@ -60,6 +73,47 @@ public class Enemy : Entity
     public override void Attacked(Entity opponent)
     {
         Knockback(Player.instance.transform, opponent.attackForce, rb);
+        StartCoroutine(HitColorChange());
+        cCollider.isTrigger = true;
+    }
+
+    IEnumerator HitColorChange(){
+        sr.color = hitColor;
+        yield return hitColorTime;
+        sr.color = originColor;
+    }
+
+    // protected override void EndKnockBack()
+    // {
+    //     isStun = false;
+    // }
+
+    protected override void EndImmuneTime()
+    {
+        isImmune = false;
+        cCollider.isTrigger = false;
+    }
+
+    /// <returns> 타겟으로 지정할 수 있는지 </returns>
+    public bool CanTargeted()
+    {
+        if (targetList.Count < targetedMax) return true;
+        else return false;
+    }
+
+    public List<Summon> GetTargetList()
+    {
+        return targetList;
+    }
+
+    public void Targeted(Summon summon)
+    {
+        targetList.Add(summon);
+    }
+
+    public void Untargeted(Summon summon)
+    {
+        targetList.Remove(summon);
     }
 
     /// <summary>

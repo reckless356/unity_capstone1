@@ -101,10 +101,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isStun: 0
+  isImmune: 0
   moveSpeed: 2.2
   attackCooltime: 0.6
   attackRange: 0.6
   attackForce: 4
+  originRadius: 0
   state: 0
 --- !u!58 &4391037438361429636
 CircleCollider2D:
@@ -249,3 +251,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   summon: {fileID: 1455567551816289064}
+  InMySight: []

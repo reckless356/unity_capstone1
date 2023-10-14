@@ -22,4 +22,18 @@ public class TestingValue : MonoBehaviour
         }
         DontDestroyOnLoad(gameObject);
     }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            Time.timeScale += 0.1f;
+            print(Time.timeScale);
+        }
+        if (Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            Time.timeScale -= 0.1f;
+            print(Time.timeScale);
+        }
+    }
 }
