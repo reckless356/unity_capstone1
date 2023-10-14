@@ -1,35 +1,48 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
 public class Summon : Entity
 {
-    Rigidbody2D rb;
+    [SerializeField]
+    CircleCollider2D eyesightCollider;
 
     /// <summary> 나의 원래 위치 </summary>
     Vector3 myOriginPos;
     float originRange = 0.25f;
-    //float decelerationStartDistance = 2f;
     float protectBoost = 1.5f;
-    public float originRadius;
+    protected float originRadius;
+
+    /// <summary> 시야 안에 존재하는 적 리스트 </summary>
+    public List<Enemy> InMySight = new List<Enemy>();
+    public float sightRange = 5f;
 
     Vector3 direction;
-    Enemy chasingEnemy = null;
-    //Rigidbody2D chasingRb = null;
-    public enum State
-    {
-        idle, chasing, comeback
-    }
+    public Enemy chasingEnemy = null;
+
+    public enum State { idle, chasing, shooting, comeback }
+    public enum SummonType { melee, ranger, flight }
     public State state;
+    public SummonType summonType;
 
     // Start is called before the first frame update
-    void Start()
+    protected override void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
+        base.Start();
+        // 시야 콜라이더의 반지름 설정
+        eyesightCollider.radius = sightRange / transform.localScale.x;
+
+        // 적 사망 이벤트 구독
+        Enemy.EnemyDied += ChasingEnemyDied;
     }
 
-    // Update is called once per frame
-    void FixedUpdate()
+    private void OnDestroy()
+    {
+        Enemy.EnemyDied -= ChasingEnemyDied;
+    }
+
+    private void FixedUpdate()
     {
         // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
         if (isStun)
@@ -38,24 +51,12 @@ public class Summon : Entity
             rb.velocity *= 0.92f;
         }
         else Move();
+    }
 
-        // 원거리 전용?
-        // // 추격중인 적이 존재하고
-        // if (chasingEnemy != null)
-        // {
-        //     float distance = Vector3.Distance(chasingEnemy.transform.position, transform.position);
-        //     // 사거리 안에 있다면
-        //     if (distance < attackRange)
-        //     {
-        //         // 공격 쿨타임이 끝났다면
-        //         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
-        //         {
-        //             chasingEnemy.Attacked(this);
-        //             // 공격 후에는 원래 자리로 돌아가자
-        //             StartIdle();
-        //         }
-        //     }
-        // }
+    // Update is called once per frame
+    protected override void Update()
+    {
+        base.Update();
 
         // 디버깅용 코드
         if (chasingEnemy) DrawDebugRay(Color.red);
@@ -65,24 +66,6 @@ public class Summon : Entity
     void DrawDebugRay(Color color)
     {
         Debug.DrawRay(transform.position, chasingEnemy.transform.position - transform.position, color);
-    }
-
-    // 충돌시 공격
-    private void OnCollisionStay2D(Collision2D other)
-    {
-        // 적과의 충돌만 감지
-        if (!other.gameObject.CompareTag("Enemy")) return;
-
-        // 내가 추격중인 적이 아니라면 무시
-        //if (other.gameObject.GetComponent<Enemy>() != chasingEnemy) return;
-
-        // 공격 쿨타임이 끝났다면
-        if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
-        {
-            other.gameObject.GetComponent<Entity>().Attacked(this);
-            // 공격 후에는 원래 자리로 돌아가자
-            StartIdle();
-        }
     }
 
     /// <returns> 공격 쿨타임 중인가? </returns>
@@ -95,7 +78,10 @@ public class Summon : Entity
     // 피격 (외부에서 호출)
     public override void Attacked(Entity opponent)
     {
-        Knockback(opponent.transform, opponent.attackForce, rb);
+        Knockback(opponent.transform, opponent.knockbackPower);
+
+        // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
+        base.Attacked(opponent);
     }
 
     protected override void Move()
@@ -146,6 +132,11 @@ public class Summon : Entity
                 }
                 else rb.velocity = direction * moveSpeed;
                 break;
+
+            // 원거리 전용
+            case State.shooting:
+                rb.velocity = Vector3.zero;
+                break;
         }
     }
 
@@ -156,8 +147,19 @@ public class Summon : Entity
         originRadius = radius;
     }
 
+    // 위치 사수
+    public virtual void StartIdle()
+    {
+        if (chasingEnemy)
+        {
+            chasingEnemy.Untargeted(this);
+            chasingEnemy = null;
+        }
+        state = State.idle;
+    }
+
     // 추격
-    public void StartChasing(Enemy chasing)
+    public virtual void StartChasing(Enemy chasing)
     {
         // 현재 추격중인 적이 아닌 새로운 적이라면
         if (chasingEnemy != chasing)
@@ -171,19 +173,8 @@ public class Summon : Entity
         }
     }
 
-    // 위치 사수
-    public void StartIdle()
-    {
-        if (chasingEnemy)
-        {
-            chasingEnemy.Untargeted(this);
-            chasingEnemy = null;
-        }
-        state = State.idle;
-    }
-
     // 강제 복귀
-    public void StartComeback()
+    public virtual void StartComeback()
     {
         if (chasingEnemy)
         {
@@ -191,5 +182,29 @@ public class Summon : Entity
             chasingEnemy = null;
         }
         state = State.comeback;
+    }
+
+
+    // 외부 클래스 호출용
+    public void AddInMySight(Enemy enemy)
+    {
+        InMySight.Add(enemy);
+    }
+
+    /// <summary>
+    /// 리스트에서 적 제거 (시야에서 사라짐)
+    /// </summary>
+    public void DeleteInMySight(Enemy enemy)
+    {
+        // 시야 안의 적이 죽었을 때에만 리스트에서 제거
+        if (InMySight.Contains(enemy))
+            InMySight.Remove(enemy);
+    }
+
+    /// <summary> 추격중인 적이 죽었을 때 호출 </summary>
+    void ChasingEnemyDied(Enemy enemy)
+    {
+        DeleteInMySight(enemy);
+        StartIdle();
     }
 }

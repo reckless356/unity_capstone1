@@ -8,7 +8,6 @@ public class Enemy : Entity
     /// <summary> 적이 사망하면 발생하는 이벤트 </summary>
     public static event EnemyDiedEventHandler EnemyDied;
 
-    Rigidbody2D rb;
     CircleCollider2D cCollider;
     SpriteRenderer sr;
 
@@ -24,9 +23,9 @@ public class Enemy : Entity
     public List<Summon> targetList = new List<Summon>();
 
     // Start is called before the first frame update
-    void Start()
+    protected override void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
+        base.Start();
         cCollider = GetComponent<CircleCollider2D>();
         sr = GetComponent<SpriteRenderer>();
         originColor = sr.color;
@@ -72,12 +71,16 @@ public class Enemy : Entity
     // 피격 (외부에서 호출)
     public override void Attacked(Entity opponent)
     {
-        Knockback(Player.instance.transform, opponent.attackForce, rb);
-        StartCoroutine(HitColorChange());
+        Knockback(Player.instance.transform, opponent.knockbackPower);
+        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
         cCollider.isTrigger = true;
+
+        // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
+        base.Attacked(opponent);
     }
 
-    IEnumerator HitColorChange(){
+    IEnumerator HitColorChange()
+    {
         sr.color = hitColor;
         yield return hitColorTime;
         sr.color = originColor;
@@ -119,7 +122,7 @@ public class Enemy : Entity
     /// <summary>
     /// 적이 사망할때 호출, 구독중인 클래스에 이벤트 전달
     /// </summary>
-    private void Die()
+    protected override void Die()
     {
         if (EnemyDied != null)
         {

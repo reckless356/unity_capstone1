@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
+    protected Rigidbody2D rb;
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
     /// <summary> 무적이 끝나는 시간 </summary>
@@ -14,19 +15,27 @@ public class Entity : MonoBehaviour
     // 이동과 공격 관련 능력치
     public float moveSpeed = 10f;
     public float attackCooltime = 1f;
-    public float attackRange = 2f;
-    public float attackForce = 10f;
+    public float knockbackPower = 10f;
+
+    // 이하 능력치
+    public float maxHp = 100f;
+    public float curHp;
+    public float damage = 10f;
+    // public float crit = 10f;
+    // public float defense = 1f;
+    // public float lifesteal = 0f;
+    // public float dodge = 0f;
 
     protected float endAttackCooltime = 0;
 
-    // Start is called before the first frame update
-    void Start()
+    protected virtual void Start()
     {
-
+        rb = GetComponent<Rigidbody2D>();
+        curHp = maxHp;
     }
 
     // Update is called once per frame
-    void Update()
+    protected virtual void Update()
     {
         // 스턴 시간이 지났는지 확인한다
         if (Time.time >= endStunTime)
@@ -48,10 +57,28 @@ public class Entity : MonoBehaviour
 
     public virtual void Attacked(Entity opponent)
     {
-        // 피격 효과
+        Damaged(opponent.damage);
     }
 
-    protected void Knockback(Transform opponent, float power, Rigidbody2D rb)
+    public virtual void Shooted(Projectile projectile)
+    {
+        Damaged(projectile.damage);
+        Knockback(Player.instance.transform, projectile.power);
+    }
+
+    // 체력을 깎고, 사망했는지 판단
+    public virtual void Damaged(float damage)
+    {
+        curHp -= damage;
+        if (curHp <= 0) Die();
+    }
+
+    protected virtual void Die()
+    {
+        // 사망
+    }
+
+    protected void Knockback(Transform opponent, float power)
     {
         // 넉백 시간은 넉백 파워의 20%
         float knockbackTime = power * 0.2f;
@@ -59,7 +86,6 @@ public class Entity : MonoBehaviour
         endImmuneTime = Time.time + knockbackTime * 0.5f;
         isStun = true;
         isImmune = true;
-        // rb.velocity = Vector3.zero;
 
         // 방향과 힘을 구해서 넉백
         Vector3 forceDirection = (transform.position - opponent.position).normalized;
