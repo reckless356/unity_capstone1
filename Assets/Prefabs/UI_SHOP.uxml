@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1; flex-direction: row; height: 70%;" />
+    <ui:VisualElement style="flex-grow: 1; flex-direction: row; height: 30%; justify-content: center; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px;">
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;" />
+        <ui:VisualElement style="flex-grow: 1; flex-direction: column; width: 60%; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/UI.png?fileID=-1010605625&amp;guid=d71a3dc7aa20fad4f9a99fc76a9254ba&amp;type=3#Back 0&apos;); padding-top: 15px; padding-right: 15px; padding-bottom: 15px; padding-left: 15px;">
+            <ui:VisualElement name="VisualElement" style="flex-grow: 1; flex-direction: row; height: 30%; justify-content: center; align-items: center;">
+                <ui:VisualElement style="flex-grow: 1;">
+                    <ui:Label tabindex="-1" text="LV.1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Level" style="-unity-font-style: bold; color: rgb(255, 255, 255); font-size: 15px; -unity-text-align: middle-left; white-space: nowrap;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-grow: 1;" />
+                <ui:VisualElement style="flex-grow: 1; flex-direction: row; justify-content: flex-end; align-self: stretch; align-items: center;">
+                    <ui:VisualElement style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/Props.png?fileID=-1997803578&amp;guid=0d5e657ee5a074e4baa53d5b248a01d2&amp;type=3#Exp 2&apos;); -unity-background-scale-mode: scale-to-fit; flex-direction: row; align-self: stretch; width: 20px; max-width: 20px; min-width: 20px; height: 100%; max-height: 100%; min-height: 100%;" />
+                    <ui:Label tabindex="-1" text="999" parse-escape-sequences="true" display-tooltip-when-elided="true" name="gold" style="font-size: 15px; -unity-font-style: bold; color: rgb(255, 255, 255);" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row; height: 70%; justify-content: space-around; align-self: stretch; align-items: auto;">
+                <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="p_button1" style="background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/UI.png?fileID=-8390244&amp;guid=d71a3dc7aa20fad4f9a99fc76a9254ba&amp;type=3#Panel&apos;); margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-background-scale-mode: stretch-to-fill; width: 25%; height: 100%;">
+                    <ui:VisualElement name="VisualElement" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/Enemy%202.png?fileID=-2092964637&amp;guid=4104ee12b4d54f54b91b3ba875787837&amp;type=3#Run 0&apos;); -unity-background-scale-mode: scale-to-fit;" />
+                </ui:Button>
+                <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="p_button2" style="background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/UI.png?fileID=-8390244&amp;guid=d71a3dc7aa20fad4f9a99fc76a9254ba&amp;type=3#Panel&apos;); margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-background-scale-mode: stretch-to-fill; width: 25%; height: 100%;">
+                    <ui:VisualElement name="VisualElement" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/Farmer%201.png?fileID=1363809998&amp;guid=0c187a32c5bde4747be8d00770b07403&amp;type=3#Run 0&apos;); -unity-background-scale-mode: scale-to-fit;" />
+                </ui:Button>
+                <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="p_button3" style="background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/UI.png?fileID=-8390244&amp;guid=d71a3dc7aa20fad4f9a99fc76a9254ba&amp;type=3#Panel&apos;); margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-background-scale-mode: stretch-to-fill; width: 25%; height: 100%;">
+                    <ui:VisualElement name="VisualElement" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/Enemy%200.png?fileID=613658156&amp;guid=1bc6097228993f045852159e71f81d5b&amp;type=3#Run 0&apos;); -unity-background-scale-mode: scale-to-fit;" />
+                </ui:Button>
+                <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="p_button4" style="background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/UI.png?fileID=-8390244&amp;guid=d71a3dc7aa20fad4f9a99fc76a9254ba&amp;type=3#Panel&apos;); margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-background-scale-mode: stretch-to-fill; width: 25%; height: 100%;">
+                    <ui:VisualElement name="VisualElement" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/Enemy%202.png?fileID=-2092964637&amp;guid=4104ee12b4d54f54b91b3ba875787837&amp;type=3#Run 0&apos;); -unity-background-scale-mode: scale-to-fit;" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row;" />
+    </ui:VisualElement>
+</ui:UXML>
