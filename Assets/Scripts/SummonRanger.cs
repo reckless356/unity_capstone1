@@ -22,8 +22,14 @@ public class SummonRanger : Summon
     {
         base.Update();
 
-        FindClosestAndChasing();
-        if (chasingEnemy) CheckingDistanceAndShooting();
+        // 쫒던 적이 살아있다면 공격
+        if (chasingEnemy && chasingEnemy.gameObject.activeSelf)
+            CheckingDistanceAndShooting();
+        else
+            StartIdle();
+
+        if (state == State.idle || state == State.shooting)
+            FindClosestAndChasing();
     }
 
     /// <summary> 사거리 내에 있다면 발사 </summary>
@@ -86,37 +92,22 @@ public class SummonRanger : Summon
         state = State.comeback;
     }
 
-    /// <summary>
-    /// 가장 가까운 적을 추격 
-    /// </summary>
+    /// <summary> 가장 가까운 적을 추격 (Idle, Shooting 상태에서만 호출) </summary>
     void FindClosestAndChasing()
     {
-        // // 지금 추격이 끝날 때까지 기다리자
-        // if (state == Summon.State.chasing) return;
+        LayerMask enemyLayer = LayerMask.GetMask("Enemy");
+        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, sightRange, enemyLayer);
 
-        if (InMySight.Count > 0)
-        {
-            // 시야 안의 적들을 플레이어에 가장 가까운 순서대로 정렬
-            InMySight = InMySight.OrderBy(enemy => (enemy.transform.position - Player.instance.transform.position).sqrMagnitude).ToList();
+        // 시야 안에 아무도 없으면 가만히
+        if (hitColliders.Length == 0) return;
 
-            // 가장 가까운 적부터 추격 가능한지 확인
-            for (int i = 0; i < InMySight.Count; i++)
-            {
-                Enemy closestEnemy = InMySight[i];
+        // 원거리는 소환수 자신과 가장 가까운 적을 우선
+        hitColliders = hitColliders.OrderBy(collider => (collider.transform.position - transform.position).sqrMagnitude).ToArray();
 
-                // 복귀 중에는 추격하지 않는다
-                if (state == Summon.State.comeback) continue;
+        // 가장 가까운 적을 추격
+        Enemy closestEnemy = EnemySpawner.colliderEnemyDict[hitColliders[0] as CircleCollider2D];
 
-                // 소환수 분포 범위를 벗어나서 무적중인 적은 추격하지 않는다
-                if (closestEnemy.isImmune &&
-                (closestEnemy.transform.position - Player.instance.transform.position).sqrMagnitude
-                > originRadius * originRadius) continue;
-
-                StartChasing(closestEnemy);
-                return;
-            }
-        }
-        // 시야 안에 적이 없다면 위치 사수
-        else StartIdle();
+        StartChasing(closestEnemy);
+        return;
     }
 }

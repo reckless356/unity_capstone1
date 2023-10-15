@@ -104,7 +104,7 @@ MonoBehaviour:
   moveSpeed: 1.2
   attackCooltime: 1
   knockbackPower: 2
-  maxHp: 100
+  maxHp: 80
   curHp: 0
   damage: 10
   hitColor: {r: 1, g: 0.5424528, b: 0.5424528, a: 1}

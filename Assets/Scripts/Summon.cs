@@ -5,9 +5,6 @@ using System.Linq;
 
 public class Summon : Entity
 {
-    [SerializeField]
-    CircleCollider2D eyesightCollider;
-
     /// <summary> 나의 원래 위치 </summary>
     Vector3 myOriginPos;
     float originRange = 0.25f;
@@ -15,7 +12,7 @@ public class Summon : Entity
     protected float originRadius;
 
     /// <summary> 시야 안에 존재하는 적 리스트 </summary>
-    public List<Enemy> InMySight = new List<Enemy>();
+    // public List<Enemy> InMySight = new List<Enemy>();
     public float sightRange = 5f;
 
     Vector3 direction;
@@ -30,8 +27,6 @@ public class Summon : Entity
     protected override void Start()
     {
         base.Start();
-        // 시야 콜라이더의 반지름 설정
-        eyesightCollider.radius = sightRange / transform.localScale.x;
 
         // 적 사망 이벤트 구독
         Enemy.EnemyDied += ChasingEnemyDied;
@@ -107,6 +102,9 @@ public class Summon : Entity
                 break;
 
             case State.chasing:
+                // 쫒던 적이 죽었다면 다시 위치 사수
+                if (!chasingEnemy.gameObject.activeSelf) StartIdle();
+
                 // 적을 추격하는 방향
                 direction = (chasingEnemy.transform.position - transform.position).normalized;
                 rb.velocity = direction * moveSpeed;
@@ -185,26 +183,26 @@ public class Summon : Entity
     }
 
 
-    // 외부 클래스 호출용
-    public void AddInMySight(Enemy enemy)
-    {
-        InMySight.Add(enemy);
-    }
+    // // 외부 클래스 호출용
+    // public void AddInMySight(Enemy enemy)
+    // {
+    //     InMySight.Add(enemy);
+    // }
 
-    /// <summary>
-    /// 리스트에서 적 제거 (시야에서 사라짐)
-    /// </summary>
-    public void DeleteInMySight(Enemy enemy)
-    {
-        // 시야 안의 적이 죽었을 때에만 리스트에서 제거
-        if (InMySight.Contains(enemy))
-            InMySight.Remove(enemy);
-    }
+    // /// <summary>
+    // /// 리스트에서 적 제거 (시야에서 사라짐)
+    // /// </summary>
+    // public void DeleteInMySight(Enemy enemy)
+    // {
+    //     // 시야 안의 적이 죽었을 때에만 리스트에서 제거
+    //     if (InMySight.Contains(enemy))
+    //         InMySight.Remove(enemy);
+    // }
 
     /// <summary> 추격중인 적이 죽었을 때 호출 </summary>
     void ChasingEnemyDied(Enemy enemy)
     {
-        DeleteInMySight(enemy);
+        //DeleteInMySight(enemy);
         StartIdle();
     }
 }
