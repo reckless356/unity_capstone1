@@ -5,11 +5,10 @@ using UnityEngine.UIElements;
 
 public class Shop_Controller : MonoBehaviour
 {
-    // Start is called before the first frame update
-    
     private Button p_button1, p_button2, p_button3;
     public Label Level_text, gold_text;
     public int gold = 100;
+
     void Start()
     {   
         var root = GetComponent<UIDocument>().rootVisualElement;

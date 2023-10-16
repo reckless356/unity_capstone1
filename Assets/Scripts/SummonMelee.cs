@@ -8,7 +8,6 @@ public class SummonMelee : Summon
     protected override void Start()
     {
         base.Start();
-        summonType = SummonType.melee;
     }
 
     protected override void Update()

@@ -15,7 +15,7 @@ public class Summon : Entity
     // public List<Enemy> InMySight = new List<Enemy>();
     public float sightRange = 5f;
 
-    Vector3 direction;
+    protected Vector3 direction;
     public Enemy chasingEnemy = null;
 
     public enum State { idle, chasing, shooting, comeback }
@@ -37,15 +37,9 @@ public class Summon : Entity
         Enemy.EnemyDied -= ChasingEnemyDied;
     }
 
-    private void FixedUpdate()
+    protected override void FixedUpdate()
     {
-        // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
-        if (isStun)
-        {
-            // 넉백 중에는 점점 감속
-            rb.velocity *= 0.92f;
-        }
-        else Move();
+        base.FixedUpdate();
     }
 
     // Update is called once per frame
@@ -183,26 +177,9 @@ public class Summon : Entity
     }
 
 
-    // // 외부 클래스 호출용
-    // public void AddInMySight(Enemy enemy)
-    // {
-    //     InMySight.Add(enemy);
-    // }
-
-    // /// <summary>
-    // /// 리스트에서 적 제거 (시야에서 사라짐)
-    // /// </summary>
-    // public void DeleteInMySight(Enemy enemy)
-    // {
-    //     // 시야 안의 적이 죽었을 때에만 리스트에서 제거
-    //     if (InMySight.Contains(enemy))
-    //         InMySight.Remove(enemy);
-    // }
-
     /// <summary> 추격중인 적이 죽었을 때 호출 </summary>
     void ChasingEnemyDied(Enemy enemy)
     {
-        //DeleteInMySight(enemy);
         StartIdle();
     }
 }

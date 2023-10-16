@@ -5,12 +5,14 @@ using UnityEngine;
 
 public class PlayerSummon : MonoBehaviour
 {
-    /// <summary> 소환수 프리팹 리스트 </summary>
+    /// <summary> 모든 소환수 프리팹 리스트 </summary>
     public List<GameObject> summonPrefabs = new List<GameObject>();
-    /// <summary> 모든 소환수의 스크립트 정보를 담는 리스트 </summary>
+
+    /// <summary> 보유중인 모든 소환수의 스크립트 정보를 담는 리스트 </summary>
     public List<Summon> summons = new List<Summon>();
     List<SummonMelee> meleeSummons = new List<SummonMelee>();
     List<SummonRanger> rangerSummons = new List<SummonRanger>();
+    List<SummonFlight> flightSummons = new List<SummonFlight>();
 
     // public int maxSummons = 5;
     public int numOfSummons = 0;
@@ -20,7 +22,7 @@ public class PlayerSummon : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -28,16 +30,22 @@ public class PlayerSummon : MonoBehaviour
     {
         CalculateSummonPositions();
 
-        // Z 을 눌러서 근접 소환수 하나 추가
-        if(Input.GetKeyDown(KeyCode.Z))
+        // Z 를 눌러서 근접 소환수 하나 추가
+        if (Input.GetKeyDown(KeyCode.Z))
         {
             AddSummon(summonPrefabs[0]);
         }
 
-        // X 을 눌러서 원거리 소환수 하나 추가
+        // X 를 눌러서 원거리 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.X))
         {
             AddSummon(summonPrefabs[1]);
+        }
+
+        // C 를 눌러서 비행 소환수 하나 추가
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            AddSummon(summonPrefabs[2]);
         }
 
         // M 을 눌러서 마지막 소환수 제거
@@ -46,31 +54,38 @@ public class PlayerSummon : MonoBehaviour
             DeleteSummon(summons[summons.Count - 1]);
         }
     }
-    
+
 
     /// <summary>
     /// 소환수들의 위치를 다시 계산해서 소환수들에게 위치를 전달하는 함수 
     /// </summary>
     public void CalculateSummonPositions()
     {
-        float angleBetweenSummons = 360f / meleeSummons.Count; // 소환수 사이의 각도
-
-        for(int i = 0; i < meleeSummons.Count; i++)
+        float angleBetweenSummons;
+        if (meleeSummons.Count > 0)
         {
-            float angle = i * angleBetweenSummons;
-            Vector3 pos = Util.CalculateCirclePos(transform.position, meleeRadius, angle);
+            angleBetweenSummons = 360f / meleeSummons.Count; // 소환수 사이의 각도
 
-            meleeSummons[i].SetMyOriginPos(pos, meleeRadius); // 소환수들에게 자신의 위치 전달
+            for (int i = 0; i < meleeSummons.Count; i++)
+            {
+                float angle = i * angleBetweenSummons;
+                Vector3 pos = Util.CalculateCirclePos(transform.position, meleeRadius, angle);
+
+                meleeSummons[i].SetMyOriginPos(pos, meleeRadius); // 소환수들에게 자신의 위치 전달
+            }
         }
 
-        angleBetweenSummons = 360f / rangerSummons.Count; // 소환수 사이의 각도
-
-        for (int i = 0; i < rangerSummons.Count; i++)
+        if (rangerSummons.Count > 0)
         {
-            float angle = i * angleBetweenSummons;
-            Vector3 pos = Util.CalculateCirclePos(transform.position, rangerRadius, angle);
+            angleBetweenSummons = 360f / rangerSummons.Count; // 소환수 사이의 각도
 
-            rangerSummons[i].SetMyOriginPos(pos, rangerRadius); // 소환수들에게 자신의 위치 전달
+            for (int i = 0; i < rangerSummons.Count; i++)
+            {
+                float angle = i * angleBetweenSummons;
+                Vector3 pos = Util.CalculateCirclePos(transform.position, rangerRadius, angle);
+
+                rangerSummons[i].SetMyOriginPos(pos, rangerRadius); // 소환수들에게 자신의 위치 전달
+            }
         }
     }
 
@@ -86,7 +101,7 @@ public class PlayerSummon : MonoBehaviour
         Summon summonScript = newSummon.GetComponent<Summon>();
         summons.Add(summonScript);
 
-        switch(summonScript.summonType)
+        switch (summonScript.summonType)
         {
             case Summon.SummonType.melee:
                 meleeSummons.Add(newSummon.GetComponent<SummonMelee>());
@@ -94,8 +109,11 @@ public class PlayerSummon : MonoBehaviour
             case Summon.SummonType.ranger:
                 rangerSummons.Add(newSummon.GetComponent<SummonRanger>());
                 break;
+            case Summon.SummonType.flight:
+                flightSummons.Add(newSummon.GetComponent<SummonFlight>());
+                break;
         }
-        
+
         CalculateSummonPositions();
     }
 
@@ -116,6 +134,9 @@ public class PlayerSummon : MonoBehaviour
                 break;
             case Summon.SummonType.ranger:
                 rangerSummons.Remove(summon.GetComponent<SummonRanger>());
+                break;
+            case Summon.SummonType.flight:
+                flightSummons.Add(summon.GetComponent<SummonFlight>());
                 break;
         }
 

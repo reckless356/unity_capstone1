@@ -14,7 +14,6 @@ public class SummonRanger : Summon
     protected override void Start()
     {
         base.Start();
-        summonType = SummonType.ranger;
     }
 
     // Update is called once per frame

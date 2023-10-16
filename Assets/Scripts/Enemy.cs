@@ -32,21 +32,9 @@ public class Enemy : Entity
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    protected override void FixedUpdate()
     {
-        // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
-        if (isStun)
-        {
-            // 넉백 중에는 점점 감속
-            rb.velocity *= 0.92f;
-        }
-        else Move();
-
-        // 플레이어와 닿으면 적은 사라짐
-        if (Vector3.Distance(transform.position, Player.instance.transform.position) < playerRange)
-        {
-            //Die();
-        }
+        base.FixedUpdate();
     }
 
     protected override void Move()
@@ -77,6 +65,13 @@ public class Enemy : Entity
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
         base.Attacked(opponent);
+    }
+
+    public override void Shooted(Projectile projectile)
+    {
+        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
+
+        base.Shooted(projectile);
     }
 
     IEnumerator HitColorChange()

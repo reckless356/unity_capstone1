@@ -50,6 +50,17 @@ public class Entity : MonoBehaviour
         }
     }
 
+    protected virtual void FixedUpdate()
+    {
+        // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
+        if (isStun)
+        {
+            // 넉백 중에는 점점 감속
+            rb.velocity *= 0.92f;
+        }
+        else Move();
+    }
+
     protected virtual void Move()
     {
         // 이동 방식
@@ -60,6 +71,7 @@ public class Entity : MonoBehaviour
         Damaged(opponent.damage);
     }
 
+    // 일단은 적 전용
     public virtual void Shooted(Projectile projectile)
     {
         Damaged(projectile.damage);

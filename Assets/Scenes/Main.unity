@@ -239,6 +239,7 @@ MonoBehaviour:
   summonPrefabs:
   - {fileID: 442871298458869299, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
   - {fileID: 442871298458869299, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
+  - {fileID: 442871298458869299, guid: aeb52674e40d5484abf52f151061783b, type: 3}
   summons: []
   numOfSummons: 0
   meleeRadius: 2
@@ -505,7 +506,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1788209932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -533,7 +534,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -549,6 +550,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17c5548f3cb20c5499b01543eb738f90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gold: 100
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
