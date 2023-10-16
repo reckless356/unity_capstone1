@@ -11,9 +11,9 @@ public class SummonRanger : Summon
     public float projectileSpeed = 10f;
     public float attackRange = 5f;
 
-    protected override void Start()
+    protected override void Awake()
     {
-        base.Start();
+        base.Awake();
     }
 
     // Update is called once per frame
@@ -50,7 +50,7 @@ public class SummonRanger : Summon
     /// <summary> 투사체 생성 후 초기화 </summary>
     void Shooting(Vector3 direction)
     {
-        GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.Euler(direction.x, direction.y, 0f));
+        GameObject projectile = GameManager.instance.pool.Get((int)PoolManager.PoolIndex.bullet, transform.position);
         projectile.GetComponent<Projectile>().InitiateNormal(direction, projectileSpeed, damage, knockbackPower);
     }
 

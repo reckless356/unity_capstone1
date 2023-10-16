@@ -38,12 +38,6 @@ public class EnemySpawner : MonoBehaviour
         int randomAngle = Random.Range(0, 360);
         Vector3 randomPos = Util.CalculateCirclePos(transform.position, spawnRadius, randomAngle);
 
-        GameObject enemy = Instantiate(enemyPrefab, randomPos, Quaternion.identity);
-        enemy.name = "Enemy" + index++;
-
-        // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
-        CircleCollider2D circleCollider2D = enemy.GetComponent<CircleCollider2D>();
-        Enemy enemyScript = enemy.GetComponent<Enemy>();
-        colliderEnemyDict.Add(circleCollider2D, enemyScript);
+        GameObject enemy = GameManager.instance.pool.GetEnemy((int)PoolManager.PoolIndex.enemy, randomPos);
     }
 }

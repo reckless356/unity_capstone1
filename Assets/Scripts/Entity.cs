@@ -28,9 +28,13 @@ public class Entity : MonoBehaviour
 
     protected float endAttackCooltime = 0;
 
-    protected virtual void Start()
+    protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+    }
+
+    protected virtual void OnEnable()
+    {
         curHp = maxHp;
     }
 
@@ -75,7 +79,7 @@ public class Entity : MonoBehaviour
     public virtual void Shooted(Projectile projectile)
     {
         Damaged(projectile.damage);
-        Knockback(Player.instance.transform, projectile.power);
+        Knockback(GameManager.instance.player.transform, projectile.power);
     }
 
     // 체력을 깎고, 사망했는지 판단

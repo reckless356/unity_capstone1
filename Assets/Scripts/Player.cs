@@ -4,24 +4,8 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    /// <summary> 플레이어 정보 싱글톤 </summary>
-    public static Player instance;
-
     public float speed = 5f;  // 움직이는 속도
     Rigidbody2D rb;
-
-    private void Awake() {
-        // 싱글톤 적용
-        if (instance == null)
-        {
-            instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-        DontDestroyOnLoad(gameObject);
-    }
 
     private void Start()
     {

@@ -31,7 +31,7 @@ public class Projectile : MonoBehaviour
         // 10초 동안 유지되면 삭제
         if (Time.time - initialTime > 10f)
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 
@@ -45,7 +45,7 @@ public class Projectile : MonoBehaviour
                 if (!other.CompareTag("Enemy")) return;
                 Enemy enemy = other.GetComponent<Enemy>();
                 enemy.Shooted(this);
-                Destroy(gameObject);
+                gameObject.SetActive(false);
                 break;
 
             case ProjectileType.explosion:
@@ -86,7 +86,7 @@ public class Projectile : MonoBehaviour
             enemy.Shooted(this);
         }
 
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 
 }

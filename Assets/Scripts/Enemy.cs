@@ -16,16 +16,15 @@ public class Enemy : Entity
     WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
 
     Vector3 direction;
-    float playerRange = 0.5f;
 
     /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
     public int targetedMax = 1;
     public List<Summon> targetList = new List<Summon>();
 
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void Awake()
     {
-        base.Start();
+        base.Awake();
         cCollider = GetComponent<CircleCollider2D>();
         sr = GetComponent<SpriteRenderer>();
         originColor = sr.color;
@@ -37,9 +36,15 @@ public class Enemy : Entity
         base.FixedUpdate();
     }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        sr.color = originColor;
+    }
+
     protected override void Move()
     {
-        direction = (Player.instance.transform.position - transform.position).normalized;
+        direction = (GameManager.instance.player.transform.position - transform.position).normalized;
         rb.velocity = direction * moveSpeed;
     }
 
@@ -59,7 +64,7 @@ public class Enemy : Entity
     // 피격 (외부에서 호출)
     public override void Attacked(Entity opponent)
     {
-        Knockback(Player.instance.transform, opponent.knockbackPower);
+        Knockback(GameManager.instance.player.transform, opponent.knockbackPower);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
         cCollider.isTrigger = true;
 

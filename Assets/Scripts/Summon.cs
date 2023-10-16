@@ -24,9 +24,9 @@ public class Summon : Entity
     public SummonType summonType;
 
     // Start is called before the first frame update
-    protected override void Start()
+    protected override void Awake()
     {
-        base.Start();
+        base.Awake();
 
         // 적 사망 이벤트 구독
         Enemy.EnemyDied += ChasingEnemyDied;
@@ -75,7 +75,7 @@ public class Summon : Entity
 
     protected override void Move()
     {
-        float playerSummonDistance = Vector3.Distance(Player.instance.transform.position, transform.position);
+        float playerSummonDistance = Vector3.Distance(GameManager.instance.player.transform.position, transform.position);
 
         if (playerSummonDistance > originRadius * 1.5f)
         {
@@ -103,13 +103,13 @@ public class Summon : Entity
                 direction = (chasingEnemy.transform.position - transform.position).normalized;
                 rb.velocity = direction * moveSpeed;
 
-                float enemyPlayerDistance = (chasingEnemy.transform.position - Player.instance.transform.position).sqrMagnitude;
-                float summonPlayerDistance = (transform.position - Player.instance.transform.position).sqrMagnitude;
+                float enemyPlayerDistance = (chasingEnemy.transform.position - GameManager.instance.player.transform.position).sqrMagnitude;
+                float summonPlayerDistance = (transform.position - GameManager.instance.player.transform.position).sqrMagnitude;
 
                 // 따라잡히면 지키기 위해 플레이어와 적 사이로 부스트
                 if (chasingEnemy && (enemyPlayerDistance < summonPlayerDistance))
                 {
-                    Vector3 protectDirection = (Player.instance.transform.position - transform.position
+                    Vector3 protectDirection = (GameManager.instance.player.transform.position - transform.position
                     + chasingEnemy.transform.position - transform.position).normalized;
                     rb.velocity = protectDirection * moveSpeed * protectBoost;
                 }

@@ -33,19 +33,19 @@ public class PlayerSummon : MonoBehaviour
         // Z 를 눌러서 근접 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.Z))
         {
-            AddSummon(summonPrefabs[0]);
+            AddSummon((int)PoolManager.PoolIndex.meleeSummon);
         }
 
         // X 를 눌러서 원거리 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.X))
         {
-            AddSummon(summonPrefabs[1]);
+            AddSummon((int)PoolManager.PoolIndex.rangerSummon);
         }
 
         // C 를 눌러서 비행 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.C))
         {
-            AddSummon(summonPrefabs[2]);
+            AddSummon((int)PoolManager.PoolIndex.flightSummon);
         }
 
         // M 을 눌러서 마지막 소환수 제거
@@ -93,11 +93,12 @@ public class PlayerSummon : MonoBehaviour
     /// <summary>
     /// 소환수를 한 마리 추가하는 함수
     /// </summary>
-    /// <param name="summonPrefab">소환수 종류</param>"
-    public void AddSummon(GameObject summonPrefab)
+    /// <param name="index"> 소환수 번호 </param>"
+    public void AddSummon(int index)
     {
         numOfSummons++;
-        GameObject newSummon = Instantiate(summonPrefab, transform.position, Quaternion.identity);
+        GameObject newSummon = GameManager.instance.pool.Get(index, transform.position);
+
         Summon summonScript = newSummon.GetComponent<Summon>();
         summons.Add(summonScript);
 
@@ -125,7 +126,7 @@ public class PlayerSummon : MonoBehaviour
     {
         numOfSummons--;
         summons.Remove(summon);
-        Destroy(summon.gameObject);
+        summon.gameObject.SetActive(false);
 
         switch (summon.summonType)
         {

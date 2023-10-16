@@ -5,9 +5,9 @@ using System.Linq;
 
 public class SummonMelee : Summon
 {
-    protected override void Start()
+    protected override void Awake()
     {
-        base.Start();
+        base.Awake();
     }
 
     protected override void Update()
@@ -44,7 +44,7 @@ public class SummonMelee : Summon
         if (hitColliders.Length == 0) return;
 
         // 근거리는 플레이어와 가까이 있는 적을 우선
-        hitColliders = hitColliders.OrderBy(collider => (collider.transform.position - Player.instance.transform.position).sqrMagnitude).ToArray();
+        hitColliders = hitColliders.OrderBy(collider => (collider.transform.position - GameManager.instance.player.transform.position).sqrMagnitude).ToArray();
 
         // 가장 가까운 적부터 추격 가능한지 확인
         for (int i = 0; i < hitColliders.Length; i++)
@@ -53,7 +53,7 @@ public class SummonMelee : Summon
 
             // 근접 소환수 분포 범위를 벗어나서 무적중인 적은 추격하지 않는다
             if (closestEnemy.isImmune &&
-            (closestEnemy.transform.position - Player.instance.transform.position).sqrMagnitude
+            (closestEnemy.transform.position - GameManager.instance.player.transform.position).sqrMagnitude
             > originRadius * originRadius) continue;
 
             // 최대 추격 수를 넘지 않으면 추격
@@ -66,14 +66,14 @@ public class SummonMelee : Summon
             {
                 List<Summon> targetList = closestEnemy.GetTargetList();
                 // 추격중인 소환수들을 플레이어에 먼 순서대로 정렬
-                targetList.OrderByDescending(summon => (transform.position - Player.instance.transform.position).sqrMagnitude);
+                targetList.OrderByDescending(summon => (transform.position - GameManager.instance.player.transform.position).sqrMagnitude);
 
                 for (int j = 0; j < targetList.Count; j++)
                 {
                     // 추격중인 소환수가 공격 쿨타임이고, 추격중인 소환수와 적의 거리가 나와 적의 거리보다 크다면 대신 추격
                     if (targetList[j].IsAttackCooldown()
                      && (targetList[j].transform.position - closestEnemy.transform.position).sqrMagnitude
-                     > (transform.position - Player.instance.transform.position).sqrMagnitude * 1.2f)
+                     > (transform.position - GameManager.instance.player.transform.position).sqrMagnitude * 1.2f)
                     {
                         targetList[j].StartIdle();
                         StartChasing(closestEnemy);
