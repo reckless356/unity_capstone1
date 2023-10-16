@@ -4,33 +4,61 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
+    protected Rigidbody2D rb;
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
+    /// <summary> 무적이 끝나는 시간 </summary>
+    float endImmuneTime = 0;
     public bool isStun = false;
+    public bool isImmune = false;
 
     // 이동과 공격 관련 능력치
     public float moveSpeed = 10f;
     public float attackCooltime = 1f;
-    public float attackRange = 2f;
-    public float attackForce = 10f;
+    public float knockbackPower = 10f;
+
+    // 이하 능력치
+    public float maxHp = 100f;
+    public float curHp;
+    public float damage = 10f;
+    // public float crit = 10f;
+    // public float defense = 1f;
+    // public float lifesteal = 0f;
+    // public float dodge = 0f;
 
     protected float endAttackCooltime = 0;
 
-    // Start is called before the first frame update
-    void Start()
+    protected virtual void Start()
     {
-
+        rb = GetComponent<Rigidbody2D>();
+        curHp = maxHp;
     }
 
     // Update is called once per frame
-    void Update()
+    protected virtual void Update()
     {
         // 스턴 시간이 지났는지 확인한다
-        if (Time.time < endStunTime)
+        if (Time.time >= endStunTime)
         {
-            isStun = true;
+            EndKnockBack();
         }
-        else isStun = false;
+
+        // 무적 시간이 지났는지 확인한다 (Enemy 전용)
+        if (Time.time >= endImmuneTime)
+        {
+            EndImmuneTime();
+        }
+    }
+
+    protected virtual void FixedUpdate()
+    {
+        // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
+        if (isStun)
+        {
+            // 넉백 중에는 점점 감속
+            rb.velocity *= 0.92f;
+        }
+        else Move();
     }
 
     protected virtual void Move()
@@ -38,20 +66,52 @@ public class Entity : MonoBehaviour
         // 이동 방식
     }
 
-    public virtual void Attacked(Entity opponent){
-        // 피격 효과
+    public virtual void Attacked(Entity opponent)
+    {
+        Damaged(opponent.damage);
     }
 
-    protected void Knockback(Transform opponent, float power, Rigidbody2D rb)
+    // 일단은 적 전용
+    public virtual void Shooted(Projectile projectile)
+    {
+        Damaged(projectile.damage);
+        Knockback(Player.instance.transform, projectile.power);
+    }
+
+    // 체력을 깎고, 사망했는지 판단
+    public virtual void Damaged(float damage)
+    {
+        curHp -= damage;
+        if (curHp <= 0) Die();
+    }
+
+    protected virtual void Die()
+    {
+        // 사망
+    }
+
+    protected void Knockback(Transform opponent, float power)
     {
         // 넉백 시간은 넉백 파워의 20%
         float knockbackTime = power * 0.2f;
         endStunTime = Time.time + knockbackTime;
-        rb.velocity = Vector3.zero;
+        endImmuneTime = Time.time + knockbackTime * 0.5f;
+        isStun = true;
+        isImmune = true;
 
         // 방향과 힘을 구해서 넉백
         Vector3 forceDirection = (transform.position - opponent.position).normalized;
         Vector3 force = forceDirection * power;
         rb.AddForce(force, ForceMode2D.Impulse);
+    }
+
+    protected virtual void EndKnockBack()
+    {
+        isStun = false;
+    }
+
+    protected virtual void EndImmuneTime()
+    {
+        isImmune = false;
     }
 }

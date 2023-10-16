@@ -1,0 +1,86 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System.Linq;
+
+public class SummonMelee : Summon
+{
+    protected override void Start()
+    {
+        base.Start();
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+
+        if (state == State.idle)
+            FindClosestAndChasing();
+    }
+
+    // 충돌시 공격 (근거리 전용)
+    private void OnCollisionStay2D(Collision2D other)
+    {
+        // 적과의 충돌만 감지
+        if (!other.gameObject.CompareTag("Enemy")) return;
+
+        // 공격 쿨타임이 끝났다면
+        if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
+        {
+            other.gameObject.GetComponent<Entity>().Attacked(this);
+            // 공격 후에는 원래 자리로 돌아가자
+            StartIdle();
+        }
+    }
+
+
+    /// <summary> 가장 가까운 적을 추격 (Idle 상태에서만 호출) </summary>
+    void FindClosestAndChasing()
+    {
+        LayerMask enemyLayer = LayerMask.GetMask("Enemy");
+        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, sightRange, enemyLayer);
+
+        // 시야 안에 아무도 없으면 가만히
+        if (hitColliders.Length == 0) return;
+
+        // 근거리는 플레이어와 가까이 있는 적을 우선
+        hitColliders = hitColliders.OrderBy(collider => (collider.transform.position - Player.instance.transform.position).sqrMagnitude).ToArray();
+
+        // 가장 가까운 적부터 추격 가능한지 확인
+        for (int i = 0; i < hitColliders.Length; i++)
+        {
+            Enemy closestEnemy = EnemySpawner.colliderEnemyDict[hitColliders[i] as CircleCollider2D];
+
+            // 근접 소환수 분포 범위를 벗어나서 무적중인 적은 추격하지 않는다
+            if (closestEnemy.isImmune &&
+            (closestEnemy.transform.position - Player.instance.transform.position).sqrMagnitude
+            > originRadius * originRadius) continue;
+
+            // 최대 추격 수를 넘지 않으면 추격
+            if (closestEnemy.CanTargeted())
+            {
+                StartChasing(closestEnemy);
+                return;
+            }
+            else // 넘는다고 해도
+            {
+                List<Summon> targetList = closestEnemy.GetTargetList();
+                // 추격중인 소환수들을 플레이어에 먼 순서대로 정렬
+                targetList.OrderByDescending(summon => (transform.position - Player.instance.transform.position).sqrMagnitude);
+
+                for (int j = 0; j < targetList.Count; j++)
+                {
+                    // 추격중인 소환수가 공격 쿨타임이고, 추격중인 소환수와 적의 거리가 나와 적의 거리보다 크다면 대신 추격
+                    if (targetList[j].IsAttackCooldown()
+                     && (targetList[j].transform.position - closestEnemy.transform.position).sqrMagnitude
+                     > (transform.position - Player.instance.transform.position).sqrMagnitude * 1.2f)
+                    {
+                        targetList[j].StartIdle();
+                        StartChasing(closestEnemy);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+}
