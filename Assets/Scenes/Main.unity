@@ -241,7 +241,7 @@ MonoBehaviour:
   - {fileID: 442871298458869299, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
   - {fileID: 442871298458869299, guid: aeb52674e40d5484abf52f151061783b, type: 3}
   summons: []
-  numOfSummons: 0
+  flightRadius: 3.5
   meleeRadius: 2
   rangerRadius: 0.6
 --- !u!50 &448327940

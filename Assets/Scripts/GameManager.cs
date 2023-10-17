@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    /// <summary> 플레이어 정보 싱글톤 </summary>
     public static GameManager instance;
     public Player player;
     public PoolManager pool;

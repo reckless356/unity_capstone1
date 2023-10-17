@@ -27,7 +27,7 @@ public class SummonMelee : Summon
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
         {
-            other.gameObject.GetComponent<Entity>().Attacked(this);
+            EnemySpawner.colliderEnemyDict[other.collider as CircleCollider2D].Attacked(this);
             // 공격 후에는 원래 자리로 돌아가자
             StartIdle();
         }
@@ -57,14 +57,14 @@ public class SummonMelee : Summon
             > originRadius * originRadius) continue;
 
             // 최대 추격 수를 넘지 않으면 추격
-            if (closestEnemy.CanTargeted())
+            if (closestEnemy.CanTargeted(this))
             {
                 StartChasing(closestEnemy);
                 return;
             }
             else // 넘는다고 해도
             {
-                List<Summon> targetList = closestEnemy.GetTargetList();
+                List<Summon> targetList = closestEnemy.GetTargetList(this);
                 // 추격중인 소환수들을 플레이어에 먼 순서대로 정렬
                 targetList.OrderByDescending(summon => (transform.position - GameManager.instance.player.transform.position).sqrMagnitude);
 

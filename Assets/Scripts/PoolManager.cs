@@ -23,11 +23,11 @@ public class PoolManager : MonoBehaviour
     /// 오브젝트 풀에서 하나 가져오기
     /// </summary>
     /// <param name="index"> 가져올 오브젝트 번호 </param>
-    public GameObject Get(int index, Vector3 _position)
+    public GameObject Get(PoolIndex poolIndex, Vector3 _position)
     {
         GameObject select = null;
 
-        foreach (GameObject item in pools[index])
+        foreach (GameObject item in pools[(int)poolIndex])
         {
             if (!item.activeSelf)
             {
@@ -40,20 +40,20 @@ public class PoolManager : MonoBehaviour
 
         if (!select)
         {
-            select = Instantiate(prefabs[index], _position, Quaternion.identity);
+            select = Instantiate(prefabs[(int)poolIndex], _position, Quaternion.identity);
             select.transform.parent = this.transform;
-            pools[index].Add(select);
+            pools[(int)poolIndex].Add(select);
         }
 
         return select;
     }
 
     /// <summary> Get의 적을 생성하는 버전 </summary>
-    public GameObject GetEnemy(int index, Vector3 _position)
+    public GameObject GetEnemy(PoolIndex poolIndex, Vector3 _position)
     {
         GameObject select = null;
 
-        foreach (GameObject item in pools[index])
+        foreach (GameObject item in pools[(int)poolIndex])
         {
             if (!item.activeSelf)
             {
@@ -66,9 +66,9 @@ public class PoolManager : MonoBehaviour
 
         if (!select)
         {
-            select = Instantiate(prefabs[index], _position, Quaternion.identity);
+            select = Instantiate(prefabs[(int)poolIndex], _position, Quaternion.identity);
             select.transform.parent = this.transform;
-            pools[index].Add(select);
+            pools[(int)poolIndex].Add(select);
 
             // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
             CircleCollider2D circleCollider2D = select.GetComponent<CircleCollider2D>();

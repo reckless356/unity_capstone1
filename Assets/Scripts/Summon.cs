@@ -6,19 +6,21 @@ using System.Linq;
 public class Summon : Entity
 {
     /// <summary> 나의 원래 위치 </summary>
-    Vector3 myOriginPos;
-    float originRange = 0.25f;
-    float protectBoost = 1.5f;
+    protected Vector3 myOriginPos;
+    /// <summary> 위치 사수 범위(반지름), 복귀를 멈추는 공간 </summary>
+    protected float originRange = 0.25f;
+    /// <summary> 플레이어에서 위치 사수 위치까지의 거리 </summary>
     protected float originRadius;
 
-    /// <summary> 시야 안에 존재하는 적 리스트 </summary>
-    // public List<Enemy> InMySight = new List<Enemy>();
+    /// <summary> 시야 거리 </summary>
     public float sightRange = 5f;
+    /// <summary> 적이 플레이어에 더 가까울때 빨라지는 배율 </summary>
+    float protectBoost = 1.5f;
 
     protected Vector3 direction;
     public Enemy chasingEnemy = null;
 
-    public enum State { idle, chasing, shooting, comeback }
+    public enum State { idle, chasing, shooting, stop, comeback }
     public enum SummonType { melee, ranger, flight }
     public State state;
     public SummonType summonType;
@@ -48,7 +50,7 @@ public class Summon : Entity
         base.Update();
 
         // 디버깅용 코드
-        if (chasingEnemy) DrawDebugRay(Color.red);
+        if (chasingEnemy && summonType == SummonType.flight) DrawDebugRay(Color.red);
     }
 
     /// <summary> 디버깅용 추적 적 확인 </summary>

@@ -14,7 +14,6 @@ public class EnemySpawner : MonoBehaviour
     // public float spawnDelay;
     // public float spawnTime;
     // public float spawnTimeIncrease;
-    int index = 1;
 
     // Start is called before the first frame update
     void Start()
@@ -38,6 +37,6 @@ public class EnemySpawner : MonoBehaviour
         int randomAngle = Random.Range(0, 360);
         Vector3 randomPos = Util.CalculateCirclePos(transform.position, spawnRadius, randomAngle);
 
-        GameObject enemy = GameManager.instance.pool.GetEnemy((int)PoolManager.PoolIndex.enemy, randomPos);
+        GameObject enemy = GameManager.instance.pool.GetEnemy(PoolManager.PoolIndex.enemy, randomPos);
     }
 }

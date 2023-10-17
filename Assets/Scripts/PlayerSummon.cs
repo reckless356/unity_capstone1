@@ -15,7 +15,7 @@ public class PlayerSummon : MonoBehaviour
     List<SummonFlight> flightSummons = new List<SummonFlight>();
 
     // public int maxSummons = 5;
-    public int numOfSummons = 0;
+    public float flightRadius = 8f;
     public float meleeRadius = 5f;
     public float rangerRadius = 3f;
 
@@ -33,19 +33,19 @@ public class PlayerSummon : MonoBehaviour
         // Z 를 눌러서 근접 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.Z))
         {
-            AddSummon((int)PoolManager.PoolIndex.meleeSummon);
+            AddSummon(PoolManager.PoolIndex.meleeSummon);
         }
 
         // X 를 눌러서 원거리 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.X))
         {
-            AddSummon((int)PoolManager.PoolIndex.rangerSummon);
+            AddSummon(PoolManager.PoolIndex.rangerSummon);
         }
 
         // C 를 눌러서 비행 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.C))
         {
-            AddSummon((int)PoolManager.PoolIndex.flightSummon);
+            AddSummon(PoolManager.PoolIndex.flightSummon);
         }
 
         // M 을 눌러서 마지막 소환수 제거
@@ -53,6 +53,12 @@ public class PlayerSummon : MonoBehaviour
         {
             DeleteSummon(summons[summons.Count - 1]);
         }
+    }
+
+    /// <summary> 보유 중인 소환수의 총 갯수 </summary>
+    public int NumberOfSummons()
+    {
+        return summons.Count;
     }
 
 
@@ -87,6 +93,19 @@ public class PlayerSummon : MonoBehaviour
                 rangerSummons[i].SetMyOriginPos(pos, rangerRadius); // 소환수들에게 자신의 위치 전달
             }
         }
+
+        if (flightSummons.Count > 0)
+        {
+            angleBetweenSummons = 360f / flightSummons.Count; // 소환수 사이의 각도
+
+            for (int i = 0; i < flightSummons.Count; i++)
+            {
+                float angle = i * angleBetweenSummons;
+                Vector3 pos = Util.CalculateCirclePos(transform.position, flightRadius, angle);
+
+                flightSummons[i].SetMyOriginPos(pos, flightRadius); // 소환수들에게 자신의 위치 전달
+            }
+        }
     }
 
 
@@ -94,9 +113,8 @@ public class PlayerSummon : MonoBehaviour
     /// 소환수를 한 마리 추가하는 함수
     /// </summary>
     /// <param name="index"> 소환수 번호 </param>"
-    public void AddSummon(int index)
+    public void AddSummon(PoolManager.PoolIndex index)
     {
-        numOfSummons++;
         GameObject newSummon = GameManager.instance.pool.Get(index, transform.position);
 
         Summon summonScript = newSummon.GetComponent<Summon>();
@@ -124,7 +142,6 @@ public class PlayerSummon : MonoBehaviour
     /// <param name="summon">소환수 스크립트</param>
     public void DeleteSummon(Summon summon)
     {
-        numOfSummons--;
         summons.Remove(summon);
         summon.gameObject.SetActive(false);
 

@@ -29,19 +29,19 @@ public class Shop_Controller : MonoBehaviour
 
     private void P_buttonClicked1(ClickEvent evt){
         PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-        temp.AddSummon((int)PoolManager.PoolIndex.meleeSummon);
+        temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
         gold -= 2;
         gold_text.text = gold.ToString();
     }
     private void P_buttonClicked2(ClickEvent evt){
         PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-        temp.AddSummon((int)PoolManager.PoolIndex.rangerSummon);
+        temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
         gold -= 2;
         gold_text.text = gold.ToString();
     }
     private void P_buttonClicked3(ClickEvent evt){
         PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-        temp.AddSummon((int)PoolManager.PoolIndex.flightSummon);
+        temp.AddSummon(PoolManager.PoolIndex.flightSummon);
         gold -= 2;
         gold_text.text = gold.ToString();
     }

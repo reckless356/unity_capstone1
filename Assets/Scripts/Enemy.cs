@@ -19,7 +19,8 @@ public class Enemy : Entity
 
     /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
     public int targetedMax = 1;
-    public List<Summon> targetList = new List<Summon>();
+    /// <summary> 0은 근접 리스트, 1은 비행 리스트</summary>
+    public List<Summon>[] targetList = new List<Summon>[2];
 
     // Start is called before the first frame update
     protected override void Awake()
@@ -28,6 +29,9 @@ public class Enemy : Entity
         cCollider = GetComponent<CircleCollider2D>();
         sr = GetComponent<SpriteRenderer>();
         originColor = sr.color;
+
+        targetList[0] = new List<Summon>();
+        targetList[1] = new List<Summon>();
     }
 
     // Update is called once per frame
@@ -98,25 +102,70 @@ public class Enemy : Entity
     }
 
     /// <returns> 타겟으로 지정할 수 있는지 </returns>
-    public bool CanTargeted()
+    public bool CanTargeted(Summon summon)
     {
-        if (targetList.Count < targetedMax) return true;
-        else return false;
+        switch (summon.summonType)
+        {
+            case Summon.SummonType.melee:
+                if (targetList[0].Count < targetedMax) return true;
+                else return false;
+
+            case Summon.SummonType.flight:
+                if (targetList[1].Count < targetedMax) return true;
+                else return false;
+
+            default:
+                return false;
+        }
     }
 
-    public List<Summon> GetTargetList()
+    public List<Summon> GetTargetList(Summon summon)
     {
-        return targetList;
+        switch (summon.summonType)
+        {
+            case Summon.SummonType.melee:
+                return targetList[0];
+
+            case Summon.SummonType.flight:
+                return targetList[1];
+
+            default:
+                return null;
+        }  
     }
 
     public void Targeted(Summon summon)
     {
-        targetList.Add(summon);
+        switch (summon.summonType)
+        {
+            case Summon.SummonType.melee:
+                targetList[0].Add(summon);
+                break;
+
+            case Summon.SummonType.flight:
+                targetList[1].Add(summon);
+                break;
+
+            default:
+                return;
+        }
     }
 
     public void Untargeted(Summon summon)
     {
-        targetList.Remove(summon);
+        switch (summon.summonType)
+        {
+            case Summon.SummonType.melee:
+                targetList[0].Remove(summon);
+                break;
+
+            case Summon.SummonType.flight:
+                targetList[1].Remove(summon);
+                break;
+
+            default:
+                return;
+        }
     }
 
     /// <summary>
