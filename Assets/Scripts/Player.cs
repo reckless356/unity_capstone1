@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    public float speed = 5f;  // 움직이는 속도
     Rigidbody2D rb;
 
     private void Start()
@@ -17,7 +16,7 @@ public class Player : MonoBehaviour
         MovePlayer();
     }
 
-    private void MovePlayer()
+    void MovePlayer()
     {
         float horizontal = 0f;
         float vertical = 0f;
@@ -32,7 +31,7 @@ public class Player : MonoBehaviour
         else if (Input.GetKey(KeyCode.S))
             vertical = -1f;
             
-        Vector2 movement = new Vector2(horizontal, vertical).normalized * speed;
+        Vector2 movement = new Vector2(horizontal, vertical).normalized * GameManager.instance.playerData.moveSpeed;
 
         rb.velocity = movement;
     }

@@ -6,9 +6,6 @@ public class EnemySpawner : MonoBehaviour
 {
     public GameObject enemyPrefab1;
 
-    /// <summary> 콜라이더에 대응하는 Enemy 사전 </summary>
-    public static Dictionary<CircleCollider2D, Enemy> colliderEnemyDict = new Dictionary<CircleCollider2D, Enemy>();
-
     public float spawnRadius = 12;
     // public int numberOfEnemies;
     // public float spawnDelay;
@@ -18,7 +15,7 @@ public class EnemySpawner : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -28,6 +25,13 @@ public class EnemySpawner : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E))
         {
             SpawnEnemy(enemyPrefab1);
+        }
+
+        // R 을 눌러서 적 10마리 생성
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            for (int i = 0; i < 10; i++)
+                SpawnEnemy(enemyPrefab1);
         }
     }
 

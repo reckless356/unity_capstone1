@@ -178,6 +178,7 @@ public class Enemy : Entity
             EnemyDied(this); // 이벤트 발생 
         }
 
+        GameManager.instance.pool.GetDrops(PoolManager.PoolIndex.coin, transform.position);
         gameObject.SetActive(false);
     }
 }

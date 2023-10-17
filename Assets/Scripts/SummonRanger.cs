@@ -22,13 +22,20 @@ public class SummonRanger : Summon
         base.Update();
 
         // 쫒던 적이 살아있다면 공격
-        if (chasingEnemy && chasingEnemy.gameObject.activeSelf)
-            CheckingDistanceAndShooting();
-        else
-            StartIdle();
+        if (state == State.chasing || state == State.shooting)
+        {
+            if (chasingEnemy && chasingEnemy.gameObject.activeSelf)
+                CheckingDistanceAndShooting();
+            else
+                StartIdle();
+        }
+    }
 
-        if (state == State.idle || state == State.shooting)
-            FindClosestAndChasing();
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+
+        StartCoroutine(FindCorutine());
     }
 
     /// <summary> 사거리 내에 있다면 발사 </summary>
@@ -91,20 +98,45 @@ public class SummonRanger : Summon
         state = State.comeback;
     }
 
+    IEnumerator FindCorutine()
+    {
+        while (gameObject.activeSelf == true)
+        {
+            yield return new WaitForSeconds(0.5f);
+
+            if (state == State.idle || state == State.shooting)
+                FindClosestAndChasing();
+        }
+    }
+
+
     /// <summary> 가장 가까운 적을 추격 (Idle, Shooting 상태에서만 호출) </summary>
     void FindClosestAndChasing()
     {
         LayerMask enemyLayer = LayerMask.GetMask("Enemy");
-        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, sightRange, enemyLayer);
+        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, sightRange * sightUse * 0.1f, enemyLayer);
+
+        Util.SightTuning(hitColliders.Length, ref sightUse, 2, 8);
 
         // 시야 안에 아무도 없으면 가만히
         if (hitColliders.Length == 0) return;
 
         // 원거리는 소환수 자신과 가장 가까운 적을 우선
-        hitColliders = hitColliders.OrderBy(collider => (collider.transform.position - transform.position).sqrMagnitude).ToArray();
+        float closestDistanceSqr = float.MaxValue;
+        Collider2D closestCollider = null;
+
+        foreach (var collider in hitColliders)
+        {
+            float distanceSqr = (collider.transform.position - transform.position).sqrMagnitude;
+            if (distanceSqr < closestDistanceSqr)
+            {
+                closestDistanceSqr = distanceSqr;
+                closestCollider = collider;
+            }
+        }
 
         // 가장 가까운 적을 추격
-        Enemy closestEnemy = EnemySpawner.colliderEnemyDict[hitColliders[0] as CircleCollider2D];
+        Enemy closestEnemy = Dictionaries.colliderEnemyDict[closestCollider as CircleCollider2D];
 
         StartChasing(closestEnemy);
         return;

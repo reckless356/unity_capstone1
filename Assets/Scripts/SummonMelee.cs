@@ -10,12 +10,16 @@ public class SummonMelee : Summon
         base.Awake();
     }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+
+        StartCoroutine(FindCorutine());
+    }
+
     protected override void Update()
     {
         base.Update();
-
-        if (state == State.idle)
-            FindClosestAndChasing();
     }
 
     // 충돌시 공격 (근거리 전용)
@@ -27,9 +31,20 @@ public class SummonMelee : Summon
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
         {
-            EnemySpawner.colliderEnemyDict[other.collider as CircleCollider2D].Attacked(this);
+            Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D].Attacked(this);
             // 공격 후에는 원래 자리로 돌아가자
             StartIdle();
+        }
+    }
+
+    IEnumerator FindCorutine()
+    {
+        while (gameObject.activeSelf == true)
+        {
+            yield return new WaitForSeconds(0.5f);
+
+            if (state == State.idle)
+                FindClosestAndChasing();
         }
     }
 
@@ -38,7 +53,9 @@ public class SummonMelee : Summon
     void FindClosestAndChasing()
     {
         LayerMask enemyLayer = LayerMask.GetMask("Enemy");
-        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, sightRange, enemyLayer);
+        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, sightRange * sightUse * 0.1f, enemyLayer);
+
+        Util.SightTuning(hitColliders.Length, ref sightUse, 3, 10);
 
         // 시야 안에 아무도 없으면 가만히
         if (hitColliders.Length == 0) return;
@@ -49,7 +66,7 @@ public class SummonMelee : Summon
         // 가장 가까운 적부터 추격 가능한지 확인
         for (int i = 0; i < hitColliders.Length; i++)
         {
-            Enemy closestEnemy = EnemySpawner.colliderEnemyDict[hitColliders[i] as CircleCollider2D];
+            Enemy closestEnemy = Dictionaries.colliderEnemyDict[hitColliders[i] as CircleCollider2D];
 
             // 근접 소환수 분포 범위를 벗어나서 무적중인 적은 추격하지 않는다
             if (closestEnemy.isImmune &&

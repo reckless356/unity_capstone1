@@ -104,12 +104,11 @@ MonoBehaviour:
   moveSpeed: 1.2
   attackCooltime: 1
   knockbackPower: 2
-  maxHp: 800
+  maxHp: 100
   curHp: 0
   damage: 10
   hitColor: {r: 1, g: 0.5424528, b: 0.5424528, a: 1}
   targetedMax: 1
-  targetList: []
 --- !u!58 &3073538240925418333
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -144,7 +143,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.3
+  m_Radius: 0.4
 --- !u!50 &5937800595651885040
 Rigidbody2D:
   serializedVersion: 4

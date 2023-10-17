@@ -1,0 +1,12 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Dictionaries : MonoBehaviour
+{
+    /// <summary> 콜라이더에 대응하는 Enemy 사전 </summary>
+    public static Dictionary<CircleCollider2D, Enemy> colliderEnemyDict = new Dictionary<CircleCollider2D, Enemy>();
+
+    /// <summary> 콜라이더에 대응하는 Drops 사전 </summary>
+    public static Dictionary<CircleCollider2D, Drops> colliderDropsDict = new Dictionary<CircleCollider2D, Drops>();
+}

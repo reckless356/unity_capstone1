@@ -7,6 +7,7 @@ TagManager:
   - Enemy
   - Summon
   - Sprite
+  - FlightSummon
   layers:
   - Default
   - TransparentFX
@@ -19,8 +20,8 @@ TagManager:
   - Player
   - Enemy
   - Sprite
-  - 
-  - 
+  - Drops
+  - DropsCollector
   - 
   - 
   - 

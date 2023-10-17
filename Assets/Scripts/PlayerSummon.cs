@@ -134,6 +134,7 @@ public class PlayerSummon : MonoBehaviour
         }
 
         CalculateSummonPositions();
+        summonScript.DashToOriginPos();
     }
 
     /// <summary>

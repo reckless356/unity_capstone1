@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1869026953702131457}
   m_Layer: 7
   m_Name: FlightSummon
-  m_TagString: Summon
+  m_TagString: FlightSummon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55,11 +55,11 @@ MonoBehaviour:
   maxHp: 100
   curHp: 0
   damage: 10
-  sightRange: 2
+  sightRange: 3
+  sightUse: 10
   chasingEnemy: {fileID: 0}
   state: 0
   summonType: 2
-  wallLimit: 0.8
 --- !u!58 &4391037438361429636
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -94,7 +94,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.3
+  m_Radius: 0.5
 --- !u!50 &1869026953702131457
 Rigidbody2D:
   serializedVersion: 4

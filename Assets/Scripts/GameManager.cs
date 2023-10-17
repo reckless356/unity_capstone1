@@ -6,7 +6,11 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public Player player;
+    public PlayerData playerData;
     public PoolManager pool;
+    public Shop_Controller shop_Controller;
+
+    //public ItemData itemData;
 
     private void Awake()
     {
@@ -20,5 +24,19 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void Update() {
+        if(Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            Time.timeScale += 0.1f;
+            print(Time.timeScale);
+        }
+
+        if (Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            Time.timeScale -= 0.1f;
+            print(Time.timeScale);
+        }
     }
 }

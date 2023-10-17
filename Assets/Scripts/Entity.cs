@@ -5,6 +5,7 @@ using UnityEngine;
 public class Entity : MonoBehaviour
 {
     protected Rigidbody2D rb;
+    protected CircleCollider2D circleCollider2D;
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
     /// <summary> 무적이 끝나는 시간 </summary>
@@ -31,6 +32,7 @@ public class Entity : MonoBehaviour
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        circleCollider2D = GetComponent<CircleCollider2D>();
     }
 
     protected virtual void OnEnable()
