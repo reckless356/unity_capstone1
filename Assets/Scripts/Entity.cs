@@ -6,12 +6,15 @@ public class Entity : MonoBehaviour
 {
     protected Rigidbody2D rb;
     protected CircleCollider2D circleCollider2D;
+    protected Transform childSprite;
+
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
     /// <summary> 무적이 끝나는 시간 </summary>
     float endImmuneTime = 0;
     public bool isStun = false;
     public bool isImmune = false;
+    public bool isLeft = false;
 
     // 이동과 공격 관련 능력치
     public float moveSpeed = 10f;
@@ -33,6 +36,7 @@ public class Entity : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         circleCollider2D = GetComponent<CircleCollider2D>();
+        childSprite = transform.Find("Sprite");
     }
 
     protected virtual void OnEnable()
@@ -65,6 +69,21 @@ public class Entity : MonoBehaviour
             rb.velocity *= 0.92f;
         }
         else Move();
+
+        if (isLeft && rb.velocity.x > 0)
+        {
+            isLeft = false;
+            Vector3 scale = childSprite.localScale;
+            scale.x *= -1;
+            childSprite.localScale = scale;
+        }
+        else if (!isLeft && rb.velocity.x < 0)
+        {
+            isLeft = true;
+            Vector3 scale = childSprite.localScale;
+            scale.x *= -1;
+            childSprite.localScale = scale;
+        }
     }
 
     protected virtual void Move()

@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
+    Transform childSprite;
+
     public float damage = 1f;
     public float power = 1f;
     float speed = 10f;
@@ -17,16 +19,16 @@ public class Projectile : MonoBehaviour
     ProjectileType projectileType;
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
-
+        childSprite = transform.Find("Sprite");
     }
 
     // Update is called once per frame
     void Update()
     {
         // 주어진 방향과 속도로 등속 운동
-        transform.Translate(direction * speed * Time.deltaTime);
+        transform.Translate(speed * Time.deltaTime * direction);
 
         // 10초 동안 유지되면 삭제
         if (Time.time - initialTime > 10f)
@@ -55,9 +57,12 @@ public class Projectile : MonoBehaviour
     }
 
     // 일반 투사체
-    public void InitiateNormal(Vector3 direction, float speed, float damage, float force)
+    public void InitiateNormal(Vector3 _direction, float speed, float damage, float force)
     {
-        this.direction = direction;
+        float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
+        childSprite.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+
+        this.direction = _direction;
         this.speed = speed;
         this.damage = damage;
         this.power = force;

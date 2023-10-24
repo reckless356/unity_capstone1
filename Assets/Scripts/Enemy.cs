@@ -27,7 +27,7 @@ public class Enemy : Entity
     {
         base.Awake();
         cCollider = GetComponent<CircleCollider2D>();
-        sr = GetComponent<SpriteRenderer>();
+        sr = childSprite.GetComponent<SpriteRenderer>();
         originColor = sr.color;
 
         targetList[0] = new List<Summon>();
