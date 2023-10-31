@@ -61,7 +61,9 @@ public class Enemy : Entity
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
         {
-            other.gameObject.GetComponent<Entity>().Attacked(this);
+            anim.SetTrigger("Attack");
+            attackTarget = other.gameObject;
+            Invoke("Attack", 0.5f);
         }
     }
 
@@ -131,7 +133,7 @@ public class Enemy : Entity
 
             default:
                 return null;
-        }  
+        }
     }
 
     public void Targeted(Summon summon)

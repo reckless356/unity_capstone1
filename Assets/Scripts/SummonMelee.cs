@@ -31,10 +31,16 @@ public class SummonMelee : Summon
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
         {
-            Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D].Attacked(this);
-            // 공격 후에는 원래 자리로 돌아가자
-            StartIdle();
+            anim.SetTrigger("Attack");
+            attackTarget = other.gameObject;
+            Invoke("Attack", 0.5f);
         }
+    }
+
+    protected override void Attack()
+    {
+        base.Attack();
+        StartIdle();
     }
 
     IEnumerator FindCorutine()

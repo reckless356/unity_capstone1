@@ -41,7 +41,6 @@ public class Summon : Entity
     protected override void Awake()
     {
         base.Awake();
-
     }
 
     protected override void OnEnable()
@@ -73,11 +72,13 @@ public class Summon : Entity
     protected override void Update()
     {
         base.Update();
-        // 디버깅용 코드
-        if (chasingEnemy)
-        {
-            DrawDebugRay(Color.red);
-        }
+
+        
+        // // 디버깅용 코드
+        // if (chasingEnemy)
+        // {
+        //     DrawDebugRay(Color.red);
+        // }
     }
 
     /// <summary> 디버깅용 추적 적 확인 </summary>
@@ -194,6 +195,7 @@ public class Summon : Entity
             chasingEnemy = null;
         }
         state = State.idle;
+        anim.Play("Idle");
     }
 
     // 추격
@@ -208,6 +210,7 @@ public class Summon : Entity
             chasingEnemy.Targeted(this);
 
             state = State.chasing;
+            anim.Play("Move");
         }
     }
 

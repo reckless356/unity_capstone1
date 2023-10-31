@@ -7,6 +7,10 @@ public class Entity : MonoBehaviour
     protected Rigidbody2D rb;
     protected CircleCollider2D circleCollider2D;
     protected Transform childSprite;
+    protected Animator anim;
+
+    // protected enum AnimState {Idle, Move, Attack, Die}
+    // protected AnimState animState = AnimState.Idle;
 
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
@@ -31,12 +35,14 @@ public class Entity : MonoBehaviour
     // public float dodge = 0f;
 
     protected float endAttackCooltime = 0;
+    protected GameObject attackTarget = null;
 
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         circleCollider2D = GetComponent<CircleCollider2D>();
         childSprite = transform.Find("Sprite");
+        anim = GetComponentInChildren<Animator>();
     }
 
     protected virtual void OnEnable()
@@ -70,25 +76,41 @@ public class Entity : MonoBehaviour
         }
         else Move();
 
-        if (isLeft && rb.velocity.x > 0)
+        // Sprite 방향 전환은 넉백중이 아닐 때, 공격중이 아닐 때
+        if (!isStun && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
         {
-            isLeft = false;
-            Vector3 scale = childSprite.localScale;
-            scale.x *= -1;
-            childSprite.localScale = scale;
+            if (isLeft && rb.velocity.x > 0.01f)
+            {
+                isLeft = false;
+                Vector3 scale = childSprite.localScale;
+                scale.x *= -1;
+                childSprite.localScale = scale;
+            }
+            else if (!isLeft && rb.velocity.x < 0.01f)
+            {
+                isLeft = true;
+                Vector3 scale = childSprite.localScale;
+                scale.x *= -1;
+                childSprite.localScale = scale;
+            }
         }
-        else if (!isLeft && rb.velocity.x < 0)
-        {
-            isLeft = true;
-            Vector3 scale = childSprite.localScale;
-            scale.x *= -1;
-            childSprite.localScale = scale;
-        }
+
+        anim.SetFloat("Speed", rb.velocity.sqrMagnitude);
     }
 
     protected virtual void Move()
     {
         // 이동 방식
+    }
+
+    // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
+    protected virtual void Attack()
+    {
+        if (attackTarget)
+        {
+            Entity entity = attackTarget.GetComponent<Entity>();
+            entity.Attacked(this);
+        }
     }
 
     public virtual void Attacked(Entity opponent)
