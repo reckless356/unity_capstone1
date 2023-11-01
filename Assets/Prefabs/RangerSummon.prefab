@@ -50,10 +50,12 @@ MonoBehaviour:
   isStun: 0
   isImmune: 0
   isLeft: 0
+  isAttacking: 0
+  isDied: 0
   moveSpeed: 2.2
   attackCooltime: 1
   knockbackPower: 2
-  maxHp: 100
+  maxHp: 200
   curHp: 0
   damage: 10
   sightRange: 5
@@ -64,6 +66,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 5107760678162439212, guid: d2285e1bd36ac794597664563846a880, type: 3}
   projectileSpeed: 6
   attackRange: 5
+  attackDir: {x: 0, y: 0, z: 0}
 --- !u!58 &4391037438361429636
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -96,9 +99,9 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.1}
   serializedVersion: 2
-  m_Radius: 0.2
+  m_Radius: 0.13
 --- !u!50 &1869026953702131457
 Rigidbody2D:
   serializedVersion: 4
@@ -136,6 +139,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2121355987561234113}
   - component: {fileID: 4447958184297534293}
+  - component: {fileID: 2282335753933265419}
   m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
@@ -210,3 +214,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &2282335753933265419
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4233646877810782067}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 790bc92cc2cdfc14192c1f8f0ba82f7e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

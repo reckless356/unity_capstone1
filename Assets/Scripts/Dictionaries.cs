@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class Dictionaries : MonoBehaviour
 {
+    /// <summary> 콜라이더에 대응하는 Summon 사전 </summary>
+    public static Dictionary<CircleCollider2D, Summon> colliderSummonDict = new Dictionary<CircleCollider2D, Summon>();
+
     /// <summary> 콜라이더에 대응하는 Enemy 사전 </summary>
     public static Dictionary<CircleCollider2D, Enemy> colliderEnemyDict = new Dictionary<CircleCollider2D, Enemy>();
 

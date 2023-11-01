@@ -50,10 +50,12 @@ MonoBehaviour:
   isStun: 0
   isImmune: 0
   isLeft: 0
+  isAttacking: 0
+  isDied: 0
   moveSpeed: 2.2
   attackCooltime: 0.6
   knockbackPower: 4
-  maxHp: 100
+  maxHp: 300
   curHp: 0
   damage: 10
   sightRange: 3
@@ -93,9 +95,9 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.2}
   serializedVersion: 2
-  m_Radius: 0.3
+  m_Radius: 0.2
 --- !u!50 &1869026953702131457
 Rigidbody2D:
   serializedVersion: 4

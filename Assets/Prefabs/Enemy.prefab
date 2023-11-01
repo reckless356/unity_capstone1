@@ -50,14 +50,16 @@ MonoBehaviour:
   isStun: 0
   isImmune: 0
   isLeft: 1
+  isAttacking: 0
+  isDied: 0
   moveSpeed: 1
   attackCooltime: 1
   knockbackPower: 2
-  maxHp: 1000
+  maxHp: 400
   curHp: 0
   damage: 10
   hitColor: {r: 1, g: 0.5424528, b: 0.5424528, a: 1}
-  targetedMax: 1
+  targetedMax: 2
 --- !u!58 &3073538240925418333
 CircleCollider2D:
   m_ObjectHideFlags: 0

@@ -41,6 +41,6 @@ public class EnemySpawner : MonoBehaviour
         int randomAngle = Random.Range(0, 360);
         Vector3 randomPos = Util.CalculateCirclePos(transform.position, spawnRadius, randomAngle);
 
-        GameObject enemy = GameManager.instance.pool.GetEnemy(PoolManager.PoolIndex.enemy, randomPos);
+        GameObject enemy = GameManager.instance.pool.Get(PoolManager.PoolIndex.enemy, randomPos);
     }
 }

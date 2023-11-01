@@ -14,6 +14,10 @@ public class Drops : MonoBehaviour
     void Awake()
     {
         circleCollider2D = GetComponent<CircleCollider2D>();
+
+        // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
+        Drops drops = this;
+        Dictionaries.colliderDropsDict[circleCollider2D] = drops;
     }
 
     void OnEnable()

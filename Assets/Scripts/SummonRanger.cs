@@ -11,6 +11,8 @@ public class SummonRanger : Summon
     public float projectileSpeed = 10f;
     public float attackRange = 5f;
 
+    public Vector3 attackDir;
+
     protected override void Awake()
     {
         base.Awake();
@@ -49,16 +51,29 @@ public class SummonRanger : Summon
             // 공격 쿨타임이 끝났다면
             if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
             {
-                Shooting((chasingEnemy.transform.position - transform.position).normalized);
+                anim.SetTrigger("Attack");
+                attackDir = (chasingEnemy.transform.position - transform.position).normalized;
+                if (isLeft && attackDir.x > 0.1f)
+                {
+                    FlipSprite(false);
+                }
+                else if (!isLeft && attackDir.x < - 0.1f)
+                {
+                    FlipSprite(true);
+                }
+
+                Invoke("Shooting", 0.5f);
+                isAttacking = true;
             }
         }
     }
 
     /// <summary> 투사체 생성 후 초기화 </summary>
-    void Shooting(Vector3 direction)
+    void Shooting()
     {
         GameObject projectile = GameManager.instance.pool.Get((int)PoolManager.PoolIndex.bullet, transform.position);
-        projectile.GetComponent<Projectile>().InitiateNormal(direction, projectileSpeed, damage, knockbackPower);
+        projectile.GetComponent<Projectile>().InitiateNormal(attackDir, projectileSpeed, damage, knockbackPower);
+        isAttacking = false;
     }
 
     void StartShooting()
