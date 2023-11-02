@@ -4,11 +4,10 @@ using UnityEngine;
 
 public class Enemy : Entity
 {
-    public delegate void EnemyDiedEventHandler(Enemy enemy);
-    /// <summary> 적이 사망하면 발생하는 이벤트 </summary>
-    public static event EnemyDiedEventHandler EnemyDied;
+    // public delegate void EnemyDiedEventHandler(Enemy enemy);
+    // /// <summary> 적이 사망하면 발생하는 이벤트 </summary>
+    // public static event EnemyDiedEventHandler EnemyDied;
 
-    CircleCollider2D cCollider;
     SpriteRenderer sr;
 
     public Color hitColor;
@@ -26,12 +25,16 @@ public class Enemy : Entity
     protected override void Awake()
     {
         base.Awake();
-        cCollider = GetComponent<CircleCollider2D>();
-        sr = childSprite.GetComponent<SpriteRenderer>();
+        this.circleCollider2D = GetComponent<CircleCollider2D>();
+        sr = childTF.GetComponent<SpriteRenderer>();
         originColor = sr.color;
 
         targetList[0] = new List<Summon>();
         targetList[1] = new List<Summon>();
+
+        // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
+        Enemy enemyScript = this;
+        Dictionaries.colliderEnemyDict[circleCollider2D] = enemyScript;
     }
 
     // Update is called once per frame
@@ -50,6 +53,7 @@ public class Enemy : Entity
     {
         direction = (GameManager.instance.player.transform.position - transform.position).normalized;
         rb.velocity = direction * moveSpeed;
+        if(isAttacking) rb.velocity *= 0.1f;
     }
 
     // 충돌시 공격
@@ -61,7 +65,10 @@ public class Enemy : Entity
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
         {
-            other.gameObject.GetComponent<Entity>().Attacked(this);
+            anim.SetTrigger("Attack");
+            attackTarget = Dictionaries.colliderSummonDict[other.collider as CircleCollider2D];
+            Invoke("Attack", 0.5f);
+            isAttacking = true;
         }
     }
 
@@ -70,7 +77,7 @@ public class Enemy : Entity
     {
         Knockback(GameManager.instance.player.transform, opponent.knockbackPower);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
-        cCollider.isTrigger = true;
+        circleCollider2D.isTrigger = true;
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
         base.Attacked(opponent);
@@ -98,7 +105,7 @@ public class Enemy : Entity
     protected override void EndImmuneTime()
     {
         isImmune = false;
-        cCollider.isTrigger = false;
+        circleCollider2D.isTrigger = false;
     }
 
     /// <returns> 타겟으로 지정할 수 있는지 </returns>
@@ -131,7 +138,7 @@ public class Enemy : Entity
 
             default:
                 return null;
-        }  
+        }
     }
 
     public void Targeted(Summon summon)
@@ -168,17 +175,11 @@ public class Enemy : Entity
         }
     }
 
-    /// <summary>
-    /// 적이 사망할때 호출, 구독중인 클래스에 이벤트 전달
-    /// </summary>
     protected override void Die()
     {
-        if (EnemyDied != null)
-        {
-            EnemyDied(this); // 이벤트 발생 
-        }
+        base.Die();
 
-        GameManager.instance.pool.GetDrops(PoolManager.PoolIndex.coin, transform.position);
-        gameObject.SetActive(false);
+        // 보상 드랍
+        GameManager.instance.pool.Get(PoolManager.PoolIndex.coin, transform.position);
     }
 }

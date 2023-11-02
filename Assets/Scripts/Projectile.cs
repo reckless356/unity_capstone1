@@ -45,7 +45,7 @@ public class Projectile : MonoBehaviour
         {
             case ProjectileType.normal:
                 if (!other.CompareTag("Enemy")) return;
-                Enemy enemy = other.GetComponent<Enemy>();
+                Entity enemy = Dictionaries.colliderEnemyDict[other as CircleCollider2D];
                 enemy.Shooted(this);
                 gameObject.SetActive(false);
                 break;

@@ -30,7 +30,7 @@ public class Shop_Controller : MonoBehaviour
     /// <summary> UI의 정보를 갱신 </summary>
     public void Refresh()
     {
-        gold_text.text = playerData.gold.ToString();
+        //gold_text.text = playerData.gold.ToString();
     }
 
 

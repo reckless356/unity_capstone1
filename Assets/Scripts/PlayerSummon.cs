@@ -144,7 +144,7 @@ public class PlayerSummon : MonoBehaviour
     public void DeleteSummon(Summon summon)
     {
         summons.Remove(summon);
-        summon.gameObject.SetActive(false);
+        //summon.gameObject.SetActive(false); 이 라인은 다른 곳에서 호출하자.
 
         switch (summon.summonType)
         {
@@ -155,7 +155,7 @@ public class PlayerSummon : MonoBehaviour
                 rangerSummons.Remove(summon.GetComponent<SummonRanger>());
                 break;
             case Summon.SummonType.flight:
-                flightSummons.Add(summon.GetComponent<SummonFlight>());
+                flightSummons.Remove(summon.GetComponent<SummonFlight>());
                 break;
         }
 

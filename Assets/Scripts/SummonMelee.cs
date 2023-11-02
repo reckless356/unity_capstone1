@@ -31,10 +31,18 @@ public class SummonMelee : Summon
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
         {
-            Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D].Attacked(this);
-            // 공격 후에는 원래 자리로 돌아가자
-            StartIdle();
+            anim.SetTrigger("Attack");
+            attackTarget = Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D];
+            Invoke("Attack", 0.5f);
+            isAttacking = true;
         }
+    }
+
+    protected override void Attack()
+    {
+        base.Attack();
+
+        //StartIdle();
     }
 
     IEnumerator FindCorutine()
@@ -69,9 +77,13 @@ public class SummonMelee : Summon
             Enemy closestEnemy = Dictionaries.colliderEnemyDict[hitColliders[i] as CircleCollider2D];
 
             // 근접 소환수 분포 범위를 벗어나서 무적중인 적은 추격하지 않는다
-            if (closestEnemy.isImmune &&
-            (closestEnemy.transform.position - GameManager.instance.player.transform.position).sqrMagnitude
-            > originRadius * originRadius) continue;
+            float enemyToPlayer = (closestEnemy.transform.position - GameManager.instance.player.transform.position).sqrMagnitude;
+            if (closestEnemy.isImmune && enemyToPlayer > originRadius * originRadius) continue;
+
+            // 플레이어 너머에 있는 적은 무시
+            float playerToThis = (GameManager.instance.player.transform.position - transform.position).sqrMagnitude;
+            float enemyToThis = (closestEnemy.transform.position - transform.position).sqrMagnitude;
+            if (enemyToThis > playerToThis * 1.05f) continue;
 
             // 최대 추격 수를 넘지 않으면 추격
             if (closestEnemy.CanTargeted(this))
@@ -92,6 +104,7 @@ public class SummonMelee : Summon
                      && (targetList[j].transform.position - closestEnemy.transform.position).sqrMagnitude
                      > (transform.position - GameManager.instance.player.transform.position).sqrMagnitude * 1.2f)
                     {
+                        print("Steal");
                         targetList[j].StartIdle();
                         StartChasing(closestEnemy);
                         return;

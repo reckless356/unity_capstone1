@@ -1,12 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Search;
 using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
     protected Rigidbody2D rb;
     protected CircleCollider2D circleCollider2D;
-    protected Transform childSprite;
+    protected Transform childTF;
+    protected SpriteRenderer childSR;
+    protected Animator anim;
+
+    // protected enum AnimState {Idle, Move, Attack, Die}
+    // protected AnimState animState = AnimState.Idle;
 
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
@@ -15,6 +21,8 @@ public class Entity : MonoBehaviour
     public bool isStun = false;
     public bool isImmune = false;
     public bool isLeft = false;
+    public bool isAttacking = false;
+    public bool isDied = false;
 
     // 이동과 공격 관련 능력치
     public float moveSpeed = 10f;
@@ -31,17 +39,26 @@ public class Entity : MonoBehaviour
     // public float dodge = 0f;
 
     protected float endAttackCooltime = 0;
+    protected Entity attackTarget = null;
 
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         circleCollider2D = GetComponent<CircleCollider2D>();
-        childSprite = transform.Find("Sprite");
+        childTF = transform.Find("Sprite");
+        childSR = childTF.GetComponent<SpriteRenderer>();
+        anim = GetComponentInChildren<Animator>();
     }
 
     protected virtual void OnEnable()
     {
         curHp = maxHp;
+        isDied = false;
+        circleCollider2D.enabled = true;
+        
+        Color originColor = childSR.color;
+        originColor.a = 1.0f;
+        childSR.color = originColor;
     }
 
     // Update is called once per frame
@@ -63,32 +80,50 @@ public class Entity : MonoBehaviour
     protected virtual void FixedUpdate()
     {
         // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
-        if (isStun)
+        if (isStun || isDied)
         {
             // 넉백 중에는 점점 감속
             rb.velocity *= 0.92f;
         }
         else Move();
 
-        if (isLeft && rb.velocity.x > 0)
+        // Sprite 방향 전환은 넉백중이 아닐 때, 공격중이 아닐 때
+        if (!isStun && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
         {
-            isLeft = false;
-            Vector3 scale = childSprite.localScale;
-            scale.x *= -1;
-            childSprite.localScale = scale;
+            if (isLeft && rb.velocity.x > moveSpeed * 0.5f)
+            {
+                FlipSprite(false);
+            }
+            else if (!isLeft && rb.velocity.x < -moveSpeed * 0.5f)
+            {
+                FlipSprite(true);
+            }
         }
-        else if (!isLeft && rb.velocity.x < 0)
-        {
-            isLeft = true;
-            Vector3 scale = childSprite.localScale;
-            scale.x *= -1;
-            childSprite.localScale = scale;
-        }
+
+        anim.SetFloat("Speed", rb.velocity.sqrMagnitude);
+    }
+
+    protected void FlipSprite(bool _isLeft)
+    {
+        isLeft = _isLeft;
+        Vector3 scale = childTF.localScale;
+        scale.x *= -1;
+        childTF.localScale = scale;
     }
 
     protected virtual void Move()
     {
         // 이동 방식
+    }
+
+    // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
+    protected virtual void Attack()
+    {
+        if (attackTarget)
+        {
+            attackTarget.Attacked(this);
+        }
+        isAttacking = false;
     }
 
     public virtual void Attacked(Entity opponent)
@@ -112,7 +147,22 @@ public class Entity : MonoBehaviour
 
     protected virtual void Die()
     {
-        // 사망
+        anim.SetTrigger("Die");
+        isDied = true;
+        StartCoroutine(Dying());
+    }
+
+    protected virtual IEnumerator Dying()
+    {
+        circleCollider2D.enabled = false;
+        for (float f = 1.0f; f > 0; f -= 0.01f)
+        {
+            Color fadeColor = childSR.color;
+            fadeColor.a = f;
+            childSR.color = fadeColor;
+            yield return new WaitForSeconds(0.01f);
+        }
+        gameObject.SetActive(false);
     }
 
     protected void Knockback(Transform opponent, float power)

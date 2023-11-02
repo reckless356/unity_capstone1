@@ -48,68 +48,6 @@ public class PoolManager : MonoBehaviour
         return select;
     }
 
-    /// <summary> Get의 Enemy를 생성하는 버전 </summary>
-    public GameObject GetEnemy(PoolIndex poolIndex, Vector3 _position)
-    {
-        GameObject select = null;
-
-        foreach (GameObject item in pools[(int)poolIndex])
-        {
-            if (!item.activeSelf)
-            {
-                select = item;
-                select.transform.position = _position;
-                select.SetActive(true);
-                break;
-            }
-        }
-
-        if (!select)
-        {
-            select = Instantiate(prefabs[(int)poolIndex], _position, Quaternion.identity);
-            select.transform.parent = this.transform;
-            pools[(int)poolIndex].Add(select);
-
-            // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
-            CircleCollider2D circleCollider2D = select.GetComponent<CircleCollider2D>();
-            Enemy enemyScript = select.GetComponent<Enemy>();
-            Dictionaries.colliderEnemyDict[circleCollider2D] = enemyScript;
-        }
-
-        return select;
-    }
-
-    /// <summary> Get의 Drops를 생성하는 버전 </summary>
-    public GameObject GetDrops(PoolIndex poolIndex, Vector3 _position)
-    {
-        GameObject select = null;
-
-        foreach (GameObject item in pools[(int)poolIndex])
-        {
-            if (!item.activeSelf)
-            {
-                select = item;
-                select.transform.position = _position;
-                select.SetActive(true);
-                break;
-            }
-        }
-
-        if (!select)
-        {
-            select = Instantiate(prefabs[(int)poolIndex], _position, Quaternion.identity);
-            select.transform.parent = this.transform;
-            pools[(int)poolIndex].Add(select);
-
-            // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
-            CircleCollider2D circleCollider2D = select.GetComponent<CircleCollider2D>();
-            Drops drops = select.GetComponent<Drops>();
-            Dictionaries.colliderDropsDict[circleCollider2D] = drops;
-        }
-
-        return select;
-    }
-
     public void Clear(int index)
     {
         foreach (GameObject item in pools[index])

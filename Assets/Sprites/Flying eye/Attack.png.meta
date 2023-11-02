@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 16cd83f6f7e71724889e7367d5802957
+guid: 978c817d2628ca046a242ab3c812baee
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,13 +110,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Attack3_0
+      name: Attack_0
       rect:
         serializedVersion: 2
-        x: 68
-        y: 59
-        width: 25
-        height: 23
+        x: 0
+        y: 0
+        width: 150
+        height: 150
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -124,20 +124,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 04611407db7808448bea40a1802661e3
-      internalID: -1874454811
+      spriteID: 95f99dfd9bb69bb47891c8f569b43ff2
+      internalID: -1259036007
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack3_1
+      name: Attack_1
       rect:
         serializedVersion: 2
-        x: 223
-        y: 64
-        width: 18
-        height: 14
+        x: 150
+        y: 0
+        width: 150
+        height: 150
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -145,20 +145,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cdf4382a824a78f479b96fa252b0e025
-      internalID: 2125314786
+      spriteID: 2f9e4c6b932641348a0aaaa518f62cc7
+      internalID: -759956238
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack3_2
+      name: Attack_2
       rect:
         serializedVersion: 2
-        x: 373
-        y: 64
-        width: 18
-        height: 14
+        x: 300
+        y: 0
+        width: 150
+        height: 150
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -166,20 +166,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e29d8ee5eeb0c7498bb4286f5e0a259
-      internalID: -1134158756
+      spriteID: eadea862875ceca4792e1cb26690a39a
+      internalID: 833444779
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack3_3
+      name: Attack_3
       rect:
         serializedVersion: 2
-        x: 512
-        y: 58
-        width: 33
-        height: 24
+        x: 450
+        y: 0
+        width: 150
+        height: 150
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -187,20 +187,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 72160fe4918d0cb4eb61f646902dde49
-      internalID: -1720020611
+      spriteID: 798bcec3625ab744ea3474cfae48558d
+      internalID: -71112271
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack3_4
+      name: Attack_4
       rect:
         serializedVersion: 2
-        x: 662
-        y: 58
-        width: 35
-        height: 32
+        x: 600
+        y: 0
+        width: 150
+        height: 150
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -208,20 +208,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 636454dd8d53f544f906087a39ee1395
-      internalID: -1400192274
+      spriteID: a1dc45740334bb2429a0145935c921ea
+      internalID: -267457509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Attack3_5
+      name: Attack_5
       rect:
         serializedVersion: 2
-        x: 812
-        y: 59
-        width: 35
-        height: 30
+        x: 750
+        y: 0
+        width: 150
+        height: 150
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -229,8 +229,50 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a1fcef73eebb044f9eb4f410ceaf9a8
-      internalID: 573979521
+      spriteID: e6ae8ce9b2fae3a4a8f6a6d2d5348a3f
+      internalID: 793758122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Attack_6
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d01d1bcc53cac8c4c97ef61dbb47b261
+      internalID: -206884981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Attack_7
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 0
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b9707b3124167049963927f5956d0b3
+      internalID: 2082408685
       vertices: []
       indices: 
       edges: []
@@ -246,12 +288,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Attack3_0: -1874454811
-      Attack3_1: 2125314786
-      Attack3_2: -1134158756
-      Attack3_3: -1720020611
-      Attack3_4: -1400192274
-      Attack3_5: 573979521
+      Attack_0: -1259036007
+      Attack_1: -759956238
+      Attack_2: 833444779
+      Attack_3: -71112271
+      Attack_4: -267457509
+      Attack_5: 793758122
+      Attack_6: -206884981
+      Attack_7: 2082408685
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

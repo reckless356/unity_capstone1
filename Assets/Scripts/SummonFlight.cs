@@ -86,7 +86,10 @@ public class SummonFlight : Summon
             // 공격 쿨타임이 끝났다면
             if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
             {
-                Dictionaries.colliderEnemyDict[other as CircleCollider2D].Attacked(this);
+                anim.SetTrigger("Attack");
+                attackTarget = Dictionaries.colliderEnemyDict[other as CircleCollider2D];
+                Invoke("Attack", 0.5f);
+                isAttacking = true;                
                 // 공격 후에는 잠시 정지
                 StartStop();
             }

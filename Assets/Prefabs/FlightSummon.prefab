@@ -50,6 +50,8 @@ MonoBehaviour:
   isStun: 0
   isImmune: 0
   isLeft: 0
+  isAttacking: 0
+  isDied: 0
   moveSpeed: 2
   attackCooltime: 1
   knockbackPower: 1
@@ -95,7 +97,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.1
 --- !u!50 &1869026953702131457
 Rigidbody2D:
   serializedVersion: 4
@@ -133,6 +135,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7614272499230036919}
   - component: {fileID: 887097797897054495}
+  - component: {fileID: 1996148537006453877}
   m_Layer: 7
   m_Name: Sprite
   m_TagString: Untagged
@@ -195,15 +198,36 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
-  m_Sprite: {fileID: 573979521, guid: 16cd83f6f7e71724889e7367d5802957, type: 3}
+  m_SortingOrder: 10
+  m_Sprite: {fileID: 1465673744, guid: 895e9eb1f8b9f33428b1b30631fe6ddf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.44444445, y: 0.44444445}
+  m_Size: {x: 2.34375, y: 2.34375}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &1996148537006453877
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6855629521803006691}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: fd251cb8158095f4b95b8ee1103db52c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

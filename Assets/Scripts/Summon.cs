@@ -42,26 +42,25 @@ public class Summon : Entity
     {
         base.Awake();
 
+        CircleCollider2D circleCollider2D = GetComponent<CircleCollider2D>();
+        Dictionaries.colliderSummonDict[circleCollider2D] = this;
     }
 
     protected override void OnEnable()
     {
         base.OnEnable();
         state = State.init;
-        randomComback = Random.Range(0f, 0.6f);
+        randomComback = Random.Range(0f, 0.4f);
         randomOriginX = Random.Range(-randomRange, randomRange);
         randomOriginY = Random.Range(-randomRange, randomRange);
 
         // 잠시동안 유닛 통과
         circleCollider2D.isTrigger = true;
-
-        // 적 사망 이벤트 구독
-        Enemy.EnemyDied += ChasingEnemyDied;
     }
 
     private void OnDisable()
     {
-        Enemy.EnemyDied -= ChasingEnemyDied;
+
     }
 
     protected override void FixedUpdate()
@@ -73,6 +72,8 @@ public class Summon : Entity
     protected override void Update()
     {
         base.Update();
+
+
         // 디버깅용 코드
         if (chasingEnemy)
         {
@@ -84,6 +85,13 @@ public class Summon : Entity
     void DrawDebugRay(Color color)
     {
         Debug.DrawRay(transform.position, chasingEnemy.transform.position - transform.position, color);
+    }
+
+    // 디버깅용
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, sightRange);
     }
 
     /// <returns> 공격 쿨타임 중인가? </returns>
@@ -112,6 +120,13 @@ public class Summon : Entity
             StartComeback();
         }
 
+        // 공격 중에는 움직이지 않음
+        if (isAttacking) 
+        {
+            rb.velocity = Vector3.zero;
+            return;
+        }
+
         switch (state)
         {
             case State.idle:
@@ -120,15 +135,16 @@ public class Summon : Entity
 
             case State.chasing:
                 // 쫒던 적이 죽었다면 다시 위치 사수
-                if (!chasingEnemy.gameObject.activeSelf)
+                if (chasingEnemy.isDied)
                 {
-                    StartIdle();
+                    StartComeback();
                     break;
                 }
 
                 // 적을 추격하는 방향
                 direction = (chasingEnemy.transform.position - transform.position).normalized;
                 rb.velocity = direction * moveSpeed;
+                if (isAttacking) rb.velocity *= 0.1f;
 
                 float enemyPlayerDistance = (chasingEnemy.transform.position - GameManager.instance.player.transform.position).sqrMagnitude;
                 float summonPlayerDistance = (transform.position - GameManager.instance.player.transform.position).sqrMagnitude;
@@ -220,13 +236,5 @@ public class Summon : Entity
             chasingEnemy = null;
         }
         state = State.comeback;
-    }
-
-
-    /// <summary> 추격중인 적이 죽었을 때 호출 </summary>
-    void ChasingEnemyDied(Enemy enemy)
-    {
-        if (chasingEnemy == enemy)
-            StartIdle();
     }
 }
