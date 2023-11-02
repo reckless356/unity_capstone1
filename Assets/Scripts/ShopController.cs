@@ -105,27 +105,27 @@ public class Shop_Controller : MonoBehaviour
         playerData.gold -= 2;
         if(playerData.gold < 0 || playerData.curSummon == playerData.maxSummon){
             playerData.gold += 2;
-            return;
-        }
-        playerData.curSummon++;
-        PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-        //이름 통일이 안되있어 임시로 구현
-        switch(curBuyIndex[0]){
-            case 0:
-                temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
-                break;
-            case 1:
-                temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
-                break;
+        }else{
+            playerData.curSummon++;
+            PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
+            //이름 통일이 안되있어 임시로 구현
+            switch(curBuyIndex[0]){
+                case 0:
+                    temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+                    break;
+                case 1:
+                    temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
+                    break;
 
-            case 2:
-                temp.AddSummon(PoolManager.PoolIndex.flightSummon);
-                break;
+                case 2:
+                    temp.AddSummon(PoolManager.PoolIndex.flightSummon);
+                    break;
+            }
+            //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+            labelGold.text = playerData.gold.ToString();
+            buyButton1.SetEnabled(false);
+            Refresh();
         }
-        //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
-        labelGold.text = playerData.gold.ToString();
-        buyButton1.SetEnabled(false);
-        Refresh();
     }
     private void BuyButtonClicked2(ClickEvent evt)
     {
@@ -135,27 +135,27 @@ public class Shop_Controller : MonoBehaviour
         playerData.gold -= 2;
         if(playerData.gold < 0 || playerData.curSummon == playerData.maxSummon){
             playerData.gold += 2;
-            return;
-        }
-        playerData.curSummon++;
-        PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-        switch(curBuyIndex[1]){
-            case 0:
-                temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
-                break;
-            case 1:
-                temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
-                break;
+        }else{
+            playerData.curSummon++;
+            PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
+            //이름 통일이 안되있어 임시로 구현
+            switch(curBuyIndex[1]){
+                case 0:
+                    temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+                    break;
+                case 1:
+                    temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
+                    break;
 
-            case 2:
-                temp.AddSummon(PoolManager.PoolIndex.flightSummon);
-                break;
+                case 2:
+                    temp.AddSummon(PoolManager.PoolIndex.flightSummon);
+                    break;
+            }
+            //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+            labelGold.text = playerData.gold.ToString();
+            buyButton2.SetEnabled(false);
+            Refresh();
         }
-        //temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
-        
-        labelGold.text = playerData.gold.ToString();
-        buyButton2.SetEnabled(false);
-        Refresh();
     }
     private void BuyButtonClicked3(ClickEvent evt)
     {
@@ -165,26 +165,27 @@ public class Shop_Controller : MonoBehaviour
         playerData.gold -= 2;
         if(playerData.gold < 0 || playerData.curSummon == playerData.maxSummon){
             playerData.gold += 2;
-            return;
-        }
-        playerData.curSummon++;
-        PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-        switch(curBuyIndex[2]){
-            case 0:
-                temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
-                break;
-            case 1:
-                temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
-                break;
+        }else{
+            playerData.curSummon++;
+            PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
+            //이름 통일이 안되있어 임시로 구현
+            switch(curBuyIndex[2]){
+                case 0:
+                    temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+                    break;
+                case 1:
+                    temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
+                    break;
 
-            case 2:
-                temp.AddSummon(PoolManager.PoolIndex.flightSummon);
-                break;
+                case 2:
+                    temp.AddSummon(PoolManager.PoolIndex.flightSummon);
+                    break;
+            }
+            //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+            labelGold.text = playerData.gold.ToString();
+            buyButton3.SetEnabled(false);
+            Refresh();
         }
-        //temp.AddSummon(PoolManager.PoolIndex.flightSummon);
-        labelGold.text = playerData.gold.ToString();
-        buyButton3.SetEnabled(false);
-        Refresh();
     }
     
     private void RerollButtonClicked(ClickEvent evt)
