@@ -13778,7 +13778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_PanelSettings: {fileID: 11400000, guid: 2a8dca6ff47e09f43b48ae22684e0b69, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: b2e0fc888488799419b1deff655d099d, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: e24a093bb4da2824cac6fb967b09df76, type: 3}
   m_SortingOrder: 0
 --- !u!4 &1788209933
 Transform:
