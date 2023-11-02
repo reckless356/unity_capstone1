@@ -32,6 +32,7 @@ public class SummonMelee : Summon
         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
         {
             anim.SetTrigger("Attack");
+            animShadow.SetTrigger("Attack");
             attackTarget = Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D];
             Invoke("Attack", 0.5f);
             isAttacking = true;
@@ -42,7 +43,7 @@ public class SummonMelee : Summon
     {
         base.Attack();
 
-        //StartIdle();
+        StartIdle();
     }
 
     IEnumerator FindCorutine()
@@ -60,8 +61,8 @@ public class SummonMelee : Summon
     /// <summary> 가장 가까운 적을 추격 (Idle 상태에서만 호출) </summary>
     void FindClosestAndChasing()
     {
-        LayerMask enemyLayer = LayerMask.GetMask("Enemy");
-        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, sightRange * sightUse * 0.1f, enemyLayer);
+        Collider2D[] hitColliders = new Collider2D[0];
+        hitColliders = Physics2D.OverlapCircleAll(myOriginPos, sightRange, enemyLayer);
 
         Util.SightTuning(hitColliders.Length, ref sightUse, 3, 10);
 
@@ -83,7 +84,10 @@ public class SummonMelee : Summon
             // 플레이어 너머에 있는 적은 무시
             float playerToThis = (GameManager.instance.player.transform.position - transform.position).sqrMagnitude;
             float enemyToThis = (closestEnemy.transform.position - transform.position).sqrMagnitude;
-            if (enemyToThis > playerToThis * 1.05f) continue;
+            Vector3 v1 = (GameManager.instance.player.transform.position - transform.position).normalized;
+            Vector3 v2 = (closestEnemy.transform.position - transform.position).normalized;
+            float dot = Vector3.Dot(v1, v2);
+            if (enemyToThis > playerToThis * 1.05f && dot > 0.9f) continue;
 
             // 최대 추격 수를 넘지 않으면 추격
             if (closestEnemy.CanTargeted(this))
@@ -104,7 +108,6 @@ public class SummonMelee : Summon
                      && (targetList[j].transform.position - closestEnemy.transform.position).sqrMagnitude
                      > (transform.position - GameManager.instance.player.transform.position).sqrMagnitude * 1.2f)
                     {
-                        print("Steal");
                         targetList[j].StartIdle();
                         StartChasing(closestEnemy);
                         return;

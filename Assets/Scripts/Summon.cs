@@ -27,10 +27,12 @@ public class Summon : Entity
     /// <summary> 복귀 위치의 랜덤성 </summary>
     float randomOriginX, randomOriginY;
 
+    // 랜덤성의 범위
     float randomRange = 0.5f;
 
     protected Vector3 direction;
     public Enemy chasingEnemy = null;
+    protected LayerMask enemyLayer;
 
     public enum State { init, idle, chasing, shooting, stop, comeback }
     public enum SummonType { melee, ranger, flight }
@@ -44,6 +46,7 @@ public class Summon : Entity
 
         CircleCollider2D circleCollider2D = GetComponent<CircleCollider2D>();
         Dictionaries.colliderSummonDict[circleCollider2D] = this;
+        enemyLayer = LayerMask.GetMask("Enemy");
     }
 
     protected override void OnEnable()
@@ -87,12 +90,12 @@ public class Summon : Entity
         Debug.DrawRay(transform.position, chasingEnemy.transform.position - transform.position, color);
     }
 
-    // 디버깅용
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, sightRange);
-    }
+    // // 디버깅용
+    // private void OnDrawGizmos()
+    // {
+    //     Gizmos.color = Color.red;
+    //     Gizmos.DrawWireSphere(transform.position, sightRange);
+    // }
 
     /// <returns> 공격 쿨타임 중인가? </returns>
     public bool IsAttackCooldown()

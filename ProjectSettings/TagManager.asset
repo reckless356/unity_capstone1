@@ -45,3 +45,18 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Shadow
+    uniqueID: 4101151519
+    locked: 0
+  - name: Drops
+    uniqueID: 1231040553
+    locked: 0
+  - name: Entity
+    uniqueID: 753984839
+    locked: 0
+  - name: Projectile
+    uniqueID: 4255456221
+    locked: 0
+  - name: Flight
+    uniqueID: 839833467
+    locked: 0

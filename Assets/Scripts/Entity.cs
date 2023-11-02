@@ -9,7 +9,8 @@ public class Entity : MonoBehaviour
     protected CircleCollider2D circleCollider2D;
     protected Transform childTF;
     protected SpriteRenderer childSR;
-    protected Animator anim;
+    public Animator anim;
+    public Animator animShadow;
 
     // protected enum AnimState {Idle, Move, Attack, Die}
     // protected AnimState animState = AnimState.Idle;
@@ -41,13 +42,18 @@ public class Entity : MonoBehaviour
     protected float endAttackCooltime = 0;
     protected Entity attackTarget = null;
 
+    // 유닛이 겹쳐 보이는걸 막기 위해 0~1 사이의 랜덤한 float값을 적용
+    protected float randomLayer;
+
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         circleCollider2D = GetComponent<CircleCollider2D>();
         childTF = transform.Find("Sprite");
         childSR = childTF.GetComponent<SpriteRenderer>();
-        anim = GetComponentInChildren<Animator>();
+        anim = childTF.GetComponent<Animator>();
+        animShadow = childTF.Find("Shadow").GetComponent<Animator>();
+        randomLayer = Random.Range(0f, 1f);
     }
 
     protected virtual void OnEnable()
@@ -77,6 +83,9 @@ public class Entity : MonoBehaviour
         }
     }
 
+    private void LateUpdate() {
+    }
+
     protected virtual void FixedUpdate()
     {
         // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
@@ -87,20 +96,25 @@ public class Entity : MonoBehaviour
         }
         else Move();
 
+        // 자식 Sprite의 z posiiton을 y diff값과 일치시켜 동일 Layer상에서 Order를 명확히 정렬
+        float playerDiffY = transform.position.y - GameManager.instance.player.transform.position.y;
+        childTF.localPosition = new Vector3(0, 0, playerDiffY);
+
         // Sprite 방향 전환은 넉백중이 아닐 때, 공격중이 아닐 때
         if (!isStun && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
         {
-            if (isLeft && rb.velocity.x > moveSpeed * 0.5f)
+            if (isLeft && rb.velocity.x > moveSpeed * 0.3f)
             {
                 FlipSprite(false);
             }
-            else if (!isLeft && rb.velocity.x < -moveSpeed * 0.5f)
+            else if (!isLeft && rb.velocity.x < -moveSpeed * 0.3f)
             {
                 FlipSprite(true);
             }
         }
 
         anim.SetFloat("Speed", rb.velocity.sqrMagnitude);
+        animShadow.SetFloat("Speed", rb.velocity.sqrMagnitude);
     }
 
     protected void FlipSprite(bool _isLeft)
@@ -148,6 +162,7 @@ public class Entity : MonoBehaviour
     protected virtual void Die()
     {
         anim.SetTrigger("Die");
+        animShadow.SetTrigger("Die");
         isDied = true;
         StartCoroutine(Dying());
     }

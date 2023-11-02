@@ -9,6 +9,9 @@ public class SummonFlight : Summon
 {
     float wallX = 9f;
     float wallY = 5f;
+
+    List<Enemy> canTargets = new List<Enemy>();
+
     // /// <summary> 복귀하는 최대 거리 비율 </summary>
     // public float wallLimit = 0.9f;
 
@@ -47,17 +50,18 @@ public class SummonFlight : Summon
         }
     }
 
+    Collider2D[] hitColliders;
     /// <summary> 시야 안의 랜덤한 적을 추격 (Idle 상태에서만 호출) </summary>
     void FindRandomAndChasing()
     {
-        LayerMask enemyLayer = LayerMask.GetMask("Enemy");
-        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(myOriginPos, sightRange, enemyLayer);
+        Collider2D[] hitColliders = new Collider2D[0];
+        hitColliders = Physics2D.OverlapCircleAll(myOriginPos, sightRange, enemyLayer);
 
         // 시야 안에 아무도 없으면 가만히
         if (hitColliders.Length == 0) return;
 
+        canTargets.Clear();
         // 타게팅 가능한 적들에 대해서
-        List<Enemy> canTargets = new List<Enemy>();
         foreach (Collider2D col in hitColliders)
         {
             Enemy enemy = Dictionaries.colliderEnemyDict[col as CircleCollider2D];
@@ -87,6 +91,7 @@ public class SummonFlight : Summon
             if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
             {
                 anim.SetTrigger("Attack");
+                animShadow.SetTrigger("Attack");
                 attackTarget = Dictionaries.colliderEnemyDict[other as CircleCollider2D];
                 Invoke("Attack", 0.5f);
                 isAttacking = true;                
@@ -111,7 +116,8 @@ public class SummonFlight : Summon
         float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
 
         // 화면 밖을 나가려 하면 복귀
-        if (Math.Abs(transform.position.x) > wallX || Math.Abs(transform.position.y) > wallY
+        if (Math.Abs(transform.position.x - GameManager.instance.player.transform.position.x) > wallX 
+        || Math.Abs(transform.position.y - GameManager.instance.player.transform.position.y) > wallY
         // 복귀 거리를 벗어나면 복귀
         || (state != State.init && originSummonDistance > originComebackDistance * 1.2f))
         {

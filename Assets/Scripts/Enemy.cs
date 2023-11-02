@@ -66,6 +66,7 @@ public class Enemy : Entity
         if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
         {
             anim.SetTrigger("Attack");
+            animShadow.SetTrigger("Attack");
             attackTarget = Dictionaries.colliderSummonDict[other.collider as CircleCollider2D];
             Invoke("Attack", 0.5f);
             isAttacking = true;

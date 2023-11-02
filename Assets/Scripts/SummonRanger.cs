@@ -52,6 +52,7 @@ public class SummonRanger : Summon
             if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
             {
                 anim.SetTrigger("Attack");
+                animShadow.SetTrigger("Attack");
                 attackDir = (chasingEnemy.transform.position - transform.position).normalized;
                 if (isLeft && attackDir.x > 0.1f)
                 {
@@ -128,9 +129,9 @@ public class SummonRanger : Summon
     /// <summary> 가장 가까운 적을 추격 (Idle, Shooting 상태에서만 호출) </summary>
     void FindClosestAndChasing()
     {
-        LayerMask enemyLayer = LayerMask.GetMask("Enemy");
-        Collider2D[] hitColliders = Physics2D.OverlapCircleAll(transform.position, sightRange * sightUse * 0.1f, enemyLayer);
-
+        Collider2D[] hitColliders = new Collider2D[0];
+        hitColliders = Physics2D.OverlapCircleAll(myOriginPos, sightRange, enemyLayer);
+        
         Util.SightTuning(hitColliders.Length, ref sightUse, 2, 8);
 
         // 시야 안에 아무도 없으면 가만히
