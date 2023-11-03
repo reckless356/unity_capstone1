@@ -7,8 +7,12 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     public Player player;
     public PlayerData playerData;
+    public PlayerSummon playerSummon;
+
     public PoolManager pool;
     public Shop_Controller shop_Controller;
+
+    public Data data;
 
     //public ItemData itemData;
 

@@ -8,12 +8,12 @@ public class PoolManager : MonoBehaviour
         bullet, enemy, flightSummon, meleeSummon, rangerSummon, coin
     }
 
-    public GameObject[] prefabs; // 인스펙터에서 초기화
+    public List<GameObject> prefabs; // 인스펙터에서 초기화
     List<GameObject>[] pools;
 
     void Awake()
     {
-        pools = new List<GameObject>[prefabs.Length];
+        pools = new List<GameObject>[prefabs.Count];
 
         for (int index = 0; index < pools.Length; index++)
             pools[index] = new List<GameObject>();

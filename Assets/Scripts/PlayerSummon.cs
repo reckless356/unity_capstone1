@@ -10,19 +10,23 @@ public class PlayerSummon : MonoBehaviour
 
     /// <summary> 보유중인 모든 소환수의 스크립트 정보를 담는 리스트 </summary>
     public List<Summon> summons = new List<Summon>();
+
+    // 근접, 원거리, 비행 소환수의 위치 계산용 리스트
     List<SummonMelee> meleeSummons = new List<SummonMelee>();
     List<SummonRanger> rangerSummons = new List<SummonRanger>();
     List<SummonFlight> flightSummons = new List<SummonFlight>();
 
-    // public int maxSummons = 5;
+    /// <summary> 모든 소환수 인덱스별 소환수 보유 정보 리스트 </summary>
+    public List<Summon>[] indexSummons = new List<Summon>[Data.summonIndexCount];
+
     public float flightRadius = 8f;
     public float meleeRadius = 5f;
     public float rangerRadius = 3f;
 
-    // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
-
+        for (int index = 0; index < indexSummons.Length; index++)
+            indexSummons[index] = new List<Summon>();
     }
 
     // Update is called once per frame
@@ -122,13 +126,13 @@ public class PlayerSummon : MonoBehaviour
 
         switch (summonScript.summonType)
         {
-            case Summon.SummonType.melee:
+            case Data.SummonType.melee:
                 meleeSummons.Add(newSummon.GetComponent<SummonMelee>());
                 break;
-            case Summon.SummonType.ranger:
+            case Data.SummonType.ranger:
                 rangerSummons.Add(newSummon.GetComponent<SummonRanger>());
                 break;
-            case Summon.SummonType.flight:
+            case Data.SummonType.flight:
                 flightSummons.Add(newSummon.GetComponent<SummonFlight>());
                 break;
         }
@@ -144,17 +148,16 @@ public class PlayerSummon : MonoBehaviour
     public void DeleteSummon(Summon summon)
     {
         summons.Remove(summon);
-        //summon.gameObject.SetActive(false); 이 라인은 다른 곳에서 호출하자.
 
         switch (summon.summonType)
         {
-            case Summon.SummonType.melee:
+            case Data.SummonType.melee:
                 meleeSummons.Remove(summon.GetComponent<SummonMelee>());
                 break;
-            case Summon.SummonType.ranger:
+            case Data.SummonType.ranger:
                 rangerSummons.Remove(summon.GetComponent<SummonRanger>());
                 break;
-            case Summon.SummonType.flight:
+            case Data.SummonType.flight:
                 flightSummons.Remove(summon.GetComponent<SummonFlight>());
                 break;
         }

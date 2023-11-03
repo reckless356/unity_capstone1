@@ -13856,6 +13856,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17c5548f3cb20c5499b01543eb738f90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  curBuyIndex: 000000000000000000000000
 --- !u!1 &1950247182
 GameObject:
   m_ObjectHideFlags: 0
@@ -13867,6 +13868,8 @@ GameObject:
   - component: {fileID: 1950247184}
   - component: {fileID: 1950247183}
   - component: {fileID: 1950247185}
+  - component: {fileID: 1950247186}
+  - component: {fileID: 1950247187}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -13888,8 +13891,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 448327936}
   playerData: {fileID: 448327942}
+  playerSummon: {fileID: 448327939}
   pool: {fileID: 1499634868}
   shop_Controller: {fileID: 1788209934}
+  data: {fileID: 1950247186}
 --- !u!4 &1950247184
 Transform:
   m_ObjectHideFlags: 0
@@ -13915,6 +13920,116 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9066e9877af9bf44a277056f9770a54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1950247186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950247182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89571a038f368f14b8235b14de4a8572, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  summonPrefabs:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  summonDatas:
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+--- !u!114 &1950247187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950247182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3109a261e4cfc3a4cb45fc4c53c10752, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1953394850

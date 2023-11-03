@@ -114,11 +114,11 @@ public class Enemy : Entity
     {
         switch (summon.summonType)
         {
-            case Summon.SummonType.melee:
+            case Data.SummonType.melee:
                 if (targetList[0].Count < targetedMax) return true;
                 else return false;
 
-            case Summon.SummonType.flight:
+            case Data.SummonType.flight:
                 if (targetList[1].Count < targetedMax) return true;
                 else return false;
 
@@ -131,10 +131,10 @@ public class Enemy : Entity
     {
         switch (summon.summonType)
         {
-            case Summon.SummonType.melee:
+            case Data.SummonType.melee:
                 return targetList[0];
 
-            case Summon.SummonType.flight:
+            case Data.SummonType.flight:
                 return targetList[1];
 
             default:
@@ -146,11 +146,11 @@ public class Enemy : Entity
     {
         switch (summon.summonType)
         {
-            case Summon.SummonType.melee:
+            case Data.SummonType.melee:
                 targetList[0].Add(summon);
                 break;
 
-            case Summon.SummonType.flight:
+            case Data.SummonType.flight:
                 targetList[1].Add(summon);
                 break;
 
@@ -163,11 +163,11 @@ public class Enemy : Entity
     {
         switch (summon.summonType)
         {
-            case Summon.SummonType.melee:
+            case Data.SummonType.melee:
                 targetList[0].Remove(summon);
                 break;
 
-            case Summon.SummonType.flight:
+            case Data.SummonType.flight:
                 targetList[1].Remove(summon);
                 break;
 

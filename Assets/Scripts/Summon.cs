@@ -17,7 +17,7 @@ public class Summon : Entity
     /// <summary> 시야 거리 </summary>
     public float sightRange = 5f;
     /// <summary> 시야를 사용하는 정도 (최소 1 ~ 최대 10) </summary>
-    public float sightUse = 10;
+    protected float sightUse = 10;
 
     /// <summary> 적이 플레이어에 더 가까울때 빨라지는 배율 </summary>
     float protectBoost = 1.5f;
@@ -35,9 +35,8 @@ public class Summon : Entity
     protected LayerMask enemyLayer;
 
     public enum State { init, idle, chasing, shooting, stop, comeback }
-    public enum SummonType { melee, ranger, flight }
     public State state;
-    public SummonType summonType;
+    public Data.SummonType summonType;
 
     // Start is called before the first frame update
     protected override void Awake()
@@ -49,6 +48,7 @@ public class Summon : Entity
         enemyLayer = LayerMask.GetMask("Enemy");
     }
 
+    // 새로 태어났을때마다 호출
     protected override void OnEnable()
     {
         base.OnEnable();

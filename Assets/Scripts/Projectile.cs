@@ -6,7 +6,7 @@ public class Projectile : MonoBehaviour
 {
     Transform childSprite;
 
-    public float damage = 1f;
+    public int damage = 1;
     public float power = 1f;
     float speed = 10f;
     Vector3 direction;
@@ -57,7 +57,7 @@ public class Projectile : MonoBehaviour
     }
 
     // 일반 투사체
-    public void InitiateNormal(Vector3 _direction, float speed, float damage, float force)
+    public void InitiateNormal(Vector3 _direction, float speed, int damage, float force)
     {
         float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
         childSprite.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
@@ -71,7 +71,7 @@ public class Projectile : MonoBehaviour
     }
 
     // 폭발 투사체
-    public void InitiateExplosion(Vector3 dir, float speed, float damage, float force, float explosionRadius)
+    public void InitiateExplosion(Vector3 dir, float speed, int damage, float force, float explosionRadius)
     {
         InitiateNormal(direction, speed, damage, force);
         this.explosionRadius = explosionRadius;

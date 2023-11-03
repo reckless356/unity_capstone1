@@ -31,9 +31,9 @@ public class Entity : MonoBehaviour
     public float knockbackPower = 10f;
 
     // 이하 능력치
-    public float maxHp = 100f;
-    public float curHp;
-    public float damage = 10f;
+    public int maxHp = 100;
+    public int curHp;
+    public int damage = 10;
     // public float crit = 10f;
     // public float defense = 1f;
     // public float lifesteal = 0f;
@@ -153,7 +153,7 @@ public class Entity : MonoBehaviour
     }
 
     // 체력을 깎고, 사망했는지 판단
-    public virtual void Damaged(float damage)
+    public virtual void Damaged(int damage)
     {
         curHp -= damage;
         if (curHp <= 0) Die();
