@@ -557,6 +557,81 @@ MonoBehaviour:
     mipBias: 0
     varianceClampScale: 0.9
     contrastAdaptiveSharpening: 0
+--- !u!1 &819021109
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 819021112}
+  - component: {fileID: 819021111}
+  - component: {fileID: 819021110}
+  - component: {fileID: 819021113}
+  m_Layer: 5
+  m_Name: UI_TIMER
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &819021110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 819021109}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17c5548f3cb20c5499b01543eb738f90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  curBuyIndex: 000000000000000000000000
+--- !u!114 &819021111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 819021109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 2a8dca6ff47e09f43b48ae22684e0b69, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 3e1cebd7df7b2f34ca4cf42a8caedcd3, type: 3}
+  m_SortingOrder: 0
+--- !u!4 &819021112
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 819021109}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &819021113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 819021109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7af44b9cda4d7da4fb5dac43042e9679, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &897552703
 GameObject:
   m_ObjectHideFlags: 0
@@ -13856,6 +13931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17c5548f3cb20c5499b01543eb738f90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  curBuyIndex: 000000000000000000000000
 --- !u!1 &1950247182
 GameObject:
   m_ObjectHideFlags: 0
@@ -18269,3 +18345,4 @@ SceneRoots:
   - {fileID: 1499634869}
   - {fileID: 1950247184}
   - {fileID: 116846665}
+  - {fileID: 819021112}

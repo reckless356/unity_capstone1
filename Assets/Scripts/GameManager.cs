@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
     public Player player;
     public PlayerData playerData;
     public PoolManager pool;
-    public Shop_Controller shop_Controller;
+    public ShopController shop_Controller;
 
     //public ItemData itemData;
 
