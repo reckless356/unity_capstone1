@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     public PlayerSummon playerSummon;
 
     public PoolManager pool;
-    public Shop_Controller shop_Controller;
+    public ShopController shop_Controller;
 
     public Data data;
 

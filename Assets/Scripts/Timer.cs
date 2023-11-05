@@ -1,0 +1,54 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+
+public class Timer : MonoBehaviour
+{
+    private VisualElement bossHp;
+    private Label labelTimer;
+    private float curTime = 0, hpScale = 0.0f;
+    public bool isBossOn = false;
+    int minute;
+    int second;
+    void Start()
+    {
+        var root = GetComponent<UIDocument>().rootVisualElement;
+        bossHp = root.Q<VisualElement>("bossHp");
+        labelTimer = root.Q<Label>("labelTimer");
+        StartCoroutine(StartTimer());
+    }
+
+     IEnumerator StartTimer(){
+        bossHp.transform.scale = new Vector3(0.0f, 1.0f, 1.0f);
+        while(curTime <= 1800){
+            curTime++;
+            minute = (int)curTime / 60;
+            second = (int)curTime % 60;
+            if(second == 0 && isBossOn == false){
+                hpScale += 0.005f;
+                bossHp.transform.scale = new Vector3(hpScale, 1.0f, 1.0f);
+                if(hpScale >= 1.0f){
+                    hpScale = 1.0f;
+                    isBossOn = true;
+                }
+            }else if(second % 3 == 0 && isBossOn == false){
+                hpScale += 0.005f;
+                bossHp.transform.scale = new Vector3(hpScale, 1.0f, 1.0f);
+                if(hpScale >= 1.0f){
+                    hpScale = 1.0f;
+                    isBossOn = true;
+                }
+            }
+            labelTimer.text = minute.ToString("00") + ":" + second.ToString("00");
+            yield return new WaitForSeconds(1.0f);
+        }
+     }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+    }
+}
