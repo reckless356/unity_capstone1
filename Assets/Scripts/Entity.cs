@@ -61,7 +61,7 @@ public class Entity : MonoBehaviour
         curHp = maxHp;
         isDied = false;
         circleCollider2D.enabled = true;
-        
+
         Color originColor = childSR.color;
         originColor.a = 1.0f;
         childSR.color = originColor;
@@ -83,7 +83,8 @@ public class Entity : MonoBehaviour
         }
     }
 
-    private void LateUpdate() {
+    private void LateUpdate()
+    {
     }
 
     protected virtual void FixedUpdate()
@@ -138,6 +139,9 @@ public class Entity : MonoBehaviour
             attackTarget.Attacked(this);
         }
         isAttacking = false;
+        int i = anim.GetInteger("AttackIndex");
+        i = (i + 1) % 3;
+        anim.SetInteger("AttackIndex", i);
     }
 
     public virtual void Attacked(Entity opponent)

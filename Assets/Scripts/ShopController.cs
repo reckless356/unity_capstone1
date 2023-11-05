@@ -111,14 +111,13 @@ public class Shop_Controller : MonoBehaviour
             //이름 통일이 안되있어 임시로 구현
             switch(curBuyIndex[0]){
                 case 0:
-                    temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+                    temp.AddSummon((Data.SummonIndex)0);
                     break;
                 case 1:
-                    temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
+                    temp.AddSummon((Data.SummonIndex)1);
                     break;
-
                 case 2:
-                    temp.AddSummon(PoolManager.PoolIndex.flightSummon);
+                    temp.AddSummon((Data.SummonIndex)2);
                     break;
             }
             //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
@@ -141,14 +140,13 @@ public class Shop_Controller : MonoBehaviour
             //이름 통일이 안되있어 임시로 구현
             switch(curBuyIndex[1]){
                 case 0:
-                    temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+                    temp.AddSummon((Data.SummonIndex)0);
                     break;
                 case 1:
-                    temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
+                    temp.AddSummon((Data.SummonIndex)1);
                     break;
-
                 case 2:
-                    temp.AddSummon(PoolManager.PoolIndex.flightSummon);
+                    temp.AddSummon((Data.SummonIndex)2);
                     break;
             }
             //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
@@ -171,14 +169,13 @@ public class Shop_Controller : MonoBehaviour
             //이름 통일이 안되있어 임시로 구현
             switch(curBuyIndex[2]){
                 case 0:
-                    temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+                    temp.AddSummon((Data.SummonIndex)0);
                     break;
                 case 1:
-                    temp.AddSummon(PoolManager.PoolIndex.rangerSummon);
+                    temp.AddSummon((Data.SummonIndex)1);
                     break;
-
                 case 2:
-                    temp.AddSummon(PoolManager.PoolIndex.flightSummon);
+                    temp.AddSummon((Data.SummonIndex)2);
                     break;
             }
             //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);

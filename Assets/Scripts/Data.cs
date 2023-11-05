@@ -8,11 +8,12 @@ public class Data : MonoBehaviour
 {
     public enum SummonIndex
     {
-        crab, mushroom, goblin, skeleton, slime, bat,
-        fireWorm, huntress, wolfRider, groundFrog, groundGolem, demon,
-        fireDemon, arachne, darkKnight, minotaur, demonMage, hetzling,
-        mage, rhinoTroll, ancientWeapon
+        goblin, skeleton, slime, crab, mushroom, bat,
+        ghostWolf, groundFrog, golem, fireWorm, huntress, demon,
+        arachne, darkKnight, minotaur, fireDemon, demonMage, babyDragon,
+        rhinoTroll, mage, ancientWeapon
     }
+    /// <summary> 소한수 종류의 총 개수 </summary>
     public const int summonIndexCount = 21;
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 

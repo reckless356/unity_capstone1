@@ -72,7 +72,7 @@ public class SummonRanger : Summon
     /// <summary> 투사체 생성 후 초기화 </summary>
     void Shooting()
     {
-        GameObject projectile = GameManager.instance.pool.Get((int)PoolManager.PoolIndex.bullet, transform.position);
+        GameObject projectile = GameManager.instance.pool.Get(PoolManager.PoolIndex.bullet, transform.position);
         projectile.GetComponent<Projectile>().InitiateNormal(attackDir, projectileSpeed, damage, knockbackPower);
         isAttacking = false;
     }

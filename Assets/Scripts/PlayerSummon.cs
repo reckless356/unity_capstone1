@@ -23,6 +23,8 @@ public class PlayerSummon : MonoBehaviour
     public float meleeRadius = 5f;
     public float rangerRadius = 3f;
 
+    public int spawnIndex = 0;
+
     void Awake()
     {
         for (int index = 0; index < indexSummons.Length; index++)
@@ -34,23 +36,13 @@ public class PlayerSummon : MonoBehaviour
     {
         CalculateSummonPositions();
 
-        // Z 를 눌러서 근접 소환수 하나 추가
+        // Z 를 눌러서 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.Z))
-        {
-            AddSummon(PoolManager.PoolIndex.meleeSummon);
-        }
+            AddSummon((Data.SummonIndex)spawnIndex);
 
-        // X 를 눌러서 원거리 소환수 하나 추가
-        if (Input.GetKeyDown(KeyCode.X))
-        {
-            AddSummon(PoolManager.PoolIndex.rangerSummon);
-        }
-
-        // C 를 눌러서 비행 소환수 하나 추가
-        if (Input.GetKeyDown(KeyCode.C))
-        {
-            AddSummon(PoolManager.PoolIndex.flightSummon);
-        }
+        // 1 눌러서 다음 소환수
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+            spawnIndex = (spawnIndex+1)%Data.summonIndexCount;
 
         // M 을 눌러서 마지막 소환수 제거
         if (Input.GetKeyDown(KeyCode.M) && summons.Count > 0)
@@ -117,7 +109,7 @@ public class PlayerSummon : MonoBehaviour
     /// 소환수를 한 마리 추가하는 함수
     /// </summary>
     /// <param name="index"> 소환수 번호 </param>"
-    public void AddSummon(PoolManager.PoolIndex index)
+    public void AddSummon(Data.SummonIndex index)
     {
         GameObject newSummon = GameManager.instance.pool.Get(index, transform.position);
 
