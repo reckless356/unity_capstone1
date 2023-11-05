@@ -21,6 +21,7 @@ public class Timer : MonoBehaviour
     }
 
      IEnumerator StartTimer(){
+        bossHp.transform.scale = new Vector3(0.0f, 1.0f, 1.0f);
         while(curTime <= 1800){
             curTime++;
             minute = (int)curTime / 60;

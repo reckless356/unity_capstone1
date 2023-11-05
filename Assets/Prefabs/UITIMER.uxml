@@ -12,6 +12,19 @@
             <ui:VisualElement style="flex-grow: 1; align-self: center; width: 10%; max-width: 10%; min-width: 10%; height: 5%; max-height: 5%; min-height: 5%; translate: 0 -100%;">
                 <ui:Label tabindex="-1" text="10:10" parse-escape-sequences="true" display-tooltip-when-elided="true" name="labelTimer" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; align-self: center; -unity-font-style: bold; color: rgb(255, 255, 255); font-size: 11px;" />
             </ui:VisualElement>
+            <ui:VisualElement name="VisualElement" style="flex-grow: 1; width: 45%; max-width: 45%; min-width: 45%; height: 5%; max-height: 5%; min-height: 5%; translate: 0 -130%; flex-direction: row;">
+                <ui:VisualElement name="VisualElement" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/Props.png?fileID=-38345435&amp;guid=0d5e657ee5a074e4baa53d5b248a01d2&amp;type=3#Box&apos;); -unity-background-scale-mode: scale-to-fit; width: 10%; max-width: 10%; min-width: 10%; overflow: visible;" />
+                <ui:VisualElement style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/UI.png?fileID=891942287&amp;guid=d71a3dc7aa20fad4f9a99fc76a9254ba&amp;type=3#Icon 0&apos;); -unity-background-scale-mode: scale-to-fit; overflow: visible; visibility: visible;" />
+                <ui:VisualElement style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;" />
+                <ui:VisualElement style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
