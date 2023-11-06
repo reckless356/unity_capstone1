@@ -17,12 +17,14 @@ public class ShopController : MonoBehaviour
     public int pCost10=25, pCost30=25, pCost100=25, pCost300=25;
 
     PlayerData playerData;
+    PlayerSummon playerSummon;
     
 
     void Start()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
         playerData = GameManager.instance.playerData;
+        playerSummon = GameManager.instance.playerSummon;
 
         buyButton1 = root.Q<Button>("buyButton1");
         buyButton2 = root.Q<Button>("buyButton2");
@@ -131,8 +133,8 @@ public class ShopController : MonoBehaviour
             playerData.gold += 2;
         }else{
             playerData.curSummon++;
-            PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-            temp.AddSummon((Data.SummonIndex)curBuyIndex[0]);
+            //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
+            playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[0]);
             labelGold.text = playerData.gold.ToString();
             buyButton1.SetEnabled(false);
             Refresh();
@@ -148,8 +150,8 @@ public class ShopController : MonoBehaviour
             playerData.gold += 2;
         }else{
             playerData.curSummon++;
-            PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-            temp.AddSummon((Data.SummonIndex)curBuyIndex[1]);
+            //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
+            playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[1]);
             labelGold.text = playerData.gold.ToString();
             buyButton2.SetEnabled(false);
             Refresh();
@@ -165,8 +167,8 @@ public class ShopController : MonoBehaviour
             playerData.gold += 2;
         }else{
             playerData.curSummon++;
-            PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-            temp.AddSummon((Data.SummonIndex)curBuyIndex[2]);
+            //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
+            playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[2]);
             labelGold.text = playerData.gold.ToString();
             buyButton3.SetEnabled(false);
             Refresh();
