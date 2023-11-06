@@ -12,9 +12,12 @@ public class ShopController : MonoBehaviour
     public Label labelLevel, labelGold, labelSummonNum;
     private Vector3 rerollButtonScale, buyButtonScale;
     Dictionary<string, int> summonDictionary = new Dictionary<string, int>();
+    public Sprite[] summonPortrait = new Sprite[21];
     public int[] curBuyIndex = new int[3];
+    public int pCost10=25, pCost30=25, pCost100=25, pCost300=25;
 
     PlayerData playerData;
+    
 
     void Start()
     {
@@ -57,33 +60,54 @@ public class ShopController : MonoBehaviour
     }
 
     private void MakeSummonDictionary(){
-        summonDictionary.Add("HeavyArmor", 0);
-        summonDictionary.Add("Huntress", 1);
-        summonDictionary.Add("FlyingEye", 2);
+        summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
+        summonPortrait[1] = Resources.Load<Sprite>("UI/summon/Skeleton");
+        summonPortrait[2] = Resources.Load<Sprite>("UI/summon/Slime");
+        summonPortrait[3] = Resources.Load<Sprite>("UI/summon/Crab");
+        summonPortrait[4] = Resources.Load<Sprite>("UI/summon/Mushroom");
+        summonPortrait[5] = Resources.Load<Sprite>("UI/summon/Bat");
+        summonPortrait[6] = Resources.Load<Sprite>("UI/summon/GhostWolf");
+        summonPortrait[7] = Resources.Load<Sprite>("UI/summon/GroundFrog");
+        summonPortrait[8] = Resources.Load<Sprite>("UI/summon/Golem");
+        summonPortrait[9] = Resources.Load<Sprite>("UI/summon/FireWorm");
+        summonPortrait[10] = Resources.Load<Sprite>("UI/summon/Huntress");
+        summonPortrait[11] = Resources.Load<Sprite>("UI/summon/Demon");
+        summonPortrait[12] = Resources.Load<Sprite>("UI/summon/Arachne");
+        summonPortrait[13] = Resources.Load<Sprite>("UI/summon/DarkKnight");
+        summonPortrait[14] = Resources.Load<Sprite>("UI/summon/Minotaur");
+        summonPortrait[15] = Resources.Load<Sprite>("UI/summon/FireDemon");
+        summonPortrait[16] = Resources.Load<Sprite>("UI/summon/DemonMage");
+        summonPortrait[17] = Resources.Load<Sprite>("UI/summon/BabyDragon");
+        summonPortrait[18] = Resources.Load<Sprite>("UI/summon/RhinoTroll");
+        summonPortrait[19] = Resources.Load<Sprite>("UI/summon/Mage");
+        summonPortrait[20] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
+        
     }
-
      private void RandomizeShop(){
         string[] keys = new string[summonDictionary.Count];
         summonDictionary.Keys.CopyTo(keys, 0);
 
         // 랜덤 인덱스 생성
-        curBuyIndex[0] = Random.Range(0, summonDictionary.Count);
-        curBuyIndex[1] = Random.Range(0, summonDictionary.Count);
-        curBuyIndex[2] = Random.Range(0, summonDictionary.Count);
-        string randomKey1 = keys[curBuyIndex[0]];
-        string randomKey2 = keys[curBuyIndex[1]];
-        string randomKey3 = keys[curBuyIndex[2]];
+        curBuyIndex[0] = GetRandomIndexByLevel();
+        curBuyIndex[1] = GetRandomIndexByLevel();
+        curBuyIndex[2] = GetRandomIndexByLevel();
+        
+        buySummon1.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[0]]);
+        buySummon2.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[1]]);
+        buySummon3.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[2]]);
+    }
 
-        string temp1 = "UI/" + randomKey1;
-        string temp2 = "UI/" + randomKey2;
-        string temp3 = "UI/" + randomKey3;
-        Sprite newSprite1 = Resources.Load<Sprite>(temp1);
-        Sprite newSprite2 = Resources.Load<Sprite>(temp2);
-        Sprite newSprite3 = Resources.Load<Sprite>(temp3);
-       
-        buySummon1.style.backgroundImage = new StyleBackground(newSprite1);
-        buySummon2.style.backgroundImage = new StyleBackground(newSprite2);
-        buySummon3.style.backgroundImage = new StyleBackground(newSprite3);
+    private int GetRandomIndexByLevel(){
+        int tmp = Random.Range(0, 100);
+        if(tmp < pCost10){
+            return Random.Range(0, 6);
+        }else if(tmp < pCost10 + pCost30){
+            return Random.Range(6, 12);
+        }else if(tmp < pCost10 + pCost30+ pCost100){
+            return Random.Range(12, 18);
+        }else{
+            return Random.Range(18, 21);
+        }
     }
 
     /// <summary> UI의 정보를 갱신 </summary>
@@ -108,19 +132,7 @@ public class ShopController : MonoBehaviour
         }else{
             playerData.curSummon++;
             PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-            //이름 통일이 안되있어 임시로 구현
-            switch(curBuyIndex[0]){
-                case 0:
-                    temp.AddSummon((Data.SummonIndex)0);
-                    break;
-                case 1:
-                    temp.AddSummon((Data.SummonIndex)1);
-                    break;
-                case 2:
-                    temp.AddSummon((Data.SummonIndex)2);
-                    break;
-            }
-            //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+            temp.AddSummon((Data.SummonIndex)curBuyIndex[0]);
             labelGold.text = playerData.gold.ToString();
             buyButton1.SetEnabled(false);
             Refresh();
@@ -137,19 +149,7 @@ public class ShopController : MonoBehaviour
         }else{
             playerData.curSummon++;
             PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-            //이름 통일이 안되있어 임시로 구현
-            switch(curBuyIndex[1]){
-                case 0:
-                    temp.AddSummon((Data.SummonIndex)0);
-                    break;
-                case 1:
-                    temp.AddSummon((Data.SummonIndex)1);
-                    break;
-                case 2:
-                    temp.AddSummon((Data.SummonIndex)2);
-                    break;
-            }
-            //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+            temp.AddSummon((Data.SummonIndex)curBuyIndex[1]);
             labelGold.text = playerData.gold.ToString();
             buyButton2.SetEnabled(false);
             Refresh();
@@ -166,19 +166,7 @@ public class ShopController : MonoBehaviour
         }else{
             playerData.curSummon++;
             PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-            //이름 통일이 안되있어 임시로 구현
-            switch(curBuyIndex[2]){
-                case 0:
-                    temp.AddSummon((Data.SummonIndex)0);
-                    break;
-                case 1:
-                    temp.AddSummon((Data.SummonIndex)1);
-                    break;
-                case 2:
-                    temp.AddSummon((Data.SummonIndex)2);
-                    break;
-            }
-            //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+            temp.AddSummon((Data.SummonIndex)curBuyIndex[2]);
             labelGold.text = playerData.gold.ToString();
             buyButton3.SetEnabled(false);
             Refresh();

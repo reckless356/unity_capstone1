@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c84ef01ff489d8842aab9372aecca8ab
+guid: 5ff16d92abb824415aac1cb9c8abf5ad
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -45,11 +45,11 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
-  alignment: 7
-  spritePivot: {x: 0.5, y: 0}
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 64
-  spriteBorder: {x: 57, y: 58, z: 1102, w: 61}
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -110,169 +110,211 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FlyingEye_0
+      name: MinoTroll_0
       rect:
         serializedVersion: 2
-        x: 57
-        y: 58
-        width: 41
-        height: 31
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 68
+        y: 68
+        width: 100
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 996b3c1a90b343641aa57331b405151c
-      internalID: -918453102
+      spriteID: 663ba68b684434cddaa09e303b3b183c
+      internalID: -167560238
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlyingEye_1
+      name: MinoTroll_1
       rect:
         serializedVersion: 2
-        x: 207
-        y: 58
-        width: 41
-        height: 32
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 268
+        y: 68
+        width: 100
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41d4a8fda7f1908429eef72beb337c4b
-      internalID: 1290095066
+      spriteID: 36989307398614275a9e56e90986b87a
+      internalID: 274474301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlyingEye_2
+      name: MinoTroll_2
       rect:
         serializedVersion: 2
-        x: 357
-        y: 61
-        width: 40
-        height: 29
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 468
+        y: 68
+        width: 100
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d351c2d189b51e342b00f12ab7b4ad76
-      internalID: -121206328
+      spriteID: aa7f922f4a33e4f7c979c24792511be3
+      internalID: 1003612035
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlyingEye_3
+      name: MinoTroll_3
       rect:
         serializedVersion: 2
-        x: 508
-        y: 60
-        width: 39
-        height: 25
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 669
+        y: 68
+        width: 99
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ff83068ac1690c4cb93f40e0de09c28
-      internalID: -385685938
+      spriteID: 20b696d891a3144b092dddb249c2f84a
+      internalID: -782428193
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlyingEye_4
+      name: MinoTroll_4
       rect:
         serializedVersion: 2
-        x: 657
-        y: 60
-        width: 40
-        height: 24
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 869
+        y: 68
+        width: 99
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28f84b7b57c27c24181a731a0f5a5bf8
-      internalID: 1376644682
+      spriteID: 9183c295198f64e97a8a9a309a9b8918
+      internalID: 173523374
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlyingEye_5
+      name: MinoTroll_5
       rect:
         serializedVersion: 2
-        x: 806
-        y: 59
-        width: 42
-        height: 24
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 1068
+        y: 68
+        width: 100
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9a17fd06fdc65bc458a1bb26826a48fa
-      internalID: 707077299
+      spriteID: 67559c4c9cb3447e287dffa98f37683e
+      internalID: -260209075
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlyingEye_6
+      name: MinoTroll_6
       rect:
         serializedVersion: 2
-        x: 958
-        y: 58
-        width: 40
-        height: 24
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 1268
+        y: 68
+        width: 101
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c00518eb2956c424391a49037748625c
-      internalID: 1032229398
+      spriteID: 5d0b90b1b6149439e971e1b8f5bdddf7
+      internalID: -241487581
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FlyingEye_7
+      name: MinoTroll_7
       rect:
         serializedVersion: 2
-        x: 1108
-        y: 57
-        width: 40
-        height: 25
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 1468
+        y: 68
+        width: 101
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 28b411e17d9b12b4893b0a625d51624a
-      internalID: -2112965272
+      spriteID: b951826c4f3c84a4ea1c76fa7c071a02
+      internalID: 1160934090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinoTroll_8
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 68
+        width: 101
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ceb89f2f81cd409eba27d056c9d4107
+      internalID: 2135551569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MinoTroll_9
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 68
+        width: 101
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40ca12763438c4c048f00876e80986fa
+      internalID: 54692301
       vertices: []
       indices: 
       edges: []
@@ -281,21 +323,23 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 1537655665
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      FlyingEye_0: -918453102
-      FlyingEye_1: 1290095066
-      FlyingEye_2: -121206328
-      FlyingEye_3: -385685938
-      FlyingEye_4: 1376644682
-      FlyingEye_5: 707077299
-      FlyingEye_6: 1032229398
-      FlyingEye_7: -2112965272
+      MinoTroll_0: -167560238
+      MinoTroll_1: 274474301
+      MinoTroll_2: 1003612035
+      MinoTroll_3: -782428193
+      MinoTroll_4: 173523374
+      MinoTroll_5: -260209075
+      MinoTroll_6: -241487581
+      MinoTroll_7: 1160934090
+      MinoTroll_8: 2135551569
+      MinoTroll_9: 54692301
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

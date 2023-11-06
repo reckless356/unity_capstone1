@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 253ff3fa0d2b38b428596813d4cfad7f
+guid: cfad694df26a54e018acdfdfa4597cfd
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -45,11 +45,11 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
-  alignment: 7
-  spritePivot: {x: 0.5, y: 0}
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 64
-  spriteBorder: {x: 66, y: 72, z: 1844, w: 71}
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -110,211 +110,211 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HeavyArmor_0
+      name: DarkKnight_0
       rect:
         serializedVersion: 2
         x: 66
         y: 72
         width: 90
         height: 57
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 633e7e9a923ede04ea96307a15355c63
-      internalID: -2142408944
+      spriteID: 2094002bdc5274a078d30242d432de8c
+      internalID: 15798193
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_1
+      name: DarkKnight_1
       rect:
         serializedVersion: 2
         x: 266
         y: 72
         width: 90
         height: 57
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f297f4cd6e801b4d9fe1400d9723a4c
-      internalID: -2031455437
+      spriteID: 67a9f546777264e7b830d3f9ea2d6542
+      internalID: -912130232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_2
+      name: DarkKnight_2
       rect:
         serializedVersion: 2
         x: 466
         y: 72
         width: 90
         height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a7177f1b5d2bee469303e91ccc0fa1b
-      internalID: -1608064514
+      spriteID: e30d4d05a4de44ad381c1c7af9642a76
+      internalID: 1569177324
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_3
+      name: DarkKnight_3
       rect:
         serializedVersion: 2
         x: 666
         y: 72
         width: 90
         height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb04b75fc575d2d4b9b418f4b0c8b8e2
-      internalID: 1147044510
+      spriteID: a6a2b84a136264c1cbe3aec1093b401d
+      internalID: -137632609
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_4
+      name: DarkKnight_4
       rect:
         serializedVersion: 2
         x: 866
         y: 73
         width: 90
         height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 582c1548ca1e57d4789414cc5ab4828e
-      internalID: 640406803
+      spriteID: 30b2b52a61a444e328dabf40d3db5bfc
+      internalID: -1615404978
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_5
+      name: DarkKnight_5
       rect:
         serializedVersion: 2
         x: 1066
         y: 73
         width: 90
         height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53e19a162c83a3e429fc43d8e15b4517
-      internalID: -2147376353
+      spriteID: acbd91a76ac7049d2ae16e2021c4aedf
+      internalID: -1301688660
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_6
+      name: DarkKnight_6
       rect:
         serializedVersion: 2
         x: 1266
         y: 73
         width: 90
         height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 09c1a47082a2e2e4a8ab24407c8ffb81
-      internalID: 1782227885
+      spriteID: c3fa1c1b047b243afba8c7caf9dbfd0c
+      internalID: -1587403240
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_7
+      name: DarkKnight_7
       rect:
         serializedVersion: 2
         x: 1466
         y: 73
         width: 90
         height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4659f7c9ca94e294fa0039a6aa03cdae
-      internalID: -665021023
+      spriteID: b9a8d16b02fba46378cfc590080d225e
+      internalID: -12124060
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_8
+      name: DarkKnight_8
       rect:
         serializedVersion: 2
         x: 1666
         y: 73
         width: 90
         height: 58
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf7850dea3ce63942a7ed18459a0faa3
-      internalID: -1641085166
+      spriteID: 5a12b8180dc874583a031d93afb903fd
+      internalID: -1235866820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_9
+      name: DarkKnight_9
       rect:
         serializedVersion: 2
         x: 1866
         y: 73
         width: 90
         height: 57
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05342505c57364b4e9cd755ff297623f
-      internalID: -1310949771
+      spriteID: d771b918129974899b509c452fff39f0
+      internalID: -476059425
       vertices: []
       indices: 
       edges: []
@@ -323,23 +323,23 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 1537655665
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      HeavyArmor_0: -2142408944
-      HeavyArmor_1: -2031455437
-      HeavyArmor_2: -1608064514
-      HeavyArmor_3: 1147044510
-      HeavyArmor_4: 640406803
-      HeavyArmor_5: -2147376353
-      HeavyArmor_6: 1782227885
-      HeavyArmor_7: -665021023
-      HeavyArmor_8: -1641085166
-      HeavyArmor_9: -1310949771
+      DarkKnight_0: 15798193
+      DarkKnight_1: -912130232
+      DarkKnight_2: 1569177324
+      DarkKnight_3: -137632609
+      DarkKnight_4: -1615404978
+      DarkKnight_5: -1301688660
+      DarkKnight_6: -1587403240
+      DarkKnight_7: -12124060
+      DarkKnight_8: -1235866820
+      DarkKnight_9: -476059425
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

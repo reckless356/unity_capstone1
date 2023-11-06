@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 48e56a2b9b70ac24bb491c692ff76efc
+guid: caf52932f1f374b9f807ac3127f322da
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -45,11 +45,11 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
-  alignment: 7
-  spritePivot: {x: 0.5, y: 0}
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 64
-  spriteBorder: {x: 35, y: 33, z: 933, w: 31}
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -110,211 +110,169 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Huntress_0
+      name: Golem_0
       rect:
         serializedVersion: 2
-        x: 35
-        y: 33
-        width: 32
-        height: 36
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 75
+        y: 68
+        width: 53
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 12a5a4ea59c226241aefe1316ef8fad4
-      internalID: 238948803
+      spriteID: 2c14029b913264138ad98ecfbc10c60b
+      internalID: -965870648
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Huntress_1
+      name: Golem_1
       rect:
         serializedVersion: 2
-        x: 135
-        y: 33
-        width: 32
-        height: 36
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 275
+        y: 68
+        width: 53
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7737070b2ed7648439a37d4759d4352a
-      internalID: 206931739
+      spriteID: 0571957744a424da082f5fad0473f7d4
+      internalID: 817554356
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Huntress_2
+      name: Golem_2
       rect:
         serializedVersion: 2
-        x: 235
-        y: 33
-        width: 32
-        height: 35
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 475
+        y: 68
+        width: 53
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 19aed21ed7cecd849920046004a34e35
-      internalID: -714948443
+      spriteID: eacccdd61db554528a808f553e69393c
+      internalID: 884738228
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Huntress_3
+      name: Golem_3
       rect:
         serializedVersion: 2
-        x: 335
-        y: 33
-        width: 32
-        height: 34
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 675
+        y: 68
+        width: 53
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1dfdbbdfb7f2ecb4bb85ceff68b45034
-      internalID: 462845591
+      spriteID: 416bc54d614134dbeacea0d9e59fac1b
+      internalID: 1924205610
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Huntress_4
+      name: Golem_4
       rect:
         serializedVersion: 2
-        x: 435
-        y: 33
-        width: 32
-        height: 34
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 875
+        y: 68
+        width: 53
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a0415d77ed2425488123be69afa2d8a
-      internalID: 149229217
+      spriteID: 4e42f9a58343e48fd88d2676f7bff0e2
+      internalID: 1047475586
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Huntress_5
+      name: Golem_5
       rect:
         serializedVersion: 2
-        x: 535
-        y: 33
-        width: 32
-        height: 34
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 1075
+        y: 68
+        width: 53
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 59fd769f9fc8c4d4eb83671c1ff6524b
-      internalID: -2008236017
+      spriteID: 3d98fec698a4040a9986d887c7819ef8
+      internalID: -1808620081
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Huntress_6
+      name: Golem_6
       rect:
         serializedVersion: 2
-        x: 635
-        y: 33
-        width: 32
-        height: 34
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 1275
+        y: 68
+        width: 53
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 468185a162eb54447abe89b2fb37e8c4
-      internalID: -217830026
+      spriteID: bbbf909df46634d17b806e8548425434
+      internalID: -1090721633
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Huntress_7
+      name: Golem_7
       rect:
         serializedVersion: 2
-        x: 735
-        y: 33
-        width: 32
-        height: 35
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 1475
+        y: 68
+        width: 53
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2d89da57beb3b8844aff76bca95e6b43
-      internalID: 1228385871
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Huntress_8
-      rect:
-        serializedVersion: 2
-        x: 835
-        y: 33
-        width: 32
-        height: 36
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2a9aa52006ebdad4f92c6ac4944dbe43
-      internalID: 149622624
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Huntress_9
-      rect:
-        serializedVersion: 2
-        x: 935
-        y: 33
-        width: 32
-        height: 36
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e4f87ba801eb4414d9fc3ae250818697
-      internalID: 2005641490
+      spriteID: 155274504b5794462b49d032f32f1168
+      internalID: 1490492484
       vertices: []
       indices: 
       edges: []
@@ -323,23 +281,21 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 1537655665
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Huntress_0: 238948803
-      Huntress_1: 206931739
-      Huntress_2: -714948443
-      Huntress_3: 462845591
-      Huntress_4: 149229217
-      Huntress_5: -2008236017
-      Huntress_6: -217830026
-      Huntress_7: 1228385871
-      Huntress_8: 149622624
-      Huntress_9: 2005641490
+      Golem_0: -965870648
+      Golem_1: 817554356
+      Golem_2: 884738228
+      Golem_3: 1924205610
+      Golem_4: 1047475586
+      Golem_5: -1808620081
+      Golem_6: -1090721633
+      Golem_7: 1490492484
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
