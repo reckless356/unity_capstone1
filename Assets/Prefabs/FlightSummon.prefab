@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8476941990247022703}
   - component: {fileID: -3279330866764758709}
-  - component: {fileID: 4391037438361429636}
   - component: {fileID: 1869026953702131457}
-  m_Layer: 7
+  - component: {fileID: 3593265019681125436}
+  m_Layer: 15
   m_Name: FlightSummon
   m_TagString: FlightSummon
   m_Icon: {fileID: 0}
@@ -30,7 +30,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7614272499230036919}
   m_Father: {fileID: 0}
@@ -49,23 +49,62 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   anim: {fileID: 0}
   animShadow: {fileID: 0}
+  stat:
+    cost: 0
+    type: 0
+    price: 0
+    moveSpeed: 0
+    sight: 0
+    weight: 0
+    hp: 0
+    regen: 0
+    defense: 0
+    dodge: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    crit: 0
+    lifesteal: 0
+    range: 0
+    projectileSpeed: 0
+    projectileExplosion: 0
   isStun: 0
   isImmune: 0
   isLeft: 0
   isAttacking: 0
   isDied: 0
-  moveSpeed: 2
-  attackCooltime: 1
-  knockbackPower: 1
-  maxHp: 100
   curHp: 0
-  damage: 10
-  sightRange: 3
-  sightUse: 10
+  animSpeed: 1
   chasingEnemy: {fileID: 0}
   state: 0
-  summonType: 2
---- !u!58 &4391037438361429636
+--- !u!50 &1869026953702131457
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442871298458869299}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
+--- !u!58 &3593265019681125436
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -94,39 +133,12 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.07063314, y: -0.059675246}
   serializedVersion: 2
-  m_Radius: 0.1
---- !u!50 &1869026953702131457
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 442871298458869299}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Radius: 0.095802814
 --- !u!1 &6855629521803006691
 GameObject:
   m_ObjectHideFlags: 0
@@ -138,9 +150,10 @@ GameObject:
   - component: {fileID: 7614272499230036919}
   - component: {fileID: 887097797897054495}
   - component: {fileID: 1996148537006453877}
+  - component: {fileID: 8647095154459228788}
   m_Layer: 7
   m_Name: Sprite
-  m_TagString: Untagged
+  m_TagString: FlightSummon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -200,7 +213,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 839833467
-  m_SortingLayer: 1
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 1465673744, guid: 895e9eb1f8b9f33428b1b30631fe6ddf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -234,6 +247,41 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!58 &8647095154459228788
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6855629521803006691}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.10989386, y: -0.13431498}
+  serializedVersion: 2
+  m_Radius: 0.19452709
 --- !u!1 &8640289228053004913
 GameObject:
   m_ObjectHideFlags: 0
@@ -306,7 +354,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -193815777
-  m_SortingLayer: 5
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 1465673744, guid: 895e9eb1f8b9f33428b1b30631fe6ddf, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 0.50980395}

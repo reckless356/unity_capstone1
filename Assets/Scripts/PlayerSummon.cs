@@ -38,7 +38,7 @@ public class PlayerSummon : MonoBehaviour
 
         // Z 를 눌러서 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.Z))
-            AddSummon((Data.SummonIndex)spawnIndex);
+            AddSummon((Data.SummonIndex)spawnIndex, 0);
 
         // 1 눌러서 다음 소환수
         if (Input.GetKeyDown(KeyCode.Alpha1))
@@ -47,7 +47,7 @@ public class PlayerSummon : MonoBehaviour
         // M 을 눌러서 마지막 소환수 제거
         if (Input.GetKeyDown(KeyCode.M) && summons.Count > 0)
         {
-            DeleteSummon(summons[summons.Count - 1]);
+            summons[summons.Count - 1].Damaged(10000);
         }
     }
 
@@ -108,15 +108,15 @@ public class PlayerSummon : MonoBehaviour
     /// <summary>
     /// 소환수를 한 마리 추가하는 함수
     /// </summary>
-    /// <param name="index"> 소환수 번호 </param>"
-    public void AddSummon(Data.SummonIndex index)
+    public void AddSummon(Data.SummonIndex index, int star)
     {
         GameObject newSummon = GameManager.instance.pool.Get(index, transform.position);
 
         Summon summonScript = newSummon.GetComponent<Summon>();
         summons.Add(summonScript);
+        summonScript.InitiateStat(index, star);
 
-        switch (summonScript.summonType)
+        switch (summonScript.stat.type)
         {
             case Data.SummonType.melee:
                 meleeSummons.Add(newSummon.GetComponent<SummonMelee>());
@@ -141,7 +141,7 @@ public class PlayerSummon : MonoBehaviour
     {
         summons.Remove(summon);
 
-        switch (summon.summonType)
+        switch (summon.stat.type)
         {
             case Data.SummonType.melee:
                 meleeSummons.Remove(summon.GetComponent<SummonMelee>());

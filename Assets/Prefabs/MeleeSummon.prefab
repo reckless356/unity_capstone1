@@ -49,22 +49,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   anim: {fileID: 0}
   animShadow: {fileID: 0}
+  stat:
+    cost: 0
+    type: 0
+    price: 0
+    moveSpeed: 0
+    sight: 0
+    weight: 0
+    hp: 0
+    regen: 0
+    defense: 0
+    dodge: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    crit: 0
+    lifesteal: 0
+    range: 0
+    projectileSpeed: 0
+    projectileExplosion: 0
   isStun: 0
   isImmune: 0
   isLeft: 0
   isAttacking: 0
   isDied: 0
-  moveSpeed: 2.2
-  attackCooltime: 0.6
-  knockbackPower: 4
-  maxHp: 300
   curHp: 0
-  damage: 10
-  sightRange: 3
-  sightUse: 10
+  animSpeed: 1
   chasingEnemy: {fileID: 0}
   state: 0
-  summonType: 0
 --- !u!58 &4391037438361429636
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -97,7 +109,7 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.2}
+  m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.2
 --- !u!50 &1869026953702131457
@@ -154,7 +166,7 @@ Transform:
   m_GameObject: {fileID: 2492317651417828374}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.262, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

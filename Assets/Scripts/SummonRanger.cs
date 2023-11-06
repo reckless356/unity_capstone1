@@ -8,9 +8,6 @@ public class SummonRanger : Summon
     [SerializeField]
     GameObject projectilePrefab;
 
-    public float projectileSpeed = 10f;
-    public float attackRange = 5f;
-
     public Vector3 attackDir;
 
     protected override void Awake()
@@ -44,12 +41,12 @@ public class SummonRanger : Summon
     void CheckingDistanceAndShooting()
     {
         float distance = (chasingEnemy.transform.position - transform.position).sqrMagnitude;
-        if (distance < attackRange * attackRange)
+        if (distance < stat.range * stat.range)
         {
             if (state != State.shooting) StartShooting();
 
             // 공격 쿨타임이 끝났다면
-            if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
+            if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
             {
                 anim.SetTrigger("Attack");
                 animShadow.SetTrigger("Attack");
@@ -67,13 +64,14 @@ public class SummonRanger : Summon
                 isAttacking = true;
             }
         }
+        else StartChasing(chasingEnemy);
     }
 
     /// <summary> 투사체 생성 후 초기화 </summary>
     void Shooting()
     {
         GameObject projectile = GameManager.instance.pool.Get(PoolManager.PoolIndex.bullet, transform.position);
-        projectile.GetComponent<Projectile>().InitiateNormal(attackDir, projectileSpeed, damage, knockbackPower);
+        projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power);
         isAttacking = false;
     }
 
@@ -100,8 +98,8 @@ public class SummonRanger : Summon
         {
             chasingEnemy = chasing;
 
-            state = State.chasing;
         }
+        state = State.chasing;
     }
 
     // 강제 복귀
@@ -130,7 +128,7 @@ public class SummonRanger : Summon
     void FindClosestAndChasing()
     {
         Collider2D[] hitColliders = new Collider2D[0];
-        hitColliders = Physics2D.OverlapCircleAll(myOriginPos, sightRange, enemyLayer);
+        hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight, enemyLayer);
         
         Util.SightTuning(hitColliders.Length, ref sightUse, 2, 8);
 

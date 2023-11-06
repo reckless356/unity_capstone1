@@ -12,8 +12,8 @@ public class Entity : MonoBehaviour
     public Animator anim;
     public Animator animShadow;
 
-    // protected enum AnimState {Idle, Move, Attack, Die}
-    // protected AnimState animState = AnimState.Idle;
+    protected Data data;
+    public Data.SummonStat stat;
 
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
@@ -25,22 +25,23 @@ public class Entity : MonoBehaviour
     public bool isAttacking = false;
     public bool isDied = false;
 
-    // 이동과 공격 관련 능력치
-    public float moveSpeed = 10f;
-    public float attackCooltime = 1f;
-    public float knockbackPower = 10f;
-
     // 이하 능력치
-    public int maxHp = 100;
     public int curHp;
-    public int damage = 10;
+    // public int maxHp = 100;
+    // public int damage = 10;
+    // public float regen = 1f;
     // public float crit = 10f;
     // public float defense = 1f;
     // public float lifesteal = 0f;
     // public float dodge = 0f;
 
+    public float animSpeed = 1f;
+
+    public bool isDummy = false;
+
     protected float endAttackCooltime = 0;
     protected Entity attackTarget = null;
+    protected WaitForSeconds realAttackTime = new WaitForSeconds(0.5f);
 
     // 유닛이 겹쳐 보이는걸 막기 위해 0~1 사이의 랜덤한 float값을 적용
     protected float randomLayer;
@@ -56,9 +57,13 @@ public class Entity : MonoBehaviour
         randomLayer = Random.Range(0f, 1f);
     }
 
+    private void Start()
+    {
+        
+    }
+
     protected virtual void OnEnable()
     {
-        curHp = maxHp;
         isDied = false;
         circleCollider2D.enabled = true;
 
@@ -81,6 +86,7 @@ public class Entity : MonoBehaviour
         {
             EndImmuneTime();
         }
+        anim.SetFloat("AnimSpeed", animSpeed);
     }
 
     private void LateUpdate()
@@ -89,6 +95,8 @@ public class Entity : MonoBehaviour
 
     protected virtual void FixedUpdate()
     {
+        if(isDummy) return;
+        
         // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
         if (isStun || isDied)
         {
@@ -99,16 +107,16 @@ public class Entity : MonoBehaviour
 
         // 자식 Sprite의 z posiiton을 y diff값과 일치시켜 동일 Layer상에서 Order를 명확히 정렬
         float playerDiffY = transform.position.y - GameManager.instance.player.transform.position.y;
-        childTF.localPosition = new Vector3(0, 0, playerDiffY);
+        childTF.localPosition = new Vector3(childTF.localPosition.x, childTF.localPosition.y, playerDiffY);
 
         // Sprite 방향 전환은 넉백중이 아닐 때, 공격중이 아닐 때
         if (!isStun && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
         {
-            if (isLeft && rb.velocity.x > moveSpeed * 0.3f)
+            if (isLeft && rb.velocity.x > 0.1f)
             {
                 FlipSprite(false);
             }
-            else if (!isLeft && rb.velocity.x < -moveSpeed * 0.3f)
+            else if (!isLeft && rb.velocity.x < -0.1f)
             {
                 FlipSprite(true);
             }
@@ -121,9 +129,9 @@ public class Entity : MonoBehaviour
     protected void FlipSprite(bool _isLeft)
     {
         isLeft = _isLeft;
-        Vector3 scale = childTF.localScale;
+        Vector3 scale = transform.localScale;
         scale.x *= -1;
-        childTF.localScale = scale;
+        transform.localScale = scale;
     }
 
     protected virtual void Move()
@@ -132,11 +140,12 @@ public class Entity : MonoBehaviour
     }
 
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
-    protected virtual void Attack()
+    protected virtual IEnumerator Attack(int _damage, float _power)
     {
+        yield return realAttackTime;
         if (attackTarget)
         {
-            attackTarget.Attacked(this);
+            attackTarget.Attacked(this, _damage, _power);
         }
         isAttacking = false;
         int i = anim.GetInteger("AttackIndex");
@@ -144,9 +153,9 @@ public class Entity : MonoBehaviour
         anim.SetInteger("AttackIndex", i);
     }
 
-    public virtual void Attacked(Entity opponent)
+    public virtual void Attacked(Entity opponent, int _damage, float _power)
     {
-        Damaged(opponent.damage);
+        Damaged(_damage);
     }
 
     // 일단은 적 전용
