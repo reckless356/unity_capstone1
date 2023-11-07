@@ -9,15 +9,17 @@ public class ShopController : MonoBehaviour
 {
     private Button buyButton1, buyButton2, buyButton3, rerollButton;
     public VisualElement buySummon1, buySummon2, buySummon3;
-    public Label labelLevel, labelGold, labelSummonNum;
+    public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3;
     private Vector3 rerollButtonScale, buyButtonScale;
     Dictionary<string, int> summonDictionary = new Dictionary<string, int>();
     public Sprite[] summonPortrait = new Sprite[21];
     public int[] curBuyIndex = new int[3];
+    public int[] curPriceIndex = new int[3];
     public int pCost10=25, pCost30=25, pCost100=25, pCost300=25;
 
     PlayerData playerData;
     PlayerSummon playerSummon;
+    Data data;
     
 
     void Start()
@@ -25,6 +27,9 @@ public class ShopController : MonoBehaviour
         var root = GetComponent<UIDocument>().rootVisualElement;
         playerData = GameManager.instance.playerData;
         playerSummon = GameManager.instance.playerSummon;
+        data = GameManager.instance.data;
+
+        Debug.Log(data.summonDatas[1].star[1].price);
 
         buyButton1 = root.Q<Button>("buyButton1");
         buyButton2 = root.Q<Button>("buyButton2");
@@ -38,6 +43,9 @@ public class ShopController : MonoBehaviour
         labelLevel = root.Q<Label>("labelLevel");
         labelGold = root.Q<Label>("labelGold");
         labelSummonNum = root.Q<Label>("labelSummonNum");
+        priceSummon1 = root.Q<Label>("priceSummon1");
+        priceSummon2 = root.Q<Label>("priceSummon2");
+        priceSummon3 = root.Q<Label>("priceSummon3");
 
         //label초기화
         playerData.gold = 100;
@@ -97,6 +105,9 @@ public class ShopController : MonoBehaviour
         buySummon1.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[0]]);
         buySummon2.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[1]]);
         buySummon3.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[2]]);
+        priceSummon1.text = data.summonDatas[curBuyIndex[0]].star[1].price.ToString();
+        priceSummon2.text = data.summonDatas[curBuyIndex[1]].star[1].price.ToString();
+        priceSummon3.text = data.summonDatas[curBuyIndex[2]].star[1].price.ToString();
     }
 
     private int GetRandomIndexByLevel(){
@@ -128,10 +139,10 @@ public class ShopController : MonoBehaviour
         buyButton1.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton1State", 0.05f);
 
-        playerData.gold -= 2;
-        if(playerData.gold < 0 || playerData.curSummon == playerData.maxSummon){
-            playerData.gold += 2;
+        if(playerData.gold - data.summonDatas[curBuyIndex[0]].star[1].price < 0 || playerData.curSummon == playerData.maxSummon){
+            return;
         }else{
+            playerData.gold -= data.summonDatas[curBuyIndex[0]].star[1].price;
             playerData.curSummon++;
             //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
             playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[0]);
@@ -145,10 +156,10 @@ public class ShopController : MonoBehaviour
         buyButton2.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton2State", 0.05f);
 
-        playerData.gold -= 2;
-        if(playerData.gold < 0 || playerData.curSummon == playerData.maxSummon){
-            playerData.gold += 2;
+        if(playerData.gold - data.summonDatas[curBuyIndex[1]].star[1].price < 0 || playerData.curSummon == playerData.maxSummon){
+            return;
         }else{
+            playerData.gold -= data.summonDatas[curBuyIndex[1]].star[1].price;
             playerData.curSummon++;
             //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
             playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[1]);
@@ -162,10 +173,10 @@ public class ShopController : MonoBehaviour
         buyButton3.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton3State", 0.05f);
 
-        playerData.gold -= 2;
-        if(playerData.gold < 0 || playerData.curSummon == playerData.maxSummon){
-            playerData.gold += 2;
+        if(playerData.gold - data.summonDatas[curBuyIndex[2]].star[1].price < 0 || playerData.curSummon == playerData.maxSummon){
+            return;
         }else{
+            playerData.gold -= data.summonDatas[curBuyIndex[2]].star[1].price;
             playerData.curSummon++;
             //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
             playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[2]);
