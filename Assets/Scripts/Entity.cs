@@ -9,8 +9,9 @@ public class Entity : MonoBehaviour
     protected CircleCollider2D circleCollider2D;
     protected Transform childTF;
     protected SpriteRenderer childSR;
-    public Animator anim;
-    public Animator animShadow;
+    protected Animator anim;
+    protected Animator animShadow;
+    protected AttackArea attackArea;
 
     protected Data data;
     public Data.SummonStat stat;
@@ -41,7 +42,8 @@ public class Entity : MonoBehaviour
 
     protected float endAttackCooltime = 0;
     protected Entity attackTarget = null;
-    protected WaitForSeconds realAttackTime = new WaitForSeconds(0.5f);
+
+    public float realAttackTime = 0.5f;
 
     // 유닛이 겹쳐 보이는걸 막기 위해 0~1 사이의 랜덤한 float값을 적용
     protected float randomLayer;
@@ -54,12 +56,14 @@ public class Entity : MonoBehaviour
         childSR = childTF.GetComponent<SpriteRenderer>();
         anim = childTF.GetComponent<Animator>();
         animShadow = childTF.Find("Shadow").GetComponent<Animator>();
+        attackArea = GetComponentInChildren<AttackArea>();
+
         randomLayer = Random.Range(0f, 1f);
     }
 
     private void Start()
     {
-        
+
     }
 
     protected virtual void OnEnable()
@@ -95,8 +99,8 @@ public class Entity : MonoBehaviour
 
     protected virtual void FixedUpdate()
     {
-        if(isDummy) return;
-        
+        if (isDummy) return;
+
         // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
         if (isStun || isDied)
         {
@@ -140,13 +144,22 @@ public class Entity : MonoBehaviour
     }
 
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
-    protected virtual IEnumerator Attack(int _damage, float _power)
+    protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer)
     {
-        yield return realAttackTime;
-        if (attackTarget)
+        yield return new WaitForSeconds(realAttackTime);
+        // if (attackTarget)
+        // {
+        //     attackTarget.Attacked(this, _damage, _power);
+        // }
+        Entity[] opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);
+        if (opponents != null)
         {
-            attackTarget.Attacked(this, _damage, _power);
+            foreach (Entity opponent in opponents)
+            {
+                opponent.Attacked(this, _damage, _power);
+            }
         }
+
         isAttacking = false;
         int i = anim.GetInteger("AttackIndex");
         i = (i + 1) % 3;

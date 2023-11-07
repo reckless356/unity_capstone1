@@ -34,16 +34,16 @@ public class SummonMelee : Summon
             anim.SetTrigger("Attack");
             animShadow.SetTrigger("Attack");
             attackTarget = Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D];
-            StartCoroutine(Attack(stat.damage, stat.power));
+            StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer));
             isAttacking = true;
         }
     }
 
-    protected override IEnumerator Attack(int _damage, float _power)
+    protected override IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer)
     {
-        StartCoroutine(base.Attack(_damage, _power));
+        StartCoroutine(base.Attack(_damage, _power, multi, opponentLayer));
 
-        yield return realAttackTime;
+        yield return new WaitForSeconds(realAttackTime);
         StartIdle();
     }
 

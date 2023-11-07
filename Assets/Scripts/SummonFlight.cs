@@ -92,7 +92,7 @@ public class SummonFlight : Summon
                 anim.SetTrigger("Attack");
                 animShadow.SetTrigger("Attack");
                 attackTarget = Dictionaries.colliderEnemyDict[other as CircleCollider2D];
-                StartCoroutine(Attack(stat.damage, stat.power));
+                StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer));
                 isAttacking = true;
                 // 공격 후에는 잠시 정지
                 StartStop();

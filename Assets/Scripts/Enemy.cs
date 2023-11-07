@@ -15,11 +15,13 @@ public class Enemy : Entity
     WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
 
     Vector3 direction;
+    LayerMask summonLayer;
 
     public int maxHp = 100;
     public int damage = 10;
     public float power = 1f;
     public float moveSpeed = 1f;
+    public int multi = 1;
 
     /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
     public int targetedMax = 1;
@@ -33,7 +35,7 @@ public class Enemy : Entity
         this.circleCollider2D = GetComponent<CircleCollider2D>();
         sr = childTF.GetComponent<SpriteRenderer>();
         originColor = sr.color;
-
+        summonLayer = LayerMask.GetMask("Summon");
 
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
         Enemy enemyScript = this;
@@ -74,7 +76,7 @@ public class Enemy : Entity
             anim.SetTrigger("Attack");
             animShadow.SetTrigger("Attack");
             attackTarget = Dictionaries.colliderSummonDict[other.collider as CircleCollider2D];
-            StartCoroutine(Attack(damage, power));
+            StartCoroutine(Attack(damage, power, multi, summonLayer));
             isAttacking = true;
         }
     }

@@ -42,6 +42,7 @@ public class Data : MonoBehaviour
         public SummonType type;
         public int price; // 10, 30, 100, 300골드
 
+        public int multi;
         public float moveSpeed;
         public float sight;
         public float weight;

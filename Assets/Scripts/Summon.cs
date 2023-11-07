@@ -68,7 +68,7 @@ public class Summon : Entity
 
     private void OnDisable()
     {
-
+        circleCollider2D.enabled = false;
     }
 
     protected override void FixedUpdate()

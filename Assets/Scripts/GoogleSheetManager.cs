@@ -45,7 +45,7 @@ public class GoogleSheetManager : MonoBehaviour
             // name = column[1]
             rowData.star[0].type = (Data.SummonType)int.Parse(column[2]);
             rowData.star[0].price = int.Parse(column[3]);
-            // element = column[4];
+            rowData.star[0].multi = int.Parse(column[4]);
             rowData.star[0].moveSpeed = float.Parse(column[5]);
             rowData.star[0].sight = float.Parse(column[6]);
             rowData.star[0].weight = float.Parse(column[7]);
@@ -80,7 +80,7 @@ public class GoogleSheetManager : MonoBehaviour
             // name = column[1]
             rowData.star[nextStar].type = rowData.star[nextStar - 1].type;
             rowData.star[nextStar].price = rowData.star[nextStar - 1].price * 3;
-            // element = column[4];
+            rowData.star[nextStar].multi = rowData.star[nextStar - 1].price;
             rowData.star[nextStar].moveSpeed = rowData.star[nextStar - 1].moveSpeed;
             rowData.star[nextStar].sight = rowData.star[nextStar - 1].sight;
             rowData.star[nextStar].weight = rowData.star[nextStar - 1].weight;
