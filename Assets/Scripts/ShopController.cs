@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 public class ShopController : MonoBehaviour
 {
     private Button buyButton1, buyButton2, buyButton3, rerollButton;
-    public VisualElement buySummon1, buySummon2, buySummon3;
+    public VisualElement buySummon1, buySummon2, buySummon3, expBar;
     public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3;
     private Vector3 rerollButtonScale, buyButtonScale;
     Dictionary<string, int> summonDictionary = new Dictionary<string, int>();
@@ -16,10 +16,12 @@ public class ShopController : MonoBehaviour
     public int[] curBuyIndex = new int[3];
     public int[] curPriceIndex = new int[3];
     public int pCost10=25, pCost30=25, pCost100=25, pCost300=25;
+    float expBarScale = 1.0f;
 
     PlayerData playerData;
     PlayerSummon playerSummon;
     Data data;
+    Level level;
     
 
     void Start()
@@ -28,8 +30,7 @@ public class ShopController : MonoBehaviour
         playerData = GameManager.instance.playerData;
         playerSummon = GameManager.instance.playerSummon;
         data = GameManager.instance.data;
-
-        Debug.Log(data.summonDatas[1].star[1].price);
+        level = GameManager.instance.level;
 
         buyButton1 = root.Q<Button>("buyButton1");
         buyButton2 = root.Q<Button>("buyButton2");
@@ -38,6 +39,7 @@ public class ShopController : MonoBehaviour
         buySummon1 = root.Q<VisualElement>("buySummon1");
         buySummon2 = root.Q<VisualElement>("buySummon2");
         buySummon3 = root.Q<VisualElement>("buySummon3");
+        expBar = root.Q<VisualElement>("expBar");
         
         rerollButton = root.Q<Button>("rerollButton");
         labelLevel = root.Q<Label>("labelLevel");
@@ -108,6 +110,8 @@ public class ShopController : MonoBehaviour
         priceSummon1.text = data.summonDatas[curBuyIndex[0]].star[1].price.ToString();
         priceSummon2.text = data.summonDatas[curBuyIndex[1]].star[1].price.ToString();
         priceSummon3.text = data.summonDatas[curBuyIndex[2]].star[1].price.ToString();
+
+        level.GetExp();
     }
 
     private int GetRandomIndexByLevel(){
@@ -129,6 +133,13 @@ public class ShopController : MonoBehaviour
         labelGold.text = playerData.gold.ToString();
         labelLevel.text = "Lv." + playerData.level.ToString();
         labelSummonNum.text = playerData.curSummon.ToString() + "/" + playerData.maxSummon.ToString();
+        if(level.curExp == 0){
+            expBar.transform.scale = new Vector3(0.0f, 1.0f, 1.0f);
+        }else{
+            expBarScale = (float)level.curExp / (float)level.maxExp;
+            expBar.transform.scale = new Vector3(expBarScale, 1.0f, 1.0f);
+        }
+       
     }
 
 

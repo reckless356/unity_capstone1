@@ -15104,6 +15104,7 @@ GameObject:
   - component: {fileID: 1788209933}
   - component: {fileID: 1788209932}
   - component: {fileID: 1788209934}
+  - component: {fileID: 1788209935}
   m_Layer: 5
   m_Name: UI_SHOP
   m_TagString: Untagged
@@ -15154,7 +15155,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17c5548f3cb20c5499b01543eb738f90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  summonPortrait:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   curBuyIndex: 000000000000000000000000
+  curPriceIndex: 000000000000000000000000
+  pCost10: 25
+  pCost30: 25
+  pCost100: 25
+  pCost300: 25
+--- !u!114 &1788209935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788209931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf21d80c7be94d143a70e43bfb4d8487, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxExp: 10
+  curExp: 0
 --- !u!4 &1908825911 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1418946732759591987, guid: 62e2d180d0c70d64dabac978c7ae4719, type: 3}
@@ -15198,6 +15240,7 @@ MonoBehaviour:
   pool: {fileID: 1499634868}
   shop_Controller: {fileID: 1788209934}
   data: {fileID: 1950247186}
+  level: {fileID: 1788209935}
 --- !u!4 &1950247184
 Transform:
   m_ObjectHideFlags: 0

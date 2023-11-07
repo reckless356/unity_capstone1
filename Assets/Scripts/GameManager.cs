@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
 
     public Data data;
 
+    public Level level;
+
     //public ItemData itemData;
 
     private void Awake()

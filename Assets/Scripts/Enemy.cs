@@ -15,6 +15,7 @@ public class Enemy : Entity
     WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
 
     Vector3 direction;
+    Level level;
 
     /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
     public int targetedMax = 1;
@@ -182,5 +183,7 @@ public class Enemy : Entity
 
         // 보상 드랍
         GameManager.instance.pool.Get(PoolManager.PoolIndex.coin, transform.position);
+        GameManager.instance.level.GetExp();
+        
     }
 }
