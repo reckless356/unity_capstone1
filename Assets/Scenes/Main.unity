@@ -248,6 +248,7 @@ GameObject:
   - component: {fileID: 128208847}
   - component: {fileID: 128208846}
   - component: {fileID: 128208845}
+  - component: {fileID: 128208848}
   m_Layer: 5
   m_Name: UI_TIMER
   m_TagString: Untagged
@@ -299,6 +300,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &128208848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128208844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf857f06dc3da14c913a35fc79d7582, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &164366764 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7757477076230344413, guid: 553778309fd4b9848b6ffcd37826d26d, type: 3}
