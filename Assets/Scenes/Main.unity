@@ -133,13 +133,14 @@ GameObject:
   m_Component:
   - component: {fileID: 54668749}
   - component: {fileID: 54668748}
+  - component: {fileID: 54668750}
   m_Layer: 5
   m_Name: UI_EVENT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &54668748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,6 +172,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &54668750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54668747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 665d5f4717306fa4b8bdf7e21ab36bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &110799310 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7757477076230344413, guid: 2ebb4aa36aaeb484f8708e56837dbfda, type: 3}
@@ -15291,6 +15304,7 @@ MonoBehaviour:
   shop_Controller: {fileID: 1788209934}
   data: {fileID: 1950247186}
   level: {fileID: 1788209935}
+  levelUpEvent: {fileID: 54668750}
 --- !u!4 &1950247184
 Transform:
   m_ObjectHideFlags: 0

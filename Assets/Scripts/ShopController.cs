@@ -107,7 +107,6 @@ public class ShopController : MonoBehaviour
         priceSummon2.text = data.summonDatas[curBuyIndex[1]].star[0].price.ToString();
         priceSummon3.text = data.summonDatas[curBuyIndex[2]].star[0].price.ToString();
 
-        //level.GetExp();
     }
 
     private int GetRandomIndexByLevel(){
