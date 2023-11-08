@@ -1,64 +1,76 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEditor.ShaderKeywordFilter;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class List : MonoBehaviour
+public class UnitList : MonoBehaviour
 {
-    private int[,] num = new int[21,3];
+    public int[,] num = new int[21, 3];
     private int index = 0;
     private int[] curIdx = new int[12];
-    private int totalnum = 0;
+    public int totalnum = 0;
     private VisualElement main;
     private VisualElement[] list = new VisualElement[12];
-    private VisualElement[,] sImage = new VisualElement[12,3];
+    private VisualElement[,] sImage = new VisualElement[12, 3];
     private VisualElement infoMsg;
     private Label infoName;
     private VisualElement infoImg;
     private Sprite[] summonPortrait = new Sprite[21];
+    public List<Summon>[,] summonList = new List<Summon>[21,3];
     PlayerData playerData;
     PlayerSummon playerSummon;
     Data data;
     Level level;
-    
 
     // Start is called before the first frame update
     void Start()
     {
         int i, j;
         string s;
-        
+
+        for(i=0;i<21;i++) {
+            for(j=0;j<3;j++) {
+                summonList[i,j] = new List<Summon>();
+            }
+        }
+
         playerData = GameManager.instance.playerData;
         playerSummon = GameManager.instance.playerSummon;
         data = GameManager.instance.data;
-        level = GameManager.instance.level;
 
         var root = GetComponent<UIDocument>().rootVisualElement;
         main = root.Q<VisualElement>("main");
-        for (i=0;i<12;i++) {
+        for (i = 0; i < 12; i++)
+        {
             curIdx[i] = -1;
-            s = "list" + (i+1);
+            s = "list" + (i + 1);
             list[i] = root.Q<VisualElement>(s);
-            s = "summonImage" + (i*3+1);
-            sImage[i,0] = root.Q<VisualElement>(s);
-            s = "summonImage" + (i*3+2);
-            sImage[i,1] = root.Q<VisualElement>(s);
-            s = "summonImage" + (i*3+3);
-            sImage[i,2] = root.Q<VisualElement>(s);
+            s = "summonImage" + (i * 3 + 1);
+            sImage[i, 0] = root.Q<VisualElement>(s);
+            s = "summonImage" + (i * 3 + 2);
+            sImage[i, 1] = root.Q<VisualElement>(s);
+            s = "summonImage" + (i * 3 + 3);
+            sImage[i, 2] = root.Q<VisualElement>(s);
         }
-        
-        for(i=0;i<12;i++) {
-            for(j=0;j<3;j++) {
-                sImage[i,j].style.backgroundImage = null;
+
+        for (i = 0; i < 12; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                sImage[i, j].style.backgroundImage = null;
             }
         }
-        
-        for(i=0;i<21;i++) {
-            for(j=0;j<3;j++) {
-                num[i,j] = 1;
+
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                num[i, j] = 0;
             }
         }
-        totalnum = 21;
+        totalnum = 0;
 
         summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
         summonPortrait[1] = Resources.Load<Sprite>("UI/summon/Skeleton");
@@ -88,15 +100,30 @@ public class List : MonoBehaviour
         refresh();
     }
 
-    private void UpgradeUnit(int i, int j) {
-        Debug.Log("Upgrade " + i + " from Lv " + j + " to " + j+1);
+    private void UpgradeUnit(int i, int j)
+    {
+        summonList[i,j][2].Damaged(10000);
+        summonList[i,j][1].Damaged(10000);
+        summonList[i,j][0].Damaged(10000);
+        summonList[i, j].RemoveRange(0,3);
+        num[i,j] -= 3;
+        if (num[i,0]+num[i,1]+num[i,2] == 0) {
+            totalnum--;
+        }
+
+        playerSummon.AddSummon((Data.SummonIndex)i,j+1);
 
         refresh();
     }
 
-    private void SellUnit(int i, int j) {
-        Debug.Log("Sell " + i + " Lv " + j);
-
+    private void SellUnit(int i, int j)
+    {
+        summonList[i,j][0].Damaged(10000);
+        summonList[i, j].RemoveAt(0);
+        num[i,j]--;
+        if (num[i,0]+num[i,1]+num[i,2] == 0) {
+            totalnum--;
+        }
         refresh();
     }
 
@@ -109,48 +136,24 @@ public class List : MonoBehaviour
         string s;
 
         VisualElement targetElement = (VisualElement)evt.target;
-        for(i=0;i<12;i++) {
-            for(j=0;j<3;j++) {
-                s = "summonImage" + (i*3+j+1);
-                if(targetElement.name == s) {
-                    if (leftMouseButtonPressed && j < 2) // && num[curIdx[i],j] > 2
-                        UpgradeUnit(curIdx[i], j);
+        for (i = 0; i < 12; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                s = "summonImage" + (i * 3 + j + 1);
+                if (targetElement.name == s)
+                {
+                    if (curIdx[i] > -1)
+                    {
+                        if (leftMouseButtonPressed && num[curIdx[i], j] > 2 && j < 2)
+                            UpgradeUnit(curIdx[i], j);
 
-                    if (rightMouseButtonPressed) // && num[curIdx[i],j] > 1
-                        SellUnit(curIdx[i], j);
+                        if (rightMouseButtonPressed && num[curIdx[i], j] > 0)
+                            SellUnit(curIdx[i], j);
+                    }
                 }
             }
         }
-        /*
-        if (targetElement.name == "summonImage1") {
-            if(num[0,0] >= 3 && leftMouseButtonPressed) {
-                num[0,0] -= 3;
-                num[0,1]++;
-                Debug.Log("Upgrade crab Lv1 to Lv2");
-            }
-            if(num[0,0] > 0 && rightMouseButtonPressed) {
-                num[0,0]--;
-                Debug.Log("Sell crab Lv1");
-            }
-        }
-        if (targetElement.name == "summonImage2") {
-            if(num[0,1] >= 3 && leftMouseButtonPressed) {
-                num[0,1] -= 3;
-                num[0,2]++;
-                Debug.Log("Upgrade crab Lv2 to Lv3");
-            }
-            if(num[0,1] > 0 && rightMouseButtonPressed) {
-                num[0,1]--;
-                Debug.Log("Sell crab Lv2");
-            }
-        }
-        if (targetElement.name == "summonImage3") {
-            if(num[0,2] > 0 && rightMouseButtonPressed) {
-                num[0,2]--;
-                Debug.Log("Sell crab Lv3");
-            }
-        }
-        */
     }
 
     private void OnMouseOver(MouseOverEvent evt)
@@ -170,14 +173,20 @@ public class List : MonoBehaviour
             }
         }*/
 
-        if (targetElement.name == "summonImage1" && num[curIdx[0],0] > 0) {
-            infoMsg = root.Q<VisualElement>("button1Info");
-            infoName = root.Q<Label>("info1Name");
-            infoImg = root.Q<VisualElement>("info1Image");
-            infoMsg.style.display = DisplayStyle.Flex;
-            infoName.text = "curIdx[0]";
-            infoImg.style.backgroundImage = new StyleBackground(summonPortrait[curIdx[0]]);
-            //Debug.Log("crab Lv1");
+        if (targetElement.name == "summonImage1")
+        {
+            if (curIdx[0] > -1)
+            {
+                if (num[curIdx[0], 0] > 0)
+                {
+                    infoMsg = root.Q<VisualElement>("button1Info");
+                    infoName = root.Q<Label>("info1Name");
+                    infoImg = root.Q<VisualElement>("info1Image");
+                    infoMsg.style.display = DisplayStyle.Flex;
+                    infoName.text = "curIdx[0]";
+                    infoImg.style.backgroundImage = new StyleBackground(summonPortrait[curIdx[0]]);
+                }
+            }
         }/*
         if (targetElement.name == "summonImage2" && num[0,1] > 0) {
             infoMsg = root.Q<VisualElement>("button2Info");
@@ -196,40 +205,60 @@ public class List : MonoBehaviour
     private void OnMouseOut(MouseOutEvent evt)
     {
         VisualElement targetElement = (VisualElement)evt.target;
-        if (infoMsg != null) {
+        if (infoMsg != null)
+        {
             infoMsg.style.display = DisplayStyle.None;
         }
     }
 
-    public void refresh() {
-        if(totalnum == 0) {
+    public void refresh()
+    {
+        int i, j;
+
+        if (totalnum == 0)
+        {
+            for(i=0;i<12;i++) {
+                for(j=0;j<3;j++) {
+                    sImage[i,j].style.backgroundImage = null;
+                }
+            }
             return;
         }
-        if(totalnum < 13) {
+        if (totalnum < 13)
+        {
             index = 0;
         }
 
-        int i, j, idx = index, cur = 0;
+        int idx = index, cur = 0;
 
-        for(i=0;i<21;i++) {
-            if (cur == 12) {
+        for (i = 0; i < 21; i++)
+        {
+            if (cur == 12)
+            {
                 break;
             }
 
-            if(num[i,0] == 0 && num[i,1] == 0 && num[i,2] == 0) {
+            if (num[i, 0] == 0 && num[i, 1] == 0 && num[i, 2] == 0)
+            {
 
             }
-            else {
-                if (idx > 0) {
+            else
+            {
+                if (idx > 0)
+                {
                     idx--;
                 }
-                else {
-                    for(j=0;j<3;j++) {
-                        if(num[i,j] > 0) {
-                            sImage[cur,j].style.backgroundImage = new StyleBackground(summonPortrait[i]);
+                else
+                {
+                    for (j = 0; j < 3; j++)
+                    {
+                        if (num[i, j] > 0)
+                        {
+                            sImage[cur, j].style.backgroundImage = new StyleBackground(summonPortrait[i]);
                         }
-                        else {
-                            sImage[cur,j].style.backgroundImage = null;
+                        else
+                        {
+                            sImage[cur, j].style.backgroundImage = null;
                         }
                     }
                     curIdx[cur] = i;
@@ -238,10 +267,13 @@ public class List : MonoBehaviour
                 }
             }
         }
-        if (totalnum < 12) {
-            for(i=totalnum;i<12;i++) {
-                for(j=0;j<3;j++) {
-                    sImage[i,0].style.backgroundImage = null;
+        if (totalnum < 12)
+        {
+            for (i = totalnum; i < 12; i++)
+            {
+                for (j = 0; j < 3; j++)
+                {
+                    sImage[i, j].style.backgroundImage = null;
                 }
                 curIdx[i] = -1;
             }
@@ -254,18 +286,22 @@ public class List : MonoBehaviour
         Vector2 wheelInput = Input.mouseScrollDelta;
         Vector3 mousePos = Input.mousePosition;
 
-        if (mousePos.x <= Screen.width * 0.15) {
+        if (mousePos.x <= Screen.width * 0.15)
+        {
             main.style.opacity = 1;
-            if(wheelInput.y < 0 && totalnum > 12 && index+12 < totalnum) {
+            if (wheelInput.y < 0 && totalnum > 12 && index + 12 < totalnum)
+            {
                 index++;
                 refresh();
             }
-            else if (wheelInput.y > 0 && totalnum > 12 && index > 0) {
+            else if (wheelInput.y > 0 && totalnum > 12 && index > 0)
+            {
                 index--;
                 refresh();
             }
         }
-        else {
+        else
+        {
             main.style.opacity = 0.3f;
         }
 

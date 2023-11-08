@@ -15376,6 +15376,7 @@ MonoBehaviour:
   playerSummon: {fileID: 448327939}
   pool: {fileID: 1499634868}
   shop_Controller: {fileID: 1788209934}
+  unitlist: {fileID: 1210929813}
   data: {fileID: 1950247186}
   level: {fileID: 1788209935}
   levelUpEvent: {fileID: 54668750}
