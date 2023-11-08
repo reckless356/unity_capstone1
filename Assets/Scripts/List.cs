@@ -16,9 +16,7 @@ public class List : MonoBehaviour
     private Sprite[] sResource6, sResource7, sResource8, sResource9, sResource10;
     private Sprite[] sResource11, sResource12, sResource13, sResource14, sResource15;
     private Sprite[] sResource16, sResource17, sResource18, sResource19, sResource20, sResource21;
-    private Sprite summon1, summon2, summon3, summon4, summon5, summon6, summon7;
-    private Sprite summon8, summon9, summon10, summon11, summon12, summon13, summon14;
-    private Sprite summon15, summon16, summon17, summon18, summon19, summon20, summon21;
+    private Sprite[] summon = new Sprite[21];
     
 
     // Start is called before the first frame update
@@ -48,52 +46,53 @@ public class List : MonoBehaviour
         
         for(i=0;i<21;i++) {
             for(j=0;j<3;j++) {
-                num[i,j] = 0;
+                num[i,j] = 1;
             }
         }
+        totalnum = 21;
 
         sResource1 = Resources.LoadAll<Sprite>("01Goblin");
-        summon1 = sResource1[0];
+        summon[0] = sResource1[0];
         sResource2 = Resources.LoadAll<Sprite>("02Skeleton");
-        summon2 = sResource2[0];
+        summon[1] = sResource2[0];
         sResource3 = Resources.LoadAll<Sprite>("03Slime");
-        summon3 = sResource3[0];
+        summon[2] = sResource3[0];
         sResource4 = Resources.LoadAll<Sprite>("04Crab");
-        summon4 = sResource4[0];
+        summon[3] = sResource4[0];
         sResource5 = Resources.LoadAll<Sprite>("05Mushroom");
-        summon5 = sResource5[0];
+        summon[4] = sResource5[0];
         sResource6 = Resources.LoadAll<Sprite>("06Bat");
-        summon6 = sResource6[0];
+        summon[5] = sResource6[0];
         sResource7 = Resources.LoadAll<Sprite>("07GhostWolf");
-        summon7 = sResource7[0];
+        summon[6] = sResource7[0];
         sResource8 = Resources.LoadAll<Sprite>("08GroundFrog");
-        summon8 = sResource8[0];
+        summon[7] = sResource8[0];
         sResource9 = Resources.LoadAll<Sprite>("09GroundGolem");
-        summon9 = sResource9[0];
+        summon[8] = sResource9[0];
         sResource10 = Resources.LoadAll<Sprite>("10FireWorm");
-        summon10 = sResource10[0];
+        summon[9] = sResource10[0];
         sResource11 = Resources.LoadAll<Sprite>("11Huntress");
-        summon11 = sResource11[0];
+        summon[10] = sResource11[0];
         sResource12 = Resources.LoadAll<Sprite>("12Demon");
-        summon12 = sResource12[0];
+        summon[11] = sResource12[0];
         sResource13 = Resources.LoadAll<Sprite>("13Arachne");
-        summon13 = sResource13[0];
+        summon[12] = sResource13[0];
         sResource14 = Resources.LoadAll<Sprite>("14DarkKnight");
-        summon14 = sResource14[0];
+        summon[13] = sResource14[0];
         sResource15 = Resources.LoadAll<Sprite>("15Minotaur");
-        summon15 = sResource15[0];
+        summon[14] = sResource15[0];
         sResource16 = Resources.LoadAll<Sprite>("16FireDemon");
-        summon16 = sResource16[0];
+        summon[15] = sResource16[0];
         sResource17 = Resources.LoadAll<Sprite>("17DemonMage");
-        summon17 = sResource17[0];
+        summon[16] = sResource17[0];
         sResource18 = Resources.LoadAll<Sprite>("18BabyDragon");
-        summon18 = sResource18[0];
+        summon[17] = sResource18[0];
         sResource19 = Resources.LoadAll<Sprite>("19RhinoTroll");
-        summon19 = sResource19[0];
+        summon[18] = sResource19[0];
         sResource20 = Resources.LoadAll<Sprite>("20Mage");
-        summon20 = sResource20[0];
+        summon[19] = sResource20[0];
         sResource21 = Resources.LoadAll<Sprite>("21AncientWeapon");
-        summon21 = sResource21[0];
+        summon[20] = sResource21[0];
 
         root.RegisterCallback<MouseDownEvent>(OnMouseDown, TrickleDown.TrickleDown);
         root.RegisterCallback<MouseOverEvent>(OnMouseOver, TrickleDown.TrickleDown);
@@ -168,7 +167,40 @@ public class List : MonoBehaviour
     }
 
     public void refresh() {
+        int i, j, idx = index, cur = 0;
 
+        if(totalnum == 0) {
+            return;
+        }
+
+        for(i=0;i<totalnum;i++) {
+            if (cur == 12) {
+                break;
+            }
+
+            if(num[i,0] == 0 && num[i,1] == 0 && num[i,2] == 0) {
+
+            }
+            else {
+                if (idx > 0) {
+                    idx--;
+                }
+                else {
+                    for(j=0;j<3;j++) {
+                        sImage[cur,j].style.backgroundImage = new StyleBackground(summon[i]);
+                    }
+
+                    cur++;
+                }
+            }
+        }
+        if (totalnum < 12) {
+            for(i=totalnum;i<12;i++) {
+                for(j=0;j<3;j++) {
+                    sImage[i,0].style.backgroundImage = null;
+                }
+            }
+        }
     }
 
     // Update is called once per frame
@@ -176,51 +208,27 @@ public class List : MonoBehaviour
     {
         Vector2 wheelInput = Input.mouseScrollDelta;
         Vector3 mousePos = Input.mousePosition;
+
+        if(totalnum<13) {
+            index = 0;
+        }
+
         if (mousePos.x <= Screen.width * 0.15) {
             main.style.opacity = 1;
-            if(wheelInput.y > 0) {
+            if(wheelInput.y > 0 && totalnum > 12 && index+12 < totalnum) {
                 Debug.Log("up");
+                index++;
             }
-            else if (wheelInput.y < 0) {
+            else if (wheelInput.y < 0 && totalnum > 12 && index > 0) {
                 Debug.Log("down");
+                index--;
             }
         }
         else {
             main.style.opacity = 0.3f;
         }
 
-        sImage[1,0].style.backgroundImage = new StyleBackground(summon2);
-        sImage[2,0].style.backgroundImage = new StyleBackground(summon3);
-        sImage[3,0].style.backgroundImage = new StyleBackground(summon4);
-        sImage[4,0].style.backgroundImage = new StyleBackground(summon5);
-        sImage[5,0].style.backgroundImage = new StyleBackground(summon6);
-        sImage[6,0].style.backgroundImage = new StyleBackground(summon7);
-        sImage[7,0].style.backgroundImage = new StyleBackground(summon8);
-        sImage[8,0].style.backgroundImage = new StyleBackground(summon9);
-        sImage[9,0].style.backgroundImage = new StyleBackground(summon10);
-        sImage[10,0].style.backgroundImage = new StyleBackground(summon11);
-        sImage[11,0].style.backgroundImage = new StyleBackground(summon12);
-
-        if(num[0,2] > 0) {
-            sImage[0,2].style.backgroundImage = new StyleBackground(summon1);
-        }
-        else {
-            sImage[0,2].style.backgroundImage = null;
-        }
-
-        if(num[0,1] > 0) {
-            sImage[0,1].style.backgroundImage = new StyleBackground(summon1);
-        }
-        else {
-            sImage[0,1].style.backgroundImage = null;
-        }
-
-        if(num[0,0] > 0) {
-            sImage[0,0].style.backgroundImage = new StyleBackground(summon1);
-        }
-        else {
-            sImage[0,0].style.backgroundImage = null;
-        }
+        refresh();
 
         if(Input.GetKeyDown(KeyCode.N))
         {
