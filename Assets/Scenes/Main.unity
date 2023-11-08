@@ -951,7 +951,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cd995eaa178aa14199bc123f40100e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab1: {fileID: 2136695738737657701, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
+  enemyPrefabs:
+  - {fileID: 2136695738737657701, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
+  - {fileID: 2136695738737657701, guid: 275db1afef5a00344a56ca247879e127, type: 3}
   spawnRadius: 12
 --- !u!4 &775147399
 Transform:
@@ -15378,6 +15380,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3109a261e4cfc3a4cb45fc4c53c10752, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  data: {fileID: 0}
 --- !u!1 &1953394850
 GameObject:
   m_ObjectHideFlags: 0
