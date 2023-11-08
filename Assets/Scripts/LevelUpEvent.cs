@@ -26,6 +26,7 @@ public class LevelUpEvent : MonoBehaviour
     public void ActivateEventUI(){
         RandomizeEvent();
         eventRoot.style.display = DisplayStyle.Flex;
+        Time.timeScale = 0.0f;
     }
     public void RandomizeEvent(){
         Debug.Log("랜덤랜덤");
@@ -36,14 +37,17 @@ public class LevelUpEvent : MonoBehaviour
         if (evt.target == eventButton1){
             //1번버튼
             eventRoot.style.display = DisplayStyle.None;
+            Time.timeScale = 1.0f;
         }
         else if (evt.target == eventButton2){
             //2번버튼
             eventRoot.style.display = DisplayStyle.None;
+            Time.timeScale = 1.0f;
         }
         else if (evt.target == eventButton3){
             //3번버튼
             eventRoot.style.display = DisplayStyle.None;
+            Time.timeScale = 1.0f;
         }   
     }
 }
