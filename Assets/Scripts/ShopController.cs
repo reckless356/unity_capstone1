@@ -66,11 +66,12 @@ public class ShopController : MonoBehaviour
         rerollButton.RegisterCallback<ClickEvent>(RerollButtonClicked);
 
 
-        MakeSummonDictionary();
+        MakeSummonAddress();
+        Refresh();
         RandomizeShop();
     }
 
-    private void MakeSummonDictionary(){
+    private void MakeSummonAddress(){
         summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
         summonPortrait[1] = Resources.Load<Sprite>("UI/summon/Skeleton");
         summonPortrait[2] = Resources.Load<Sprite>("UI/summon/Slime");
