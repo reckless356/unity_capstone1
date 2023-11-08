@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 761277ffafe847248a7fd390e6d202f1
+guid: 809202375a6f74d5e820b43aca24e626
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -45,11 +45,11 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
-  alignment: 7
-  spritePivot: {x: 0.5, y: 0}
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 64
-  spriteBorder: {x: 66, y: 72, z: 1844, w: 71}
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -110,211 +110,169 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HeavyArmor_0
+      name: Mage_0
       rect:
         serializedVersion: 2
-        x: 73
-        y: 73
-        width: 58
-        height: 56
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 29
+        y: 12
+        width: 40
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 633e7e9a923ede04ea96307a15355c63
-      internalID: -2142408944
+      spriteID: 28be2c15eee7341509c182d500ba1d0e
+      internalID: -153860124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_1
+      name: Mage_1
       rect:
         serializedVersion: 2
-        x: 266
-        y: 72
-        width: 90
-        height: 57
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 129
+        y: 15
+        width: 41
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f297f4cd6e801b4d9fe1400d9723a4c
-      internalID: -2031455437
+      spriteID: e9581affbc6ac424caea1a7d99f999a5
+      internalID: -1066783336
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_2
+      name: Mage_2
       rect:
         serializedVersion: 2
-        x: 466
-        y: 72
-        width: 90
-        height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 228
+        y: 15
+        width: 43
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a7177f1b5d2bee469303e91ccc0fa1b
-      internalID: -1608064514
+      spriteID: f16b6665b90294565b3909afc2878458
+      internalID: -1402743019
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_3
+      name: Mage_3
       rect:
         serializedVersion: 2
-        x: 666
-        y: 72
-        width: 90
-        height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 328
+        y: 14
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb04b75fc575d2d4b9b418f4b0c8b8e2
-      internalID: 1147044510
+      spriteID: f4bcb79b8f7ff46e1aa2690a5e320e26
+      internalID: -762378397
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_4
+      name: Mage_4
       rect:
         serializedVersion: 2
-        x: 866
-        y: 73
-        width: 90
-        height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 428
+        y: 14
+        width: 43
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 582c1548ca1e57d4789414cc5ab4828e
-      internalID: 640406803
+      spriteID: 80a76f020953445018d3cfe5054c5e3e
+      internalID: -690162539
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_5
+      name: Mage_5
       rect:
         serializedVersion: 2
-        x: 1066
-        y: 73
-        width: 90
-        height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 528
+        y: 12
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53e19a162c83a3e429fc43d8e15b4517
-      internalID: -2147376353
+      spriteID: 9aed31625147049569a2ab07970b33d7
+      internalID: -1848147225
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_6
+      name: Mage_6
       rect:
         serializedVersion: 2
-        x: 1266
-        y: 73
-        width: 90
-        height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 629
+        y: 13
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 09c1a47082a2e2e4a8ab24407c8ffb81
-      internalID: 1782227885
+      spriteID: c902634a53f3f4266bba1a6972ea457a
+      internalID: -877308368
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HeavyArmor_7
+      name: Mage_7
       rect:
         serializedVersion: 2
-        x: 1466
-        y: 73
-        width: 90
-        height: 59
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 729
+        y: 12
+        width: 41
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4659f7c9ca94e294fa0039a6aa03cdae
-      internalID: -665021023
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyArmor_8
-      rect:
-        serializedVersion: 2
-        x: 1666
-        y: 73
-        width: 90
-        height: 58
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: bf7850dea3ce63942a7ed18459a0faa3
-      internalID: -1641085166
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HeavyArmor_9
-      rect:
-        serializedVersion: 2
-        x: 1866
-        y: 73
-        width: 90
-        height: 57
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 05342505c57364b4e9cd755ff297623f
-      internalID: -1310949771
+      spriteID: 89e9dadda91494f4195560ccb2ed0175
+      internalID: 1049731460
       vertices: []
       indices: 
       edges: []
@@ -323,23 +281,21 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 1537655665
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      HeavyArmor_0: -2142408944
-      HeavyArmor_1: -2031455437
-      HeavyArmor_2: -1608064514
-      HeavyArmor_3: 1147044510
-      HeavyArmor_4: 640406803
-      HeavyArmor_5: -2147376353
-      HeavyArmor_6: 1782227885
-      HeavyArmor_7: -665021023
-      HeavyArmor_8: -1641085166
-      HeavyArmor_9: -1310949771
+      Mage_0: -153860124
+      Mage_1: -1066783336
+      Mage_2: -1402743019
+      Mage_3: -762378397
+      Mage_4: -690162539
+      Mage_5: -1848147225
+      Mage_6: -877308368
+      Mage_7: 1049731460
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

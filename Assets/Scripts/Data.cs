@@ -41,6 +41,7 @@ public class Data : MonoBehaviour
         public int cost; // 1, 2, 3, 4코스트
         public SummonType type;
         public int price; // 10, 30, 100, 300골드
+        public string name;
 
         public int multi;
         public float moveSpeed;
@@ -49,7 +50,6 @@ public class Data : MonoBehaviour
         public int hp;
         public float regen;
         public float defense;
-        public float dodge;
 
         public int damage;
         public float attackSpeed;
@@ -59,6 +59,7 @@ public class Data : MonoBehaviour
 
         // 원거리 유닛
         public float range;
+        public int projectileNum;
         public float projectileSpeed;
         public float projectileExplosion;
     }

@@ -1,0 +1,4285 @@
+fileFormatVersion: 2
+guid: 0138ec89b73d0408882bac5b0803571e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DemonMage_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 911
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a13cc18af8b9849abafcd7055d874e29
+      internalID: 542528575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_1
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 910
+        width: 41
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34747ab30dcb54e80a6c027b726a5f2e
+      internalID: -314105016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_2
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 911
+        width: 44
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fc1d34e9f5a7491f8b29ded2696038c
+      internalID: -1318660381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_3
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 914
+        width: 39
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd376a58d53ab4dc689f247f6c5819f1
+      internalID: 979481644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_4
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 916
+        width: 43
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eec19319ff8f94a39a9e7c121033687d
+      internalID: -995164467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_5
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 917
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2c753972e5d34dd3810a7ddb5fdc282
+      internalID: -145208647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_6
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 915
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d502bd9f64dbb4198bfe407bd53f6e37
+      internalID: -1371931374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_7
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 913
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3385e72b235dc4f3bb28d47fbf5afe71
+      internalID: 590764777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_8
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 788
+        width: 47
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49ef75bd5ef2848549922c6c0f2cbd49
+      internalID: 1219554261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_9
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 787
+        width: 46
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ff3edb724004470cb2654efacd1decd
+      internalID: -998902220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_10
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 790
+        width: 49
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c127ed6a55824b7fb8e280d3d28818a
+      internalID: -39648909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_11
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 793
+        width: 45
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3977f300062445e99e8b81b3384a241
+      internalID: -2070349743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_12
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 794
+        width: 51
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86f0c9a8a18874dfd9986c433c7d2911
+      internalID: 1475883528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_13
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 793
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a316faadfee8b4e52bba85c6aec503d1
+      internalID: 1069693861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_14
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 791
+        width: 52
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b1722ffe96a74400bd22a1b36b93055
+      internalID: 816681428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_15
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 789
+        width: 46
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 729093752a83645d8aa68ab4997954f9
+      internalID: -128663728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_16
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 655
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0b3a2f19af81485e95366344a65ee43
+      internalID: -628844019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_17
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 654
+        width: 41
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b89d928b74bb41bcbb5da935590bd86
+      internalID: -1517022102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_18
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 706
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0528ebe756a9f4c66997dafa2b4f08fb
+      internalID: 733092489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_19
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 658
+        width: 39
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60e41e60eb40a4b12b66ed8cb23d3f2f
+      internalID: -1780102735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_20
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 649
+        width: 43
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0324e77624ed4b55aa0386e4c5aaa14
+      internalID: 198418416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_21
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 650
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bc9727aba0044e73b3f5df7be448f0c
+      internalID: -1838029313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_22
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 647
+        width: 46
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e73e94fd0d3264b0c968b1da672a9586
+      internalID: 1887826508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_23
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 647
+        width: 54
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dc51eea1dbda448e8cb2fcb020302dc
+      internalID: -392573753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_24
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 655
+        width: 55
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bfdb0297fa1a4b1db9400711128bb7d
+      internalID: -2112382599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_25
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 646
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae5e42df01dab4fd4866145e20ce4f4d
+      internalID: -10810764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_26
+      rect:
+        serializedVersion: 2
+        x: 1822
+        y: 658
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c56095d00c3ea4bd6803cd86d231037c
+      internalID: 1377302175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_27
+      rect:
+        serializedVersion: 2
+        x: 1978
+        y: 660
+        width: 43
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fc5f1dcef0d64e04abe4dc9fe14bb2c
+      internalID: 1831892539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_28
+      rect:
+        serializedVersion: 2
+        x: 2139
+        y: 655
+        width: 66
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de343a8f23afa4be5b4a7e3b6d5fa31e
+      internalID: -1661672940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_29
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 652
+        width: 73
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f362ef2d03a554ca79b467f5b0bfc145
+      internalID: 1343701243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_30
+      rect:
+        serializedVersion: 2
+        x: 2457
+        y: 652
+        width: 70
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f61a28b067482454dbb7c6c4feacda8e
+      internalID: 333318291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_31
+      rect:
+        serializedVersion: 2
+        x: 2619
+        y: 655
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dd02d73c48e64a59bbd4f4dd46b491b
+      internalID: 1793289881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_32
+      rect:
+        serializedVersion: 2
+        x: 2781
+        y: 654
+        width: 42
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 558026110023e49e2adc773a2b83bfaa
+      internalID: 1707500673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_33
+      rect:
+        serializedVersion: 2
+        x: 2938
+        y: 655
+        width: 44
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deec865991118486d8b2c37b4068fe21
+      internalID: -158197571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_34
+      rect:
+        serializedVersion: 2
+        x: 3102
+        y: 658
+        width: 40
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1d6b43be573744e6aacd41928fe9264
+      internalID: 256843693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_35
+      rect:
+        serializedVersion: 2
+        x: 3258
+        y: 660
+        width: 43
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 532c4a9ea8bb74f6393723bf1e58356a
+      internalID: -698163299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_36
+      rect:
+        serializedVersion: 2
+        x: 3419
+        y: 661
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 193ad3623ed5b4e168e23c5a5bac3c29
+      internalID: -1098396011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_37
+      rect:
+        serializedVersion: 2
+        x: 3575
+        y: 659
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40c7a05a968664e7ca8c8bcc4bdcb909
+      internalID: -2052430683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_38
+      rect:
+        serializedVersion: 2
+        x: 3737
+        y: 657
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6d6006bf779b46e1b6570b977ffd1fc
+      internalID: 882985065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_39
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 655
+        width: 44
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffb546f3d0d33447ca282f8eb968a7e5
+      internalID: 1802712025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_40
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 662
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e6037e6ec4b643a4b4b882ee335a805
+      internalID: 969667268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_41
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 660
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aca40793b378f487ca58e4666022fce8
+      internalID: -17857037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_42
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 655
+        width: 51
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a756f723ff3c4bad87a74c59f15451e
+      internalID: 244167532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_43
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 527
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f82b6c933cb934935a7c196d9ad41073
+      internalID: -1503280312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_44
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 526
+        width: 40
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce1f95d47fc4142c0a88a98e8dd03093
+      internalID: -949561413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_45
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 527
+        width: 46
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bcbc57d64b8a4a3b8934a0565990515
+      internalID: 937524711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_46
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 530
+        width: 37
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86e3304670100489ea65ad42b2b0ee18
+      internalID: -550338334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_47
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 529
+        width: 60
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50f6e3453cc044c258fb1cece43719fa
+      internalID: 45064157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_48
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 525
+        width: 57
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b807840e6336e40d09b192c3f49a7cea
+      internalID: -967154882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_49
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 524
+        width: 52
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d857a3ea1a66548da9709a16acf9df58
+      internalID: 2063580800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_50
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 522
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f0aedb7b9f244c9d9c4be83862c7db0
+      internalID: 62204570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_51
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 387
+        width: 106
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 182ead5df99544c8ea78ac34b9f3b59f
+      internalID: 1594983023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_52
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 385
+        width: 101
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b54c0f3dd67914ce38e4720f4a40ce92
+      internalID: -521996911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_53
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 495
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab929426eb53840fa89dfef0a331c619
+      internalID: -905117724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_54
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 462
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48efe236072724d1f858e5595d71a4de
+      internalID: -1663223958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_55
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 486
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e72ffdc353a0b4b79937d54ea8280fc3
+      internalID: 1366085084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_56
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 490
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbb17584e6f1548ca9150c265492f327
+      internalID: -1337360034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_57
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 482
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 951089b43da6042848a7cb680cd81463
+      internalID: -66659246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_58
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 466
+        width: 5
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a73dd76a4c9d941dbab0cb570bdde454
+      internalID: -1277792543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_59
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 462
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cacc9e74faa344709494779d0cd0b44
+      internalID: -901590858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_60
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 485
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeab07fab127144fe967d21995003d75
+      internalID: 1455519654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_61
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 463
+        width: 17
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d25b8875a8a6944e1af4cd4a05129c48
+      internalID: 849607134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_62
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 468
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d08c5d3ecadd246a285401bb01ef1c4e
+      internalID: -289346953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_63
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 457
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59f91d6ec8f304c62a35a475e9964da7
+      internalID: -990828799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_64
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 483
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8c3ccb8bbf0b49eba6096fb5a126f79
+      internalID: 1724318803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_65
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 454
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d809546782c646e9b56df236e412d4e
+      internalID: 2053130602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_66
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 475
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 071b74c9223614978a2350f8bc935ba0
+      internalID: 1044362257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_67
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 479
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aebd1242b5fb247a7a6f29b012d33657
+      internalID: 895366523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_68
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 422
+        width: 21
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3847e055283794ba8aab4c4ce55b2480
+      internalID: -39519381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_69
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 462
+        width: 32
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8117ff28d1d9b402e9dfd9649411c35b
+      internalID: 434387258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_70
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 483
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e04ba045e1b547b8ab43d44d0a70ca7
+      internalID: -739905252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_71
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 465
+        width: 17
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57ed216f3a55c4281a030c67c20a72d0
+      internalID: 1545887779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_72
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 465
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8372b8adfa834f3c82a44bc808157bd
+      internalID: 1816216490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_73
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 477
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a20b45183e1934fe994cff6e70a6d6a6
+      internalID: -221617725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_74
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 456
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a3fb8a84591b4c2586dad8b524a07a2
+      internalID: -926407697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_75
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 476
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb97b5602c4f04ac3a4d14a50ca3d101
+      internalID: 600353041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_76
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 493
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a516225c314874c738d89a0b584e5cc7
+      internalID: 1823131059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_77
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 481
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7cd1c8fc4d4d4e2b801a7c4dff51112
+      internalID: 103525096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_78
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 407
+        width: 104
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b19ced1de6a224ae5a043d3b0cb1c3ab
+      internalID: -292415688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_79
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 470
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82229807975ed41dfb1dad2ccde62802
+      internalID: 2048458822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_80
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 469
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b4928c14132e4fbaa5d6e49b41afa72
+      internalID: -902264082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_81
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 477
+        width: 5
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f81aa228f631a477c9315cca42e483dc
+      internalID: 1463522180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_82
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 400
+        width: 105
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 516a7ae9180ec42b98761f68411d9e18
+      internalID: -993071599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_83
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 389
+        width: 105
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa6dfa0db40c54cc99d4cf82c6391f4e
+      internalID: -1144847312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_84
+      rect:
+        serializedVersion: 2
+        x: 1787
+        y: 397
+        width: 104
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dea1a5937dc1c4dc9b78f0bbf078e79e
+      internalID: 221850364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_85
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 387
+        width: 82
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c01e0bf01bc1476fa92983d0bfebdf7
+      internalID: -900240125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_86
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 448
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a43571da89bd14c868f1a991e963a51a
+      internalID: -19834982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_87
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 385
+        width: 100
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5351d06e96a82449fb35d4c5f2f61cf4
+      internalID: -314014284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_88
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 456
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd9251816ba414ed0be6bbb603f3e3df
+      internalID: 141417297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_89
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 457
+        width: 4
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7536b54a9461d49b89a38f763abdd077
+      internalID: -1101561703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_90
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 459
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa2b43f95574b496db148a801dd1c1c6
+      internalID: -797941386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_91
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 388
+        width: 83
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee49665d5e1eb44528bc799129145f95
+      internalID: 289738563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_92
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 459
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee78f7fa88de40eb8b028ad946b6c41
+      internalID: 1606653427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_93
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 457
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecca1f4fd8a674bdb9e0011a29abfc40
+      internalID: 1603715270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_94
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 399
+        width: 48
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1e8e2b3b3ade49948ee9ae0b2868765
+      internalID: -553149189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_95
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 460
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b79f790fc29784d1889b57d4e74e16bb
+      internalID: -1261075315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_96
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 399
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4a9d3fec0662485c8e86d0753a663a2
+      internalID: -1447633482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_97
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 387
+        width: 69
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e4abd6440a924154baceda76751ec29
+      internalID: 905108706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_98
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 455
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a59eaa14d965f4ea68153aca11f48a7a
+      internalID: 1014508176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_99
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 455
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 800ca7d26f1e347848b574112c15954a
+      internalID: 1502722904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_100
+      rect:
+        serializedVersion: 2
+        x: 2457
+        y: 401
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a0abb358501b4f32b0dc40510f8a045
+      internalID: 136184364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_101
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 398
+        width: 45
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2374788d4faf44c18c203dd2c480d33
+      internalID: -567437564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_102
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 445
+        width: 4
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15e75f1fa8fb74fe9b28cae5f596456c
+      internalID: -344396363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_103
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 445
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd20ddc77dc0547cda6a171e721558ec
+      internalID: 1771321944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_104
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 398
+        width: 48
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a842835a37054a12a9e43f2d16f742c
+      internalID: -760590187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_105
+      rect:
+        serializedVersion: 2
+        x: 1978
+        y: 404
+        width: 43
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fde90efddae04cbbbab344a0dcb02d0
+      internalID: 1799419042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_106
+      rect:
+        serializedVersion: 2
+        x: 2139
+        y: 405
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc5a283a1d9ff499aad5082cb8dfc007
+      internalID: -1045305812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_107
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 403
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a96e9291bcbc4cbd8844f41c56e2616
+      internalID: -24663220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_108
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 433
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0843f42d2ca794e58b33c323e649aebf
+      internalID: 1127582484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_109
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 414
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4cdfc16c41eb4fee80507cb3caa125e
+      internalID: 327905669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_110
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 405
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 595419bf510d04d2cbac6b8d9bab4b45
+      internalID: -1053594543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_111
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 404
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d894bc4e62bf46f78ff376b9b05c85e
+      internalID: -1169314436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_112
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 388
+        width: 81
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83d12def00e514dff8047163c119310b
+      internalID: -1890535785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_113
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 390
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62e9859da4a0b49b583b16f40f61e617
+      internalID: 1155370477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_114
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 394
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e43cf3fd7235c47249bb56568e9df574
+      internalID: -1866618211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_115
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 391
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 156303e19bd8e402fa46eed8bc98dd34
+      internalID: 985174644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_116
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 387
+        width: 26
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9786031ce3d1a4031904454871f9e3d7
+      internalID: -2146082207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_117
+      rect:
+        serializedVersion: 2
+        x: 1493
+        y: 390
+        width: 10
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a27bc0051bcf4a82a7b26c50f7675ff
+      internalID: -477258385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_118
+      rect:
+        serializedVersion: 2
+        x: 1505
+        y: 389
+        width: 13
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8f91e6cf67e4ff99eee7f5870564b8
+      internalID: 870695863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_119
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 389
+        width: 10
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f5560d78b9674a78b33b4f7654d53cc
+      internalID: -1784691858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_120
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 389
+        width: 14
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebf8723a5257d4fc8a4d5a2e35b77a95
+      internalID: 1156980624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_121
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 271
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00fe9f44ff813489b9e86cd5a2cc4860
+      internalID: 917526498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_122
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 270
+        width: 61
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1454e8f1c2d174e26bde6a0a667b168b
+      internalID: -1819187847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_123
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 271
+        width: 76
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 398370584436b4e01b5f2d2460be976c
+      internalID: 1199716840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_124
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 274
+        width: 70
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c831d187db004d68a8674b0034d69c4
+      internalID: -899757575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_125
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 269
+        width: 89
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 231dae9be06c2460c9581588402085be
+      internalID: 1465017612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_126
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 267
+        width: 95
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e4285d96dbb34aeaad3593c5c3daf9b
+      internalID: 1831108417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_127
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 265
+        width: 100
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdcc696f978e2456fbbf68f4676f73fd
+      internalID: 694237227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_128
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 265
+        width: 69
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5250f748620274f75a7170adb1904b45
+      internalID: 332617917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_129
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 309
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aa2b042efc0f4923a46b84bf362b78f
+      internalID: -1579383749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_130
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 265
+        width: 89
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bbe76b6808ed486f8ef9571f6eb0e2b
+      internalID: 1632237827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_131
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 268
+        width: 90
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50ea9b918ddbf4e7494622598fe81261
+      internalID: -980027035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_132
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 271
+        width: 56
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84cd6e9920b014606957c69419a7918b
+      internalID: 311062581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_133
+      rect:
+        serializedVersion: 2
+        x: 1822
+        y: 274
+        width: 39
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c8ccd8bab32a4c57a17c58bc5fac941
+      internalID: -1168522278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_134
+      rect:
+        serializedVersion: 2
+        x: 1978
+        y: 276
+        width: 43
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4e45c6396c834359bbcb56f0104f6c9
+      internalID: 563938958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_135
+      rect:
+        serializedVersion: 2
+        x: 2139
+        y: 277
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d75900f2f5c34f4a9d92c3b11d70a4b
+      internalID: -219647884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_136
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 275
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cad50a8fe527f4220b7806e4dba490c8
+      internalID: 402927615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_137
+      rect:
+        serializedVersion: 2
+        x: 2457
+        y: 273
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bcd61950aa464b34b074936b4f5c6be
+      internalID: -1664251550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_138
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 274
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 782a8bd85b09046c0829f27f3f385b56
+      internalID: 348963181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_139
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 290
+        width: 24
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b57011bf570477c8139bef50915a64
+      internalID: 984933639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_140
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 290
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8914ad1c90333412fb821526dc1cf09d
+      internalID: -1903075305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_141
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 290
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a11a0ebbf645444aaba314804d4b56ba
+      internalID: -442996845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_142
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 274
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 092cf3f2616b04dc5aafd4dbf9ee2b3a
+      internalID: 1426390320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_143
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 143
+        width: 76
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6fbd050593c84326a8b0c157dd56bfe
+      internalID: 223847189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_144
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 146
+        width: 70
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c6e3bbeee51a400c9d54c0285b86e8a
+      internalID: -901041045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_145
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 141
+        width: 89
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 853d312490fe5477288ef182605c71a6
+      internalID: 885773877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_146
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 139
+        width: 95
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 697b3944f4c6e410badac2b059b8c831
+      internalID: 737478571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_147
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 137
+        width: 100
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 509731765cf244410abea13e3615c923
+      internalID: 502702823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_148
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 137
+        width: 69
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f447c6ac133341c8855e0ad203462e8
+      internalID: -296742692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_149
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 181
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7322b2ad3423d4e39abf9f82b988b039
+      internalID: -2053146154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_150
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 137
+        width: 89
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee8ca6e5d0a144145b0b8ed842874a42
+      internalID: 679246918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_151
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 140
+        width: 90
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efc1d80babde84ec09c09a365efcb541
+      internalID: -555790103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_152
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 146
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5f32b367febc4b7b983bc225ad510d8
+      internalID: 1761297035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_153
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 162
+        width: 24
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dfca3bf5caa04eaaaef8ddb52450e79
+      internalID: 850778473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_154
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 162
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54e9afded5c00473c9108ab9f3dced23
+      internalID: -642665137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_155
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 162
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9147604b4eb54b2abc67b608d9620bd
+      internalID: -474608469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_156
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 146
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 454ed2a2395dc46838fb8bc8e9b05ac9
+      internalID: 513375574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_157
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 15
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e70ac69d3f369489aa36952f9e81e35f
+      internalID: 659705110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_158
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 24
+        width: 54
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cca712ddc4f74a999ecdf8a5b7f748e
+      internalID: 1436043310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_159
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 19
+        width: 58
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b121e3d908e0448c29e7e0bb3ff8bc6d
+      internalID: -1188889922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_160
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 30
+        width: 45
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad94c40d32ba94699bdff577fe9e7f3d
+      internalID: 1275753115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_161
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 74
+        width: 4
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 063f6c28fc8f04449b66850d898280e7
+      internalID: 101562378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_162
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 56
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fd6ba022ecbf4218a8d99e7c0d73ba6
+      internalID: 1962363699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_163
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 7
+        width: 52
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57c68b33de2eb4a0781dbba3da14978d
+      internalID: -137917630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_164
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 74
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dd4cd0f9dc764bf79626b3bcecf87c5
+      internalID: 1588005022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_165
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 67
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 308bbc2105ead493bad0b5b5b74a2242
+      internalID: -189511589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_166
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 6
+        width: 231
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f04089f6bc61471dbbbfe1969d95fa0
+      internalID: 871764308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_167
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 17
+        width: 48
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 892ad84278a44427482999daba4ed1d7
+      internalID: -2109761568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_168
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 22
+        width: 53
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fb4e388f09c44faaa8efc8579439e43
+      internalID: -1574547523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_169
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 22
+        width: 48
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 481632ca8bfaa4fa9bff975a8686d054
+      internalID: -704195575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_170
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 55
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c088a5ddbfe8401084781af398b0750
+      internalID: 965246095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_171
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 67
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b121f0c3dd102483e816752a0bad5806
+      internalID: 1581570868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_172
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 41
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ff3efefe30d84554b5d9cef6761c6ba
+      internalID: 109937975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_173
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 51
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e37c65cfe291e4a09af082f4cbe15dc8
+      internalID: -2049261839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_174
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 38
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 964cd41d5c61041429b00cd388ebb4ad
+      internalID: 976806866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_175
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 33
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16d3be72bf6cb496698507a77517272e
+      internalID: -1521886145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_176
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 51
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8cc5b3a261874f48adee246ae351021
+      internalID: -853001194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_177
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 46
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d4d8bd48c4ed4049b1660063336ae03
+      internalID: 1931237332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_178
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 52
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f959163257a0c495aa612723d163e413
+      internalID: -1388948695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_179
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 55
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9b026ca53b06404dac07d0cade107f6
+      internalID: 743959506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_180
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 40
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80cd795e7edf641afb7b2942b51ca56c
+      internalID: -1974545385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_181
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 9
+        width: 24
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54065db5d6edc4f8f9addfd3a61056e7
+      internalID: 1025006445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_182
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 39
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46ff2ac1796744fe392978e9309cf2ba
+      internalID: -305619673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_183
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 41
+        width: 5
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edf32cb805fb6417a8921a4eaca84816
+      internalID: -188972466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_184
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 16
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ea8619eb10134fb3816155328560bdc
+      internalID: 1257487295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_185
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 31
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a71cc6224279457b86cd7b9d83a75ec
+      internalID: 186572909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_186
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 15
+        width: 4
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bb64ea72752c492eb7efeb283440791
+      internalID: -192988119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_187
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 13
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e6b71cc0455c448a832997972fda786
+      internalID: -1737242619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonMage_188
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 10
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2a6b4ffa1eee4bebb92e08077405700
+      internalID: -1432734736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      DemonMage_0: 542528575
+      DemonMage_1: -314105016
+      DemonMage_10: -39648909
+      DemonMage_100: 136184364
+      DemonMage_101: -567437564
+      DemonMage_102: -344396363
+      DemonMage_103: 1771321944
+      DemonMage_104: -760590187
+      DemonMage_105: 1799419042
+      DemonMage_106: -1045305812
+      DemonMage_107: -24663220
+      DemonMage_108: 1127582484
+      DemonMage_109: 327905669
+      DemonMage_11: -2070349743
+      DemonMage_110: -1053594543
+      DemonMage_111: -1169314436
+      DemonMage_112: -1890535785
+      DemonMage_113: 1155370477
+      DemonMage_114: -1866618211
+      DemonMage_115: 985174644
+      DemonMage_116: -2146082207
+      DemonMage_117: -477258385
+      DemonMage_118: 870695863
+      DemonMage_119: -1784691858
+      DemonMage_12: 1475883528
+      DemonMage_120: 1156980624
+      DemonMage_121: 917526498
+      DemonMage_122: -1819187847
+      DemonMage_123: 1199716840
+      DemonMage_124: -899757575
+      DemonMage_125: 1465017612
+      DemonMage_126: 1831108417
+      DemonMage_127: 694237227
+      DemonMage_128: 332617917
+      DemonMage_129: -1579383749
+      DemonMage_13: 1069693861
+      DemonMage_130: 1632237827
+      DemonMage_131: -980027035
+      DemonMage_132: 311062581
+      DemonMage_133: -1168522278
+      DemonMage_134: 563938958
+      DemonMage_135: -219647884
+      DemonMage_136: 402927615
+      DemonMage_137: -1664251550
+      DemonMage_138: 348963181
+      DemonMage_139: 984933639
+      DemonMage_14: 816681428
+      DemonMage_140: -1903075305
+      DemonMage_141: -442996845
+      DemonMage_142: 1426390320
+      DemonMage_143: 223847189
+      DemonMage_144: -901041045
+      DemonMage_145: 885773877
+      DemonMage_146: 737478571
+      DemonMage_147: 502702823
+      DemonMage_148: -296742692
+      DemonMage_149: -2053146154
+      DemonMage_15: -128663728
+      DemonMage_150: 679246918
+      DemonMage_151: -555790103
+      DemonMage_152: 1761297035
+      DemonMage_153: 850778473
+      DemonMage_154: -642665137
+      DemonMage_155: -474608469
+      DemonMage_156: 513375574
+      DemonMage_157: 659705110
+      DemonMage_158: 1436043310
+      DemonMage_159: -1188889922
+      DemonMage_16: -628844019
+      DemonMage_160: 1275753115
+      DemonMage_161: 101562378
+      DemonMage_162: 1962363699
+      DemonMage_163: -137917630
+      DemonMage_164: 1588005022
+      DemonMage_165: -189511589
+      DemonMage_166: 871764308
+      DemonMage_167: -2109761568
+      DemonMage_168: -1574547523
+      DemonMage_169: -704195575
+      DemonMage_17: -1517022102
+      DemonMage_170: 965246095
+      DemonMage_171: 1581570868
+      DemonMage_172: 109937975
+      DemonMage_173: -2049261839
+      DemonMage_174: 976806866
+      DemonMage_175: -1521886145
+      DemonMage_176: -853001194
+      DemonMage_177: 1931237332
+      DemonMage_178: -1388948695
+      DemonMage_179: 743959506
+      DemonMage_18: 733092489
+      DemonMage_180: -1974545385
+      DemonMage_181: 1025006445
+      DemonMage_182: -305619673
+      DemonMage_183: -188972466
+      DemonMage_184: 1257487295
+      DemonMage_185: 186572909
+      DemonMage_186: -192988119
+      DemonMage_187: -1737242619
+      DemonMage_188: -1432734736
+      DemonMage_19: -1780102735
+      DemonMage_2: -1318660381
+      DemonMage_20: 198418416
+      DemonMage_21: -1838029313
+      DemonMage_22: 1887826508
+      DemonMage_23: -392573753
+      DemonMage_24: -2112382599
+      DemonMage_25: -10810764
+      DemonMage_26: 1377302175
+      DemonMage_27: 1831892539
+      DemonMage_28: -1661672940
+      DemonMage_29: 1343701243
+      DemonMage_3: 979481644
+      DemonMage_30: 333318291
+      DemonMage_31: 1793289881
+      DemonMage_32: 1707500673
+      DemonMage_33: -158197571
+      DemonMage_34: 256843693
+      DemonMage_35: -698163299
+      DemonMage_36: -1098396011
+      DemonMage_37: -2052430683
+      DemonMage_38: 882985065
+      DemonMage_39: 1802712025
+      DemonMage_4: -995164467
+      DemonMage_40: 969667268
+      DemonMage_41: -17857037
+      DemonMage_42: 244167532
+      DemonMage_43: -1503280312
+      DemonMage_44: -949561413
+      DemonMage_45: 937524711
+      DemonMage_46: -550338334
+      DemonMage_47: 45064157
+      DemonMage_48: -967154882
+      DemonMage_49: 2063580800
+      DemonMage_5: -145208647
+      DemonMage_50: 62204570
+      DemonMage_51: 1594983023
+      DemonMage_52: -521996911
+      DemonMage_53: -905117724
+      DemonMage_54: -1663223958
+      DemonMage_55: 1366085084
+      DemonMage_56: -1337360034
+      DemonMage_57: -66659246
+      DemonMage_58: -1277792543
+      DemonMage_59: -901590858
+      DemonMage_6: -1371931374
+      DemonMage_60: 1455519654
+      DemonMage_61: 849607134
+      DemonMage_62: -289346953
+      DemonMage_63: -990828799
+      DemonMage_64: 1724318803
+      DemonMage_65: 2053130602
+      DemonMage_66: 1044362257
+      DemonMage_67: 895366523
+      DemonMage_68: -39519381
+      DemonMage_69: 434387258
+      DemonMage_7: 590764777
+      DemonMage_70: -739905252
+      DemonMage_71: 1545887779
+      DemonMage_72: 1816216490
+      DemonMage_73: -221617725
+      DemonMage_74: -926407697
+      DemonMage_75: 600353041
+      DemonMage_76: 1823131059
+      DemonMage_77: 103525096
+      DemonMage_78: -292415688
+      DemonMage_79: 2048458822
+      DemonMage_8: 1219554261
+      DemonMage_80: -902264082
+      DemonMage_81: 1463522180
+      DemonMage_82: -993071599
+      DemonMage_83: -1144847312
+      DemonMage_84: 221850364
+      DemonMage_85: -900240125
+      DemonMage_86: -19834982
+      DemonMage_87: -314014284
+      DemonMage_88: 141417297
+      DemonMage_89: -1101561703
+      DemonMage_9: -998902220
+      DemonMage_90: -797941386
+      DemonMage_91: 289738563
+      DemonMage_92: 1606653427
+      DemonMage_93: 1603715270
+      DemonMage_94: -553149189
+      DemonMage_95: -1261075315
+      DemonMage_96: -1447633482
+      DemonMage_97: 905108706
+      DemonMage_98: 1014508176
+      DemonMage_99: 1502722904
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

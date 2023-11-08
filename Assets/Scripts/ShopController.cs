@@ -8,18 +8,29 @@ using Random = UnityEngine.Random;
 public class ShopController : MonoBehaviour
 {
     private Button buyButton1, buyButton2, buyButton3, rerollButton;
-    public VisualElement buySummon1, buySummon2, buySummon3;
-    public Label labelLevel, labelGold, labelSummonNum;
+    public VisualElement buySummon1, buySummon2, buySummon3, expBar;
+    public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3;
     private Vector3 rerollButtonScale, buyButtonScale;
     Dictionary<string, int> summonDictionary = new Dictionary<string, int>();
+    public Sprite[] summonPortrait = new Sprite[21];
     public int[] curBuyIndex = new int[3];
+    public int[] curPriceIndex = new int[3];
+    public int pCost10=25, pCost30=25, pCost100=25, pCost300=25;
+    float expBarScale = 1.0f;
 
     PlayerData playerData;
+    PlayerSummon playerSummon;
+    Data data;
+    Level level;
+    
 
     void Start()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
         playerData = GameManager.instance.playerData;
+        playerSummon = GameManager.instance.playerSummon;
+        data = GameManager.instance.data;
+        level = GameManager.instance.level;
 
         buyButton1 = root.Q<Button>("buyButton1");
         buyButton2 = root.Q<Button>("buyButton2");
@@ -28,15 +39,18 @@ public class ShopController : MonoBehaviour
         buySummon1 = root.Q<VisualElement>("buySummon1");
         buySummon2 = root.Q<VisualElement>("buySummon2");
         buySummon3 = root.Q<VisualElement>("buySummon3");
+        expBar = root.Q<VisualElement>("expBar");
         
         rerollButton = root.Q<Button>("rerollButton");
         labelLevel = root.Q<Label>("labelLevel");
         labelGold = root.Q<Label>("labelGold");
         labelSummonNum = root.Q<Label>("labelSummonNum");
+        priceSummon1 = root.Q<Label>("priceSummon1");
+        priceSummon2 = root.Q<Label>("priceSummon2");
+        priceSummon3 = root.Q<Label>("priceSummon3");
 
         //label초기화
-        playerData.gold = 100;
-        playerData.level = 100;
+        playerData.gold = 10000;
         labelLevel.text = "Lv." + playerData.level.ToString();
         labelGold.text = playerData.gold.ToString();
         labelSummonNum.text = playerData.curSummon.ToString() + "/" + playerData.maxSummon.ToString();
@@ -52,38 +66,60 @@ public class ShopController : MonoBehaviour
         rerollButton.RegisterCallback<ClickEvent>(RerollButtonClicked);
 
 
-        MakeSummonDictionary();
+        MakeSummonAddress();
+        Refresh();
         RandomizeShop();
     }
 
-    private void MakeSummonDictionary(){
-        summonDictionary.Add("HeavyArmor", 0);
-        summonDictionary.Add("Huntress", 1);
-        summonDictionary.Add("FlyingEye", 2);
+    private void MakeSummonAddress(){
+        summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
+        summonPortrait[1] = Resources.Load<Sprite>("UI/summon/Skeleton");
+        summonPortrait[2] = Resources.Load<Sprite>("UI/summon/Slime");
+        summonPortrait[3] = Resources.Load<Sprite>("UI/summon/Crab");
+        summonPortrait[4] = Resources.Load<Sprite>("UI/summon/Mushroom");
+        summonPortrait[5] = Resources.Load<Sprite>("UI/summon/Bat");
+        summonPortrait[6] = Resources.Load<Sprite>("UI/summon/GhostWolf");
+        summonPortrait[7] = Resources.Load<Sprite>("UI/summon/GroundFrog");
+        summonPortrait[8] = Resources.Load<Sprite>("UI/summon/Golem");
+        summonPortrait[9] = Resources.Load<Sprite>("UI/summon/FireWorm");
+        summonPortrait[10] = Resources.Load<Sprite>("UI/summon/Huntress");
+        summonPortrait[11] = Resources.Load<Sprite>("UI/summon/Demon");
+        summonPortrait[12] = Resources.Load<Sprite>("UI/summon/Arachne");
+        summonPortrait[13] = Resources.Load<Sprite>("UI/summon/DarkKnight");
+        summonPortrait[14] = Resources.Load<Sprite>("UI/summon/Minotaur");
+        summonPortrait[15] = Resources.Load<Sprite>("UI/summon/FireDemon");
+        summonPortrait[16] = Resources.Load<Sprite>("UI/summon/DemonMage");
+        summonPortrait[17] = Resources.Load<Sprite>("UI/summon/BabyDragon");
+        summonPortrait[18] = Resources.Load<Sprite>("UI/summon/RhinoTroll");
+        summonPortrait[19] = Resources.Load<Sprite>("UI/summon/Mage");
+        summonPortrait[20] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
+    }
+     public void RandomizeShop(){
+        // 랜덤 인덱스 생성
+        curBuyIndex[0] = GetRandomIndexByLevel();
+        curBuyIndex[1] = GetRandomIndexByLevel();
+        curBuyIndex[2] = GetRandomIndexByLevel();
+        
+        buySummon1.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[0]]);
+        buySummon2.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[1]]);
+        buySummon3.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[2]]);
+        priceSummon1.text = data.summonDatas[curBuyIndex[0]].star[0].price.ToString();
+        priceSummon2.text = data.summonDatas[curBuyIndex[1]].star[0].price.ToString();
+        priceSummon3.text = data.summonDatas[curBuyIndex[2]].star[0].price.ToString();
+
     }
 
-     private void RandomizeShop(){
-        string[] keys = new string[summonDictionary.Count];
-        summonDictionary.Keys.CopyTo(keys, 0);
-
-        // 랜덤 인덱스 생성
-        curBuyIndex[0] = Random.Range(0, summonDictionary.Count);
-        curBuyIndex[1] = Random.Range(0, summonDictionary.Count);
-        curBuyIndex[2] = Random.Range(0, summonDictionary.Count);
-        string randomKey1 = keys[curBuyIndex[0]];
-        string randomKey2 = keys[curBuyIndex[1]];
-        string randomKey3 = keys[curBuyIndex[2]];
-
-        string temp1 = "UI/" + randomKey1;
-        string temp2 = "UI/" + randomKey2;
-        string temp3 = "UI/" + randomKey3;
-        Sprite newSprite1 = Resources.Load<Sprite>(temp1);
-        Sprite newSprite2 = Resources.Load<Sprite>(temp2);
-        Sprite newSprite3 = Resources.Load<Sprite>(temp3);
-       
-        buySummon1.style.backgroundImage = new StyleBackground(newSprite1);
-        buySummon2.style.backgroundImage = new StyleBackground(newSprite2);
-        buySummon3.style.backgroundImage = new StyleBackground(newSprite3);
+    private int GetRandomIndexByLevel(){
+        int tmp = Random.Range(0, 100);
+        if(tmp < pCost10){
+            return Random.Range(0, 6);
+        }else if(tmp < pCost10 + pCost30){
+            return Random.Range(6, 12);
+        }else if(tmp < pCost10 + pCost30+ pCost100){
+            return Random.Range(12, 18);
+        }else{
+            return Random.Range(18, 21);
+        }
     }
 
     /// <summary> UI의 정보를 갱신 </summary>
@@ -92,6 +128,12 @@ public class ShopController : MonoBehaviour
         labelGold.text = playerData.gold.ToString();
         labelLevel.text = "Lv." + playerData.level.ToString();
         labelSummonNum.text = playerData.curSummon.ToString() + "/" + playerData.maxSummon.ToString();
+        if(level.curExp == 0){
+            expBar.transform.scale = new Vector3(0.0f, 1.0f, 1.0f);
+        }else{
+            expBarScale = (float)level.curExp / (float)level.maxExp;
+            expBar.transform.scale = new Vector3(expBarScale, 1.0f, 1.0f);
+        } 
     }
 
 
@@ -102,25 +144,13 @@ public class ShopController : MonoBehaviour
         buyButton1.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton1State", 0.05f);
 
-        playerData.gold -= 2;
-        if(playerData.gold < 0 || playerData.curSummon == playerData.maxSummon){
-            playerData.gold += 2;
+        if(playerData.gold - data.summonDatas[curBuyIndex[0]].star[0].price < 0 || playerData.curSummon == playerData.maxSummon){
+            return;
         }else{
+            playerData.gold -= data.summonDatas[curBuyIndex[0]].star[0].price;
             playerData.curSummon++;
-            PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-            //이름 통일이 안되있어 임시로 구현
-            switch(curBuyIndex[0]){
-                case 0:
-                    temp.AddSummon((Data.SummonIndex)0, 0);
-                    break;
-                case 1:
-                    temp.AddSummon((Data.SummonIndex)1, 0);
-                    break;
-                case 2:
-                    temp.AddSummon((Data.SummonIndex)2, 0);
-                    break;
-            }
-            //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+            //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
+            playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[0], 0);
             labelGold.text = playerData.gold.ToString();
             buyButton1.SetEnabled(false);
             Refresh();
@@ -131,25 +161,13 @@ public class ShopController : MonoBehaviour
         buyButton2.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton2State", 0.05f);
 
-        playerData.gold -= 2;
-        if(playerData.gold < 0 || playerData.curSummon == playerData.maxSummon){
-            playerData.gold += 2;
+        if(playerData.gold - data.summonDatas[curBuyIndex[1]].star[0].price < 0 || playerData.curSummon == playerData.maxSummon){
+            return;
         }else{
+            playerData.gold -= data.summonDatas[curBuyIndex[1]].star[0].price;
             playerData.curSummon++;
-            PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-            //이름 통일이 안되있어 임시로 구현
-            switch(curBuyIndex[1]){
-                case 0:
-                    temp.AddSummon((Data.SummonIndex)0, 0);
-                    break;
-                case 1:
-                    temp.AddSummon((Data.SummonIndex)1, 0);
-                    break;
-                case 2:
-                    temp.AddSummon((Data.SummonIndex)2, 0);
-                    break;
-            }
-            //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+            //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
+            playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[1], 0);
             labelGold.text = playerData.gold.ToString();
             buyButton2.SetEnabled(false);
             Refresh();
@@ -160,25 +178,13 @@ public class ShopController : MonoBehaviour
         buyButton3.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton3State", 0.05f);
 
-        playerData.gold -= 2;
-        if(playerData.gold < 0 || playerData.curSummon == playerData.maxSummon){
-            playerData.gold += 2;
+        if(playerData.gold - data.summonDatas[curBuyIndex[2]].star[0].price < 0 || playerData.curSummon == playerData.maxSummon){
+            return;
         }else{
+            playerData.gold -= data.summonDatas[curBuyIndex[2]].star[0].price;
             playerData.curSummon++;
-            PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-            //이름 통일이 안되있어 임시로 구현
-            switch(curBuyIndex[2]){
-                case 0:
-                    temp.AddSummon((Data.SummonIndex)0, 0);
-                    break;
-                case 1:
-                    temp.AddSummon((Data.SummonIndex)1, 0);
-                    break;
-                case 2:
-                    temp.AddSummon((Data.SummonIndex)2, 0);
-                    break;
-            }
-            //temp.AddSummon(PoolManager.PoolIndex.meleeSummon);
+            //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
+            playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[2], 0);
             labelGold.text = playerData.gold.ToString();
             buyButton3.SetEnabled(false);
             Refresh();

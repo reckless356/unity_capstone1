@@ -15,6 +15,7 @@ public class Enemy : Entity
     WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
 
     Vector3 direction;
+    Level level;
     LayerMask summonLayer;
 
     public int maxHp = 100;
@@ -145,5 +146,6 @@ public class Enemy : Entity
 
         // 보상 드랍
         GameManager.instance.pool.Get(PoolManager.PoolIndex.coin, transform.position);
+        GameManager.instance.level.GetExp();
     }
 }
