@@ -7,16 +7,19 @@ public class List : MonoBehaviour
 {
     private int[,] num = new int[21,3];
     private int index = 0;
+    private int[] curIdx = new int[12];
     private int totalnum = 0;
     private VisualElement main;
     private VisualElement[] list = new VisualElement[12];
     private VisualElement[,] sImage = new VisualElement[12,3];
     private VisualElement infoMsg;
-    private Sprite[] sResource1, sResource2, sResource3, sResource4, sResource5;
-    private Sprite[] sResource6, sResource7, sResource8, sResource9, sResource10;
-    private Sprite[] sResource11, sResource12, sResource13, sResource14, sResource15;
-    private Sprite[] sResource16, sResource17, sResource18, sResource19, sResource20, sResource21;
-    private Sprite[] summon = new Sprite[21];
+    private Label infoName;
+    private VisualElement infoImg;
+    private Sprite[] summonPortrait = new Sprite[21];
+    PlayerData playerData;
+    PlayerSummon playerSummon;
+    Data data;
+    Level level;
     
 
     // Start is called before the first frame update
@@ -24,10 +27,16 @@ public class List : MonoBehaviour
     {
         int i, j;
         string s;
+        
+        playerData = GameManager.instance.playerData;
+        playerSummon = GameManager.instance.playerSummon;
+        data = GameManager.instance.data;
+        level = GameManager.instance.level;
 
         var root = GetComponent<UIDocument>().rootVisualElement;
         main = root.Q<VisualElement>("main");
         for (i=0;i<12;i++) {
+            curIdx[i] = -1;
             s = "list" + (i+1);
             list[i] = root.Q<VisualElement>(s);
             s = "summonImage" + (i*3+1);
@@ -51,51 +60,44 @@ public class List : MonoBehaviour
         }
         totalnum = 21;
 
-        sResource1 = Resources.LoadAll<Sprite>("01Goblin");
-        summon[0] = sResource1[0];
-        sResource2 = Resources.LoadAll<Sprite>("02Skeleton");
-        summon[1] = sResource2[0];
-        sResource3 = Resources.LoadAll<Sprite>("03Slime");
-        summon[2] = sResource3[0];
-        sResource4 = Resources.LoadAll<Sprite>("04Crab");
-        summon[3] = sResource4[0];
-        sResource5 = Resources.LoadAll<Sprite>("05Mushroom");
-        summon[4] = sResource5[0];
-        sResource6 = Resources.LoadAll<Sprite>("06Bat");
-        summon[5] = sResource6[0];
-        sResource7 = Resources.LoadAll<Sprite>("07GhostWolf");
-        summon[6] = sResource7[0];
-        sResource8 = Resources.LoadAll<Sprite>("08GroundFrog");
-        summon[7] = sResource8[0];
-        sResource9 = Resources.LoadAll<Sprite>("09GroundGolem");
-        summon[8] = sResource9[0];
-        sResource10 = Resources.LoadAll<Sprite>("10FireWorm");
-        summon[9] = sResource10[0];
-        sResource11 = Resources.LoadAll<Sprite>("11Huntress");
-        summon[10] = sResource11[0];
-        sResource12 = Resources.LoadAll<Sprite>("12Demon");
-        summon[11] = sResource12[0];
-        sResource13 = Resources.LoadAll<Sprite>("13Arachne");
-        summon[12] = sResource13[0];
-        sResource14 = Resources.LoadAll<Sprite>("14DarkKnight");
-        summon[13] = sResource14[0];
-        sResource15 = Resources.LoadAll<Sprite>("15Minotaur");
-        summon[14] = sResource15[0];
-        sResource16 = Resources.LoadAll<Sprite>("16FireDemon");
-        summon[15] = sResource16[0];
-        sResource17 = Resources.LoadAll<Sprite>("17DemonMage");
-        summon[16] = sResource17[0];
-        sResource18 = Resources.LoadAll<Sprite>("18BabyDragon");
-        summon[17] = sResource18[0];
-        sResource19 = Resources.LoadAll<Sprite>("19RhinoTroll");
-        summon[18] = sResource19[0];
-        sResource20 = Resources.LoadAll<Sprite>("20Mage");
-        summon[19] = sResource20[0];
-        sResource21 = Resources.LoadAll<Sprite>("21AncientWeapon");
-        summon[20] = sResource21[0];
+        summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
+        summonPortrait[1] = Resources.Load<Sprite>("UI/summon/Skeleton");
+        summonPortrait[2] = Resources.Load<Sprite>("UI/summon/Slime");
+        summonPortrait[3] = Resources.Load<Sprite>("UI/summon/Crab");
+        summonPortrait[4] = Resources.Load<Sprite>("UI/summon/Mushroom");
+        summonPortrait[5] = Resources.Load<Sprite>("UI/summon/Bat");
+        summonPortrait[6] = Resources.Load<Sprite>("UI/summon/GhostWolf");
+        summonPortrait[7] = Resources.Load<Sprite>("UI/summon/GroundFrog");
+        summonPortrait[8] = Resources.Load<Sprite>("UI/summon/Golem");
+        summonPortrait[9] = Resources.Load<Sprite>("UI/summon/FireWorm");
+        summonPortrait[10] = Resources.Load<Sprite>("UI/summon/Huntress");
+        summonPortrait[11] = Resources.Load<Sprite>("UI/summon/Demon");
+        summonPortrait[12] = Resources.Load<Sprite>("UI/summon/Arachne");
+        summonPortrait[13] = Resources.Load<Sprite>("UI/summon/DarkKnight");
+        summonPortrait[14] = Resources.Load<Sprite>("UI/summon/Minotaur");
+        summonPortrait[15] = Resources.Load<Sprite>("UI/summon/FireDemon");
+        summonPortrait[16] = Resources.Load<Sprite>("UI/summon/DemonMage");
+        summonPortrait[17] = Resources.Load<Sprite>("UI/summon/BabyDragon");
+        summonPortrait[18] = Resources.Load<Sprite>("UI/summon/RhinoTroll");
+        summonPortrait[19] = Resources.Load<Sprite>("UI/summon/Mage");
+        summonPortrait[20] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
 
         root.RegisterCallback<MouseDownEvent>(OnMouseDown, TrickleDown.TrickleDown);
         root.RegisterCallback<MouseOverEvent>(OnMouseOver, TrickleDown.TrickleDown);
+
+        refresh();
+    }
+
+    private void UpgradeUnit(int i, int j) {
+        Debug.Log("Upgrade " + i + " from Lv " + j + " to " + j+1);
+
+        refresh();
+    }
+
+    private void SellUnit(int i, int j) {
+        Debug.Log("Sell " + i + " Lv " + j);
+
+        refresh();
     }
 
     private void OnMouseDown(MouseDownEvent evt)
@@ -103,7 +105,23 @@ public class List : MonoBehaviour
         bool leftMouseButtonPressed = 0 != (evt.pressedButtons & (1 << (int)MouseButton.LeftMouse));
         bool rightMouseButtonPressed = 0 != (evt.pressedButtons & (1 << (int)MouseButton.RightMouse));
 
+        int i, j;
+        string s;
+
         VisualElement targetElement = (VisualElement)evt.target;
+        for(i=0;i<12;i++) {
+            for(j=0;j<3;j++) {
+                s = "summonImage" + (i*3+j+1);
+                if(targetElement.name == s) {
+                    if (leftMouseButtonPressed && j < 2) // && num[curIdx[i],j] > 2
+                        UpgradeUnit(curIdx[i], j);
+
+                    if (rightMouseButtonPressed) // && num[curIdx[i],j] > 1
+                        SellUnit(curIdx[i], j);
+                }
+            }
+        }
+        /*
         if (targetElement.name == "summonImage1") {
             if(num[0,0] >= 3 && leftMouseButtonPressed) {
                 num[0,0] -= 3;
@@ -132,6 +150,7 @@ public class List : MonoBehaviour
                 Debug.Log("Sell crab Lv3");
             }
         }
+        */
     }
 
     private void OnMouseOver(MouseOverEvent evt)
@@ -139,11 +158,27 @@ public class List : MonoBehaviour
         var root = GetComponent<UIDocument>().rootVisualElement;
         VisualElement targetElement = (VisualElement)evt.target;
 
-        if (targetElement.name == "summonImage1" && num[0,0] > 0) {
+        /*
+        int i, j;
+        string s;
+        for(i=0;i<12;i++) {
+            for(j=0;j<3;j++) {
+                s = "summonImage" + (i*3+j+1);
+                if(targetElement.name == s) {
+                    Debug.Log(curIdx[i]);
+                }
+            }
+        }*/
+
+        if (targetElement.name == "summonImage1" && num[curIdx[0],0] > 0) {
             infoMsg = root.Q<VisualElement>("button1Info");
+            infoName = root.Q<Label>("info1Name");
+            infoImg = root.Q<VisualElement>("info1Image");
             infoMsg.style.display = DisplayStyle.Flex;
+            infoName.text = "curIdx[0]";
+            infoImg.style.backgroundImage = new StyleBackground(summonPortrait[curIdx[0]]);
             //Debug.Log("crab Lv1");
-        }
+        }/*
         if (targetElement.name == "summonImage2" && num[0,1] > 0) {
             infoMsg = root.Q<VisualElement>("button2Info");
             infoMsg.style.display = DisplayStyle.Flex;
@@ -153,7 +188,7 @@ public class List : MonoBehaviour
             infoMsg = root.Q<VisualElement>("button3Info");
             infoMsg.style.display = DisplayStyle.Flex;
             //Debug.Log("crab Lv3");
-        }
+        }*/
 
         root.RegisterCallback<MouseOutEvent>(OnMouseOut, TrickleDown.TrickleDown);
     }
@@ -191,12 +226,13 @@ public class List : MonoBehaviour
                 else {
                     for(j=0;j<3;j++) {
                         if(num[i,j] > 0) {
-                            sImage[cur,j].style.backgroundImage = new StyleBackground(summon[i]);
+                            sImage[cur,j].style.backgroundImage = new StyleBackground(summonPortrait[i]);
                         }
                         else {
                             sImage[cur,j].style.backgroundImage = null;
                         }
                     }
+                    curIdx[cur] = i;
 
                     cur++;
                 }
@@ -207,6 +243,7 @@ public class List : MonoBehaviour
                 for(j=0;j<3;j++) {
                     sImage[i,0].style.backgroundImage = null;
                 }
+                curIdx[i] = -1;
             }
         }
     }
@@ -219,23 +256,17 @@ public class List : MonoBehaviour
 
         if (mousePos.x <= Screen.width * 0.15) {
             main.style.opacity = 1;
-            if(wheelInput.y > 0 && totalnum > 12 && index+12 < totalnum) {
+            if(wheelInput.y < 0 && totalnum > 12 && index+12 < totalnum) {
                 index++;
+                refresh();
             }
-            else if (wheelInput.y < 0 && totalnum > 12 && index > 0) {
+            else if (wheelInput.y > 0 && totalnum > 12 && index > 0) {
                 index--;
+                refresh();
             }
         }
         else {
             main.style.opacity = 0.3f;
-        }
-
-        refresh();
-
-        if(Input.GetKeyDown(KeyCode.N))
-        {
-            num[0,0]++;
-            Debug.Log(num[0,0]);
         }
 
         /*if(Input.GetKeyDown(KeyCode.M) && num > 0)
