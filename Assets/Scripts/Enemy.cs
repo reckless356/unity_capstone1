@@ -147,6 +147,5 @@ public class Enemy : Entity
         // 보상 드랍
         GameManager.instance.pool.Get(PoolManager.PoolIndex.coin, transform.position);
         GameManager.instance.level.GetExp();
-        
     }
 }

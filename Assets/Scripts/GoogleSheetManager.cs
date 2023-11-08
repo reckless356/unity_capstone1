@@ -53,7 +53,7 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[0].regen = float.Parse(column[9]);
             rowData.star[0].defense = float.Parse(column[10]);
             rowData.star[0].dodge = float.Parse(column[11]);
-            rowData.star[0].damage = int.Parse(column[12]);
+            rowData.star[0].damage = (int)float.Parse(column[12]);
             rowData.star[0].attackSpeed = float.Parse(column[13]);
             rowData.star[0].power = float.Parse(column[14]);
             rowData.star[0].crit = float.Parse(column[15]);
@@ -67,6 +67,7 @@ public class GoogleSheetManager : MonoBehaviour
         SetNextStar(2);
 
         print("Load Finished");
+        Debug.Log("Load Finish");
     }
 
     /// <summary> (nextStar)성 유닛의 정보를 설정 </summary>
