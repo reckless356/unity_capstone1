@@ -196,7 +196,7 @@ public class UnitList : MonoBehaviour
                         infoRange = root.Q<Label>(rangeS);
                         infoCrit = root.Q<Label>(critS);
                         infoMsg.style.display = DisplayStyle.Flex;
-                        infoName.text = data.summonDatas[curIdx[i]].star[j].name;
+                        infoName.text = data.summonDatas[curIdx[i]].star[0].name;
                         infoHp.text = data.summonDatas[curIdx[i]].star[j].hp.ToString();
                         infoDef.text = data.summonDatas[curIdx[i]].star[j].defense.ToString();
                         infoAtk.text = data.summonDatas[curIdx[i]].star[j].damage.ToString();
