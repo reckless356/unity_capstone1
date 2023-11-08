@@ -10356,6 +10356,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ce3e2b858444204e9935675be9d9484, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  totalnum: 0
 --- !u!114 &1210929814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15376,7 +15377,7 @@ MonoBehaviour:
   playerSummon: {fileID: 448327939}
   pool: {fileID: 1499634868}
   shop_Controller: {fileID: 1788209934}
-  unitlist: {fileID: 1210929813}
+  unitList: {fileID: 1210929813}
   data: {fileID: 1950247186}
   level: {fileID: 1788209935}
   levelUpEvent: {fileID: 54668750}

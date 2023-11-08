@@ -17,6 +17,12 @@ public class UnitList : MonoBehaviour
     private VisualElement infoMsg;
     private Label infoName;
     private VisualElement infoImg;
+    private Label infoHp;
+    private Label infoDef;
+    private Label infoAtk;
+    private Label infoAtkspd;
+    private Label infoRange;
+    private Label infoCrit;
     private Sprite[] summonPortrait = new Sprite[21];
     public List<Summon>[,] summonList = new List<Summon>[21,3];
     PlayerData playerData;
@@ -161,33 +167,49 @@ public class UnitList : MonoBehaviour
         var root = GetComponent<UIDocument>().rootVisualElement;
         VisualElement targetElement = (VisualElement)evt.target;
 
-        /*
+        
         int i, j;
-        string s;
+        string s, buttonS, nameS, imageS;
+        string hpS, defS, atkS, atkspdS, rangeS, critS;
+
         for(i=0;i<12;i++) {
             for(j=0;j<3;j++) {
                 s = "summonImage" + (i*3+j+1);
-                if(targetElement.name == s) {
-                    Debug.Log(curIdx[i]);
+                if(targetElement.name == s && curIdx[i] > -1) {
+                    if (num[curIdx[i], j] > 0) {
+                        buttonS = "button" + (i*3+j+1);
+                        nameS = "infoName" + (i*3+j+1);
+                        imageS = "infoImage" + (i*3+j+1);
+                        hpS = "hptxt" + (i*3+j+1);
+                        defS = "deftxt" + (i*3+j+1);
+                        atkS = "atktxt" + (i*3+j+1);
+                        atkspdS = "atkspdtxt" + (i*3+j+1);
+                        rangeS = "rangetxt" + (i*3+j+1);
+                        critS = "crittxt" + (i*3+j+1);
+                        infoMsg = root.Q<VisualElement>(buttonS);
+                        infoName = root.Q<Label>(nameS);
+                        infoImg = root.Q<VisualElement>(imageS);
+                        infoHp = root.Q<Label>(hpS);
+                        infoDef = root.Q<Label>(defS);
+                        infoAtk = root.Q<Label>(atkS);
+                        infoAtkspd = root.Q<Label>(atkspdS);
+                        infoRange = root.Q<Label>(rangeS);
+                        infoCrit = root.Q<Label>(critS);
+                        infoMsg.style.display = DisplayStyle.Flex;
+                        infoName.text = data.summonDatas[curIdx[i]].star[j].name;
+                        infoHp.text = data.summonDatas[curIdx[i]].star[j].hp.ToString();
+                        infoDef.text = data.summonDatas[curIdx[i]].star[j].defense.ToString();
+                        infoAtk.text = data.summonDatas[curIdx[i]].star[j].damage.ToString();
+                        infoAtkspd.text = data.summonDatas[curIdx[i]].star[j].attackSpeed.ToString();
+                        infoRange.text = data.summonDatas[curIdx[i]].star[j].range.ToString();
+                        infoCrit.text = data.summonDatas[curIdx[i]].star[j].crit.ToString();
+                        infoImg.style.backgroundImage = new StyleBackground(summonPortrait[curIdx[i]]);
+                    }
                 }
             }
-        }*/
+        }
 
-        if (targetElement.name == "summonImage1")
-        {
-            if (curIdx[0] > -1)
-            {
-                if (num[curIdx[0], 0] > 0)
-                {
-                    infoMsg = root.Q<VisualElement>("button1Info");
-                    infoName = root.Q<Label>("info1Name");
-                    infoImg = root.Q<VisualElement>("info1Image");
-                    infoMsg.style.display = DisplayStyle.Flex;
-                    infoName.text = "curIdx[0]";
-                    infoImg.style.backgroundImage = new StyleBackground(summonPortrait[curIdx[0]]);
-                }
-            }
-        }/*
+        /*
         if (targetElement.name == "summonImage2" && num[0,1] > 0) {
             infoMsg = root.Q<VisualElement>("button2Info");
             infoMsg.style.display = DisplayStyle.Flex;
