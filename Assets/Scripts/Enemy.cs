@@ -16,11 +16,18 @@ public class Enemy : Entity
 
     Vector3 direction;
     Level level;
+    LayerMask summonLayer;
+
+    public int maxHp = 100;
+    public int damage = 10;
+    public float power = 1f;
+    public float moveSpeed = 1f;
+    public int multi = 1;
 
     /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
     public int targetedMax = 1;
-    /// <summary> 0은 근접 리스트, 1은 비행 리스트</summary>
-    public List<Summon>[] targetList = new List<Summon>[2];
+
+    public List<Summon> targetList = new List<Summon>();
 
     // Start is called before the first frame update
     protected override void Awake()
@@ -29,9 +36,7 @@ public class Enemy : Entity
         this.circleCollider2D = GetComponent<CircleCollider2D>();
         sr = childTF.GetComponent<SpriteRenderer>();
         originColor = sr.color;
-
-        targetList[0] = new List<Summon>();
-        targetList[1] = new List<Summon>();
+        summonLayer = LayerMask.GetMask("Summon");
 
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
         Enemy enemyScript = this;
@@ -48,13 +53,16 @@ public class Enemy : Entity
     {
         base.OnEnable();
         sr.color = originColor;
+        curHp = maxHp;
     }
 
     protected override void Move()
     {
+        if(isDummy) return;
+
         direction = (GameManager.instance.player.transform.position - transform.position).normalized;
         rb.velocity = direction * moveSpeed;
-        if(isAttacking) rb.velocity *= 0.1f;
+        if (isAttacking) rb.velocity *= 0.1f;
     }
 
     // 충돌시 공격
@@ -64,25 +72,25 @@ public class Enemy : Entity
         if (!other.gameObject.CompareTag("Summon")) return;
 
         // 공격 쿨타임이 끝났다면
-        if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
+        if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
         {
             anim.SetTrigger("Attack");
             animShadow.SetTrigger("Attack");
             attackTarget = Dictionaries.colliderSummonDict[other.collider as CircleCollider2D];
-            Invoke("Attack", 0.5f);
+            StartCoroutine(Attack(damage, power, multi, summonLayer));
             isAttacking = true;
         }
     }
 
     // 피격 (외부에서 호출)
-    public override void Attacked(Entity opponent)
+    public override void Attacked(Entity opponent, int _damage, float _power)
     {
-        Knockback(GameManager.instance.player.transform, opponent.knockbackPower);
+        Knockback(GameManager.instance.player.transform, _power);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
         circleCollider2D.isTrigger = true;
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
-        base.Attacked(opponent);
+        base.Attacked(opponent, _damage, _power);
     }
 
     public override void Shooted(Projectile projectile)
@@ -113,68 +121,23 @@ public class Enemy : Entity
     /// <returns> 타겟으로 지정할 수 있는지 </returns>
     public bool CanTargeted(Summon summon)
     {
-        switch (summon.summonType)
-        {
-            case Data.SummonType.melee:
-                if (targetList[0].Count < targetedMax) return true;
-                else return false;
-
-            case Data.SummonType.flight:
-                if (targetList[1].Count < targetedMax) return true;
-                else return false;
-
-            default:
-                return false;
-        }
+        if (targetList.Count < targetedMax) return true;
+        else return false;
     }
 
     public List<Summon> GetTargetList(Summon summon)
     {
-        switch (summon.summonType)
-        {
-            case Data.SummonType.melee:
-                return targetList[0];
-
-            case Data.SummonType.flight:
-                return targetList[1];
-
-            default:
-                return null;
-        }
+        return targetList;
     }
 
     public void Targeted(Summon summon)
     {
-        switch (summon.summonType)
-        {
-            case Data.SummonType.melee:
-                targetList[0].Add(summon);
-                break;
-
-            case Data.SummonType.flight:
-                targetList[1].Add(summon);
-                break;
-
-            default:
-                return;
-        }
+        targetList.Add(summon);
     }
 
     public void Untargeted(Summon summon)
     {
-        switch (summon.summonType)
-        {
-            case Data.SummonType.melee:
-                targetList[0].Remove(summon);
-                break;
-
-            case Data.SummonType.flight:
-                targetList[1].Remove(summon);
-                break;
-
-            default:
-                return;
-        }
+        targetList.Remove(summon);
     }
 
     protected override void Die()

@@ -18,7 +18,7 @@ public class SummonFlight : Summon
     protected override void Awake()
     {
         base.Awake();
-
+        circleCollider2D = childTF.GetComponent<CircleCollider2D>();
         // wallX *= wallLimit;
         // wallY *= wallLimit;
     }
@@ -55,7 +55,7 @@ public class SummonFlight : Summon
     void FindRandomAndChasing()
     {
         Collider2D[] hitColliders = new Collider2D[0];
-        hitColliders = Physics2D.OverlapCircleAll(myOriginPos, sightRange, enemyLayer);
+        hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight, enemyLayer);
 
         // 시야 안에 아무도 없으면 가만히
         if (hitColliders.Length == 0) return;
@@ -65,8 +65,7 @@ public class SummonFlight : Summon
         foreach (Collider2D col in hitColliders)
         {
             Enemy enemy = Dictionaries.colliderEnemyDict[col as CircleCollider2D];
-            if (enemy.CanTargeted(this))
-                canTargets.Add(enemy);
+            canTargets.Add(enemy);
         }
 
         // 타게팅 가능한 적이 있다면
@@ -88,35 +87,39 @@ public class SummonFlight : Summon
         if (other.gameObject.CompareTag("Enemy") && chasingEnemy == Dictionaries.colliderEnemyDict[other as CircleCollider2D])
         {
             // 공격 쿨타임이 끝났다면
-            if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
+            if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
             {
                 anim.SetTrigger("Attack");
                 animShadow.SetTrigger("Attack");
                 attackTarget = Dictionaries.colliderEnemyDict[other as CircleCollider2D];
-                Invoke("Attack", 0.5f);
-                isAttacking = true;                
+                StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer));
+                isAttacking = true;
                 // 공격 후에는 잠시 정지
                 StartStop();
             }
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        // 비행 유닛끼리의 Idle 상태에서의 충돌일 때는 서로 밀어낸다
-        if (other.gameObject.CompareTag("FlightSummon") && state == State.idle)
-        {
-            Vector3 direction = (transform.position - other.transform.position).normalized;
-            rb.AddForce(direction, ForceMode2D.Impulse);
-        }
-    }
+    // private void OnTriggerEnter2D(Collider2D other)
+    // {
+    //     // 비행 유닛끼리의 Idle 상태에서의 충돌일 때는 서로 밀어낸다
+    //     if (other.gameObject.CompareTag("FlightSummon") && state == State.idle)
+    //     {
+    //         // 너무 가까울때만 밀어내자
+    //         if (Vector3.SqrMagnitude(transform.position - other.transform.position) < 1.0f)
+    //         {
+    //             Vector3 direction = (transform.position - other.transform.position).normalized;
+    //             rb.AddForce(direction, ForceMode2D.Force);
+    //         }
+    //     }
+    // }
 
     protected override void Move()
     {
         float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
 
         // 화면 밖을 나가려 하면 복귀
-        if (Math.Abs(transform.position.x - GameManager.instance.player.transform.position.x) > wallX 
+        if (Math.Abs(transform.position.x - GameManager.instance.player.transform.position.x) > wallX
         || Math.Abs(transform.position.y - GameManager.instance.player.transform.position.y) > wallY
         // 복귀 거리를 벗어나면 복귀
         || (state != State.init && originSummonDistance > originComebackDistance * 1.2f))
@@ -140,7 +143,7 @@ public class SummonFlight : Summon
 
                 // 적을 추격하는 방향
                 direction = (chasingEnemy.transform.position - transform.position).normalized;
-                rb.velocity = direction * moveSpeed;
+                rb.velocity = direction * stat.moveSpeed;
                 break;
 
             case State.comeback:
@@ -150,7 +153,7 @@ public class SummonFlight : Summon
                 {
                     StartIdle();
                 }
-                else rb.velocity = direction * moveSpeed;
+                else rb.velocity = direction * stat.moveSpeed;
                 break;
 
             // 원거리 전용
@@ -179,12 +182,22 @@ public class SummonFlight : Summon
         rb.velocity = Vector3.zero;
     }
 
+    // 추격
+    public override void StartChasing(Enemy chasing)
+    {
+        // 현재 추격중인 적이 아닌 새로운 적이라면
+        if (chasingEnemy != chasing)
+        {
+            chasingEnemy = chasing;
+        }
+        state = State.chasing;
+    }
+
     // 정지
     public void StartStop()
     {
         if (chasingEnemy)
         {
-            chasingEnemy.Untargeted(this);
             chasingEnemy = null;
         }
         state = State.stop;

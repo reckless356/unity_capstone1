@@ -18,19 +18,31 @@ public class Data : MonoBehaviour
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
     public enum SummonType { melee, ranger, flight }
-    //public enum Element { fire, water, earth, air }
+
+    /// <summary>
+    /// 외부에서 이 소환수 배열을 통해 소환수 정보를 얻는다
+    /// </summary>
+    public SummonData[] summonDatas = new SummonData[summonIndexCount];
+
+    private void Awake()
+    {
+        for (int i = 0; i < summonIndexCount; i++)
+        {
+            summonDatas[i] = new SummonData(i, summonPrefabs[i]);
+        }
+    }
 
     [System.Serializable]
     /// <summary>
     /// 소환수의 모든 능력치 정보를 담은 데이터
     /// </summary>
-    public struct SummonStat
+    public class SummonStat
     {
         public int cost; // 1, 2, 3, 4코스트
         public SummonType type;
         public int price; // 10, 30, 100, 300골드
-        // public Element element;
 
+        public int multi;
         public float moveSpeed;
         public float sight;
         public float weight;
@@ -64,21 +76,10 @@ public class Data : MonoBehaviour
         public SummonData(int _index, GameObject _prefab)
         {
             index = (SummonIndex)_index;
-            star = new SummonStat[4];
+            star = new SummonStat[3];
+            for (int i = 0; i < 3; i++)
+                star[i] = new SummonStat();
             prefab = _prefab;
-        }
-    }
-
-    /// <summary>
-    /// 외부에서 이 소환수 배열을 통해 소환수 정보를 얻는다
-    /// </summary>
-    public SummonData[] summonDatas = new SummonData[summonIndexCount];
-
-    private void Awake()
-    {
-        for (int i = 0; i < summonIndexCount; i++)
-        {
-            summonDatas[i] = new SummonData(i, summonPrefabs[i]);
         }
     }
 }

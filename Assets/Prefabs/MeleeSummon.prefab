@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 276222451857477134}
+  - {fileID: 4433201622823724067}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3850082750722594195
@@ -47,24 +48,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c1c494ec79a8864fa0ff8932b204687, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anim: {fileID: 0}
-  animShadow: {fileID: 0}
+  stat:
+    cost: 0
+    type: 0
+    price: 0
+    multi: 0
+    moveSpeed: 0
+    sight: 0
+    weight: 0
+    hp: 0
+    regen: 0
+    defense: 0
+    dodge: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    crit: 0
+    lifesteal: 0
+    range: 0
+    projectileSpeed: 0
+    projectileExplosion: 0
   isStun: 0
   isImmune: 0
   isLeft: 0
   isAttacking: 0
   isDied: 0
-  moveSpeed: 2.2
-  attackCooltime: 0.6
-  knockbackPower: 4
-  maxHp: 300
   curHp: 0
-  damage: 10
-  sightRange: 3
-  sightUse: 10
+  animSpeed: 1
+  isDummy: 0
+  realAttackTime: 0.5
   chasingEnemy: {fileID: 0}
   state: 0
-  summonType: 0
 --- !u!58 &4391037438361429636
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -97,7 +111,7 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.2}
+  m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.2
 --- !u!50 &1869026953702131457
@@ -154,7 +168,7 @@ Transform:
   m_GameObject: {fileID: 2492317651417828374}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.262, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -234,6 +248,87 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &2507230008469124879
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4433201622823724067}
+  - component: {fileID: 5391463169260482109}
+  - component: {fileID: 7753139197355103190}
+  m_Layer: 16
+  m_Name: AttackArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4433201622823724067
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2507230008469124879}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.33, y: 0.167, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8476941990247022703}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &5391463169260482109
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2507230008469124879}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.5
+--- !u!114 &7753139197355103190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2507230008469124879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b77bcb9d6e79aa4f967ef5d92419de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxColliders: 0
 --- !u!1 &6583909110537478867
 GameObject:
   m_ObjectHideFlags: 0

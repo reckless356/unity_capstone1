@@ -29,20 +29,21 @@ public class SummonMelee : Summon
         if (!other.gameObject.CompareTag("Enemy")) return;
 
         // 공격 쿨타임이 끝났다면
-        if (!Util.Cooldown(attackCooltime, ref endAttackCooltime))
+        if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
         {
             anim.SetTrigger("Attack");
             animShadow.SetTrigger("Attack");
             attackTarget = Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D];
-            Invoke("Attack", 0.5f);
+            StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer));
             isAttacking = true;
         }
     }
 
-    protected override void Attack()
+    protected override IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer)
     {
-        base.Attack();
+        StartCoroutine(base.Attack(_damage, _power, multi, opponentLayer));
 
+        yield return new WaitForSeconds(realAttackTime);
         StartIdle();
     }
 
@@ -62,7 +63,7 @@ public class SummonMelee : Summon
     void FindClosestAndChasing()
     {
         Collider2D[] hitColliders = new Collider2D[0];
-        hitColliders = Physics2D.OverlapCircleAll(myOriginPos, sightRange, enemyLayer);
+        hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight, enemyLayer);
 
         Util.SightTuning(hitColliders.Length, ref sightUse, 3, 10);
 
@@ -104,7 +105,7 @@ public class SummonMelee : Summon
                 for (int j = 0; j < targetList.Count; j++)
                 {
                     // 추격중인 소환수가 공격 쿨타임이고, 추격중인 소환수와 적의 거리가 나와 적의 거리보다 크다면 대신 추격
-                    if (targetList[j].IsAttackCooldown()
+                    if (targetList[j] && targetList[j].IsAttackCooldown()
                      && (targetList[j].transform.position - closestEnemy.transform.position).sqrMagnitude
                      > (transform.position - GameManager.instance.player.transform.position).sqrMagnitude * 1.2f)
                     {

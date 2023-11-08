@@ -24,8 +24,8 @@ TagManager:
   - DropsCollector
   - PlayerArea
   - GrassArea
-  - 
-  - 
+  - FlightSummonBody
+  - AttackArea
   - 
   - 
   - 
