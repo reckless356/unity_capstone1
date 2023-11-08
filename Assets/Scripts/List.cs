@@ -167,13 +167,16 @@ public class List : MonoBehaviour
     }
 
     public void refresh() {
-        int i, j, idx = index, cur = 0;
-
         if(totalnum == 0) {
             return;
         }
+        if(totalnum < 13) {
+            index = 0;
+        }
 
-        for(i=0;i<totalnum;i++) {
+        int i, j, idx = index, cur = 0;
+
+        for(i=0;i<21;i++) {
             if (cur == 12) {
                 break;
             }
@@ -187,7 +190,12 @@ public class List : MonoBehaviour
                 }
                 else {
                     for(j=0;j<3;j++) {
-                        sImage[cur,j].style.backgroundImage = new StyleBackground(summon[i]);
+                        if(num[i,j] > 0) {
+                            sImage[cur,j].style.backgroundImage = new StyleBackground(summon[i]);
+                        }
+                        else {
+                            sImage[cur,j].style.backgroundImage = null;
+                        }
                     }
 
                     cur++;
@@ -209,18 +217,12 @@ public class List : MonoBehaviour
         Vector2 wheelInput = Input.mouseScrollDelta;
         Vector3 mousePos = Input.mousePosition;
 
-        if(totalnum<13) {
-            index = 0;
-        }
-
         if (mousePos.x <= Screen.width * 0.15) {
             main.style.opacity = 1;
             if(wheelInput.y > 0 && totalnum > 12 && index+12 < totalnum) {
-                Debug.Log("up");
                 index++;
             }
             else if (wheelInput.y < 0 && totalnum > 12 && index > 0) {
-                Debug.Log("down");
                 index--;
             }
         }
