@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -121,7 +121,175 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: 08GroundFrog_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 59
+        width: 77
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 669c8957bbc91c949baaab28c006df5c
+      internalID: -1041947516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 08GroundFrog_1
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 59
+        width: 78
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a5e1ddcb110a814d967614c79b10040
+      internalID: 1790916369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 08GroundFrog_2
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 59
+        width: 81
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d4360d079b148c4da9370ec511f3598
+      internalID: 1869026989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 08GroundFrog_3
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 59
+        width: 81
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 107133afc67d14442b4182d82dd7eeba
+      internalID: 1542237057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 08GroundFrog_4
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 59
+        width: 81
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 688067c6d338fc14da029d05ee780868
+      internalID: -50999588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 08GroundFrog_5
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 59
+        width: 78
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e88297ac613d4c7429451184f3a0081d
+      internalID: 134963125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 08GroundFrog_6
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 59
+        width: 77
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d077541e767cf524facf35c1edcd3219
+      internalID: 1519909595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 08GroundFrog_7
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 59
+        width: 77
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb75a68ce8b11da4eb4f396b9ca4f584
+      internalID: -1953436366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -132,7 +300,15 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      08GroundFrog_0: -1041947516
+      08GroundFrog_1: 1790916369
+      08GroundFrog_2: 1869026989
+      08GroundFrog_3: 1542237057
+      08GroundFrog_4: -50999588
+      08GroundFrog_5: 134963125
+      08GroundFrog_6: 1519909595
+      08GroundFrog_7: -1953436366
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
