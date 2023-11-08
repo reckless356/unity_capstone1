@@ -5,9 +5,12 @@ using UnityEngine.UIElements;
 
 public class List : MonoBehaviour
 {
-    private int[] num = {5,5,3};
-    private VisualElement[] list = new VisualElement[21];
-    private VisualElement[,] sImage = new VisualElement[21,3];
+    private int[,] num = new int[21,3];
+    private int index = 0;
+    private int totalnum = 0;
+    private VisualElement main;
+    private VisualElement[] list = new VisualElement[12];
+    private VisualElement[,] sImage = new VisualElement[12,3];
     private VisualElement infoMsg;
     private Sprite[] sResource1, sResource2, sResource3, sResource4, sResource5;
     private Sprite[] sResource6, sResource7, sResource8, sResource9, sResource10;
@@ -25,7 +28,8 @@ public class List : MonoBehaviour
         string s;
 
         var root = GetComponent<UIDocument>().rootVisualElement;
-        for (i=0;i<21;i++) {
+        main = root.Q<VisualElement>("main");
+        for (i=0;i<12;i++) {
             s = "list" + (i+1);
             list[i] = root.Q<VisualElement>(s);
             s = "summonImage" + (i*3+1);
@@ -36,9 +40,15 @@ public class List : MonoBehaviour
             sImage[i,2] = root.Q<VisualElement>(s);
         }
         
-        for(i=0;i<21;i++) {
+        for(i=0;i<12;i++) {
             for(j=0;j<3;j++) {
                 sImage[i,j].style.backgroundImage = null;
+            }
+        }
+        
+        for(i=0;i<21;i++) {
+            for(j=0;j<3;j++) {
+                num[i,j] = 0;
             }
         }
 
@@ -96,30 +106,30 @@ public class List : MonoBehaviour
 
         VisualElement targetElement = (VisualElement)evt.target;
         if (targetElement.name == "summonImage1") {
-            if(num[0] >= 3 && leftMouseButtonPressed) {
-                num[0] -= 3;
-                num[1]++;
+            if(num[0,0] >= 3 && leftMouseButtonPressed) {
+                num[0,0] -= 3;
+                num[0,1]++;
                 Debug.Log("Upgrade crab Lv1 to Lv2");
             }
-            if(num[0] > 0 && rightMouseButtonPressed) {
-                num[0]--;
+            if(num[0,0] > 0 && rightMouseButtonPressed) {
+                num[0,0]--;
                 Debug.Log("Sell crab Lv1");
             }
         }
         if (targetElement.name == "summonImage2") {
-            if(num[1] >= 3 && leftMouseButtonPressed) {
-                num[1] -= 3;
-                num[2]++;
+            if(num[0,1] >= 3 && leftMouseButtonPressed) {
+                num[0,1] -= 3;
+                num[0,2]++;
                 Debug.Log("Upgrade crab Lv2 to Lv3");
             }
-            if(num[1] > 0 && rightMouseButtonPressed) {
-                num[1]--;
+            if(num[0,1] > 0 && rightMouseButtonPressed) {
+                num[0,1]--;
                 Debug.Log("Sell crab Lv2");
             }
         }
         if (targetElement.name == "summonImage3") {
-            if(num[2] > 0 && rightMouseButtonPressed) {
-                num[2]--;
+            if(num[0,2] > 0 && rightMouseButtonPressed) {
+                num[0,2]--;
                 Debug.Log("Sell crab Lv3");
             }
         }
@@ -129,17 +139,18 @@ public class List : MonoBehaviour
     {
         var root = GetComponent<UIDocument>().rootVisualElement;
         VisualElement targetElement = (VisualElement)evt.target;
-        if (targetElement.name == "summonImage1" && num[0] > 0) {
+
+        if (targetElement.name == "summonImage1" && num[0,0] > 0) {
             infoMsg = root.Q<VisualElement>("button1Info");
             infoMsg.style.display = DisplayStyle.Flex;
             //Debug.Log("crab Lv1");
         }
-        if (targetElement.name == "summonImage2" && num[1] > 0) {
+        if (targetElement.name == "summonImage2" && num[0,1] > 0) {
             infoMsg = root.Q<VisualElement>("button2Info");
             infoMsg.style.display = DisplayStyle.Flex;
             //Debug.Log("crab Lv2");
         }
-        if (targetElement.name == "summonImage3" && num[2] > 0) {
+        if (targetElement.name == "summonImage3" && num[0,2] > 0) {
             infoMsg = root.Q<VisualElement>("button3Info");
             infoMsg.style.display = DisplayStyle.Flex;
             //Debug.Log("crab Lv3");
@@ -163,6 +174,21 @@ public class List : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Vector2 wheelInput = Input.mouseScrollDelta;
+        Vector3 mousePos = Input.mousePosition;
+        if (mousePos.x <= Screen.width * 0.15) {
+            main.style.opacity = 1;
+            if(wheelInput.y > 0) {
+                Debug.Log("up");
+            }
+            else if (wheelInput.y < 0) {
+                Debug.Log("down");
+            }
+        }
+        else {
+            main.style.opacity = 0.3f;
+        }
+
         sImage[1,0].style.backgroundImage = new StyleBackground(summon2);
         sImage[2,0].style.backgroundImage = new StyleBackground(summon3);
         sImage[3,0].style.backgroundImage = new StyleBackground(summon4);
@@ -174,33 +200,22 @@ public class List : MonoBehaviour
         sImage[9,0].style.backgroundImage = new StyleBackground(summon10);
         sImage[10,0].style.backgroundImage = new StyleBackground(summon11);
         sImage[11,0].style.backgroundImage = new StyleBackground(summon12);
-        sImage[12,0].style.backgroundImage = new StyleBackground(summon13);
-        sImage[13,0].style.backgroundImage = new StyleBackground(summon14);
-        sImage[14,0].style.backgroundImage = new StyleBackground(summon15);
-        sImage[15,0].style.backgroundImage = new StyleBackground(summon16);
-        sImage[16,0].style.backgroundImage = new StyleBackground(summon17);
-        sImage[17,0].style.backgroundImage = new StyleBackground(summon18);
-        sImage[18,0].style.backgroundImage = new StyleBackground(summon19);
-        sImage[19,0].style.backgroundImage = new StyleBackground(summon20);
-        sImage[20,0].style.backgroundImage = new StyleBackground(summon21);
 
-        //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
-
-        if(num[2] > 0) {
+        if(num[0,2] > 0) {
             sImage[0,2].style.backgroundImage = new StyleBackground(summon1);
         }
         else {
             sImage[0,2].style.backgroundImage = null;
         }
 
-        if(num[1] > 0) {
+        if(num[0,1] > 0) {
             sImage[0,1].style.backgroundImage = new StyleBackground(summon1);
         }
         else {
             sImage[0,1].style.backgroundImage = null;
         }
 
-        if(num[0] > 0) {
+        if(num[0,0] > 0) {
             sImage[0,0].style.backgroundImage = new StyleBackground(summon1);
         }
         else {
@@ -209,8 +224,8 @@ public class List : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.N))
         {
-            num[0]++;
-            Debug.Log(num[0]);
+            num[0,0]++;
+            Debug.Log(num[0,0]);
         }
 
         /*if(Input.GetKeyDown(KeyCode.M) && num > 0)

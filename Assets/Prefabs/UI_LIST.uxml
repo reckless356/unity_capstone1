@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/ButtonEvent.uss?fileID=7433441132597879392&amp;guid=38a1e76cb894c4d409d1b94cf6036100&amp;type=3#ButtonEvent" />
+    <Style src="project://database/Assets/ButtonEvent.uss?fileID=7433441132597879392&amp;guid=87e084e549f718745b20dd6c2335ac79&amp;type=3#ButtonEvent" />
     <ui:VisualElement style="flex-grow: 1; width: 100%; height: 100%;">
-        <ui:VisualElement name="VisualElement" style="flex-grow: 1; width: 10%; height: 100%; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel003.png?fileID=21300000&amp;guid=240a54f839af32049aed15314ba8a943&amp;type=3#cardpanel003&apos;); padding-top: 1%; padding-right: 1%; padding-bottom: 1%; padding-left: 1%;">
+        <ui:VisualElement name="main" style="flex-grow: 1; width: 15%; height: 100%; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel003.png?fileID=21300000&amp;guid=240a54f839af32049aed15314ba8a943&amp;type=3#cardpanel003&apos;); padding-top: 1%; padding-right: 1%; padding-bottom: 1%; padding-left: 1%; opacity: 1;">
             <ui:VisualElement name="list1" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
                 <ui:VisualElement name="summonList1" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
                     <ui:VisualElement name="summonImage1" class="ButtonEvent Lv1Button" style="flex-grow: 1;" />
@@ -132,105 +132,6 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="summonList36" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
                     <ui:VisualElement name="summonImage36" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="list13" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
-                <ui:VisualElement name="summonList37" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage37" class="LV1Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList38" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage38" class="LV2Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList39" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage39" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="list14" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
-                <ui:VisualElement name="summonList40" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage40" class="LV1Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList41" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage41" class="LV2Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList42" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage42" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="list15" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
-                <ui:VisualElement name="summonList43" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage43" class="LV1Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList44" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage44" class="LV2Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList45" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage45" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="list16" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
-                <ui:VisualElement name="summonList46" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage46" class="LV1Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList47" class="Lv2Button" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage47" class="LV2Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList48" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage48" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="list17" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
-                <ui:VisualElement name="summonList49" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage49" class="LV1Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList50" class="Lv2Button" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage50" class="LV2Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList51" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage51" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="list18" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
-                <ui:VisualElement name="summonList52" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage52" class="LV1Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList53" class="Lv2Button" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage53" class="LV2Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList54" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage54" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="list19" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
-                <ui:VisualElement name="summonList55" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage55" class="LV1Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList56" class="Lv2Button" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage56" class="LV2Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList57" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage57" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="list20" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
-                <ui:VisualElement name="summonList58" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage58" class="LV1Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList59" class="Lv2Button" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage59" class="LV2Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList60" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage60" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement name="list21" style="flex-grow: 1; width: 100%; height: auto; position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; align-self: center; visibility: visible;">
-                <ui:VisualElement name="summonList61" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage61" class="LV1Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList62" class="Lv2Button" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage62" class="LV2Button ButtonEvent" style="flex-grow: 1;" />
-                </ui:VisualElement>
-                <ui:VisualElement name="summonList63" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel.png?fileID=21300000&amp;guid=e09afbec0077191409e91061676532bb&amp;type=3#cardpanel&apos;); padding-top: 5%; padding-right: 5%; padding-bottom: 5%; padding-left: 5%;">
-                    <ui:VisualElement name="summonImage63" class="LV3Button ButtonEvent" style="flex-grow: 1;" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
