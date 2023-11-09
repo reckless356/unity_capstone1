@@ -7,8 +7,8 @@
         </ui:VisualElement>
         <ui:VisualElement style="flex-grow: 1;" />
     </ui:VisualElement>
-    <ui:VisualElement style="flex-grow: 1; height: 5%; max-height: 5%; min-height: 5%; flex-direction: column; align-self: center; align-items: center; width: 100%; max-width: 100%; min-width: 100%; translate: 0 -65%;">
-        <ui:VisualElement style="flex-grow: 1; align-self: center; width: 10%; max-width: 10%; min-width: 10%; height: 5%; max-height: 5%; min-height: 5%; translate: 0 -100%;">
+    <ui:VisualElement style="flex-grow: 1; height: 5%; max-height: 5%; min-height: 5%; flex-direction: column; align-self: center; align-items: center; width: 100%; max-width: 100%; min-width: 100%; translate: 0 -55%;">
+        <ui:VisualElement style="flex-grow: 1; align-self: center; width: 10%; max-width: 10%; min-width: 10%; height: 30%; max-height: 30%; min-height: 30%; translate: 0 -100%;">
             <ui:Label tabindex="-1" text="10:10" parse-escape-sequences="true" display-tooltip-when-elided="true" name="labelTimer" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; align-self: center; -unity-font-style: bold; color: rgb(255, 255, 255); font-size: 11px;" />
         </ui:VisualElement>
         <ui:VisualElement name="VisualElement" style="flex-grow: 1; width: 45%; max-width: 45%; min-width: 45%; height: 100%; max-height: 100%; min-height: 100%; translate: 0 25%; flex-direction: row;">
