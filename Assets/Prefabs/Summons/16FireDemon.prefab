@@ -9,9 +9,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -4910503966310986890, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
+      propertyPath: projIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4910503966310986890, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: animAttackTime
       value: 0.4333
       objectReference: {fileID: 0}
+    - target: {fileID: -4910503966310986890, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
+      propertyPath: projectilePrefab
+      value: 
+      objectReference: {fileID: 8526995027417326747, guid: 943e28e6b8eabe24c9d5c5578455566a, type: 3}
     - target: {fileID: -4910503966310986890, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: attackAnimTime.Array.data[0]
       value: 0.4333

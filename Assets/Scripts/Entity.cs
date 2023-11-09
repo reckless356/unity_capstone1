@@ -20,6 +20,9 @@ public class Entity : MonoBehaviour
     float endStunTime = 0;
     /// <summary> 무적이 끝나는 시간 </summary>
     float endImmuneTime = 0;
+    float endFlipTime = 0;
+    const float flipCoolTime = 0.5f;
+
     public bool isStun = false;
     public bool isImmune = false;
     public bool isLeft = false;
@@ -86,6 +89,9 @@ public class Entity : MonoBehaviour
         {
             EndImmuneTime();
         }
+
+        if (isAttacking && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
+            isAttacking = false;
     }
 
     private void LateUpdate()
@@ -113,11 +119,13 @@ public class Entity : MonoBehaviour
         {
             if (isLeft && rb.velocity.x > 0.1f)
             {
-                FlipSprite(false);
+                if (!Util.Cooldown(flipCoolTime, ref endFlipTime))
+                    FlipSprite(false);
             }
             else if (!isLeft && rb.velocity.x < -0.1f)
             {
-                FlipSprite(true);
+                if (!Util.Cooldown(flipCoolTime, ref endFlipTime))
+                    FlipSprite(true);
             }
         }
 
@@ -160,7 +168,6 @@ public class Entity : MonoBehaviour
             }
         }
 
-        isAttacking = false;
         int i = anim.GetInteger("AttackIndex");
         i = (i + 1) % 3;
         anim.SetInteger("AttackIndex", i);
