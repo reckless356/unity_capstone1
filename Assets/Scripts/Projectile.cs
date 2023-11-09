@@ -4,7 +4,14 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
+    public enum ProjIndex
+    {
+        arrow, demonBall, fireBall, magic1, magic2, spore
+    }
+
     Transform childSprite;
+    public AttackArea attackArea;
+    public Animator anim;
 
     public int damage = 1;
     public float power = 1f;
@@ -12,8 +19,12 @@ public class Projectile : MonoBehaviour
     Vector3 direction;
     float initialTime;
 
+    bool isExploded = false;
+
     // 폭발 투사체
     float explosionRadius;
+    int multi;
+    LayerMask enemyLayer;
 
     public enum ProjectileType { normal, explosion };
     ProjectileType projectileType;
@@ -22,6 +33,7 @@ public class Projectile : MonoBehaviour
     void Awake()
     {
         childSprite = transform.Find("Sprite");
+        enemyLayer = LayerMask.GetMask("Enemy");
     }
 
     // Update is called once per frame
@@ -36,24 +48,44 @@ public class Projectile : MonoBehaviour
             gameObject.SetActive(false);
         }
     }
-
+    
+    private void OnEnable() {
+        anim.Play("Move");
+        isExploded = false;
+    }
 
     // 적에게 부딪혔을 때
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (!other.CompareTag("Enemy") || isExploded) return;
+
         switch (projectileType)
         {
             case ProjectileType.normal:
-                if (!other.CompareTag("Enemy")) return;
                 Entity enemy = Dictionaries.colliderEnemyDict[other as CircleCollider2D];
                 enemy.Shooted(this);
                 gameObject.SetActive(false);
                 break;
 
             case ProjectileType.explosion:
-                Explode();
+                Entity[] enemies = attackArea.AttackedEntities(this.transform, multi, enemyLayer);
+                foreach (var e in enemies)
+                {
+                    e.Shooted(this);
+                }
+                anim.SetTrigger("Explosion");
+                StartCoroutine(Explode());
                 break;
         }
+    }
+
+    IEnumerator Explode()
+    {
+        direction = Vector3.zero;
+        isExploded = true;
+        while (anim.GetCurrentAnimatorStateInfo(0).normalizedTime < 1.0f)
+            yield return null;
+        gameObject.SetActive(false);
     }
 
     // 일반 투사체
@@ -71,27 +103,11 @@ public class Projectile : MonoBehaviour
     }
 
     // 폭발 투사체
-    public void InitiateExplosion(Vector3 dir, float speed, int damage, float force, float explosionRadius)
+    public void InitiateExplosion(Vector3 _direction, float speed, int damage, float force, float explosionRadius, int multi)
     {
-        InitiateNormal(direction, speed, damage, force);
+        InitiateNormal(_direction, speed, damage, force);
         this.explosionRadius = explosionRadius;
+        this.multi = multi;
         projectileType = ProjectileType.explosion;
     }
-
-    void Explode()
-    {
-        // 폭발 위치 주변에 있는 모든 콜라이더를 찾는다
-        Collider[] colliders = Physics.OverlapSphere(transform.position, explosionRadius);
-
-        foreach (var collider in colliders)
-        {
-            // Enemy 태그만 가져온다
-            if (!collider.CompareTag("Enemy")) continue;
-            Enemy enemy = collider.GetComponent<Enemy>();
-            enemy.Shooted(this);
-        }
-
-        gameObject.SetActive(false);
-    }
-
 }

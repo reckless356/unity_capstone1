@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Magic2
+  m_Controller: {fileID: 9100000, guid: 52adf64d629667f41af8020a5830e1b0, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: cdd70e836f0f0a24a832401a96d0e65f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c4c4b8c55c8458245b86641eeaedfea6, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 31fa338b903a69140a776234d246975f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: d8555eaf409a8d24286bf96765ab97b9, type: 2}

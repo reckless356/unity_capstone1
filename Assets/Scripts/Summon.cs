@@ -157,7 +157,7 @@ public class Summon : Entity
         }
 
         // 공격 중에는 움직이지 않음
-        if (isAttacking || IsAttackCooldown())
+        if (isAttacking)
         {
             rb.velocity = Vector3.zero;
             return;

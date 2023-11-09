@@ -6,7 +6,7 @@ using System.Linq;
 public class SummonRanger : Summon
 {
     [SerializeField]
-    GameObject projectilePrefab;
+    Projectile.ProjIndex projIndex;
 
     public Vector3 attackDir;
 
@@ -21,9 +21,9 @@ public class SummonRanger : Summon
         base.Update();
 
         // 쫒던 적이 살아있다면 공격
-        if (state == State.chasing || state == State.shooting)
+        if (state != State.idle)
         {
-            if (chasingEnemy && chasingEnemy.gameObject.activeSelf)
+            if (chasingEnemy && chasingEnemy.gameObject.activeSelf && !chasingEnemy.isDied)
                 CheckingDistanceAndShooting();
             else
                 StartIdle();
@@ -59,20 +59,23 @@ public class SummonRanger : Summon
                 {
                     FlipSprite(true);
                 }
-
-                Invoke("Shooting", 0.5f);
+                StartCoroutine(Shooting());
                 isAttacking = true;
             }
         }
-        else StartChasing(chasingEnemy);
+        else if (state != State.comeback) StartChasing(chasingEnemy);
     }
 
     /// <summary> 투사체 생성 후 초기화 </summary>
-    void Shooting()
+    IEnumerator Shooting()
     {
-        GameObject projectile = GameManager.instance.pool.Get(PoolManager.PoolIndex.bullet, transform.position);
-        projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power);
-        isAttacking = false;
+        yield return new WaitForSeconds(attackAnimTime[0]);
+
+        GameObject projectile = GameManager.instance.pool.Get(projIndex, transform.position);
+        if(stat.projectileExplosion == 0)
+            projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power);
+        else
+            projectile.GetComponent<Projectile>().InitiateExplosion(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
     }
 
     void StartShooting()
@@ -97,7 +100,6 @@ public class SummonRanger : Summon
         if (chasingEnemy != chasing)
         {
             chasingEnemy = chasing;
-
         }
         state = State.chasing;
     }
@@ -105,10 +107,10 @@ public class SummonRanger : Summon
     // 강제 복귀
     public override void StartComeback()
     {
-        if (chasingEnemy)
-        {
-            chasingEnemy = null;
-        }
+        // if (chasingEnemy)
+        // {
+        //     chasingEnemy = null;
+        // }
         state = State.comeback;
     }
 

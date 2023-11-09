@@ -14890,9 +14890,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabs:
-  - {fileID: 5107760678162439212, guid: d2285e1bd36ac794597664563846a880, type: 3}
   - {fileID: 2136695738737657701, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
   - {fileID: 8808847266488290425, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
+  projectilePrefabs:
+  - {fileID: 8526995027417326747, guid: 047d5f10d09f60940b233cb72f81bdd6, type: 3}
+  - {fileID: 8526995027417326747, guid: 943e28e6b8eabe24c9d5c5578455566a, type: 3}
+  - {fileID: 8526995027417326747, guid: c41e61af938b41c4c9bd91f0faf13c7d, type: 3}
+  - {fileID: 8526995027417326747, guid: 1f11ce740a8fa1a4995e186163121ee0, type: 3}
+  - {fileID: 8526995027417326747, guid: a051253c4b7a54a40a1339aa3ac248a5, type: 3}
+  - {fileID: 8526995027417326747, guid: fea49e1ec26cc27479365e956fd4dc90, type: 3}
 --- !u!4 &1499634869
 Transform:
   m_ObjectHideFlags: 0
