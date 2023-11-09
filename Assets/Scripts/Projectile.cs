@@ -13,7 +13,7 @@ public class Projectile : MonoBehaviour
     float initialTime;
 
     // 폭발 투사체
-    public float explosionRadius = 1f;
+    float explosionRadius;
 
     public enum ProjectileType { normal, explosion };
     ProjectileType projectileType;

@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
 
     public PoolManager pool;
     public ShopController shop_Controller;
+    public UnitList unitList;
 
     public Data data;
 

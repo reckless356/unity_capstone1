@@ -18,12 +18,17 @@ public class PlayerSummon : MonoBehaviour
 
     /// <summary> 모든 소환수 인덱스별 소환수 보유 정보 리스트 </summary>
     public List<Summon>[] indexSummons = new List<Summon>[Data.summonIndexCount];
+    UnitList unitList;
 
-    public float flightRadius = 8f;
-    public float meleeRadius = 5f;
-    public float rangerRadius = 3f;
+    public float flightRadius = 4f;
+    public float meleeRadius = 2.2f;
+    public float rangerRadius = 0.9f;
 
     public int spawnIndex = 0;
+
+    void Start() {
+        unitList = GameManager.instance.unitList;
+    }
 
     void Awake()
     {
@@ -115,6 +120,12 @@ public class PlayerSummon : MonoBehaviour
         Summon summonScript = newSummon.GetComponent<Summon>();
         summons.Add(summonScript);
         summonScript.InitiateStat(index, star);
+        unitList.summonList[(int)index, star].Add(summonScript);
+        unitList.num[(int)index,star]++;
+        if (unitList.num[(int)index,0]+unitList.num[(int)index,1]+unitList.num[(int)index,2] == 1) {
+            unitList.totalnum++;
+        }
+        unitList.refresh();
 
         switch (summonScript.stat.type)
         {
@@ -128,7 +139,7 @@ public class PlayerSummon : MonoBehaviour
                 flightSummons.Add(newSummon.GetComponent<SummonFlight>());
                 break;
         }
-
+        
         CalculateSummonPositions();
         summonScript.DashToOriginPos();
     }

@@ -31,11 +31,7 @@ public class SummonMelee : Summon
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
         {
-            anim.SetTrigger("Attack");
-            animShadow.SetTrigger("Attack");
-            attackTarget = Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D];
             StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer));
-            isAttacking = true;
         }
     }
 
@@ -43,7 +39,7 @@ public class SummonMelee : Summon
     {
         StartCoroutine(base.Attack(_damage, _power, multi, opponentLayer));
 
-        yield return new WaitForSeconds(realAttackTime);
+        yield return new WaitForSeconds(attackAnimTime[0]);
         StartIdle();
     }
 

@@ -7,17 +7,13 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MhinoTroll
-  m_Controller: {fileID: 9100000, guid: 4a8c0560b7722d94ea35daedbe73ba25, type: 2}
+  m_Controller: {fileID: 9100000, guid: 4d9dfd4617d3c6b4db79214360405408, type: 2}
   m_Clips:
-  - m_OriginalClip: {fileID: 7400000, guid: b28d3a81083c9b44f898c6d723bdd0c1, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: b28d3a81083c9b44f898c6d723bdd0c1, type: 2}
-  - m_OriginalClip: {fileID: 7400000, guid: c4657f7efc58e964e900ae8e3aa3a8a4, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: c4657f7efc58e964e900ae8e3aa3a8a4, type: 2}
-  - m_OriginalClip: {fileID: 7400000, guid: e3221135eca299e4cb02c97b823e1b2c, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: e3221135eca299e4cb02c97b823e1b2c, type: 2}
-  - m_OriginalClip: {fileID: 7400000, guid: f61efe529a9f7474f8dc3a7a9cfdd0a4, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: ad4a85147e0c3e54da5a10a0d34a0d21, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 3651a26be838b1041ad2817ed7bb2179, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: fd6e27613ea0adc43879e9023c6b5531, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: 6775a485035a0de4c9d13246827de6a0, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: f35adc637c94f9249829397550783eb2, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f61efe529a9f7474f8dc3a7a9cfdd0a4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ad4a85147e0c3e54da5a10a0d34a0d21, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: 689d86155def00841a1684b7a41e743f, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: 33800cfd699b10b4e80dcf3e63e644a3, type: 2}

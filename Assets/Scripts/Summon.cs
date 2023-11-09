@@ -10,7 +10,7 @@ public class Summon : Entity
     /// <summary> Idle 위치 범위(반지름), 움직임을 멈추는 공간 </summary>
     protected float originRange = 0.6f;
     /// <summary> Idle 위치에서 거리만큼 멀어졌을때 복귀 </summary>
-    protected float originComebackDistance = 5f;
+    protected float originComebackDistance;
     /// <summary> 플레이어에서 Idle 위치까지의 반지름 </summary>
     protected float originRadius = 5f;
 
@@ -26,9 +26,9 @@ public class Summon : Entity
     float randomOriginX, randomOriginY;
 
     // n초간 범위 밖이면 복귀
-    float comebackTime = 3f;
-    float endComebackTime;
-    bool isOutside = false;
+    protected float comebackTime = 3f;
+    protected float endComebackTime;
+    protected bool isOutside = false;
 
     // 랜덤성의 범위
     float randomRange = 0.3f;
@@ -37,7 +37,7 @@ public class Summon : Entity
     public Enemy chasingEnemy = null;
     protected LayerMask enemyLayer;
 
-    public enum State { init, idle, chasing, shooting, stop, comeback }
+    public enum State { idle, chasing, shooting, stop, comeback }
     public State state;
 
     // /// <summary> 0성, 1성, 2성 </summary>
@@ -57,18 +57,10 @@ public class Summon : Entity
     protected override void OnEnable()
     {
         base.OnEnable();
-        state = State.init;
+        state = State.comeback;
         randomComback = Random.Range(0f, 0.2f);
         randomOriginX = Random.Range(-randomRange, randomRange);
         randomOriginY = Random.Range(-randomRange, randomRange);
-
-        // 잠시동안 유닛 통과
-        circleCollider2D.isTrigger = true;
-    }
-
-    private void OnDisable()
-    {
-        circleCollider2D.enabled = false;
     }
 
     protected override void FixedUpdate()
@@ -105,12 +97,12 @@ public class Summon : Entity
         rb.mass = stat.weight;
     }
 
-    // // 디버깅용
-    // private void OnDrawGizmos()
-    // {
-    //     Gizmos.color = Color.red;
-    //     Gizmos.DrawWireSphere(transform.position, sightRange);
-    // }
+    // 디버깅용
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(myOriginPos, originComebackDistance);
+    }
 
     /// <returns> 공격 쿨타임 중인가? </returns>
     public bool IsAttackCooldown()
@@ -128,11 +120,12 @@ public class Summon : Entity
         base.Attacked(opponent, _damage, _power);
     }
 
-    protected override void Move()
+    protected void CheckingOutside(float OSD, float PSD)
     {
-        float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
-
-        if (originSummonDistance > originComebackDistance)
+        // 내 위치가 복귀 거리보다 멀다면, 즉 복귀 거리 밖에 존재한다면
+        // 그리고 플레이어의 가까이서 추격중이 아니라면
+        if (OSD > originComebackDistance
+        && !(state == State.chasing && PSD < originRadius * originRadius * 0.8f))
         {
             if (!isOutside)
             {
@@ -148,9 +141,17 @@ public class Summon : Entity
         }
         else
             isOutside = false;
+    }
+
+    protected override void Move()
+    {
+        float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
+        float playerSummonDistance = (GameManager.instance.player.transform.position - transform.position).sqrMagnitude;
+
+        CheckingOutside(originSummonDistance, playerSummonDistance);
 
         // 복귀 거리를 벗어나면 복귀
-        if (state != State.init && originSummonDistance > originComebackDistance * 2)
+        if (originSummonDistance > originComebackDistance * 2)
         {
             StartComeback();
         }
@@ -182,10 +183,9 @@ public class Summon : Entity
                 if (isAttacking) rb.velocity *= 0.1f;
 
                 float enemyPlayerDistance = (chasingEnemy.transform.position - GameManager.instance.player.transform.position).sqrMagnitude;
-                float summonPlayerDistance = (transform.position - GameManager.instance.player.transform.position).sqrMagnitude;
 
                 // 따라잡히면 지키기 위해 플레이어와 적 사이로 부스트
-                if (chasingEnemy && (enemyPlayerDistance < summonPlayerDistance))
+                if (chasingEnemy && (enemyPlayerDistance < playerSummonDistance))
                 {
                     Vector3 protectDirection = (GameManager.instance.player.transform.position - transform.position
                     + chasingEnemy.transform.position - transform.position).normalized;
@@ -207,17 +207,6 @@ public class Summon : Entity
             case State.shooting:
                 rb.velocity = Vector3.zero;
                 break;
-
-            case State.init:
-                float playerSummonDistance = Vector3.Distance(GameManager.instance.player.transform.position, transform.position);
-
-                // 일정 거리까지는 대시해서 이동
-                if (playerSummonDistance > originRadius * 0.9f)
-                {
-                    circleCollider2D.isTrigger = false;
-                    StartIdle();
-                }
-                break;
         }
     }
 
@@ -226,7 +215,7 @@ public class Summon : Entity
     {
         myOriginPos = new Vector3(pos.x + randomOriginX, pos.y + randomOriginY, pos.z);
         originRadius = radius;
-        originComebackDistance = radius * 0.9f + radius * randomComback;
+        originComebackDistance = 0.6f + radius * 0.4f + radius * randomComback;
     }
 
     // 소환수가 생성됐을 때 자기 위치로 대시
