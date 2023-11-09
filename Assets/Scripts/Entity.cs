@@ -28,22 +28,18 @@ public class Entity : MonoBehaviour
 
     // 이하 능력치
     public int curHp;
-    // public int maxHp = 100;
-    // public int damage = 10;
-    // public float regen = 1f;
-    // public float crit = 10f;
-    // public float defense = 1f;
-    // public float lifesteal = 0f;
-    // public float dodge = 0f;
 
-    public float animSpeed = 1f;
+    protected float attackAnimSpeed = 1f;
+    protected float moveAnimSpeed = 1f;
+
+    [SerializeField]
+    [Tooltip("실제 공격 적용 시간")]
+    protected float[] attackAnimTime = new float[3];
 
     public bool isDummy = false;
 
     protected float endAttackCooltime = 0;
     protected Entity attackTarget = null;
-
-    public float realAttackTime = 0.5f;
 
     // 유닛이 겹쳐 보이는걸 막기 위해 0~1 사이의 랜덤한 float값을 적용
     protected float randomLayer;
@@ -90,7 +86,6 @@ public class Entity : MonoBehaviour
         {
             EndImmuneTime();
         }
-        anim.SetFloat("AnimSpeed", animSpeed);
     }
 
     private void LateUpdate()
@@ -146,7 +141,7 @@ public class Entity : MonoBehaviour
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
     protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer)
     {
-        yield return new WaitForSeconds(realAttackTime);
+        yield return new WaitForSeconds(attackAnimTime[0]);
         // if (attackTarget)
         // {
         //     attackTarget.Attacked(this, _damage, _power);

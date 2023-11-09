@@ -39,7 +39,23 @@ PrefabInstance:
     - target: {fileID: 3158541853374511387, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 22100000, guid: 63f5c4422579a8c49b12813d78f1708b, type: 2}
+      objectReference: {fileID: 22100000, guid: 0352604727c6b434d912e29c596bdd32, type: 2}
+    - target: {fileID: 3850082750722594195, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: animAttackTime
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3850082750722594195, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: attackAnimTime.Array.data[0]
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3850082750722594195, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: attackAnimTime.Array.data[1]
+      value: 1.1167
+      objectReference: {fileID: 0}
+    - target: {fileID: 3850082750722594195, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: attackAnimTime.Array.data[2]
+      value: 1.4667
+      objectReference: {fileID: 0}
     - target: {fileID: 4391037438361429636, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Radius
       value: 0.36
@@ -67,7 +83,7 @@ PrefabInstance:
     - target: {fileID: 6648251837568681144, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 22100000, guid: 63f5c4422579a8c49b12813d78f1708b, type: 2}
+      objectReference: {fileID: 22100000, guid: 0352604727c6b434d912e29c596bdd32, type: 2}
     - target: {fileID: 7584232779935740294, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Sprite
       value: 

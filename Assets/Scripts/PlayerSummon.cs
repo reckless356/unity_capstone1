@@ -128,7 +128,7 @@ public class PlayerSummon : MonoBehaviour
                 flightSummons.Add(newSummon.GetComponent<SummonFlight>());
                 break;
         }
-
+        
         CalculateSummonPositions();
         summonScript.DashToOriginPos();
     }

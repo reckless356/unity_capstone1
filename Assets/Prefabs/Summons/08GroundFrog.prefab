@@ -36,6 +36,18 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: d98e2d78c75a0bb48a7cbb821247a8a5, type: 2}
+    - target: {fileID: 3850082750722594195, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: animAttackTime
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 3850082750722594195, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: animAttackTime.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3850082750722594195, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: attackAnimTime.Array.data[0]
+      value: 0.75
+      objectReference: {fileID: 0}
     - target: {fileID: 4391037438361429636, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Radius
       value: 0.25

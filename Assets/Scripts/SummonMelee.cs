@@ -43,7 +43,7 @@ public class SummonMelee : Summon
     {
         StartCoroutine(base.Attack(_damage, _power, multi, opponentLayer));
 
-        yield return new WaitForSeconds(realAttackTime);
+        yield return new WaitForSeconds(attackAnimTime[0]);
         StartIdle();
     }
 

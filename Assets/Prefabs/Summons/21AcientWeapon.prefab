@@ -8,6 +8,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3279330866764758709, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+      propertyPath: animAttackTime
+      value: 0.7667
+      objectReference: {fileID: 0}
+    - target: {fileID: -3279330866764758709, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+      propertyPath: attackAnimTime.Array.data[0]
+      value: 0.7667
+      objectReference: {fileID: 0}
     - target: {fileID: 442871298458869299, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Name
       value: 21AcientWeapon
