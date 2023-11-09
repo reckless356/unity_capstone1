@@ -20,9 +20,9 @@ public class PlayerSummon : MonoBehaviour
     public List<Summon>[] indexSummons = new List<Summon>[Data.summonIndexCount];
     UnitList unitList;
 
-    public float flightRadius = 8f;
-    public float meleeRadius = 5f;
-    public float rangerRadius = 3f;
+    public float flightRadius = 4f;
+    public float meleeRadius = 2.2f;
+    public float rangerRadius = 0.9f;
 
     public int spawnIndex = 0;
 

@@ -18,14 +18,13 @@ public class SummonFlight : Summon
     protected override void Awake()
     {
         base.Awake();
-        circleCollider2D = childTF.GetComponent<CircleCollider2D>();
-        // wallX *= wallLimit;
-        // wallY *= wallLimit;
+        bodyCollider = childTF.GetComponent<CircleCollider2D>();
     }
 
     protected override void OnEnable()
     {
         base.OnEnable();
+        bodyCollider.isTrigger = true;
 
         StartCoroutine(FindCorutine());
     }
@@ -55,7 +54,7 @@ public class SummonFlight : Summon
     void FindRandomAndChasing()
     {
         Collider2D[] hitColliders = new Collider2D[0];
-        hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight, enemyLayer);
+        hitColliders = Physics2D.OverlapCircleAll(myOriginPos, stat.sight, enemyLayer);
 
         // 시야 안에 아무도 없으면 가만히
         if (hitColliders.Length == 0) return;
@@ -81,7 +80,7 @@ public class SummonFlight : Summon
     }
 
     // 트리거시 공격 (비행 전용)
-    private void OnTriggerStay2D(Collider2D other)
+    protected virtual void OnTriggerStay2D(Collider2D other)
     {
         // 추격 중인 적만 공격 가능
         if (other.gameObject.CompareTag("Enemy") && chasingEnemy == Dictionaries.colliderEnemyDict[other as CircleCollider2D])
@@ -89,40 +88,25 @@ public class SummonFlight : Summon
             // 공격 쿨타임이 끝났다면
             if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
             {
-                anim.SetTrigger("Attack");
-                animShadow.SetTrigger("Attack");
-                attackTarget = Dictionaries.colliderEnemyDict[other as CircleCollider2D];
                 StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer));
-                isAttacking = true;
                 // 공격 후에는 잠시 정지
                 StartStop();
             }
         }
     }
 
-    // private void OnTriggerEnter2D(Collider2D other)
-    // {
-    //     // 비행 유닛끼리의 Idle 상태에서의 충돌일 때는 서로 밀어낸다
-    //     if (other.gameObject.CompareTag("FlightSummon") && state == State.idle)
-    //     {
-    //         // 너무 가까울때만 밀어내자
-    //         if (Vector3.SqrMagnitude(transform.position - other.transform.position) < 1.0f)
-    //         {
-    //             Vector3 direction = (transform.position - other.transform.position).normalized;
-    //             rb.AddForce(direction, ForceMode2D.Force);
-    //         }
-    //     }
-    // }
-
     protected override void Move()
     {
         float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
+        float playerSummonDistance = (GameManager.instance.player.transform.position - transform.position).sqrMagnitude;
+
+        CheckingOutside(originSummonDistance, playerSummonDistance);
 
         // 화면 밖을 나가려 하면 복귀
         if (Math.Abs(transform.position.x - GameManager.instance.player.transform.position.x) > wallX
         || Math.Abs(transform.position.y - GameManager.instance.player.transform.position.y) > wallY
         // 복귀 거리를 벗어나면 복귀
-        || (state != State.init && originSummonDistance > originComebackDistance * 1.2f))
+        || (originSummonDistance > originComebackDistance * 2f))
         {
             StartComeback();
         }
@@ -164,14 +148,6 @@ public class SummonFlight : Summon
             // 비행 전용
             case State.stop:
                 rb.velocity = Vector3.zero;
-                break;
-
-            case State.init:
-                float playerSummonDistance = Vector3.Distance(GameManager.instance.player.transform.position, transform.position);
-
-                // 일정 거리까지는 대시해서 이동
-                if (playerSummonDistance > originRadius * 0.8f)
-                    StartIdle();
                 break;
         }
     }

@@ -10,6 +10,8 @@ public class AttackArea : MonoBehaviour
     Collider2D[] hitColliders;
 
     private void Awake() {
+        radius = GetComponent<CircleCollider2D>().radius;
+        
         float areaSize = radius * radius * 3.14f;
         // radius = 1을 기준으로 areaSize = 3.14, 이 때 최대 감지 개수를 40 으로 정하자
 

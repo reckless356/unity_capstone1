@@ -33,14 +33,14 @@ public class Enemy : Entity
     protected override void Awake()
     {
         base.Awake();
-        this.circleCollider2D = GetComponent<CircleCollider2D>();
+        this.bodyCollider = GetComponent<CircleCollider2D>();
         sr = childTF.GetComponent<SpriteRenderer>();
         originColor = sr.color;
         summonLayer = LayerMask.GetMask("Summon");
 
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
         Enemy enemyScript = this;
-        Dictionaries.colliderEnemyDict[circleCollider2D] = enemyScript;
+        Dictionaries.colliderEnemyDict[bodyCollider] = enemyScript;
     }
 
     // Update is called once per frame
@@ -74,11 +74,7 @@ public class Enemy : Entity
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
         {
-            anim.SetTrigger("Attack");
-            animShadow.SetTrigger("Attack");
-            attackTarget = Dictionaries.colliderSummonDict[other.collider as CircleCollider2D];
             StartCoroutine(Attack(damage, power, multi, summonLayer));
-            isAttacking = true;
         }
     }
 
@@ -87,7 +83,7 @@ public class Enemy : Entity
     {
         Knockback(GameManager.instance.player.transform, _power);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
-        circleCollider2D.isTrigger = true;
+        bodyCollider.isTrigger = true;
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
         base.Attacked(opponent, _damage, _power);
@@ -115,7 +111,7 @@ public class Enemy : Entity
     protected override void EndImmuneTime()
     {
         isImmune = false;
-        circleCollider2D.isTrigger = false;
+        bodyCollider.isTrigger = false;
     }
 
     /// <returns> 타겟으로 지정할 수 있는지 </returns>

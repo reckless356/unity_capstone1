@@ -6,7 +6,7 @@ using UnityEngine;
 public class Entity : MonoBehaviour
 {
     protected Rigidbody2D rb;
-    protected CircleCollider2D circleCollider2D;
+    protected CircleCollider2D bodyCollider;
     protected Transform childTF;
     protected SpriteRenderer childSR;
     protected Animator anim;
@@ -39,7 +39,6 @@ public class Entity : MonoBehaviour
     public bool isDummy = false;
 
     protected float endAttackCooltime = 0;
-    protected Entity attackTarget = null;
 
     // 유닛이 겹쳐 보이는걸 막기 위해 0~1 사이의 랜덤한 float값을 적용
     protected float randomLayer;
@@ -47,7 +46,7 @@ public class Entity : MonoBehaviour
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        circleCollider2D = GetComponent<CircleCollider2D>();
+        bodyCollider = GetComponent<CircleCollider2D>();
         childTF = transform.Find("Sprite");
         childSR = childTF.GetComponent<SpriteRenderer>();
         anim = childTF.GetComponent<Animator>();
@@ -65,7 +64,8 @@ public class Entity : MonoBehaviour
     protected virtual void OnEnable()
     {
         isDied = false;
-        circleCollider2D.enabled = true;
+        bodyCollider.enabled = true;
+        bodyCollider.isTrigger = false;
 
         Color originColor = childSR.color;
         originColor.a = 1.0f;
@@ -141,17 +141,22 @@ public class Entity : MonoBehaviour
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
     protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer)
     {
-        yield return new WaitForSeconds(attackAnimTime[0]);
-        // if (attackTarget)
-        // {
-        //     attackTarget.Attacked(this, _damage, _power);
-        // }
-        Entity[] opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);
-        if (opponents != null)
+        anim.SetTrigger("Attack");
+        animShadow.SetTrigger("Attack");
+        isAttacking = true;
+
+        for (int ac = 0; ac < 3; ac++)
         {
-            foreach (Entity opponent in opponents)
+            if (attackAnimTime[ac] == 0) break;
+            yield return new WaitForSeconds(attackAnimTime[ac]);
+
+            Entity[] opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);
+            if (opponents != null)
             {
-                opponent.Attacked(this, _damage, _power);
+                foreach (Entity opponent in opponents)
+                {
+                    opponent.Attacked(this, _damage, _power);
+                }
             }
         }
 
@@ -190,7 +195,7 @@ public class Entity : MonoBehaviour
 
     protected virtual IEnumerator Dying()
     {
-        circleCollider2D.enabled = false;
+        bodyCollider.enabled = false;
         for (float f = 1.0f; f > 0; f -= 0.01f)
         {
             Color fadeColor = childSR.color;
