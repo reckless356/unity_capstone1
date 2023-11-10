@@ -4,16 +4,20 @@ using UnityEngine;
 public class PoolManager : MonoBehaviour
 {
     Data data;
+    EnemySpawner enemySpawner;
 
     public enum PoolIndex
     {
         enemy, coin
     }
     /// <summary> 소환수 풀의 시작 인덱스 </summary>
-    int summonStart;
+    public int summonStart;
+
+    /// <summary> 적 풀의 시작 인덱스 </summary>
+    public int enemyStart;
 
     /// <summary> 투사체 풀의 시작 인덱스 </summary>
-    int projectileStart;
+    public int projectileStart;
 
     public List<GameObject> prefabs; // 미리 정의될 프리팹
     public List<GameObject> projectilePrefabs; // 투사체 프리팹
@@ -23,11 +27,17 @@ public class PoolManager : MonoBehaviour
     void Start()
     {
         data = GameManager.instance.data;
+        enemySpawner = GameManager.instance.enemySpawner;
         summonStart = PoolIndex.coin.GetHashCode() + 1;
-        projectileStart = summonStart + data.summonPrefabs.Length;
+        enemyStart = summonStart + data.summonPrefabs.Length;
+        projectileStart = enemyStart + enemySpawner.enemyPrefabs.Length;
 
         // 소환수 프리팹을 Pool에 추가
         foreach (var prefab in data.summonPrefabs)
+            prefabs.Add(prefab);
+
+        // 적 프리팹을 Pool에 추가
+        foreach (var prefab in enemySpawner.enemyPrefabs)
             prefabs.Add(prefab);
 
         // 투사체 프리팹을 Pool에 추가
@@ -65,10 +75,7 @@ public class PoolManager : MonoBehaviour
         return select;
     }
 
-    /// <summary>
-    /// 미리 정의된 풀에서 하나 가져오기
-    /// </summary>
-    /// <param name="index"> 가져올 오브젝트 번호 </param>
+    /// <summary> 미리 정의된 풀에서 하나 가져오기 </summary>
     public GameObject Get(PoolIndex poolIndex, Vector3 _position)
     {
         int index = (int)poolIndex;
@@ -76,20 +83,21 @@ public class PoolManager : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// 소환사 풀에서 하나 가져오기
-    /// </summary>
-    /// <param name="index"> 가져올 소환수 번호 </param>
+    /// <summary> 소환사 풀에서 하나 가져오기 </summary>
     public GameObject Get(Data.SummonIndex summonIndex, Vector3 _position)
     {
         int index = (int)summonIndex + summonStart;
         return GetInPool(index, _position);
     }
 
-    /// <summary>
-    /// 투사체 풀에서 하나 가져오기
-    /// </summary>
-    /// <param name="index"> 가져올 소환수 번호 </param>
+    /// <summary> 적 풀에서 하나 가져오기 </summary>
+    public GameObject Get(Data.EnemyIndex enemyIndex, Vector3 _position)
+    {
+        int index = (int)enemyIndex + enemyStart;
+        return GetInPool(index, _position);
+    }
+
+    /// <summary> 투사체 풀에서 하나 가져오기 </summary>
     public GameObject Get(Projectile.ProjIndex projIndex, Vector3 _position)
     {
         int index = (int)projIndex + projectileStart;

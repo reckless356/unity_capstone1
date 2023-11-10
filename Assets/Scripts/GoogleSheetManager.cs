@@ -7,18 +7,23 @@ using System.Linq;
 
 public class GoogleSheetManager : MonoBehaviour
 {
-    const string URL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
+    const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
+    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:I2";
     public Data data;
 
     IEnumerator Start()
     {
         this.data = GameManager.instance.data;
 
-        UnityWebRequest www = UnityWebRequest.Get(URL);
+        UnityWebRequest www = UnityWebRequest.Get(SummonURL);
         yield return www.SendWebRequest();
-
         string tsv = www.downloadHandler.text;
         SheetToSummonData(tsv);
+
+        www = UnityWebRequest.Get(EnemyURL);
+        yield return www.SendWebRequest();
+        tsv = www.downloadHandler.text;
+        SheetToEnemyData(tsv);
     }
 
     private void Update()
@@ -48,7 +53,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "WEI", (data, value) => data.star[0].weight = float.Parse(value) },
             { "HP", (data, value) => data.star[0].hp = int.Parse(value) },
             { "REGEN", (data, value) => data.star[0].regen = float.Parse(value) },
-            { "DEF", (data, value) => data.star[0].defense = float.Parse(value) },
+            { "DEF", (data, value) => data.star[0].defense = int.Parse(value) },
             { "ATK", (data, value) => data.star[0].damage = int.Parse(value) },
             { "ATKSPD", (data, value) => data.star[0].attackSpeed = float.Parse(value) },
             { "POWER", (data, value) => data.star[0].power = float.Parse(value) },
@@ -91,6 +96,52 @@ public class GoogleSheetManager : MonoBehaviour
         SetNextStar(2);
 
         Debug.Log("Load Finish");
+    }
+
+    void SheetToEnemyData(string tsv)
+    {
+        string[] rows = tsv.Split('\n');
+        string[] fieldNames = rows[0].Split('\t');
+
+        if (rows.Length - 1 != Data.enemyIndexCount) // 헤더를 무시한 나머지 행 수 검사
+            Debug.LogError("Rows count does not match Data.summonIndexCount");
+
+        // 헤더 이름을 기반으로 해당 데이터 필드에 값을 할당하는 딕셔너리
+        var dataMappings = new Dictionary<string, Action<Data.EnemyStat, string>>
+        {
+            { "MULTI", (data, value) => data.multi = int.Parse(value) },
+            { "MOVSPD", (data, value) => data.moveSpeed = float.Parse(value) },
+            { "WEI", (data, value) => data.weight = float.Parse(value) },
+            { "HP", (data, value) => data.originHp = int.Parse(value) },
+            { "DEF", (data, value) => data.defense = int.Parse(value) },
+            { "ATK", (data, value) => data.damage = int.Parse(value) },
+            { "ATKSPD", (data, value) => data.attackSpeed = float.Parse(value) },
+            { "POWER", (data, value) => data.power = float.Parse(value) },
+        };
+
+        // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
+        for (int i = 1; i < rows.Length; i++)
+        {
+            string[] columns = rows[i].Split('\t');
+            Data.EnemyStat rowData = data.enemyStats[i - 1]; // 현재 행에 대한 SummonData 참조
+
+            // 첫 번째 열은 필드 이름이므로 데이터 매핑 시작은 두 번째 열(인덱스 1)부터
+            for (int j = 0; j < columns.Length; j++)
+            {
+                string fieldName = fieldNames[j]; // 현재 열에 해당하는 필드 이름
+                string value = columns[j]; // 현재 셀의 값
+
+                // fieldName을 키로 사용하여 데이터 매핑 딕셔너리에서 매핑 함수를 찾고 실행
+                if (dataMappings.TryGetValue(fieldName.TrimEnd(), out var setData))
+                {
+                    setData(rowData, value);
+                }
+                else
+                {
+                    Debug.LogWarning($"Unrecognized field name '{fieldName}' in TSV data");
+                }
+            }
+        }
     }
 
 

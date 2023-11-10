@@ -6,7 +6,7 @@ public class Projectile : MonoBehaviour
 {
     public enum ProjIndex
     {
-        arrow, demonBall, fireBall, magic1, magic2, spore
+        arrow, bubble, demonBall, fireBall, magic1, magic2, spore
     }
 
     Transform childSprite;

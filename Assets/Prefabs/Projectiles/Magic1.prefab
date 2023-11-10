@@ -14,15 +14,15 @@ PrefabInstance:
       objectReference: {fileID: 22100000, guid: 704db71bf67e37541977d9b69d09ec69, type: 2}
     - target: {fileID: 1374538568823335211, guid: d2285e1bd36ac794597664563846a880, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 1374538568823335211, guid: d2285e1bd36ac794597664563846a880, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.5
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 1374538568823335211, guid: d2285e1bd36ac794597664563846a880, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.5
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 1374538568823335211, guid: d2285e1bd36ac794597664563846a880, type: 3}
       propertyPath: m_LocalPosition.x
@@ -110,7 +110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5656002821839383745, guid: d2285e1bd36ac794597664563846a880, type: 3}
       propertyPath: m_Radius
-      value: 0.15
+      value: 0.12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

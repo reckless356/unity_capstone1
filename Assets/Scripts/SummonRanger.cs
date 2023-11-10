@@ -5,8 +5,17 @@ using System.Linq;
 
 public class SummonRanger : Summon
 {
+    public enum ShootType
+    {
+        single, spread, sector
+    }
     [SerializeField]
     Projectile.ProjIndex projIndex;
+    // 총구, 발사 위치
+    [SerializeField]
+    Transform muzzle;
+    [SerializeField]
+    ShootType shootType;
 
     public Vector3 attackDir;
 
@@ -50,17 +59,17 @@ public class SummonRanger : Summon
             {
                 anim.SetTrigger("Attack");
                 animShadow.SetTrigger("Attack");
-                attackDir = (chasingEnemy.transform.position - transform.position).normalized;
-                if (isLeft && attackDir.x > 0.1f)
+                Vector3 lookDir = (chasingEnemy.transform.position - transform.position).normalized;
+                if (isLeft && lookDir.x > 0.1f)
                 {
                     FlipSprite(false);
                 }
-                else if (!isLeft && attackDir.x < - 0.1f)
+                else if (!isLeft && lookDir.x < -0.1f)
                 {
                     FlipSprite(true);
                 }
+                attackDir = (chasingEnemy.transform.position - muzzle.position).normalized;
                 StartCoroutine(Shooting());
-                isAttacking = true;
             }
         }
         else if (state != State.comeback) StartChasing(chasingEnemy);
@@ -69,13 +78,63 @@ public class SummonRanger : Summon
     /// <summary> 투사체 생성 후 초기화 </summary>
     IEnumerator Shooting()
     {
-        yield return new WaitForSeconds(attackAnimTime[0]);
+        float attackFinish = attackEndTime;
 
-        GameObject projectile = GameManager.instance.pool.Get(projIndex, transform.position);
-        if(stat.projectileExplosion == 0)
-            projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power);
-        else
-            projectile.GetComponent<Projectile>().InitiateExplosion(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+        isAttacking = true;
+        yield return new WaitForSeconds(attackAnimTime[0]);
+        attackFinish -= attackAnimTime[0];
+
+        GameObject projectile;
+        switch (shootType)
+        {
+            case ShootType.single:
+                projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
+                if (stat.projectileExplosion == 0)
+                    projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power);
+                else
+                    projectile.GetComponent<Projectile>().InitiateExplosion(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+                break;
+            case ShootType.spread:
+                float angle = 360 / stat.projectileNum;
+                
+                int a = 1;
+                for (int i = 0; i < stat.projectileNum; i++)
+                {
+                    Quaternion rotation = Quaternion.Euler(0, 0, angle * i);
+                    Vector3 rotatedAttackDir = rotation * attackDir;
+
+                    if(stat.name == "mage"){
+                        projIndex += a;
+                        a *= -1;
+                    }
+                    projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
+                    if (stat.projectileExplosion == 0)
+                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power);
+                    else
+                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+                }
+                break;
+            case ShootType.sector:
+                float spreadAngle = 60f;
+                float startAngle = -spreadAngle / 2;
+                float angleIncrement = spreadAngle / (stat.projectileNum - 1);
+
+                for (int i = 0; i < stat.projectileNum; i++)
+                {
+                    Quaternion rotation = Quaternion.Euler(0, 0, startAngle + angleIncrement * i);
+                    Vector3 rotatedAttackDir = rotation * attackDir;
+
+                    projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
+                    if (stat.projectileExplosion == 0)
+                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power);
+                    else
+                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+                }
+                break;
+        }
+
+        yield return new WaitForSeconds(attackFinish);
+        isAttacking = false;
     }
 
     void StartShooting()
@@ -131,7 +190,7 @@ public class SummonRanger : Summon
     {
         Collider2D[] hitColliders = new Collider2D[0];
         hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight, enemyLayer);
-        
+
         Util.SightTuning(hitColliders.Length, ref sightUse, 2, 8);
 
         // 시야 안에 아무도 없으면 가만히
