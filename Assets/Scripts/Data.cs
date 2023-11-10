@@ -13,8 +13,17 @@ public class Data : MonoBehaviour
         arachne, darkKnight, minotaur, fireDemon, demonMage, babyDragon,
         rhinoTroll, mage, ancientWeapon
     }
+
+    public enum EnemyIndex
+    {
+        normal
+    }
+
     /// <summary> 소한수 종류의 총 개수 </summary>
     public const int summonIndexCount = 21;
+    /// <summary> 적 종류의 총 개수 </summary>
+    public const int enemyIndexCount = 1;
+
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
     public enum SummonType { melee, ranger, flight }
@@ -23,6 +32,7 @@ public class Data : MonoBehaviour
     /// 외부에서 이 소환수 배열을 통해 소환수 정보를 얻는다
     /// </summary>
     public SummonData[] summonDatas = new SummonData[summonIndexCount];
+    public EnemyStat[] enemyStats = new EnemyStat[enemyIndexCount];
 
     private void Awake()
     {
@@ -49,7 +59,7 @@ public class Data : MonoBehaviour
         public float weight;
         public int hp;
         public float regen;
-        public float defense;
+        public int defense;
 
         public int damage;
         public float attackSpeed;
@@ -62,6 +72,22 @@ public class Data : MonoBehaviour
         public int projectileNum;
         public float projectileSpeed;
         public float projectileExplosion;
+    }
+
+    [System.Serializable]
+    public class EnemyStat
+    {
+        public int hp; // 시간에 따라 달라지는 체력
+        public int originHp; // 0분 시점의 체력
+        public int defense;
+
+        public int damage;
+        public float attackSpeed;
+        public float power;
+        public int multi;
+        
+        public float moveSpeed;
+        public float weight;
     }
 
     [System.Serializable]

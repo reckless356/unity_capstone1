@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     public PlayerData playerData;
     public PlayerSummon playerSummon;
 
+    public EnemySpawner enemySpawner;
     public PoolManager pool;
     public ShopController shop_Controller;
     public UnitList unitList;

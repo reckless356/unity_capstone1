@@ -1006,6 +1006,7 @@ GameObject:
   m_Component:
   - component: {fileID: 775147399}
   - component: {fileID: 775147398}
+  - component: {fileID: 775147400}
   m_Layer: 0
   m_Name: EnemySpawner
   m_TagString: Untagged
@@ -1026,8 +1027,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefabs:
-  - {fileID: 2136695738737657701, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
-  - {fileID: 2136695738737657701, guid: 275db1afef5a00344a56ca247879e127, type: 3}
+  - {fileID: 6998726158136816857, guid: 73173563c4001ef4bbc149562859b896, type: 3}
+  dataManager: {fileID: 775147400}
   spawnRadius: 12
 --- !u!4 &775147399
 Transform:
@@ -1044,6 +1045,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 448327938}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &775147400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 775147397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f72c10626b96a8241ba6141e705ef9bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  goldPerSec: 0
+  goldTotal: 0
+  spDelay: 0
+  hp: 0
+  sec: 0
 --- !u!1001 &789217323
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14889,11 +14907,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 852801a1c489f3349b1d69f37a6e482c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  summonStart: 0
+  enemyStart: 0
+  projectileStart: 0
   prefabs:
   - {fileID: 2136695738737657701, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
   - {fileID: 8808847266488290425, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
   projectilePrefabs:
   - {fileID: 8526995027417326747, guid: 047d5f10d09f60940b233cb72f81bdd6, type: 3}
+  - {fileID: 8526995027417326747, guid: ed59638f2b424a44f8ed6f96f8854323, type: 3}
   - {fileID: 8526995027417326747, guid: 943e28e6b8eabe24c9d5c5578455566a, type: 3}
   - {fileID: 8526995027417326747, guid: c41e61af938b41c4c9bd91f0faf13c7d, type: 3}
   - {fileID: 8526995027417326747, guid: 1f11ce740a8fa1a4995e186163121ee0, type: 3}
@@ -15381,6 +15403,7 @@ MonoBehaviour:
   player: {fileID: 448327936}
   playerData: {fileID: 448327942}
   playerSummon: {fileID: 448327939}
+  enemySpawner: {fileID: 775147398}
   pool: {fileID: 1499634868}
   shop_Controller: {fileID: 1788209934}
   unitList: {fileID: 1210929813}
@@ -15512,6 +15535,16 @@ MonoBehaviour:
   - index: 0
     prefab: {fileID: 0}
     star: []
+  enemyStats:
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
 --- !u!114 &1950247187
 MonoBehaviour:
   m_ObjectHideFlags: 0

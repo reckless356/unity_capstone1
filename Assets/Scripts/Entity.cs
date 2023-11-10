@@ -14,7 +14,6 @@ public class Entity : MonoBehaviour
     protected AttackArea attackArea;
 
     protected Data data;
-    public Data.SummonStat stat;
 
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
@@ -38,6 +37,7 @@ public class Entity : MonoBehaviour
     [SerializeField]
     [Tooltip("실제 공격 적용 시간")]
     protected float[] attackAnimTime = new float[3];
+    protected float attackEndTime;
 
     public bool isDummy = false;
 
@@ -61,7 +61,13 @@ public class Entity : MonoBehaviour
 
     private void Start()
     {
-
+        // attack 애니메이션 길이 구하기
+        RuntimeAnimatorController ac = anim.runtimeAnimatorController;
+        foreach (var clip in ac.animationClips)
+        {
+            if (clip.name == "Attack")
+                attackEndTime = clip.length;
+        }
     }
 
     protected virtual void OnEnable()
@@ -89,9 +95,6 @@ public class Entity : MonoBehaviour
         {
             EndImmuneTime();
         }
-
-        if (isAttacking && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
-            isAttacking = false;
     }
 
     private void LateUpdate()
@@ -149,6 +152,7 @@ public class Entity : MonoBehaviour
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
     protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer)
     {
+        float attackFinish = attackEndTime;
         anim.SetTrigger("Attack");
         animShadow.SetTrigger("Attack");
         isAttacking = true;
@@ -157,6 +161,7 @@ public class Entity : MonoBehaviour
         {
             if (attackAnimTime[ac] == 0) break;
             yield return new WaitForSeconds(attackAnimTime[ac]);
+            attackFinish -= attackAnimTime[ac];
 
             Entity[] opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);
             if (opponents != null)
@@ -167,6 +172,9 @@ public class Entity : MonoBehaviour
                 }
             }
         }
+
+        yield return new WaitForSeconds(attackFinish);
+        isAttacking = false;
 
         int i = anim.GetInteger("AttackIndex");
         i = (i + 1) % 3;

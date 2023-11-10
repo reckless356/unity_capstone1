@@ -20,6 +20,7 @@ public class Enemy : Entity
 
     public int maxHp = 100;
     public int damage = 10;
+    public float attackSpeed = 1f;
     public float power = 1f;
     public float moveSpeed = 1f;
     public int multi = 1;
@@ -56,6 +57,22 @@ public class Enemy : Entity
         curHp = maxHp;
     }
 
+    // Stat 초기화
+    public void InitiateStat(Data.EnemyIndex index)
+    {
+        if (!data)
+            data = GameManager.instance.data;
+        var stat = data.enemyStats[(int)index];
+        maxHp = stat.hp;
+        curHp = stat.hp;
+        damage = stat.damage;
+        attackSpeed = stat.attackSpeed;
+        power = stat.power;
+        moveSpeed = stat.moveSpeed;
+        multi = stat.multi;
+        rb.mass = stat.weight;
+    }
+
     protected override void Move()
     {
         if(isDummy) return;
@@ -72,7 +89,7 @@ public class Enemy : Entity
         if (!other.gameObject.CompareTag("Summon")) return;
 
         // 공격 쿨타임이 끝났다면
-        if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
+        if (!Util.Cooldown(attackSpeed, ref endAttackCooltime))
         {
             StartCoroutine(Attack(damage, power, multi, summonLayer));
         }
@@ -102,11 +119,6 @@ public class Enemy : Entity
         yield return hitColorTime;
         sr.color = originColor;
     }
-
-    // protected override void EndKnockBack()
-    // {
-    //     isStun = false;
-    // }
 
     protected override void EndImmuneTime()
     {

@@ -37,6 +37,8 @@ public class Summon : Entity
     public Enemy chasingEnemy = null;
     protected LayerMask enemyLayer;
 
+    public Data.SummonStat stat;
+
     public enum State { idle, chasing, shooting, stop, comeback }
     public State state;
 
