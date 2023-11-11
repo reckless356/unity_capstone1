@@ -35,6 +35,13 @@ public class EnemySpawner : MonoBehaviour
                 SpawnEnemy(Data.EnemyIndex.normal);
         }
 
+        // T 을 눌러서 적 100마리 생성
+        if (Input.GetKeyDown(KeyCode.T))
+        {
+            for (int i = 0; i < 100; i++)
+                SpawnEnemy(Data.EnemyIndex.normal);
+        }
+
         // // T 을 눌러서 더미 하나 생성
         // if (Input.GetKeyDown(KeyCode.T))
         // {

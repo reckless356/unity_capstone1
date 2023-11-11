@@ -98,13 +98,13 @@ public class SummonFlight : Summon
     protected override void Move()
     {
         float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
-        float playerSummonDistance = (GameManager.instance.player.transform.position - transform.position).sqrMagnitude;
+        float playerSummonDistance = (GameManager.instance.playerPos - transform.position).sqrMagnitude;
 
         CheckingOutside(originSummonDistance, playerSummonDistance);
 
         // 화면 밖을 나가려 하면 복귀
-        if (Math.Abs(transform.position.x - GameManager.instance.player.transform.position.x) > wallX
-        || Math.Abs(transform.position.y - GameManager.instance.player.transform.position.y) > wallY
+        if (Math.Abs(transform.position.x - GameManager.instance.playerPos.x) > wallX
+        || Math.Abs(transform.position.y - GameManager.instance.playerPos.y) > wallY
         // 복귀 거리를 벗어나면 복귀
         || (originSummonDistance > originComebackDistance * 2f))
         {
@@ -114,6 +114,8 @@ public class SummonFlight : Summon
         switch (state)
         {
             case State.idle:
+                if(isMoving)
+                    SetIsMoving(false);
                 rb.velocity *= 0.9f;
                 break;
 

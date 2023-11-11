@@ -101,6 +101,7 @@ public class Entity : MonoBehaviour
     {
     }
 
+    protected bool isMoving = false;
     protected virtual void FixedUpdate()
     {
         if (isDummy) return;
@@ -108,17 +109,25 @@ public class Entity : MonoBehaviour
         // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
         if (isStun || isDied)
         {
+            if(isMoving)
+                SetIsMoving(false);
             // 넉백 중에는 점점 감속
             rb.velocity *= 0.92f;
         }
-        else Move();
+        else
+        {
+            if (!isMoving)
+                SetIsMoving(true);
+
+            Move();
+        }
 
         // 자식 Sprite의 z posiiton을 y diff값과 일치시켜 동일 Layer상에서 Order를 명확히 정렬
-        float playerDiffY = transform.position.y - GameManager.instance.player.transform.position.y;
+        float playerDiffY = transform.position.y - GameManager.instance.playerPos.y;
         childTF.localPosition = new Vector3(childTF.localPosition.x, childTF.localPosition.y, playerDiffY);
 
         // Sprite 방향 전환은 넉백중이 아닐 때, 공격중이 아닐 때
-        if (!isStun && !anim.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
+        if (!isStun && !isAttacking)
         {
             if (isLeft && rb.velocity.x > 0.1f)
             {
@@ -131,9 +140,14 @@ public class Entity : MonoBehaviour
                     FlipSprite(true);
             }
         }
+    }
 
-        anim.SetFloat("Speed", rb.velocity.sqrMagnitude);
-        animShadow.SetFloat("Speed", rb.velocity.sqrMagnitude);
+    protected void SetIsMoving(bool _isMoving)
+    {
+        float speed = isMoving ? 1 : 0;
+        isMoving = _isMoving;
+        anim.SetFloat("Speed", speed);
+        animShadow.SetFloat("Speed", speed);
     }
 
     protected void FlipSprite(bool _isLeft)
@@ -163,7 +177,7 @@ public class Entity : MonoBehaviour
             yield return new WaitForSeconds(attackAnimTime[ac]);
             attackFinish -= attackAnimTime[ac];
 
-            Entity[] opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);
+            List<Entity> opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);
             if (opponents != null)
             {
                 foreach (Entity opponent in opponents)
@@ -190,13 +204,33 @@ public class Entity : MonoBehaviour
     public virtual void Shooted(Projectile projectile)
     {
         Damaged(projectile.damage);
-        Knockback(GameManager.instance.player.transform, projectile.power);
+        Knockback(GameManager.instance.playerPos, projectile.power);
     }
 
     // 체력을 깎고, 사망했는지 판단
     public virtual void Damaged(int damage)
     {
         curHp -= damage;
+
+        if (GameManager.instance.isDisplayDamage)
+        {
+            float pY = transform.position.y + bodyCollider.radius * Random.Range(1.5f, 2.5f);
+            float pX = transform.position.x + bodyCollider.radius * Random.Range(-0.5f, 0.5f);
+            Vector3 textPos = new Vector3(pX, pY, transform.position.z);
+            var damageEffect = GameManager.instance.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
+            Color color = Color.white;
+
+            if (gameObject.CompareTag("Summon") || gameObject.CompareTag("FlightSummon"))
+            {
+                color = Color.red;
+                damage *= -1;
+            }
+            else if (gameObject.CompareTag("Enemy"))
+                color = Color.gray;
+
+            damageEffect.GetComponent<NumberEffect>().Initiate(damage, color);
+        }
+
         if (curHp <= 0) Die();
     }
 
@@ -205,6 +239,7 @@ public class Entity : MonoBehaviour
         anim.SetTrigger("Die");
         animShadow.SetTrigger("Die");
         isDied = true;
+
         StartCoroutine(Dying());
     }
 
@@ -221,7 +256,7 @@ public class Entity : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    protected void Knockback(Transform opponent, float power)
+    protected void Knockback(Vector3 opponentPos, float power)
     {
         // 넉백 시간은 넉백 파워의 20%
         float knockbackTime = power * 0.2f;
@@ -231,7 +266,7 @@ public class Entity : MonoBehaviour
         isImmune = true;
 
         // 방향과 힘을 구해서 넉백
-        Vector3 forceDirection = (transform.position - opponent.position).normalized;
+        Vector3 forceDirection = (transform.position - opponentPos).normalized;
         Vector3 force = forceDirection * power;
         rb.AddForce(force, ForceMode2D.Impulse);
     }

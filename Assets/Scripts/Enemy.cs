@@ -55,6 +55,7 @@ public class Enemy : Entity
         base.OnEnable();
         sr.color = originColor;
         curHp = maxHp;
+        StartCoroutine(GetPlayerDirection());
     }
 
     // Stat 초기화
@@ -77,30 +78,41 @@ public class Enemy : Entity
     {
         if(isDummy) return;
 
-        direction = (GameManager.instance.player.transform.position - transform.position).normalized;
-        rb.velocity = direction * moveSpeed;
-        if (isAttacking) rb.velocity *= 0.1f;
+        Vector2 v = direction * moveSpeed;
+        
+        if (isAttacking) rb.velocity = v * 0.1f;
+        else rb.velocity = v;
     }
 
-    // 충돌시 공격
-    private void OnCollisionEnter2D(Collision2D other)
+    WaitForSeconds wait1Sec = new WaitForSeconds(1);
+    IEnumerator GetPlayerDirection()
     {
-        // 소환수와의 충돌만 감지
-        if (!other.gameObject.CompareTag("Summon")) return;
-
-        // 공격 쿨타임이 끝났다면
-        if (!Util.Cooldown(attackSpeed, ref endAttackCooltime))
+        while(!isDied)
         {
-            StartCoroutine(Attack(damage, power, multi, summonLayer));
+            direction = (GameManager.instance.playerPos - transform.position).normalized;
+            yield return wait1Sec;
         }
     }
+
+    // // 충돌시 공격
+    // private void OnCollisionEnter2D(Collision2D other)
+    // {
+    //     // 소환수와의 충돌만 감지
+    //     if (!other.gameObject.CompareTag("Summon")) return;
+
+    //     // 공격 쿨타임이 끝났다면
+    //     if (!Util.Cooldown(attackSpeed, ref endAttackCooltime))
+    //     {
+    //         StartCoroutine(Attack(damage, power, multi, summonLayer));
+    //     }
+    // }
 
     // 피격 (외부에서 호출)
     public override void Attacked(Entity opponent, int _damage, float _power)
     {
-        Knockback(GameManager.instance.player.transform, _power);
-        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
         bodyCollider.isTrigger = true;
+        Knockback(GameManager.instance.playerPos, _power);
+        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
         base.Attacked(opponent, _damage, _power);

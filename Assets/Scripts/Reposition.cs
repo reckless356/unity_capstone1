@@ -10,7 +10,7 @@ public class Reposition : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        Vector3 playerPos = GameManager.instance.player.transform.position;
+        Vector3 playerPos = GameManager.instance.playerPos;
         Vector3 myPos = transform.position;
 
         float diffX = Mathf.Abs(playerPos.x - myPos.x);

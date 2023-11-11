@@ -116,7 +116,7 @@ public class Summon : Entity
     // 피격 (외부에서 호출)
     public override void Attacked(Entity opponent, int _damage, float _power)
     {
-        Knockback(opponent.transform, _power);
+        Knockback(opponent.transform.position, _power);
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
         base.Attacked(opponent, _damage, _power);
@@ -148,7 +148,7 @@ public class Summon : Entity
     protected override void Move()
     {
         float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
-        float playerSummonDistance = (GameManager.instance.player.transform.position - transform.position).sqrMagnitude;
+        float playerSummonDistance = (GameManager.instance.playerPos - transform.position).sqrMagnitude;
 
         CheckingOutside(originSummonDistance, playerSummonDistance);
 
@@ -168,6 +168,8 @@ public class Summon : Entity
         switch (state)
         {
             case State.idle:
+                if(isMoving)
+                    SetIsMoving(false);
                 rb.velocity = Vector3.zero;
                 break;
 
@@ -184,12 +186,12 @@ public class Summon : Entity
                 rb.velocity = direction * stat.moveSpeed;
                 if (isAttacking) rb.velocity *= 0.1f;
 
-                float enemyPlayerDistance = (chasingEnemy.transform.position - GameManager.instance.player.transform.position).sqrMagnitude;
+                float enemyPlayerDistance = (chasingEnemy.transform.position - GameManager.instance.playerPos).sqrMagnitude;
 
                 // 따라잡히면 지키기 위해 플레이어와 적 사이로 부스트
                 if (chasingEnemy && (enemyPlayerDistance < playerSummonDistance))
                 {
-                    Vector3 protectDirection = (GameManager.instance.player.transform.position - transform.position
+                    Vector3 protectDirection = (GameManager.instance.playerPos - transform.position
                     + chasingEnemy.transform.position - transform.position).normalized;
                     rb.velocity = protectDirection * stat.moveSpeed * protectBoost;
                 }

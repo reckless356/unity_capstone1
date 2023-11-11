@@ -14911,6 +14911,7 @@ MonoBehaviour:
   enemyStart: 0
   projectileStart: 0
   prefabs:
+  - {fileID: 845782588785072500, guid: e646070ce394df54fa5cb41c16f2e43c, type: 3}
   - {fileID: 2136695738737657701, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
   - {fileID: 8808847266488290425, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
   projectilePrefabs:
@@ -15361,7 +15362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf21d80c7be94d143a70e43bfb4d8487, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxExp: 10
+  maxExp: 100
   curExp: 0
 --- !u!4 &1908825911 stripped
 Transform:
@@ -15410,6 +15411,8 @@ MonoBehaviour:
   data: {fileID: 1950247186}
   level: {fileID: 1788209935}
   levelUpEvent: {fileID: 54668750}
+  playerPos: {x: 0, y: 0, z: 0}
+  isDisplayDamage: 1
 --- !u!4 &1950247184
 Transform:
   m_ObjectHideFlags: 0

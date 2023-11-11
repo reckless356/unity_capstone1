@@ -8,7 +8,7 @@ public class PoolManager : MonoBehaviour
 
     public enum PoolIndex
     {
-        enemy, coin
+        damageEffect, enemy, coin
     }
     /// <summary> 소환수 풀의 시작 인덱스 </summary>
     public int summonStart;
@@ -68,7 +68,7 @@ public class PoolManager : MonoBehaviour
         if (!select)
         {
             select = Instantiate(prefabs[index], _position, Quaternion.identity);
-            select.transform.parent = this.transform;
+            select.transform.SetParent(transform, false);
             pools[index].Add(select);
         }
 

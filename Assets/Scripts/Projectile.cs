@@ -68,12 +68,11 @@ public class Projectile : MonoBehaviour
                 break;
 
             case ProjectileType.explosion:
-                Entity[] enemies = attackArea.AttackedEntities(this.transform, multi, enemyLayer);
+                List<Entity> enemies = attackArea.AttackedEntities(this.transform, multi, enemyLayer);
                 foreach (var e in enemies)
                 {
                     e.Shooted(this);
                 }
-                anim.SetTrigger("Explosion");
                 StartCoroutine(Explode());
                 break;
         }
@@ -81,9 +80,12 @@ public class Projectile : MonoBehaviour
 
     IEnumerator Explode()
     {
+        anim.SetTrigger("Explosion");
         direction = Vector3.zero;
         isExploded = true;
-        while (anim.GetCurrentAnimatorStateInfo(0).normalizedTime < 1.0f)
+        while (!anim.GetCurrentAnimatorStateInfo(0).IsName("Explo")
+            || (anim.GetCurrentAnimatorStateInfo(0).normalizedTime < 1.0f)
+            && anim.GetCurrentAnimatorStateInfo(0).IsName("Explo"))
             yield return null;
         gameObject.SetActive(false);
     }
