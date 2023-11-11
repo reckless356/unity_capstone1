@@ -116,9 +116,6 @@ public class Entity : MonoBehaviour
         }
         else
         {
-            if (!isMoving)
-                SetIsMoving(true);
-
             Move();
         }
 
@@ -144,8 +141,8 @@ public class Entity : MonoBehaviour
 
     protected void SetIsMoving(bool _isMoving)
     {
-        float speed = isMoving ? 1 : 0;
         isMoving = _isMoving;
+        float speed = isMoving ? 1 : 0;
         anim.SetFloat("Speed", speed);
         animShadow.SetFloat("Speed", speed);
     }

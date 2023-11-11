@@ -78,6 +78,9 @@ public class Enemy : Entity
     {
         if(isDummy) return;
 
+        if (!isMoving)
+            SetIsMoving(true);
+
         Vector2 v = direction * moveSpeed;
         
         if (isAttacking) rb.velocity = v * 0.1f;
@@ -94,18 +97,18 @@ public class Enemy : Entity
         }
     }
 
-    // // 충돌시 공격
-    // private void OnCollisionEnter2D(Collision2D other)
-    // {
-    //     // 소환수와의 충돌만 감지
-    //     if (!other.gameObject.CompareTag("Summon")) return;
+    // 충돌시 공격
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        // 소환수와의 충돌만 감지
+        if (!other.gameObject.CompareTag("Summon")) return;
 
-    //     // 공격 쿨타임이 끝났다면
-    //     if (!Util.Cooldown(attackSpeed, ref endAttackCooltime))
-    //     {
-    //         StartCoroutine(Attack(damage, power, multi, summonLayer));
-    //     }
-    // }
+        // 공격 쿨타임이 끝났다면
+        if (!Util.Cooldown(attackSpeed, ref endAttackCooltime))
+        {
+            StartCoroutine(Attack(damage, power, multi, summonLayer));
+        }
+    }
 
     // 피격 (외부에서 호출)
     public override void Attacked(Entity opponent, int _damage, float _power)

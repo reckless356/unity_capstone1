@@ -171,7 +171,7 @@ public class Summon : Entity
                 if(isMoving)
                     SetIsMoving(false);
                 rb.velocity = Vector3.zero;
-                break;
+                return;
 
             case State.chasing:
                 // 쫒던 적이 죽었다면 다시 위치 사수
@@ -184,7 +184,6 @@ public class Summon : Entity
                 // 적을 추격하는 방향
                 direction = (chasingEnemy.transform.position - transform.position).normalized;
                 rb.velocity = direction * stat.moveSpeed;
-                if (isAttacking) rb.velocity *= 0.1f;
 
                 float enemyPlayerDistance = (chasingEnemy.transform.position - GameManager.instance.playerPos).sqrMagnitude;
 
@@ -212,6 +211,9 @@ public class Summon : Entity
                 rb.velocity = Vector3.zero;
                 break;
         }
+
+        if (!isMoving)
+            SetIsMoving(true);
     }
 
 

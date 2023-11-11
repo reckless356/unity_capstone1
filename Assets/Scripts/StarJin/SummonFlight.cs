@@ -117,7 +117,7 @@ public class SummonFlight : Summon
                 if(isMoving)
                     SetIsMoving(false);
                 rb.velocity *= 0.9f;
-                break;
+                return;
 
             case State.chasing:
                 // 쫒던 적이 죽었다면 다시 위치 사수
@@ -152,6 +152,9 @@ public class SummonFlight : Summon
                 rb.velocity = Vector3.zero;
                 break;
         }
+
+        if (!isMoving)
+            SetIsMoving(true);
     }
 
     public override void StartIdle()
