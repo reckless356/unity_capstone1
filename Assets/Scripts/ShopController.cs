@@ -4,9 +4,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
-using UnityEngine.EventSystems; 
-using DG.Tweening;
-
 
 public class ShopController : MonoBehaviour
 {
