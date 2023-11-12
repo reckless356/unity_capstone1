@@ -41,7 +41,7 @@ public class Information : MonoBehaviour
             relics.Add(new GameRelic(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
         }
         //테스트 데미지
-        for (int i = 0; i < 21; i++)
+        for (int i = 0; i < 10; i++)
         {
             damageList.Add(new CumulativeDamageSummon(i, Random.Range(0, 1000)));
         }
@@ -50,11 +50,12 @@ public class Information : MonoBehaviour
         MakePortraitAddress();
         UpdateEventUI();
         UpdateRelicUI();
+        StartCoroutine(WaitAndDoSomething());
         
     }
 
    
-
+    //소환수가 데미지를 입히면 호출되서 데미지를 누적데미지에 더해주는 함수
     public void AddDamageToSummon(int index, int damage)
     {
         // 해당 인덱스의 소환수를 찾아 데미지를 추가
@@ -74,7 +75,7 @@ public class Information : MonoBehaviour
         damageList.Sort((x, y) => y.cumulativeDamage.CompareTo(x.cumulativeDamage));
     }
     public void CreateDamagePanels()
-    {
+    {   
         if (initialRootHeight < 0)
         {
             initialRootHeight = damageRoot.resolvedStyle.height;
@@ -105,6 +106,16 @@ public class Information : MonoBehaviour
 
         // 복사된 패널을 UI에 추가
         damageRoot.Add(newPanel);
+        
+    }
+    IEnumerator WaitAndDoSomething()
+    {
+        // 0.1초 대기
+        yield return new WaitForSeconds(0.05f);
+
+    
+        CreateDamagePanels();
+        infoRoot.style.display = DisplayStyle.None;
         
     }
 
