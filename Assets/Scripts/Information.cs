@@ -27,8 +27,8 @@ public class Information : MonoBehaviour
 
         // 테스트 이벤트 추가
         for(int i = 0; i < 24; i++){
-            events.Add(new GameEvent(0, "Description of Event 1\nasdasdasd"));
-            relics.Add(new GameRelic(0, "Description of Relic 1\nasdasdasd"));
+            events.Add(new GameEvent(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
+            relics.Add(new GameRelic(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
         }
         
         
@@ -77,7 +77,7 @@ void ToggleUI()
             var infoBox = new Label(gameEvent.eventDescription);
             infoBox.AddToClassList("infoBox");
             infoBox.style.display = DisplayStyle.None;
-            infoBox.style.width = Length.Percent(300);
+            infoBox.style.width = Length.Percent(400);
             //infoBox.style.height = Length.Percent(300);
             
             infoBox.style.unitySliceScale= 2;
@@ -89,6 +89,14 @@ void ToggleUI()
             infoBox.style.backgroundImage = new StyleBackground(panel);
             infoBox.style.position = Position.Absolute;
             infoBox.style.top = eventElement.resolvedStyle.height;
+            var neoDgmFont = Resources.Load<Font>("Fonts/neodgm"); // 폰트가 있는 경로를 정확하게 입력하세요.
+            if (neoDgmFont != null)
+            {
+                Debug.Log("!#!@#!@#!@#");
+                // infoBox 스타일 설정
+                infoBox.style.unityFont = neoDgmFont;
+            }
+
             eventElement.Add(infoBox);
 
             // 마우스 이벤트 추가
@@ -122,7 +130,7 @@ void ToggleUI()
             var infoBox = new Label(gameRelic.relicDescription);
             infoBox.AddToClassList("infoBox");
             infoBox.style.display = DisplayStyle.None;
-            infoBox.style.width = Length.Percent(300);
+            infoBox.style.width = Length.Percent(400);
             //infoBox.style.height = Length.Percent(300);
             
             infoBox.style.unitySliceScale= 2;
