@@ -38,6 +38,30 @@ public class Information : MonoBehaviour
         UpdateRelicUI();
     }
 
+    void Update()
+{
+    // E 키를 누르면 ToggleUI 함수 호출
+    if (Input.GetKeyDown(KeyCode.E))
+    {
+        ToggleUI();
+    }
+}
+
+void ToggleUI()
+{
+    // infoRoot의 현재 표시 스타일에 따라 토글
+    if (infoRoot.style.display == DisplayStyle.Flex)
+    {
+        infoRoot.style.display = DisplayStyle.None;
+        Time.timeScale = 1.0f; // 게임 시간을 정상 속도로 재개
+    }
+    else
+    {
+        infoRoot.style.display = DisplayStyle.Flex;
+        Time.timeScale = 0.0f; // 게임 시간을 멈춤
+    }
+}
+
     void UpdateEventUI()
     {
         eventRoot1.Clear();
