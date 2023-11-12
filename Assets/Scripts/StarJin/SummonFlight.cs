@@ -111,21 +111,23 @@ public class SummonFlight : Summon
             StartComeback();
         }
 
+        // 쫒던 적이 죽었다면 다시 위치 사수
+        if (chasingEnemy && chasingEnemy.isDied)
+        {
+            StartComeback();
+        }
+
         switch (state)
         {
             case State.idle:
                 if(isMoving)
                     SetIsMoving(false);
                 rb.velocity *= 0.9f;
-                return;
+                break;
 
             case State.chasing:
-                // 쫒던 적이 죽었다면 다시 위치 사수
-                if (!chasingEnemy.gameObject.activeSelf)
-                {
-                    StartIdle();
-                    break;
-                }
+                if (!isMoving)
+                    SetIsMoving(true);
 
                 // 적을 추격하는 방향
                 direction = (chasingEnemy.transform.position - transform.position).normalized;
@@ -133,28 +135,24 @@ public class SummonFlight : Summon
                 break;
 
             case State.comeback:
+                if (!isMoving)
+                    SetIsMoving(true);
                 // 원래 자리를 향하는 방향
                 direction = (myOriginPos - transform.position).normalized;
-                if (originSummonDistance < originRange)
+                if (originSummonDistance < originIdleRange)
                 {
                     StartIdle();
                 }
                 else rb.velocity = direction * stat.moveSpeed;
                 break;
 
-            // 원거리 전용
-            case State.shooting:
-                rb.velocity = Vector3.zero;
-                break;
-
             // 비행 전용
             case State.stop:
+                if (isMoving)
+                    SetIsMoving(false);
                 rb.velocity = Vector3.zero;
                 break;
         }
-
-        if (!isMoving)
-            SetIsMoving(true);
     }
 
     public override void StartIdle()

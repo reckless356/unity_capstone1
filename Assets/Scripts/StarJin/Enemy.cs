@@ -153,6 +153,11 @@ public class Enemy : Entity
         return targetList;
     }
 
+    public int GetTargetNum()
+    {
+        return targetList.Count;
+    }
+
     public void Targeted(Summon summon)
     {
         targetList.Add(summon);

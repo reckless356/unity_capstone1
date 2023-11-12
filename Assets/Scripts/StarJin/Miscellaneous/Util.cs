@@ -38,16 +38,16 @@ public static class Util
     public static void SightTuning(int length, ref float _sightUse, int max, int min)
     {
         // max 이상을 탐지했고, 최소 시야가 아니면 시야 축소
-        if (length >= max && _sightUse > 1)
+        if (length >= max && _sightUse > 0.1f)
         {
             _sightUse *= 0.9f;
         }
 
         // min 이하를 탐지했고, 최대 시야가 아니면 시야 확대
-        else if (length <= min && _sightUse < 10)
+        else if (length <= min && _sightUse < 1)
         {
             _sightUse *= 1.1f;
-            if (_sightUse > 10) _sightUse = 10;
+            if (_sightUse > 10) _sightUse = 1;
         }
     }
 }

@@ -30,12 +30,15 @@ public class SummonRanger : Summon
         base.Update();
 
         // 쫒던 적이 살아있다면 공격
-        if (state != State.idle)
+        if (state != State.idle && chasingEnemy)
         {
-            if (chasingEnemy && chasingEnemy.gameObject.activeSelf && !chasingEnemy.isDied)
+            if (!chasingEnemy.isDied)
                 CheckingDistanceAndShooting();
             else
+            {
+                chasingEnemy = null;
                 StartIdle();
+            }
         }
     }
 
@@ -142,16 +145,6 @@ public class SummonRanger : Summon
         state = State.shooting;
     }
 
-    // 위치 사수
-    public override void StartIdle()
-    {
-        if (chasingEnemy)
-        {
-            chasingEnemy = null;
-        }
-        state = State.idle;
-    }
-
     // 추격
     public override void StartChasing(Enemy chasing)
     {
@@ -166,10 +159,6 @@ public class SummonRanger : Summon
     // 강제 복귀
     public override void StartComeback()
     {
-        // if (chasingEnemy)
-        // {
-        //     chasingEnemy = null;
-        // }
         state = State.comeback;
     }
 
@@ -185,11 +174,11 @@ public class SummonRanger : Summon
     }
 
 
+    Collider2D[] hitColliders;
     /// <summary> 가장 가까운 적을 추격 (Idle, Shooting 상태에서만 호출) </summary>
     void FindClosestAndChasing()
     {
-        Collider2D[] hitColliders = new Collider2D[0];
-        hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight, enemyLayer);
+        hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight * sightUse, enemyLayer);
 
         Util.SightTuning(hitColliders.Length, ref sightUse, 2, 8);
 

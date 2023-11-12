@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class PlayerSummon : MonoBehaviour
 {
+    public Camera cam;
+
     /// <summary> 모든 소환수 프리팹 리스트 </summary>
     public List<GameObject> summonPrefabs = new List<GameObject>();
 
@@ -20,13 +22,18 @@ public class PlayerSummon : MonoBehaviour
     public List<Summon>[] indexSummons = new List<Summon>[Data.summonIndexCount];
     UnitList unitList;
 
-    public float flightRadius = 4f;
-    public float meleeRadius = 2.2f;
-    public float rangerRadius = 0.9f;
+    public float rangerRadius;
+    public float meleeRadius;
+    public float flightRadius;
+
+    public float baseRangerRadius = 0.5f;
+    public float baseMeleeRadius = 1.1f;
+    public float baseFlightRadius = 2f;
 
     public int spawnIndex = 0;
 
-    void Start() {
+    void Start()
+    {
         unitList = GameManager.instance.unitList;
     }
 
@@ -47,7 +54,7 @@ public class PlayerSummon : MonoBehaviour
 
         // 1 눌러서 다음 소환수
         if (Input.GetKeyDown(KeyCode.Alpha1))
-            spawnIndex = (spawnIndex+1)%Data.summonIndexCount;
+            spawnIndex = (spawnIndex + 1) % Data.summonIndexCount;
 
         // M 을 눌러서 마지막 소환수 제거
         if (Input.GetKeyDown(KeyCode.M) && summons.Count > 0)
@@ -62,6 +69,13 @@ public class PlayerSummon : MonoBehaviour
         return summons.Count;
     }
 
+    //float summonRadiusPow = 0.5f;
+    void CalculateSummonRadius()
+    {
+        rangerRadius = baseRangerRadius * Mathf.Pow(rangerSummons.Count, 0.42f);
+        meleeRadius = baseMeleeRadius * Mathf.Pow(meleeSummons.Count, 0.4f);
+        flightRadius = baseFlightRadius * Mathf.Pow(flightSummons.Count, 0.5f);
+    }
 
     /// <summary>
     /// 소환수들의 위치를 다시 계산해서 소환수들에게 위치를 전달하는 함수 
@@ -109,7 +123,9 @@ public class PlayerSummon : MonoBehaviour
         }
     }
 
-
+    public float camVar = 2;
+    public float camMul = 1.6f;
+    public float camPow = 0.8f;
     /// <summary>
     /// 소환수를 한 마리 추가하는 함수
     /// </summary>
@@ -117,17 +133,18 @@ public class PlayerSummon : MonoBehaviour
     {
         GameObject newSummon = GameManager.instance.pool.Get(index, transform.position);
 
-        Summon summonScript = newSummon.GetComponent<Summon>();
-        summons.Add(summonScript);
-        summonScript.InitiateStat(index, star);
-        unitList.summonList[(int)index, star].Add(summonScript);
-        unitList.num[(int)index,star]++;
-        if (unitList.num[(int)index,0]+unitList.num[(int)index,1]+unitList.num[(int)index,2] == 1) {
+        Summon summon = newSummon.GetComponent<Summon>();
+        summons.Add(summon);
+        summon.InitiateStat(index, star);
+        unitList.summonList[(int)index, star].Add(summon);
+        unitList.num[(int)index, star]++;
+        if (unitList.num[(int)index, 0] + unitList.num[(int)index, 1] + unitList.num[(int)index, 2] == 1)
+        {
             unitList.totalnum++;
         }
         unitList.refresh();
 
-        switch (summonScript.stat.type)
+        switch (summon.stat.type)
         {
             case Data.SummonType.melee:
                 meleeSummons.Add(newSummon.GetComponent<SummonMelee>());
@@ -139,9 +156,12 @@ public class PlayerSummon : MonoBehaviour
                 flightSummons.Add(newSummon.GetComponent<SummonFlight>());
                 break;
         }
-        
+
+        CalculateSummonRadius();
         CalculateSummonPositions();
-        summonScript.DashToOriginPos();
+        foreach (var _summon in summons)
+            _summon.RePosition(summon.stat.type);
+        cam.orthographicSize = camVar + Mathf.Pow(meleeRadius, camPow) * camMul;
     }
 
     /// <summary>
@@ -165,7 +185,10 @@ public class PlayerSummon : MonoBehaviour
                 break;
         }
 
+        CalculateSummonRadius();
         CalculateSummonPositions();
+        foreach (var _summon in summons)
+            _summon.RePosition(summon.stat.type);
+        cam.orthographicSize = camVar + Mathf.Pow(meleeRadius, camPow) * camMul;
     }
-
 }

@@ -2,20 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using UnityEngine.Rendering;
 
 public class Summon : Entity
 {
     /// <summary> 나의 원래 위치 </summary>
     protected Vector3 myOriginPos = Vector3.zero;
     /// <summary> Idle 위치 범위(반지름), 움직임을 멈추는 공간 </summary>
-    protected float originRange = 0.6f;
+    protected float originIdleRange;
     /// <summary> Idle 위치에서 거리만큼 멀어졌을때 복귀 </summary>
     protected float originComebackDistance;
     /// <summary> 플레이어에서 Idle 위치까지의 반지름 </summary>
     protected float originRadius = 5f;
 
-    /// <summary> 시야를 사용하는 정도 (최소 1 ~ 최대 10) </summary>
-    protected float sightUse = 10;
+    /// <summary> 시야를 사용하는 정도 (최소 0.1 ~ 최대 1) </summary>
+    protected float sightUse = 1;
 
     /// <summary> 적이 플레이어에 더 가까울때 빨라지는 배율 </summary>
     float protectBoost = 1.5f;
@@ -31,7 +32,7 @@ public class Summon : Entity
     protected bool isOutside = false;
 
     // 랜덤성의 범위
-    float randomRange = 0.3f;
+    float randomRange = 0.1f;
 
     protected Vector3 direction;
     public Enemy chasingEnemy = null;
@@ -60,7 +61,7 @@ public class Summon : Entity
     {
         base.OnEnable();
         state = State.comeback;
-        randomComback = Random.Range(0f, 0.2f);
+        randomComback = Random.Range(-randomRange, randomRange);
         randomOriginX = Random.Range(-randomRange, randomRange);
         randomOriginY = Random.Range(-randomRange, randomRange);
     }
@@ -104,6 +105,15 @@ public class Summon : Entity
     {
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(myOriginPos, originComebackDistance);
+
+        // Gizmos.color = Color.blue;
+        // Gizmos.DrawWireSphere(transform.position, stat.sight * sightUse);
+
+        // Gizmos.color = Color.green;
+        // Gizmos.DrawWireSphere(transform.position, stat.sight);
+
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(myOriginPos, originIdleRange);
     }
 
     /// <returns> 공격 쿨타임 중인가? </returns>
@@ -124,10 +134,12 @@ public class Summon : Entity
 
     protected void CheckingOutside(float OSD, float PSD)
     {
+        float safeRadius = stat.type == Data.SummonType.flight ? GameManager.instance.playerSummon.flightRadius
+        : GameManager.instance.playerSummon.meleeRadius;
         // 내 위치가 복귀 거리보다 멀다면, 즉 복귀 거리 밖에 존재한다면
         // 그리고 플레이어의 가까이서 추격중이 아니라면
         if (OSD > originComebackDistance
-        && !(state == State.chasing && PSD < originRadius * originRadius * 0.8f))
+        && !(chasingEnemy && PSD < safeRadius * safeRadius))
         {
             if (!isOutside)
             {
@@ -145,15 +157,18 @@ public class Summon : Entity
             isOutside = false;
     }
 
+    float comebackSpeed = 1.4f;
     protected override void Move()
     {
         float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
         float playerSummonDistance = (GameManager.instance.playerPos - transform.position).sqrMagnitude;
+        float safeRadius = stat.type == Data.SummonType.flight ? GameManager.instance.playerSummon.flightRadius
+        : GameManager.instance.playerSummon.meleeRadius;
 
         CheckingOutside(originSummonDistance, playerSummonDistance);
 
         // 복귀 거리를 벗어나면 복귀
-        if (originSummonDistance > originComebackDistance * 2)
+        if (playerSummonDistance > (safeRadius + originComebackDistance) * (safeRadius + originComebackDistance))
         {
             StartComeback();
         }
@@ -165,21 +180,23 @@ public class Summon : Entity
             return;
         }
 
+        // 쫒던 적이 죽었다면 다시 위치 사수
+        if (chasingEnemy && chasingEnemy.isDied)
+        {
+            StartComeback();
+        }
+
         switch (state)
         {
             case State.idle:
                 if(isMoving)
                     SetIsMoving(false);
                 rb.velocity = Vector3.zero;
-                return;
+                break;
 
             case State.chasing:
-                // 쫒던 적이 죽었다면 다시 위치 사수
-                if (chasingEnemy.isDied)
-                {
-                    StartComeback();
-                    break;
-                }
+                if (!isMoving)
+                    SetIsMoving(true);
 
                 // 적을 추격하는 방향
                 direction = (chasingEnemy.transform.position - transform.position).normalized;
@@ -197,48 +214,45 @@ public class Summon : Entity
                 break;
 
             case State.comeback:
+                if (!isMoving)
+                    SetIsMoving(true);
                 // 원래 자리를 향하는 방향
                 direction = (myOriginPos - transform.position).normalized;
-                if (originSummonDistance < originRange)
+                if (originSummonDistance < originIdleRange)
                 {
                     StartIdle();
                 }
-                else rb.velocity = direction * stat.moveSpeed;
+                else rb.velocity = direction * stat.moveSpeed * comebackSpeed;
                 break;
 
             // 원거리 전용
             case State.shooting:
+                if (isMoving)
+                    SetIsMoving(false);
                 rb.velocity = Vector3.zero;
                 break;
         }
-
-        if (!isMoving)
-            SetIsMoving(true);
     }
-
 
     public void SetMyOriginPos(Vector3 pos, float radius)
     {
-        myOriginPos = new Vector3(pos.x + randomOriginX, pos.y + randomOriginY, pos.z);
+        myOriginPos = new Vector3(pos.x + radius * randomOriginX, pos.y + radius * randomOriginY, pos.z);
         originRadius = radius;
-        originComebackDistance = 0.6f + radius * 0.4f + radius * randomComback;
+        originComebackDistance = 0.1f + radius * (0.3f + 0.3f * randomComback);
+        originIdleRange = originComebackDistance * 0.5f;
     }
 
-    // 소환수가 생성됐을 때 자기 위치로 대시
-    public void DashToOriginPos()
+    public void RePosition(Data.SummonType summonType)
     {
-        Vector3 direction = (myOriginPos - transform.position).normalized;
-        rb.AddForce(direction * 3f, ForceMode2D.Impulse);
+        if(stat.type == summonType && state == State.idle)
+        {
+            StartComeback();
+        }
     }
 
     // 위치 사수
     public virtual void StartIdle()
     {
-        if (chasingEnemy)
-        {
-            chasingEnemy.Untargeted(this);
-            chasingEnemy = null;
-        }
         state = State.idle;
     }
 
@@ -252,9 +266,8 @@ public class Summon : Entity
             if (chasingEnemy) chasingEnemy.Untargeted(this);
             chasingEnemy = chasing;
             chasingEnemy.Targeted(this);
-
-            state = State.chasing;
         }
+        state = State.chasing;
     }
 
     // 강제 복귀
