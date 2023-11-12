@@ -208,7 +208,6 @@ public class Entity : MonoBehaviour
     {
         bool isSummon = false;
         bool isCrit = Random.Range(0, 100) < crit;
-        print(crit);
 
         if (gameObject.CompareTag("Summon") || gameObject.CompareTag("FlightSummon"))
             isSummon = true;
