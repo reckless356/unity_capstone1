@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     public PlayerData playerData;
     public PlayerSummon playerSummon;
 
+    public EnemySpawner enemySpawner;
     public PoolManager pool;
     public ShopController shop_Controller;
     public UnitList unitList;
@@ -17,6 +18,10 @@ public class GameManager : MonoBehaviour
 
     public Level level;
     public LevelUpEvent levelUpEvent;
+
+    // Transform.position은 성능에 영향을 끼친다. 따라서 이 변수를 사용
+    public Vector3 playerPos;
+    public bool isDisplayDamage = true;
 
     //public ItemData itemData;
 
@@ -35,6 +40,8 @@ public class GameManager : MonoBehaviour
     }
 
     private void Update() {
+        playerPos = player.transform.position;
+
         if(Input.GetKeyDown(KeyCode.UpArrow))
         {
             Time.timeScale += 0.1f;

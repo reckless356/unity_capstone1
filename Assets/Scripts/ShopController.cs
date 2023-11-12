@@ -54,7 +54,6 @@ public class ShopController : MonoBehaviour
         priceSummon3 = root.Q<Label>("priceSummon3");
 
         //label초기화
-        playerData.gold = 10000;
         labelLevel.text = "Lv." + playerData.level.ToString();
         labelGold.text = playerData.gold.ToString();
         labelSummonNum.text = playerData.curSummon.ToString() + "/" + playerData.maxSummon.ToString();

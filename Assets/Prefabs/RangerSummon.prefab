@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2121355987561234113}
+  - {fileID: 6861115958720985987}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-4910503966310986890
@@ -47,27 +48,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f186275022f86984baad332fb24326b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anim: {fileID: 0}
-  animShadow: {fileID: 0}
+  stat:
+    cost: 0
+    type: 0
+    price: 0
+    name: 
+    multi: 0
+    moveSpeed: 0
+    sight: 0
+    weight: 0
+    hp: 0
+    regen: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    crit: 0
+    lifesteal: 0
+    range: 0
+    projectileNum: 0
+    projectileSpeed: 0
+    projectileExplosion: 0
   isStun: 0
   isImmune: 0
   isLeft: 0
   isAttacking: 0
   isDied: 0
-  moveSpeed: 2.2
-  attackCooltime: 1
-  knockbackPower: 2
-  maxHp: 200
   curHp: 0
-  damage: 10
-  sightRange: 5
-  sightUse: 10
+  attackAnimTime:
+  - 0
+  - 0
+  - 0
+  isDummy: 0
   chasingEnemy: {fileID: 0}
   state: 0
-  summonType: 1
-  projectilePrefab: {fileID: 5107760678162439212, guid: d2285e1bd36ac794597664563846a880, type: 3}
-  projectileSpeed: 6
-  attackRange: 5
+  projIndex: 0
+  muzzle: {fileID: 6861115958720985987}
   attackDir: {x: 0, y: 0, z: 0}
 --- !u!58 &4391037438361429636
 CircleCollider2D:
@@ -238,6 +254,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &7610796031520383945
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6861115958720985987}
+  m_Layer: 6
+  m_Name: Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6861115958720985987
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7610796031520383945}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.215, y: 0.025, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8476941990247022703}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8911249081438195869
 GameObject:
   m_ObjectHideFlags: 0

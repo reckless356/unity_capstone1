@@ -10,7 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4910503966310986890, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: projIndex
-      value: 5
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -4910503966310986890, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
+      propertyPath: shootType
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -4910503966310986890, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: animAttackTime
@@ -76,6 +80,14 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: b92342f0ab9e4fc41b6c51b256ea7af5, type: 2}
+    - target: {fileID: 6861115958720985987, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.117
+      objectReference: {fileID: 0}
+    - target: {fileID: 6861115958720985987, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.254
+      objectReference: {fileID: 0}
     - target: {fileID: 8476941990247022703, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

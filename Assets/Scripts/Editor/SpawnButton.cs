@@ -20,7 +20,11 @@ public class SpawnButton : Editor
             string name = new string(c);
 
             if (GUILayout.Button(name))
+            {
                 playerSummon.AddSummon((Data.SummonIndex)i, 0);
+                playerSummon.spawnIndex = i;
+            }
+
         }
     }
 }

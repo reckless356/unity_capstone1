@@ -1,0 +1,71 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class AttackArea : MonoBehaviour
+{
+    public float radius = 0.5f;
+    public int maxColliders;
+
+    Collider2D[] hitColliders;
+    SortedList<float, Entity> nearestEntities = new SortedList<float, Entity>();
+    List<Entity> sameDistances = new List<Entity>();
+
+    private void Awake()
+    {
+        radius = GetComponent<CircleCollider2D>().radius;
+
+        float areaSize = radius * radius * 3.14f;
+        // radius = 1을 기준으로 areaSize = 3.14, 이 때 최대 감지 개수를 40 으로 정하자
+
+        maxColliders = (int)(areaSize * 40 / 3.14f);
+        hitColliders = new Collider2D[maxColliders];
+    }
+
+    /// <summary>
+    /// 공격당할 적들의 배열을 반환
+    /// </summary>
+    public List<Entity> AttackedEntities(Transform attacker, int multi, LayerMask opponentLayer)
+    {
+        int numColliders = Physics2D.OverlapCircleNonAlloc(attacker.position, radius, hitColliders, opponentLayer);
+        nearestEntities.Clear();
+        sameDistances.Clear();
+
+        for (int i = 0; i < numColliders; i++)
+        {
+            Collider2D collider = hitColliders[i];
+            float distance = (attacker.position - collider.transform.position).sqrMagnitude;
+
+            Entity entity = null;
+
+            if ((opponentLayer & (1 << LayerMask.NameToLayer("Enemy"))) != 0)
+                entity = Dictionaries.colliderEnemyDict[collider as CircleCollider2D];
+            else if ((opponentLayer & (1 << LayerMask.NameToLayer("Summon"))) != 0)
+                entity = Dictionaries.colliderSummonDict[collider as CircleCollider2D];
+
+            if (entity != null)
+            {
+                // 'multi'개를 유지하면서 새로운 요소를 추가
+                if (nearestEntities.Count < multi)
+                {
+                    if (nearestEntities.ContainsKey(distance))
+                        sameDistances.Add(entity);
+                    else nearestEntities.Add(distance, entity);
+                }
+                else if (distance < nearestEntities.Keys[multi - 1])
+                {
+                    // 더 가까운 Entity가 있다면, 가장 멀리 있는 Entity를 제거하고 새 Entity 추가
+                    nearestEntities.RemoveAt(multi - 1);
+                    if (nearestEntities.ContainsKey(distance))
+                        sameDistances.Add(entity);
+                    else nearestEntities.Add(distance, entity);
+                }
+            }
+        }
+
+        List<Entity> attackedEntities = new List<Entity>();
+        attackedEntities.AddRange(nearestEntities.Values);
+        attackedEntities.AddRange(sameDistances);
+        return attackedEntities;
+    }
+}

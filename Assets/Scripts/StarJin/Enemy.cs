@@ -1,0 +1,193 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Enemy : Entity
+{
+    // public delegate void EnemyDiedEventHandler(Enemy enemy);
+    // /// <summary> 적이 사망하면 발생하는 이벤트 </summary>
+    // public static event EnemyDiedEventHandler EnemyDied;
+
+    SpriteRenderer sr;
+
+    public Color hitColor;
+    Color originColor;
+    WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
+
+    Vector3 direction;
+    Level level;
+    LayerMask summonLayer;
+
+    public int maxHp = 100;
+    public int damage = 10;
+    public float attackSpeed = 1f;
+    public float power = 1f;
+    public float moveSpeed = 1f;
+    public int multi = 1;
+
+    float speedMultiplier = 1;
+
+    /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
+    public int targetedMax = 1;
+
+    public List<Summon> targetList = new List<Summon>();
+
+    // Start is called before the first frame update
+    protected override void Awake()
+    {
+        base.Awake();
+        this.bodyCollider = GetComponent<CircleCollider2D>();
+        sr = childTF.GetComponent<SpriteRenderer>();
+        originColor = sr.color;
+        summonLayer = LayerMask.GetMask("Summon");
+
+        // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
+        Enemy enemyScript = this;
+        Dictionaries.colliderEnemyDict[bodyCollider] = enemyScript;
+    }
+
+    // Update is called once per frame
+    protected override void FixedUpdate()
+    {
+        base.FixedUpdate();
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        sr.color = originColor;
+        curHp = maxHp;
+        StartCoroutine(GetPlayerDirection());
+        StartCoroutine(InitBoost());
+    }
+
+    // Stat 초기화
+    public void InitiateStat(Data.EnemyIndex index)
+    {
+        if (!data)
+            data = GameManager.instance.data;
+        var stat = data.enemyStats[(int)index];
+        maxHp = stat.hp;
+        curHp = stat.hp;
+        damage = stat.damage;
+        attackSpeed = stat.attackSpeed;
+        power = stat.power;
+        moveSpeed = stat.moveSpeed;
+        multi = stat.multi;
+        rb.mass = stat.weight;
+    }
+
+    protected override void Move()
+    {
+        if (isDummy) return;
+
+        if (!isMoving)
+            SetIsMoving(true);
+
+        Vector2 v = direction * moveSpeed * speedMultiplier;
+
+        if (isAttacking) rb.velocity = v * 0.1f;
+        else rb.velocity = v;
+    }
+
+    WaitForSeconds wait1Sec = new WaitForSeconds(1);
+    IEnumerator GetPlayerDirection()
+    {
+        while (!isDied)
+        {
+            direction = (GameManager.instance.playerPos - transform.position).normalized;
+            yield return wait1Sec;
+        }
+    }
+
+    float boostDuration = 4f;
+    IEnumerator InitBoost()
+    {
+        speedMultiplier = boostDuration + 1;
+        for (float sec = 0; sec <= boostDuration; sec += 0.1f)
+        {
+            speedMultiplier = boostDuration - sec + 1;
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
+
+    // 충돌시 공격
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        // 소환수와의 충돌만 감지
+        if (!other.gameObject.CompareTag("Summon")) return;
+
+        // 공격 쿨타임이 끝났다면
+        if (!Util.Cooldown(attackSpeed, ref endAttackCooltime))
+        {
+            StartCoroutine(Attack(damage, power, multi, summonLayer));
+        }
+    }
+
+    // 피격 (외부에서 호출)
+    public override void Attacked(Entity opponent, int _damage, float _power)
+    {
+        bodyCollider.isTrigger = true;
+        Knockback(GameManager.instance.playerPos, _power);
+        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
+
+        // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
+        base.Attacked(opponent, _damage, _power);
+    }
+
+    public override void Shooted(Projectile projectile)
+    {
+        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
+
+        base.Shooted(projectile);
+    }
+
+    IEnumerator HitColorChange()
+    {
+        sr.color = hitColor;
+        yield return hitColorTime;
+        sr.color = originColor;
+    }
+
+    protected override void EndImmuneTime()
+    {
+        isImmune = false;
+        bodyCollider.isTrigger = false;
+    }
+
+    /// <returns> 타겟으로 지정할 수 있는지 </returns>
+    public bool CanTargeted(Summon summon)
+    {
+        if (targetList.Count < targetedMax) return true;
+        else return false;
+    }
+
+    public List<Summon> GetTargetList(Summon summon)
+    {
+        return targetList;
+    }
+
+    public int GetTargetNum()
+    {
+        return targetList.Count;
+    }
+
+    public void Targeted(Summon summon)
+    {
+        targetList.Add(summon);
+    }
+
+    public void Untargeted(Summon summon)
+    {
+        targetList.Remove(summon);
+    }
+
+    protected override void Die()
+    {
+        base.Die();
+
+        // 보상 드랍
+        GameManager.instance.pool.Get(PoolManager.PoolIndex.coin, transform.position);
+        GameManager.instance.level.GetExp();
+    }
+}

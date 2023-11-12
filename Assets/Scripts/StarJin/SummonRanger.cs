@@ -1,0 +1,209 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System.Linq;
+
+public class SummonRanger : Summon
+{
+    public enum ShootType
+    {
+        single, spread, sector
+    }
+    [SerializeField]
+    Projectile.ProjIndex projIndex;
+    // 총구, 발사 위치
+    [SerializeField]
+    Transform muzzle;
+    [SerializeField]
+    ShootType shootType;
+
+    public Vector3 attackDir;
+
+    protected override void Awake()
+    {
+        base.Awake();
+    }
+
+    // Update is called once per frame
+    protected override void Update()
+    {
+        base.Update();
+
+        // 쫒던 적이 살아있다면 공격
+        if (state != State.idle && chasingEnemy)
+        {
+            if (!chasingEnemy.isDied)
+                CheckingDistanceAndShooting();
+            else
+            {
+                chasingEnemy = null;
+                StartIdle();
+            }
+        }
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+
+        StartCoroutine(FindCorutine());
+    }
+
+    /// <summary> 사거리 내에 있다면 발사 </summary>
+    void CheckingDistanceAndShooting()
+    {
+        float distance = (chasingEnemy.transform.position - transform.position).sqrMagnitude;
+        if (distance < stat.range * stat.range)
+        {
+            if (state != State.shooting) StartShooting();
+
+            // 공격 쿨타임이 끝났다면
+            if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
+            {
+                Vector3 lookDir = (chasingEnemy.transform.position - transform.position).normalized;
+                if (isLeft && lookDir.x > 0.1f)
+                {
+                    FlipSprite(false);
+                }
+                else if (!isLeft && lookDir.x < -0.1f)
+                {
+                    FlipSprite(true);
+                }
+                attackDir = (chasingEnemy.transform.position - muzzle.position).normalized;
+                StartCoroutine(Shooting());
+            }
+        }
+        else if (state != State.comeback) StartChasing(chasingEnemy);
+    }
+
+    /// <summary> 투사체 생성 후 초기화 </summary>
+    IEnumerator Shooting()
+    {
+        float attackFinish = attackEndTime;
+
+        isAttacking = true;
+        anim.SetTrigger("Attack");
+        animShadow.SetTrigger("Attack");
+
+        yield return new WaitForSeconds(attackAnimTime[0]);
+        attackFinish -= attackAnimTime[0];
+
+        GameObject projectile;
+        switch (shootType)
+        {
+            case ShootType.single:
+                projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
+                if (stat.projectileExplosion == 0)
+                    projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power);
+                else
+                    projectile.GetComponent<Projectile>().InitiateExplosion(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+                break;
+            case ShootType.spread:
+                float angle = 360 / stat.projectileNum;
+                
+                int a = 1;
+                for (int i = 0; i < stat.projectileNum; i++)
+                {
+                    Quaternion rotation = Quaternion.Euler(0, 0, angle * i);
+                    Vector3 rotatedAttackDir = rotation * attackDir;
+
+                    if(stat.name == "mage"){
+                        projIndex += a;
+                        a *= -1;
+                    }
+                    projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
+                    if (stat.projectileExplosion == 0)
+                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power);
+                    else
+                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+                }
+                break;
+            case ShootType.sector:
+                float spreadAngle = 60f;
+                float startAngle = -spreadAngle / 2;
+                float angleIncrement = spreadAngle / (stat.projectileNum - 1);
+
+                for (int i = 0; i < stat.projectileNum; i++)
+                {
+                    Quaternion rotation = Quaternion.Euler(0, 0, startAngle + angleIncrement * i);
+                    Vector3 rotatedAttackDir = rotation * attackDir;
+
+                    projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
+                    if (stat.projectileExplosion == 0)
+                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power);
+                    else
+                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+                }
+                break;
+        }
+
+        yield return new WaitForSeconds(attackFinish);
+        isAttacking = false;
+    }
+
+    void StartShooting()
+    {
+        state = State.shooting;
+    }
+
+    // 추격
+    public override void StartChasing(Enemy chasing)
+    {
+        // 현재 추격중인 적이 아닌 새로운 적이라면
+        if (chasingEnemy != chasing)
+        {
+            chasingEnemy = chasing;
+        }
+        state = State.chasing;
+    }
+
+    // 강제 복귀
+    public override void StartComeback()
+    {
+        state = State.comeback;
+    }
+
+    IEnumerator FindCorutine()
+    {
+        while (gameObject.activeSelf == true)
+        {
+            yield return new WaitForSeconds(0.2f);
+
+            if (state == State.idle || state == State.shooting)
+                FindClosestAndChasing();
+        }
+    }
+
+
+    Collider2D[] hitColliders;
+    /// <summary> 가장 가까운 적을 추격 (Idle, Shooting 상태에서만 호출) </summary>
+    void FindClosestAndChasing()
+    {
+        hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight * sightUse, enemyLayer);
+
+        Util.SightTuning(hitColliders.Length, ref sightUse, 2, 8);
+
+        // 시야 안에 아무도 없으면 가만히
+        if (hitColliders.Length == 0) return;
+
+        // 원거리도 플레이어와 가까운 적을 우선
+        float closestDistanceSqr = float.MaxValue;
+        Collider2D closestCollider = null;
+
+        foreach (var collider in hitColliders)
+        {
+            float distanceSqr = (collider.transform.position - GameManager.instance.playerPos).sqrMagnitude;
+            if (distanceSqr < closestDistanceSqr)
+            {
+                closestDistanceSqr = distanceSqr;
+                closestCollider = collider;
+            }
+        }
+
+        // 가장 가까운 적을 추격
+        Enemy closestEnemy = Dictionaries.colliderEnemyDict[closestCollider as CircleCollider2D];
+
+        StartChasing(closestEnemy);
+        return;
+    }
+}
