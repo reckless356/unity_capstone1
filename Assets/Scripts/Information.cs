@@ -41,9 +41,10 @@ public class Information : MonoBehaviour
             relics.Add(new GameRelic(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
         }
         //테스트 데미지
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 21; i++)
         {
-            damageList.Add(new CumulativeDamageSummon(i, Random.Range(0, 1000)));
+            //damageList.Add(new CumulativeDamageSummon(i, Random.Range(0, 1000)));
+            AddDamageToSummon(i, Random.Range(0, 1000));
         }
        
         
@@ -58,15 +59,17 @@ public class Information : MonoBehaviour
     //소환수가 데미지를 입히면 호출되서 데미지를 누적데미지에 더해주는 함수
     public void AddDamageToSummon(int index, int damage)
     {
+        
         // 해당 인덱스의 소환수를 찾아 데미지를 추가
         foreach (var summon in damageList)
         {
             if (summon.summonIndex == index)
             {
                 summon.AddDamage(damage);
-                break;
+                return;
             }
         }
+        damageList.Add(new CumulativeDamageSummon(index, damage));
     }
 
     public void SortSummonsByDamage()
