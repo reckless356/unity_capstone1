@@ -111,7 +111,7 @@ public class Information : MonoBehaviour
     IEnumerator WaitAndDoSomething()
     {
         // 0.1초 대기
-        yield return new WaitForSeconds(0.05f);
+        yield return new WaitForSeconds(0.001f);
 
     
         CreateDamagePanels();
