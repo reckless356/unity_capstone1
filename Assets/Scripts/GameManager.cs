@@ -11,6 +11,8 @@ public class GameManager : MonoBehaviour
 
     public EnemySpawner enemySpawner;
     public PoolManager pool;
+    public NumberEffectSizing numberEffectSizing;
+
     public ShopController shop_Controller;
     public UnitList unitList;
 
@@ -18,6 +20,8 @@ public class GameManager : MonoBehaviour
 
     public Level level;
     public LevelUpEvent levelUpEvent;
+
+    public Color normal, critical, attacked, defensed;
 
     // Transform.position은 성능에 영향을 끼친다. 따라서 이 변수를 사용
     public Vector3 playerPos;

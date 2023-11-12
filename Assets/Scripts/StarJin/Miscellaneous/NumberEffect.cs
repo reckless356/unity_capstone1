@@ -8,20 +8,23 @@ public class NumberEffect : MonoBehaviour
     [SerializeField]
     TextMeshPro tmp;
 
-    public void Initiate(float number, Color color)
+    int defaultSize = 36;
+
+    public void Initiate(float number, Color color, float size = 1)
     {
-        Initiate(number.ToString(), color);
+        Initiate(number.ToString(), color, size);
     }
 
-    public void Initiate(int number, Color color)
+    public void Initiate(int number, Color color, float size = 1)
     {
-        Initiate(number.ToString(), color);
+        Initiate(number.ToString(), color, size);
     }
 
-    public void Initiate(string str, Color color)
+    public void Initiate(string str, Color color, float size = 1)
     {
         tmp.text = str;
         tmp.color = color;
+        tmp.fontSize = defaultSize * size;
     }
 
     void EndAnimation()

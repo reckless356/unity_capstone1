@@ -30,6 +30,9 @@ public class Entity : MonoBehaviour
 
     // 이하 능력치
     public int curHp;
+    public int defense;
+
+    public Data.SummonStat stat;
 
     protected float attackAnimSpeed = 1f;
     protected float moveAnimSpeed = 1f;
@@ -109,7 +112,7 @@ public class Entity : MonoBehaviour
         // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
         if (isStun || isDied)
         {
-            if(isMoving)
+            if (isMoving)
                 SetIsMoving(false);
             // 넉백 중에는 점점 감속
             rb.velocity *= 0.92f;
@@ -161,7 +164,7 @@ public class Entity : MonoBehaviour
     }
 
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
-    protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer)
+    protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0)
     {
         float attackFinish = attackEndTime;
         anim.SetTrigger("Attack");
@@ -179,35 +182,46 @@ public class Entity : MonoBehaviour
             {
                 foreach (Entity opponent in opponents)
                 {
-                    opponent.Attacked(this, _damage, _power);
+                    opponent.Attacked(this, _damage, _power, crit);
                 }
             }
         }
 
         yield return new WaitForSeconds(attackFinish);
         isAttacking = false;
-
-        int i = anim.GetInteger("AttackIndex");
-        i = (i + 1) % 3;
-        anim.SetInteger("AttackIndex", i);
     }
 
-    public virtual void Attacked(Entity opponent, int _damage, float _power)
+    public virtual void Attacked(Entity opponent, int _damage, float _power, int crit = 0)
     {
-        Damaged(_damage);
+        Damaged(_damage, crit);
     }
 
     // 일단은 적 전용
     public virtual void Shooted(Projectile projectile)
     {
-        Damaged(projectile.damage);
+        Damaged(projectile.damage, projectile.crit);
         Knockback(GameManager.instance.playerPos, projectile.power);
     }
 
     // 체력을 깎고, 사망했는지 판단
-    public virtual void Damaged(int damage)
+    public virtual void Damaged(int damage, int crit = 0)
     {
-        curHp -= damage;
+        bool isSummon = false;
+        bool isCrit = Random.Range(0, 100) < crit;
+        print(crit);
+
+        if (gameObject.CompareTag("Summon") || gameObject.CompareTag("FlightSummon"))
+            isSummon = true;
+        else if (gameObject.CompareTag("Enemy"))
+            isSummon = false;
+
+        int _defense = isSummon ? stat.defense : defense;
+        int realDamage = isCrit ? damage * 2 - _defense : damage - _defense;
+        GameManager GM = GameManager.instance;
+        Color color = Color.white;
+
+        realDamage = realDamage < 0 ? 0 : realDamage;
+        curHp -= realDamage;
 
         if (GameManager.instance.isDisplayDamage)
         {
@@ -215,17 +229,28 @@ public class Entity : MonoBehaviour
             float pX = transform.position.x + bodyCollider.radius * Random.Range(-0.5f, 0.5f);
             Vector3 textPos = new Vector3(pX, pY, transform.position.z);
             var damageEffect = GameManager.instance.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
-            Color color = Color.white;
 
-            if (gameObject.CompareTag("Summon") || gameObject.CompareTag("FlightSummon"))
+            string effect;
+
+            if (isSummon)
             {
-                color = Color.red;
-                damage *= -1;
+                color = (realDamage <= 1 && _defense > 0) ? GM.defensed : GM.attacked;
+                effect = (realDamage * -1).ToString();
             }
-            else if (gameObject.CompareTag("Enemy"))
-                color = Color.gray;
+            else
+            {
+                effect = realDamage.ToString();
+                if (isCrit)
+                {
+                    color = GM.critical;
+                    effect += "!";
+                }
+                else
+                    color = GM.normal;
+            }
 
-            damageEffect.GetComponent<NumberEffect>().Initiate(damage, color);
+            float size = GM.numberEffectSizing.GetDamageSize(realDamage);
+            damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, size);
         }
 
         if (curHp <= 0) Die();

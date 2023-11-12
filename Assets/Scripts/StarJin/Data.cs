@@ -64,7 +64,7 @@ public class Data : MonoBehaviour
         public int damage;
         public float attackSpeed;
         public float power;
-        public float crit;
+        public int crit;
         public float lifesteal;
 
         // 원거리 유닛

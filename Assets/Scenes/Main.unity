@@ -13622,6 +13622,7 @@ GameObject:
   - component: {fileID: 1950247183}
   - component: {fileID: 1950247186}
   - component: {fileID: 1950247187}
+  - component: {fileID: 1950247188}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -13646,11 +13647,16 @@ MonoBehaviour:
   playerSummon: {fileID: 448327939}
   enemySpawner: {fileID: 775147398}
   pool: {fileID: 1499634868}
+  numberEffectSizing: {fileID: 1950247188}
   shop_Controller: {fileID: 1788209934}
   unitList: {fileID: 1210929813}
   data: {fileID: 1950247186}
   level: {fileID: 1788209935}
   levelUpEvent: {fileID: 54668750}
+  normal: {r: 0.735849, g: 0.735849, b: 0.735849, a: 0}
+  critical: {r: 1, g: 0.28306073, b: 0, a: 0}
+  attacked: {r: 1, g: 0, b: 0, a: 0}
+  defensed: {r: 0.07075471, g: 0.35169125, b: 1, a: 0}
   playerPos: {x: 0, y: 0, z: 0}
   isDisplayDamage: 1
 --- !u!4 &1950247184
@@ -13789,6 +13795,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   data: {fileID: 1950247186}
+--- !u!114 &1950247188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950247182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed498433860469f478ae239b4530ce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bestDamage: 0
+  minSize: 0.6
 --- !u!1 &1953394850
 GameObject:
   m_ObjectHideFlags: 0

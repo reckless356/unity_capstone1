@@ -57,7 +57,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "ATK", (data, value) => data.star[0].damage = int.Parse(value) },
             { "ATKSPD", (data, value) => data.star[0].attackSpeed = float.Parse(value) },
             { "POWER", (data, value) => data.star[0].power = float.Parse(value) },
-            { "CRIT", (data, value) => data.star[0].crit = float.Parse(value) },
+            { "CRIT", (data, value) => data.star[0].crit = int.Parse(value) },
             { "LIFESTL", (data, value) => data.star[0].lifesteal = float.Parse(value) },
             { "RANGE", (data, value) => data.star[0].range = float.Parse(value) },
             { "SIGHT", (data, value) => data.star[0].sight = float.Parse(value) },

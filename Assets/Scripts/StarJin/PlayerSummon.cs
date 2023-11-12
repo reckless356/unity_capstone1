@@ -157,11 +157,7 @@ public class PlayerSummon : MonoBehaviour
                 break;
         }
 
-        CalculateSummonRadius();
-        CalculateSummonPositions();
-        foreach (var _summon in summons)
-            _summon.RePosition(summon.stat.type);
-        cam.orthographicSize = camVar + Mathf.Pow(NumberOfSummons(), camPow) * camMul;
+        ReFreshInfos(summon);
     }
 
     /// <summary>
@@ -185,10 +181,15 @@ public class PlayerSummon : MonoBehaviour
                 break;
         }
 
+        ReFreshInfos(summon);
+    }
+
+    void ReFreshInfos(Summon summon)
+    {
         CalculateSummonRadius();
         CalculateSummonPositions();
         foreach (var _summon in summons)
             _summon.RePosition(summon.stat.type);
-        cam.orthographicSize = camVar + Mathf.Pow(meleeRadius, camPow) * camMul;
+        cam.orthographicSize = camVar + Mathf.Pow(NumberOfSummons(), camPow) * camMul;
     }
 }

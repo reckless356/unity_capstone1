@@ -78,7 +78,7 @@ public class SummonFlight : Summon
             // 공격 쿨타임이 끝났다면
             if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
             {
-                StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer));
+                StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer, stat.crit));
                 // 공격 후에는 잠시 정지
                 StartStop();
             }

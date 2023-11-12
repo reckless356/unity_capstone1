@@ -69,6 +69,7 @@ public class Enemy : Entity
         var stat = data.enemyStats[(int)index];
         maxHp = stat.hp;
         curHp = stat.hp;
+        defense = stat.defense;
         damage = stat.damage;
         attackSpeed = stat.attackSpeed;
         power = stat.power;
@@ -125,14 +126,14 @@ public class Enemy : Entity
     }
 
     // 피격 (외부에서 호출)
-    public override void Attacked(Entity opponent, int _damage, float _power)
+    public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0)
     {
         bodyCollider.isTrigger = true;
         Knockback(GameManager.instance.playerPos, _power);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
-        base.Attacked(opponent, _damage, _power);
+        base.Attacked(opponent, _damage, _power, crit);
     }
 
     public override void Shooted(Projectile projectile)
