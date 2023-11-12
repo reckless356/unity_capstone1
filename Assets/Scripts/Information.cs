@@ -175,13 +175,6 @@ public class Information : MonoBehaviour
             infoBox.style.backgroundImage = new StyleBackground(panel);
             infoBox.style.position = Position.Absolute;
             infoBox.style.top = eventElement.resolvedStyle.height;
-            var neoDgmFont = Resources.Load<Font>("Fonts/neodgm"); // 폰트가 있는 경로를 정확하게 입력하세요.
-            if (neoDgmFont != null)
-            {
-                Debug.Log("!#!@#!@#!@#");
-                // infoBox 스타일 설정
-                infoBox.style.unityFont = neoDgmFont;
-            }
 
             eventElement.Add(infoBox);
 
