@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="damagePanel" style="flex-grow: 1; flex-direction: row; height: 100%; max-height: 100%; min-height: 100%; margin-bottom: 0; margin-top: 0; margin-right: 0; margin-left: 0; padding-bottom: 2%;">
+        <ui:VisualElement style="flex-grow: 1; background-image: resource(&apos;UI/event/cardpanel003&apos;); -unity-slice-scale: 2px; width: 20%; max-width: 20%; min-width: 20%; padding-top: 1.5%; padding-right: 1.5%; padding-bottom: 1.5%; padding-left: 1.5%;">
+            <ui:VisualElement name="portrait" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/Summons/12Demon/1.png?fileID=1214855622&amp;guid=55d3ba7b5bd4f8c4b8de0f590507221a&amp;type=3#1_0&apos;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="damage" style="flex-grow: 1; height: 70%; max-height: 70%; min-height: 70%; align-self: flex-end; background-color: rgba(190, 44, 44, 0.72); margin-top: 2.5%; margin-right: 2.5%; margin-bottom: 2.5%; margin-left: 2.5%; transform-origin: left;" />
+    </ui:VisualElement>
+</ui:UXML>
