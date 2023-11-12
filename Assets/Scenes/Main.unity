@@ -13574,7 +13574,6 @@ MonoBehaviour:
   projectileStart: 0
   prefabs:
   - {fileID: 845782588785072500, guid: e646070ce394df54fa5cb41c16f2e43c, type: 3}
-  - {fileID: 2136695738737657701, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
   - {fileID: 8808847266488290425, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
   projectilePrefabs:
   - {fileID: 8526995027417326747, guid: 047d5f10d09f60940b233cb72f81bdd6, type: 3}
@@ -18316,8 +18315,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4428552722067172543, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5
+      value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: enemyPrefabs.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: enemyPrefabs.Array.data[0]
+      value: 
+      objectReference: {fileID: 6998726158136816857, guid: 01bf18eda0e755c4f884e4aeb15e1fca, type: 3}
+    - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: enemyPrefabs.Array.data[1]
+      value: 
+      objectReference: {fileID: 6998726158136816857, guid: 73173563c4001ef4bbc149562859b896, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

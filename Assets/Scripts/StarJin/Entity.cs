@@ -252,6 +252,12 @@ public class Entity : MonoBehaviour
             damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, size);
         }
 
+        if(!isSummon)
+        {
+            anim.SetTrigger("TakeHit");
+            animShadow.SetTrigger("TakeHit");
+        }
+
         if (curHp <= 0) Die();
     }
 
