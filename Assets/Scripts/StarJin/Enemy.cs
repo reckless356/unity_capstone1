@@ -25,6 +25,8 @@ public class Enemy : Entity
     public float moveSpeed = 1f;
     public int multi = 1;
 
+    float speedMultiplier = 1;
+
     /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
     public int targetedMax = 1;
 
@@ -56,6 +58,7 @@ public class Enemy : Entity
         sr.color = originColor;
         curHp = maxHp;
         StartCoroutine(GetPlayerDirection());
+        StartCoroutine(InitBoost());
     }
 
     // Stat 초기화
@@ -76,13 +79,13 @@ public class Enemy : Entity
 
     protected override void Move()
     {
-        if(isDummy) return;
+        if (isDummy) return;
 
         if (!isMoving)
             SetIsMoving(true);
 
-        Vector2 v = direction * moveSpeed;
-        
+        Vector2 v = direction * moveSpeed * speedMultiplier;
+
         if (isAttacking) rb.velocity = v * 0.1f;
         else rb.velocity = v;
     }
@@ -90,10 +93,21 @@ public class Enemy : Entity
     WaitForSeconds wait1Sec = new WaitForSeconds(1);
     IEnumerator GetPlayerDirection()
     {
-        while(!isDied)
+        while (!isDied)
         {
             direction = (GameManager.instance.playerPos - transform.position).normalized;
             yield return wait1Sec;
+        }
+    }
+
+    float boostDuration = 4f;
+    IEnumerator InitBoost()
+    {
+        speedMultiplier = boostDuration + 1;
+        for (float sec = 0; sec <= boostDuration; sec += 0.1f)
+        {
+            speedMultiplier = boostDuration - sec + 1;
+            yield return new WaitForSeconds(0.1f);
         }
     }
 

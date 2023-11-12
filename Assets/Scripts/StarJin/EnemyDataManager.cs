@@ -31,6 +31,7 @@ public class EnemyDataManager : MonoBehaviour
 
     void CalculateValue(int _sec)
     {
+        if (_sec < 0) _sec = 0;
         double A = Math.Pow(gold30m / gold0m, _sec / 1800d);
         goldPerSec = gold0m * A;
         goldTotal = gold0m * (A - 1) / Math.Log(Math.Pow(gold30m / gold0m, 1 / 1800d)) + initGold;

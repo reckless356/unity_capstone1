@@ -4,35 +4,112 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    [SerializeField]
+    Transform spriteTF;
+    [SerializeField]
+    Animator anim;
+    [SerializeField]
+    Animator animShadow;
+    [SerializeField]
+    Camera cam;
     Rigidbody2D rb;
+
+    Vector3 targetPosition;
+    bool isMoving = false;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        targetPosition = transform.position;
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         MovePlayer();
     }
 
     void MovePlayer()
     {
+        KeyboradMove();
+        MouseMove();
+    }
+
+    void KeyboradMove()
+    {
         float horizontal = 0f;
         float vertical = 0f;
 
         if (Input.GetKey(KeyCode.A))
+        {
             horizontal = -1f;
+            Vector3 scale = spriteTF.localScale;
+            scale.x = -1;
+            spriteTF.localScale = scale;
+        }
         else if (Input.GetKey(KeyCode.D))
+        {
             horizontal = 1f;
+            Vector3 scale = spriteTF.localScale;
+            scale.x = 1;
+            spriteTF.localScale = scale;
+        }
 
         if (Input.GetKey(KeyCode.W))
             vertical = 1f;
         else if (Input.GetKey(KeyCode.S))
             vertical = -1f;
-            
-        Vector2 movement = new Vector2(horizontal, vertical).normalized * GameManager.instance.playerData.moveSpeed;
 
-        rb.velocity = movement;
+
+        if (horizontal != 0 || vertical != 0)
+        {
+            targetPosition = transform.position;
+            Vector2 inputVec = new Vector2(horizontal, vertical);
+            Vector2 movement = inputVec.normalized * GameManager.instance.playerData.moveSpeed;
+            rb.velocity = movement;
+            AnimationAndFlip(inputVec);
+        }
+        else 
+        {
+            rb.velocity = Vector2.zero;
+            AnimationAndFlip(Vector2.zero);
+        }
+    }
+
+    void MouseMove()
+    {
+        if (Input.GetMouseButton(1)) // 우클릭 감지 (1은 마우스 오른쪽 버튼)
+        {
+            targetPosition = cam.ScreenToWorldPoint(Input.mousePosition);
+            targetPosition.z = transform.position.z; // z-좌표는 변경하지 않음
+            isMoving = true;
+        }
+
+        if (isMoving)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, targetPosition, GameManager.instance.playerData.moveSpeed * Time.deltaTime);
+            Vector3 moveDirection = targetPosition - transform.position;
+            moveDirection.z = 0; // z-축 방향 이동은 무시
+            AnimationAndFlip(moveDirection);
+        }
+
+        if (transform.position == targetPosition)
+        {
+            isMoving = false;
+        }
+    }
+
+    void AnimationAndFlip(Vector3 moveDirection)
+    {
+        // 애니메이션 속도 설정
+        anim.SetFloat("Speed", moveDirection.magnitude);
+        animShadow.SetFloat("Speed", moveDirection.magnitude);
+
+        // 스프라이트 뒤집기
+        if (moveDirection.x != 0)
+        {
+            Vector3 scale = spriteTF.localScale;
+            scale.x = moveDirection.x > 0 ? 1 : -1; // 오른쪽 이동 시 1, 왼쪽 이동 시 -1
+            spriteTF.localScale = scale;
+        }
     }
 }

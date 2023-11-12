@@ -60,8 +60,6 @@ public class SummonRanger : Summon
             // 공격 쿨타임이 끝났다면
             if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
             {
-                anim.SetTrigger("Attack");
-                animShadow.SetTrigger("Attack");
                 Vector3 lookDir = (chasingEnemy.transform.position - transform.position).normalized;
                 if (isLeft && lookDir.x > 0.1f)
                 {
@@ -84,6 +82,9 @@ public class SummonRanger : Summon
         float attackFinish = attackEndTime;
 
         isAttacking = true;
+        anim.SetTrigger("Attack");
+        animShadow.SetTrigger("Attack");
+
         yield return new WaitForSeconds(attackAnimTime[0]);
         attackFinish -= attackAnimTime[0];
 
@@ -166,7 +167,7 @@ public class SummonRanger : Summon
     {
         while (gameObject.activeSelf == true)
         {
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.2f);
 
             if (state == State.idle || state == State.shooting)
                 FindClosestAndChasing();
@@ -185,13 +186,13 @@ public class SummonRanger : Summon
         // 시야 안에 아무도 없으면 가만히
         if (hitColliders.Length == 0) return;
 
-        // 원거리는 소환수 자신과 가장 가까운 적을 우선
+        // 원거리도 플레이어와 가까운 적을 우선
         float closestDistanceSqr = float.MaxValue;
         Collider2D closestCollider = null;
 
         foreach (var collider in hitColliders)
         {
-            float distanceSqr = (collider.transform.position - transform.position).sqrMagnitude;
+            float distanceSqr = (collider.transform.position - GameManager.instance.playerPos).sqrMagnitude;
             if (distanceSqr < closestDistanceSqr)
             {
                 closestDistanceSqr = distanceSqr;

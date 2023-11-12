@@ -161,7 +161,7 @@ public class PlayerSummon : MonoBehaviour
         CalculateSummonPositions();
         foreach (var _summon in summons)
             _summon.RePosition(summon.stat.type);
-        cam.orthographicSize = camVar + Mathf.Pow(meleeRadius, camPow) * camMul;
+        cam.orthographicSize = camVar + Mathf.Pow(NumberOfSummons(), camPow) * camMul;
     }
 
     /// <summary>

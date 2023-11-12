@@ -47,7 +47,7 @@ public class SummonMelee : Summon
     {
         while (gameObject.activeSelf == true)
         {
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.2f);
 
             if (state == State.idle)
                 FindClosestAndChasing();
@@ -91,6 +91,7 @@ public class SummonMelee : Summon
             float enemyPlayerDistance = Vector2.Distance(enemy.transform.position, GameManager.instance.playerPos);
             float enemySummonDistance = Vector2.Distance(enemy.transform.position, transform.position);
             int targetNum = enemy.GetTargetNum();
+            if(chasingEnemy == enemy) targetNum--;
 
             float score = (enemyPlayerDistance + enemySummonDistance) * (targetNum + 1) + (targetNum * sight);
             if (optimalScore == null || score < optimalScore)

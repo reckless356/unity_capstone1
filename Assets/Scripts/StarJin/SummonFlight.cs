@@ -10,8 +10,6 @@ public class SummonFlight : Summon
     float wallX = 9f;
     float wallY = 5f;
 
-    List<Enemy> canTargets = new List<Enemy>();
-
     // /// <summary> 복귀하는 최대 거리 비율 </summary>
     // public float wallLimit = 0.9f;
 
@@ -42,7 +40,7 @@ public class SummonFlight : Summon
     {
         while (gameObject.activeSelf == true)
         {
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.2f);
 
             if (state == State.idle)
                 FindRandomAndChasing();
@@ -53,28 +51,20 @@ public class SummonFlight : Summon
     /// <summary> 시야 안의 랜덤한 적을 추격 (Idle 상태에서만 호출) </summary>
     void FindRandomAndChasing()
     {
-        Collider2D[] hitColliders = new Collider2D[0];
-        hitColliders = Physics2D.OverlapCircleAll(myOriginPos, stat.sight, enemyLayer);
+        float summonPlayerDistance = Vector2.Distance(transform.position, GameManager.instance.playerPos);
+        Vector3 sightOrigin = (transform.position + GameManager.instance.playerPos) * 0.5f;
+        float sight = (summonPlayerDistance + stat.sight * 2) * 0.5f;
+
+        hitColliders = Physics2D.OverlapCircleAll(sightOrigin, sight, enemyLayer);
+
 
         // 시야 안에 아무도 없으면 가만히
         if (hitColliders.Length == 0) return;
 
-        canTargets.Clear();
-        // 타게팅 가능한 적들에 대해서
-        foreach (Collider2D col in hitColliders)
-        {
-            Enemy enemy = Dictionaries.colliderEnemyDict[col as CircleCollider2D];
-            canTargets.Add(enemy);
-        }
-
-        // 타게팅 가능한 적이 있다면
-        if (canTargets.Count > 0)
-        {
-            // 비행 소환수는 랜덤한 적을 타겟
-            Enemy random = canTargets[Random.Range(0, canTargets.Count)];
-            StartChasing(random);
-        }
-        else StartIdle();
+        // 비행 소환수는 랜덤한 적을 타겟
+        Collider2D random = hitColliders[Random.Range(0, hitColliders.Length)];
+        Enemy enemy = Dictionaries.colliderEnemyDict[random as CircleCollider2D];
+        StartChasing(enemy);
 
         return;
     }
@@ -104,9 +94,13 @@ public class SummonFlight : Summon
 
         // 화면 밖을 나가려 하면 복귀
         if (Math.Abs(transform.position.x - GameManager.instance.playerPos.x) > wallX
-        || Math.Abs(transform.position.y - GameManager.instance.playerPos.y) > wallY
+        || Math.Abs(transform.position.y - GameManager.instance.playerPos.y) > wallY)
+        {
+            StartComeback();
+        }
+
         // 복귀 거리를 벗어나면 복귀
-        || (originSummonDistance > originComebackDistance * 2f))
+        if (playerSummonDistance > (originRadius + stat.sight) * (originRadius + stat.sight))
         {
             StartComeback();
         }
@@ -120,7 +114,7 @@ public class SummonFlight : Summon
         switch (state)
         {
             case State.idle:
-                if(isMoving)
+                if (isMoving)
                     SetIsMoving(false);
                 rb.velocity *= 0.9f;
                 break;

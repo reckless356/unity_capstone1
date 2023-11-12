@@ -93,7 +93,7 @@ public class Summon : Entity
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
     {
-        if(!data)
+        if (!data)
             data = GameManager.instance.data;
         stat = data.summonDatas[(int)index].star[s];
         curHp = stat.hp;
@@ -104,7 +104,7 @@ public class Summon : Entity
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(myOriginPos, originComebackDistance);
+        Gizmos.DrawWireSphere(myOriginPos, originRadius + stat.sight);
 
         // Gizmos.color = Color.blue;
         // Gizmos.DrawWireSphere(transform.position, stat.sight * sightUse);
@@ -162,15 +162,24 @@ public class Summon : Entity
     {
         float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
         float playerSummonDistance = (GameManager.instance.playerPos - transform.position).sqrMagnitude;
-        float safeRadius = stat.type == Data.SummonType.flight ? GameManager.instance.playerSummon.flightRadius
-        : GameManager.instance.playerSummon.meleeRadius;
 
         CheckingOutside(originSummonDistance, playerSummonDistance);
 
-        // 복귀 거리를 벗어나면 복귀
-        if (playerSummonDistance > (safeRadius + originComebackDistance) * (safeRadius + originComebackDistance))
+        if (stat.type == Data.SummonType.ranger)
         {
-            StartComeback();
+            // 복귀 거리를 벗어나면 복귀
+            if (originSummonDistance > originComebackDistance)
+            {
+                StartComeback();
+            }
+        }
+        else
+        {
+            // 복귀 거리를 벗어나면 복귀
+            if (playerSummonDistance > (originRadius + stat.sight) * (originRadius + stat.sight))
+            {
+                StartComeback();
+            }
         }
 
         // 공격 중에는 움직이지 않음
@@ -189,7 +198,7 @@ public class Summon : Entity
         switch (state)
         {
             case State.idle:
-                if(isMoving)
+                if (isMoving)
                     SetIsMoving(false);
                 rb.velocity = Vector3.zero;
                 break;
@@ -244,7 +253,7 @@ public class Summon : Entity
 
     public void RePosition(Data.SummonType summonType)
     {
-        if(stat.type == summonType && state == State.idle)
+        if (stat.type == summonType && state == State.idle)
         {
             StartComeback();
         }
