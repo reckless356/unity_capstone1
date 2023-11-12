@@ -4,13 +4,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
+using DG.Tweening;
+
 
 public class ShopController : MonoBehaviour
 {
     private Button buyButton1, buyButton2, buyButton3, rerollButton;
-    public VisualElement buySummon1, buySummon2, buySummon3, expBar;
+    public VisualElement buySummon1, buySummon2, buySummon3, expBar, shopRoot, shop;
     public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3;
-    private Vector3 rerollButtonScale, buyButtonScale;
+    private Vector3 rerollButtonScale, buyButtonScale, originShopPosition;
     Dictionary<string, int> summonDictionary = new Dictionary<string, int>();
     public Sprite[] summonPortrait = new Sprite[21];
     public int[] curBuyIndex = new int[3];
@@ -39,6 +41,8 @@ public class ShopController : MonoBehaviour
         buySummon1 = root.Q<VisualElement>("buySummon1");
         buySummon2 = root.Q<VisualElement>("buySummon2");
         buySummon3 = root.Q<VisualElement>("buySummon3");
+        shop = root.Q<VisualElement>("shop");
+        shopRoot = root.Q<VisualElement>("shopRoot");
         expBar = root.Q<VisualElement>("expBar");
         
         rerollButton = root.Q<Button>("rerollButton");
@@ -58,18 +62,37 @@ public class ShopController : MonoBehaviour
         //버튼 크기 초기값 저장
         rerollButtonScale = rerollButton.transform.scale;
         buyButtonScale = buyButton1.transform.scale;
+        originShopPosition = shop.transform.position;
         
         //클릭이벤트
         buyButton1.RegisterCallback<ClickEvent>(BuyButtonClicked1);
         buyButton2.RegisterCallback<ClickEvent>(BuyButtonClicked2);
         buyButton3.RegisterCallback<ClickEvent>(BuyButtonClicked3);
         rerollButton.RegisterCallback<ClickEvent>(RerollButtonClicked);
+        shopRoot.RegisterCallback<PointerEnterEvent>(ev => OnPointerOverShop());
+        shopRoot.RegisterCallback<PointerLeaveEvent>(ev => OnPointerOutShop());
 
 
         MakeSummonAddress();
         Refresh();
         RandomizeShop();
     }
+
+    private void OnPointerOverShop()
+    {
+        Debug.Log("asdasd");
+        //shop.transform.position = new Vector3(0.0f, 0.0f, 0.0f);
+        //Vector3 a = transform.DOLocalMoveY(transform.localPosition.y + 100.0f, 1.0f).SetEase(Ease.InExpo).SetEase(Ease.OutBounce);
+
+    }
+    private void OnPointerOutShop()
+    {
+        Debug.Log("asdasd");
+        //shop.transform.position = new Vector3(0.0f, 160.0f, 0.0f);
+        //transform.DOLocalMoveY(transform.localPosition.y - 400, 0.5f).SetEase(Ease.OutQuad);
+        
+    }
+
 
     private void MakeSummonAddress(){
         summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
@@ -106,6 +129,8 @@ public class ShopController : MonoBehaviour
         priceSummon1.text = data.summonDatas[curBuyIndex[0]].star[0].price.ToString();
         priceSummon2.text = data.summonDatas[curBuyIndex[1]].star[0].price.ToString();
         priceSummon3.text = data.summonDatas[curBuyIndex[2]].star[0].price.ToString();
+       
+       transform.DOMove(new Vector3(1, 2, 3), 1);
 
     }
 
