@@ -115,7 +115,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 141.75
+        width: 162
         height: 162
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -134,9 +134,9 @@ TextureImporter:
       name: Death_1
       rect:
         serializedVersion: 2
-        x: 141
+        x: 162
         y: 0
-        width: 141.75
+        width: 162
         height: 162
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -155,9 +155,9 @@ TextureImporter:
       name: Death_2
       rect:
         serializedVersion: 2
-        x: 282
+        x: 324
         y: 0
-        width: 141.75
+        width: 162
         height: 162
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -176,9 +176,9 @@ TextureImporter:
       name: Death_3
       rect:
         serializedVersion: 2
-        x: 423
+        x: 486
         y: 0
-        width: 141.75
+        width: 162
         height: 162
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -197,9 +197,9 @@ TextureImporter:
       name: Death_4
       rect:
         serializedVersion: 2
-        x: 564
+        x: 648
         y: 0
-        width: 141.75
+        width: 162
         height: 162
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -218,9 +218,9 @@ TextureImporter:
       name: Death_5
       rect:
         serializedVersion: 2
-        x: 705
+        x: 810
         y: 0
-        width: 141.75
+        width: 162
         height: 162
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -239,9 +239,9 @@ TextureImporter:
       name: Death_6
       rect:
         serializedVersion: 2
-        x: 846
+        x: 972
         y: 0
-        width: 141.75
+        width: 162
         height: 162
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -252,27 +252,6 @@ TextureImporter:
       bones: []
       spriteID: 7ead79afb2c7d574faff52c81852ab7d
       internalID: 1105493618
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Death_7
-      rect:
-        serializedVersion: 2
-        x: 987
-        y: 0
-        width: 141.75
-        height: 162
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7dda96bb454052d43b53cc22986158aa
-      internalID: 1820586121
       vertices: []
       indices: 
       edges: []
@@ -295,7 +274,6 @@ TextureImporter:
       Death_4: -1864355008
       Death_5: 603020423
       Death_6: 1105493618
-      Death_7: 1820586121
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -19,27 +19,34 @@ public class EnemySpawner : MonoBehaviour
         StartCoroutine(SpawnEnemyCoroutine());
     }
 
+    public Data.EnemyIndex enemyIndex = 0;
     // Update is called once per frame
     void Update()
     {
-        // E 을 눌러서 적 하나 생성
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            SpawnEnemy(Data.EnemyIndex.normal);
-        }
+        // // E 을 눌러서 적 하나 생성
+        // if (Input.GetKeyDown(KeyCode.E))
+        // {
+        //     SpawnEnemy(Data.EnemyIndex.normal);
+        // }
 
         // R 을 눌러서 적 10마리 생성
         if (Input.GetKeyDown(KeyCode.R))
         {
             for (int i = 0; i < 10; i++)
-                SpawnEnemy(Data.EnemyIndex.normal);
+                SpawnEnemy(enemyIndex);
         }
 
         // T 을 눌러서 적 100마리 생성
         if (Input.GetKeyDown(KeyCode.T))
         {
             for (int i = 0; i < 100; i++)
-                SpawnEnemy(Data.EnemyIndex.normal);
+                SpawnEnemy(enemyIndex);
+        }
+
+        // F 를 눌러서 적 인덱스 변경
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            enemyIndex = (Data.EnemyIndex)(((int)enemyIndex + 1) % Data.enemyIndexCount);
         }
 
         // // T 을 눌러서 더미 하나 생성
@@ -68,7 +75,7 @@ public class EnemySpawner : MonoBehaviour
         {
             // 일단 normal 적만 존재
             yield return new WaitForSeconds((float)dataManager.spDelay);
-            SpawnEnemy(Data.EnemyIndex.normal);
+            SpawnEnemy(enemyIndex);
         }
     }
 }

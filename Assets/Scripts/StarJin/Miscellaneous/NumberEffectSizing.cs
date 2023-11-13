@@ -10,7 +10,10 @@ public class NumberEffectSizing : MonoBehaviour
 
     public float GetDamageSize(int damage)
     {
+        // 0 나누기 방지
         if (damage == 0) return minSize;
+        // 제거 데미지 10000
+        if (damage == 10000) return minSize;
 
         if (damage > bestDamage)
         {

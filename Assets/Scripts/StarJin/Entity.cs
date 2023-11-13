@@ -217,7 +217,7 @@ public class Entity : MonoBehaviour
         int _defense = isSummon ? stat.defense : defense;
         int realDamage = isCrit ? damage * 2 - _defense : damage - _defense;
         GameManager GM = GameManager.instance;
-        Color color = Color.white;
+        Color color;
 
         realDamage = realDamage < 0 ? 0 : realDamage;
         curHp -= realDamage;
@@ -234,25 +234,27 @@ public class Entity : MonoBehaviour
             if (isSummon)
             {
                 color = (realDamage <= 1 && _defense > 0) ? GM.defensed : GM.attacked;
-                effect = (realDamage * -1).ToString();
+                effect = $"-{realDamage}";
             }
             else
             {
-                effect = realDamage.ToString();
                 if (isCrit)
                 {
                     color = GM.critical;
-                    effect += "!";
+                    effect = $"{realDamage}!";
                 }
                 else
+                {
                     color = GM.normal;
+                    effect = $"{realDamage}";
+                }
             }
 
             float size = GM.numberEffectSizing.GetDamageSize(realDamage);
             damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, size);
         }
 
-        if(!isSummon)
+        if (!isSummon)
         {
             anim.SetTrigger("TakeHit");
             animShadow.SetTrigger("TakeHit");

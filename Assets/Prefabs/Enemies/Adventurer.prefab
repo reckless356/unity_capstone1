@@ -91,7 +91,7 @@ PrefabInstance:
     - target: {fileID: 4082318702219055590, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 22100000, guid: 7ab5255eddc5c184085f1806c08df925, type: 2}
     - target: {fileID: 5044935456216542933, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_FlipX
       value: 0
@@ -107,7 +107,7 @@ PrefabInstance:
     - target: {fileID: 6818483365021434235, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 22100000, guid: 7ab5255eddc5c184085f1806c08df925, type: 2}
     - target: {fileID: 8330459450137015674, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.08

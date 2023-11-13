@@ -16,13 +16,13 @@ public class Data : MonoBehaviour
 
     public enum EnemyIndex
     {
-        normal
+        adventurer, hunter, knight, officer, samurai, soldier
     }
 
     /// <summary> 소한수 종류의 총 개수 </summary>
     public const int summonIndexCount = 21;
     /// <summary> 적 종류의 총 개수 </summary>
-    public const int enemyIndexCount = 1;
+    public const int enemyIndexCount = 6;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
@@ -39,6 +39,11 @@ public class Data : MonoBehaviour
         for (int i = 0; i < summonIndexCount; i++)
         {
             summonDatas[i] = new SummonData(i, summonPrefabs[i]);
+        }
+
+        for (int i = 0; i < enemyIndexCount; i++)
+        {
+            enemyStats[i] = new EnemyStat();
         }
     }
 
@@ -85,7 +90,7 @@ public class Data : MonoBehaviour
         public float attackSpeed;
         public float power;
         public int multi;
-        
+
         public float moveSpeed;
         public float weight;
     }

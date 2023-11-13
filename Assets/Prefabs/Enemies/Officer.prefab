@@ -79,7 +79,7 @@ PrefabInstance:
     - target: {fileID: 3859061665306772651, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1109040916, guid: d2072d9f98a89f44598ef42c2bd26678, type: 3}
+      objectReference: {fileID: 1095330980, guid: 80dceaf3ba607404ca87738fbdc6cadc, type: 3}
     - target: {fileID: 3859061665306772651, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -95,6 +95,18 @@ PrefabInstance:
     - target: {fileID: 4082318702219055590, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_Controller
       value: 
+      objectReference: {fileID: 22100000, guid: 3736253593af934419193e382a79ce34, type: 2}
+    - target: {fileID: 4877276303769385576, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
+      propertyPath: attackAnimTime.Array.data[0]
+      value: 0.2625
+      objectReference: {fileID: 0}
+    - target: {fileID: 4877276303769385576, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
+      propertyPath: attackAnimTime.Array.data[1]
+      value: 0.2625
+      objectReference: {fileID: 0}
+    - target: {fileID: 4877276303769385576, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
+      propertyPath: attackAnimTime.Array.data[2]
+      value: 0.5125
       objectReference: {fileID: 0}
     - target: {fileID: 5044935456216542933, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_FlipX
@@ -103,7 +115,7 @@ PrefabInstance:
     - target: {fileID: 5044935456216542933, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1109040916, guid: d2072d9f98a89f44598ef42c2bd26678, type: 3}
+      objectReference: {fileID: 1095330980, guid: 80dceaf3ba607404ca87738fbdc6cadc, type: 3}
     - target: {fileID: 5498368795899887213, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_Radius
       value: 1.12
@@ -115,7 +127,7 @@ PrefabInstance:
     - target: {fileID: 6818483365021434235, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 22100000, guid: 3736253593af934419193e382a79ce34, type: 2}
     - target: {fileID: 8330459450137015674, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.017

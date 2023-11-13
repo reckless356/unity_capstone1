@@ -7,13 +7,15 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Adventurer
-  m_Controller: {fileID: 9100000, guid: 4d9dfd4617d3c6b4db79214360405408, type: 2}
+  m_Controller: {fileID: 9100000, guid: d4d8907ce8bbb1649a5a3db98abe0141, type: 2}
   m_Clips:
-  - m_OriginalClip: {fileID: 7400000, guid: 3651a26be838b1041ad2817ed7bb2179, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: e8788011dcff75f40abf84207f16343d, type: 2}
-  - m_OriginalClip: {fileID: 7400000, guid: 6775a485035a0de4c9d13246827de6a0, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: 5c936b5774e11784d93e0133d4b3daeb, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 96ae0da8569f50744bdde80b90dcfb1e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ad57949ee8400a94a9c9074ae5ba0584, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: f61efe529a9f7474f8dc3a7a9cfdd0a4, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: b0663ed6fd2a9064c9c482443eda8125, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7da4eea770885e64390685c57cd55366, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6775a485035a0de4c9d13246827de6a0, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 2b544c02f3170ae4ba2c2dc9388bf11d, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: 689d86155def00841a1684b7a41e743f, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: 439212d9a65ef8649a9045735018e165, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 12eb46a493ba49f4fb767132290071f5, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 3651a26be838b1041ad2817ed7bb2179, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a3cebe75da60a2d4f9009eb15000b79a, type: 2}

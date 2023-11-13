@@ -4792,7 +4792,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   panel: {fileID: 0}
-  rootHeight: 0
 --- !u!1 &1194354702
 GameObject:
   m_ObjectHideFlags: 0
@@ -13876,6 +13875,51 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
 --- !u!114 &1950247187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18320,16 +18364,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: enemyPrefabs.Array.size
-      value: 1
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: enemyPrefabs.Array.data[0]
       value: 
-      objectReference: {fileID: 6998726158136816857, guid: 01bf18eda0e755c4f884e4aeb15e1fca, type: 3}
+      objectReference: {fileID: 6998726158136816857, guid: 3ebe055131419094e81df786d997e5d9, type: 3}
     - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: enemyPrefabs.Array.data[1]
       value: 
-      objectReference: {fileID: 6998726158136816857, guid: 73173563c4001ef4bbc149562859b896, type: 3}
+      objectReference: {fileID: 6998726158136816857, guid: 3b3f693f6f66bea469562197762a8343, type: 3}
+    - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: enemyPrefabs.Array.data[2]
+      value: 
+      objectReference: {fileID: 6998726158136816857, guid: fac09bb41dec48246b81f87012249cda, type: 3}
+    - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: enemyPrefabs.Array.data[3]
+      value: 
+      objectReference: {fileID: 6998726158136816857, guid: 696ac3a9ee03c3948b2caee841aff415, type: 3}
+    - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: enemyPrefabs.Array.data[4]
+      value: 
+      objectReference: {fileID: 6998726158136816857, guid: 4f0a0684d0690f44fa6822c633cb8c84, type: 3}
+    - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: enemyPrefabs.Array.data[5]
+      value: 
+      objectReference: {fileID: 6998726158136816857, guid: 01bf18eda0e755c4f884e4aeb15e1fca, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
