@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 public class ShopController : MonoBehaviour
 {
     private Button buyButton1, buyButton2, buyButton3, rerollButton;
-    public VisualElement buySummon1, buySummon2, buySummon3, expBar, shopRoot, shop;
+    public VisualElement buySummon1, buySummon2, buySummon3, expBar, shopRoot, shop, soldOut1, soldOut2, soldOut3;
     public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3;
     private Vector3 rerollButtonScale, buyButtonScale;
     Dictionary<string, int> summonDictionary = new Dictionary<string, int>();
@@ -46,6 +46,11 @@ public class ShopController : MonoBehaviour
         buySummon1 = root.Q<VisualElement>("buySummon1");
         buySummon2 = root.Q<VisualElement>("buySummon2");
         buySummon3 = root.Q<VisualElement>("buySummon3");
+        
+        soldOut1 = root.Q<VisualElement>("soldOut1");
+        soldOut2 = root.Q<VisualElement>("soldOut2");
+        soldOut3 = root.Q<VisualElement>("soldOut3");
+
         shop = root.Q<VisualElement>("shop");
         shopRoot = root.Q<VisualElement>("shopRoot");
         expBar = root.Q<VisualElement>("expBar");
@@ -129,6 +134,9 @@ public class ShopController : MonoBehaviour
         buyButton1.SetEnabled(true);
         buyButton2.SetEnabled(true);
         buyButton3.SetEnabled(true);
+        soldOut1.style.display = DisplayStyle.None;
+        soldOut2.style.display = DisplayStyle.None;
+        soldOut3.style.display = DisplayStyle.None;
         
         buySummon1.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[0]]);
         buySummon2.style.backgroundImage = new StyleBackground(summonPortrait[curBuyIndex[1]]);
@@ -136,6 +144,8 @@ public class ShopController : MonoBehaviour
         priceSummon1.text = data.summonDatas[curBuyIndex[0]].star[0].price.ToString();
         priceSummon2.text = data.summonDatas[curBuyIndex[1]].star[0].price.ToString();
         priceSummon3.text = data.summonDatas[curBuyIndex[2]].star[0].price.ToString();
+        flagBuy = 0;
+        
     }
 
     private int GetRandomIndexByLevel(){
@@ -182,8 +192,11 @@ public class ShopController : MonoBehaviour
             playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[0], 0);
             labelGold.text = playerData.gold.ToString();
             buyButton1.SetEnabled(false);
-            priceSummon1.text = ("Sold Out");
+            buyButton1.style.opacity = 1.0f;
+            soldOut1.style.display = DisplayStyle.Flex;
+
             flagBuy++;
+
             if(flagBuy == 3){
                 flagBuy = 0;
                 RandomizeShop();
@@ -205,8 +218,12 @@ public class ShopController : MonoBehaviour
             playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[1], 0);
             labelGold.text = playerData.gold.ToString();
             buyButton2.SetEnabled(false);
-            priceSummon2.text = ("Sold Out");
+            buyButton2.style.opacity = 1.0f;
+            soldOut2.style.display = DisplayStyle.Flex;
             flagBuy++;
+    
+            
+  
             if(flagBuy == 3){
                 flagBuy = 0;
                 RandomizeShop();
@@ -228,7 +245,8 @@ public class ShopController : MonoBehaviour
             playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[2], 0);
             labelGold.text = playerData.gold.ToString();
             buyButton3.SetEnabled(false);
-            priceSummon3.text = ("Sold Out");
+            buyButton3.style.opacity = 1.0f;
+            soldOut3.style.display = DisplayStyle.Flex;
             flagBuy++;
             if(flagBuy == 3){
                 flagBuy = 0;
