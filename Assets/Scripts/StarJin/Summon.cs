@@ -6,6 +6,9 @@ using UnityEngine.Rendering;
 
 public class Summon : Entity
 {
+    [SerializeField]
+    TextureOutline textureOutline;
+
     /// <summary> 나의 원래 위치 </summary>
     protected Vector3 myOriginPos = Vector3.zero;
     /// <summary> Idle 위치 범위(반지름), 움직임을 멈추는 공간 </summary>
@@ -96,6 +99,20 @@ public class Summon : Entity
         stat = data.summonDatas[(int)index].star[s];
         curHp = stat.hp;
         rb.mass = stat.weight;
+        isLeft = false;
+        switch(s){
+            case 0:
+                transform.localScale = Vector3.one;
+                break;
+            case 1:
+                transform.localScale = Vector3.one * 1.1f;
+                break;
+            case 2:
+                transform.localScale = Vector3.one * 1.25f;
+                break;
+        }
+
+        childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, s));
     }
 
     // 디버깅용

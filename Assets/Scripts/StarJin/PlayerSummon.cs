@@ -47,6 +47,7 @@ public class PlayerSummon : MonoBehaviour
     void Update()
     {
         CalculateSummonPositions();
+        SmoothCameraMove();
 
         // Z 를 눌러서 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.Z))
@@ -190,6 +191,26 @@ public class PlayerSummon : MonoBehaviour
         CalculateSummonPositions();
         foreach (var _summon in summons)
             _summon.RePosition(summon.stat.type);
-        cam.orthographicSize = camVar + Mathf.Pow(NumberOfSummons(), camPow) * camMul;
+        startValue = cam.orthographicSize;
+        endValue = camVar + Mathf.Pow(NumberOfSummons(), camPow) * camMul;
+        currentTime = 0;
+    }
+
+    float duration = 1f;
+    float currentTime = 1f;
+    float startValue;
+    float endValue;
+    void SmoothCameraMove()
+    {
+        if (currentTime < duration)
+        {
+            currentTime += Time.deltaTime;
+            float t = currentTime / duration;
+            t = Mathf.SmoothStep(0f, 1f, t); // SmoothStep을 사용하여 보간
+
+            float smoothedValue = Mathf.Lerp(startValue, endValue, t);
+
+            cam.orthographicSize = smoothedValue;
+        }
     }
 }
