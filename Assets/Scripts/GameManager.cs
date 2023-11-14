@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public EnemySpawner enemySpawner;
     public PoolManager pool;
     public NumberEffectSizing numberEffectSizing;
+    public MaterialManager materialManager;
 
     public ShopController shop_Controller;
     public UnitList unitList;
