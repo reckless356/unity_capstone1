@@ -35,7 +35,7 @@ public class SummonFlight : Summon
 
     IEnumerator FindCorutine()
     {
-        while (gameObject.activeSelf == true)
+        while (!isDied)
         {
             yield return new WaitForSeconds(0.2f);
 

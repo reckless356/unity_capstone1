@@ -4,6 +4,8 @@ using UnityEngine;
 
 public static class Util
 {
+    public static WaitForSeconds wait1sec = new WaitForSeconds(1f);
+
     /// <summary>
     /// 쿨타임 중인지 확인하는 함수
     /// </summary>

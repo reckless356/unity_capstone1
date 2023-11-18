@@ -64,6 +64,8 @@ public class Summon : Entity
         randomOriginX = UnityEngine.Random.Range(-randomRange, randomRange);
         randomOriginY = UnityEngine.Random.Range(-randomRange, randomRange);
         comebackSpeed = 1.4f + UnityEngine.Random.Range(0f, 0.2f);
+
+        StartCoroutine(RegenerateHP());
     }
 
     protected override void FixedUpdate()
@@ -75,6 +77,15 @@ public class Summon : Entity
     protected override void Update()
     {
         base.Update();
+
+        // 체력이 10% 이하라면 빨개지자
+        if (curHp * 10 <= stat.hp)
+        {
+            float startColor = 0.5f, endColor = 0.9f;
+            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.1f);
+            childSR.color = new Color(1, colorGB, colorGB);
+        }
+        else if (childSR.color != Color.white) childSR.color = Color.white;
 
 
         // 디버깅용 코드
@@ -137,6 +148,26 @@ public class Summon : Entity
     {
         if (Time.time < endAttackCooltime) return true;
         return false;
+    }
+
+    float remainRegen;
+    // 1초마다 체력 1% 회복
+    IEnumerator RegenerateHP()
+    {
+        while (!isDied)
+        {
+            yield return Util.wait1sec;
+
+            float regen = stat.hp * 0.01f;
+            remainRegen += regen % 1;
+            if (remainRegen >= 1)
+            {
+                remainRegen--;
+                regen++;
+            }
+            curHp += (int)regen;
+            if (curHp > stat.hp) curHp = stat.hp;
+        }
     }
 
     // 피격 (외부에서 호출)

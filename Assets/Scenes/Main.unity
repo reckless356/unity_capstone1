@@ -66261,6 +66261,7 @@ MonoBehaviour:
   - {fileID: 712906232276256475, guid: 0c9e67fa1f252104f83f671c11210a6f, type: 3}
   elitePrefabs: []
   bossCirclePrefab: {fileID: 6435717460213779294, guid: a210f97049275e849bc6a7ed3e690ce0, type: 3}
+  spawnIndex: 0
 --- !u!4 &1928855388
 Transform:
   m_ObjectHideFlags: 0
@@ -66597,6 +66598,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 83245111345207200, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: maxSummon
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 601999759778693240, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

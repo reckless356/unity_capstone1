@@ -52,7 +52,7 @@ public class EnemyDataManager : MonoBehaviour
         while (sec < 1800)
         {
             CalculateValue(sec);
-            yield return new WaitForSeconds(1);
+            yield return Util.wait1sec;
             sec++;
         }
     }
