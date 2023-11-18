@@ -24,6 +24,8 @@ public class GameManager : MonoBehaviour
 
     public Color normal, critical, attacked, defensed;
 
+    public Camera cam;
+
     // Transform.position은 성능에 영향을 끼친다. 따라서 이 변수를 사용
     public Vector3 playerPos;
     public bool isDisplayDamage = true;
@@ -57,6 +59,13 @@ public class GameManager : MonoBehaviour
         {
             Time.timeScale -= 0.1f;
             print(Time.timeScale);
+        }
+
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            Vector2 mousePosition = Input.mousePosition;
+            Vector2 worldMousePosition = cam.ScreenToWorldPoint(mousePosition);
+            pool.Get(PoolManager.PoolIndex.coin, worldMousePosition);
         }
     }
 }

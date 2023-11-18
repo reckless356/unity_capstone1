@@ -4,17 +4,28 @@ using UnityEngine;
 
 public class Drops : MonoBehaviour
 {
+    [SerializeField]
     CircleCollider2D circleCollider2D;
+    [SerializeField]
+    Rigidbody2D rb;
     bool isCollected = false;
     Transform magnet;
 
-    public float pullSpeed = 10f;
-    public int coinValue = 1;
+    public float pullSpeed;
+    public int coinValue;
+
+    float groundPos;
+    public float bouncingPower;
+
+    public float bouncingPowerMult;
+    public float bouncingPowerTest;
+    public float groundDistance;
+    public float gravity;
+
+    bool isBoucing = false;
 
     void Awake()
     {
-        circleCollider2D = GetComponent<CircleCollider2D>();
-
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
         Drops drops = this;
         Dictionaries.colliderDropsDict[circleCollider2D] = drops;
@@ -22,9 +33,12 @@ public class Drops : MonoBehaviour
 
     void OnEnable()
     {
-        circleCollider2D.enabled = true;
         isCollected = false;
         magnet = null;
+        groundPos = transform.position.y - groundDistance;
+        bouncingPower = bouncingPowerTest;
+        rb.gravityScale = gravity;
+        SpawnBoucing();
     }
 
     void Update()
@@ -47,10 +61,59 @@ public class Drops : MonoBehaviour
         }
     }
 
+    void FixedUpdate()
+    {
+        if (!isCollected)
+        {
+            if (isBoucing)
+            {
+                transform.position = new Vector3(transform.position.x, groundPos, transform.position.z);
+                isBoucing = false;
+            }
+
+            if (transform.position.y < groundPos && !isBoucing)
+            {
+                isBoucing = true;
+
+                if (bouncingPower < 0.02f)
+                {
+                    rb.gravityScale = 0;
+                    rb.velocity = Vector2.zero;
+                    // 바운스가 종료되면 수집 가능
+                    circleCollider2D.enabled = true;
+                }
+                else
+                {
+                    rb.velocity = new Vector2(rb.velocity.x * bouncingPowerMult, 0);
+                    rb.AddForce(Vector2.up * bouncingPower, ForceMode2D.Impulse);
+                    bouncingPower *= bouncingPowerMult;
+                }
+            }
+        }
+    }
+
     public void Collected(Transform _transform)
     {
         circleCollider2D.enabled = false;
         isCollected = true;
         magnet = _transform;
+    }
+
+    public float minX = -0.6f, maxX = 0.6f;
+    public float minY = 0.5f, maxY = 1.5f;
+    void SpawnBoucing()
+    {
+        float randomX = Random.Range(minX, maxX);
+        float randomY = Random.Range(minY, maxY);
+
+        rb.velocity = new Vector2(randomX, randomY);
+    }
+
+    [ContextMenu("Reset")]
+    public void Reset()
+    {
+        gameObject.SetActive(false);
+        transform.position = new Vector2(transform.position.x, groundPos + groundDistance);
+        gameObject.SetActive(true);
     }
 }

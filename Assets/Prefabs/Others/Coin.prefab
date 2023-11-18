@@ -52,7 +52,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: ccbcbc9bef979414f91fcc0649752552, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 1241725192745477521}
   - component: {fileID: -6911660144457657312}
   - component: {fileID: 8015197201287500992}
+  - component: {fileID: 8201548115766775224}
   m_Layer: 11
   m_Name: Coin
   m_TagString: Untagged
@@ -130,8 +131,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99cd2fc1d0c3df44c801df1f3b3143a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  circleCollider2D: {fileID: 8015197201287500992}
+  rb: {fileID: 8201548115766775224}
   pullSpeed: 2.5
   coinValue: 5
+  bouncingPower: 0
+  bouncingPowerMult: 0.7
+  bouncingPowerTest: 1
+  groundDistance: 0.3
+  gravity: 0.5
+  minX: -0.6
+  maxX: 0.6
+  minY: 0.5
+  maxY: 1.5
 --- !u!58 &8015197201287500992
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -167,3 +179,30 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.09
+--- !u!50 &8201548115766775224
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8808847266488290425}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0

@@ -307,6 +307,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a05061f66a9e5849a0fbaf6f87847cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isStun: 0
+  isImmune: 0
+  isLeft: 0
+  isAttacking: 0
+  isDied: 0
+  curHp: 0
+  defense: 0
   stat:
     cost: 0
     type: 0
@@ -328,17 +335,12 @@ MonoBehaviour:
     projectileNum: 0
     projectileSpeed: 0
     projectileExplosion: 0
-  isStun: 0
-  isImmune: 0
-  isLeft: 0
-  isAttacking: 0
-  isDied: 0
-  curHp: 0
   attackAnimTime:
   - 0.2667
   - 0
   - 0
   isDummy: 0
+  textureOutline: {fileID: 7943952656552952497}
   chasingEnemy: {fileID: 0}
   state: 0
   breath: {fileID: 5875566174788495624}
@@ -349,3 +351,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8476941990247022703, guid: aeb52674e40d5484abf52f151061783b, type: 3}
   m_PrefabInstance: {fileID: 2396980580788137685}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7943952656552952497 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5727839825701039204, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+  m_PrefabInstance: {fileID: 2396980580788137685}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ced1d8482d9e22145b888bfa7588a320, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

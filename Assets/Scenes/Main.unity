@@ -13759,7 +13759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   starColor:
-  - {r: 0.60666424, g: 0.3088997, b: 0.19745204, a: 1}
+  - {r: 0.16981131, g: 0.013412509, b: 0, a: 1}
   - {r: 1.2167858, g: 1.2167858, b: 1.2167858, a: 1}
   - {r: 1.4980392, g: 1.1334254, b: 0.09411766, a: 1}
 --- !u!4 &1657202711
@@ -13929,6 +13929,7 @@ MonoBehaviour:
   critical: {r: 1, g: 0.28306073, b: 0, a: 0}
   attacked: {r: 1, g: 0, b: 0, a: 0}
   defensed: {r: 0.07075471, g: 0.35169125, b: 1, a: 0}
+  cam: {fileID: 793124982}
   playerPos: {x: 0, y: 0, z: 0}
   isDisplayDamage: 1
 --- !u!4 &1950247184
@@ -18554,6 +18555,10 @@ PrefabInstance:
     - target: {fileID: 2641719158922032893, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 2641719158922032893, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3780297755162846502, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: cam
