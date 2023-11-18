@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using UnityEngine.Rendering;
+using System;
 
 public class Summon : Entity
 {
@@ -44,9 +45,6 @@ public class Summon : Entity
     public enum State { idle, chasing, shooting, stop, comeback }
     public State state;
 
-    // /// <summary> 0성, 1성, 2성 </summary>
-    // int star = 0;
-
     // Start is called before the first frame update
     protected override void Awake()
     {
@@ -62,9 +60,10 @@ public class Summon : Entity
     {
         base.OnEnable();
         state = State.comeback;
-        randomComback = Random.Range(-randomRange, randomRange);
-        randomOriginX = Random.Range(-randomRange, randomRange);
-        randomOriginY = Random.Range(-randomRange, randomRange);
+        randomComback = UnityEngine.Random.Range(-randomRange, randomRange);
+        randomOriginX = UnityEngine.Random.Range(-randomRange, randomRange);
+        randomOriginY = UnityEngine.Random.Range(-randomRange, randomRange);
+        comebackSpeed = 1.4f + UnityEngine.Random.Range(0f, 0.2f);
     }
 
     protected override void FixedUpdate()
@@ -94,13 +93,15 @@ public class Summon : Entity
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
     {
-        if (!data)
-            data = GameManager.instance.data;
-        stat = data.summonDatas[(int)index].star[s];
+        if (!GM) GM = GameManager.instance;
+
+        stat = GM.data.summonDatas[(int)index].star[s];
         curHp = stat.hp;
         rb.mass = stat.weight;
+        knockbackMult = 0.3f / rb.mass;
         isLeft = false;
-        switch(s){
+        switch (s)
+        {
             case 0:
                 transform.localScale = Vector3.one;
                 break;
@@ -119,7 +120,7 @@ public class Summon : Entity
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(myOriginPos, originRadius + stat.sight);
+        Gizmos.DrawWireSphere(myOriginPos, originComebackDistance * 1.5f);
 
         // Gizmos.color = Color.blue;
         // Gizmos.DrawWireSphere(transform.position, stat.sight * sightUse);
@@ -149,8 +150,8 @@ public class Summon : Entity
 
     protected void CheckingOutside(float OSD, float PSD)
     {
-        float safeRadius = stat.type == Data.SummonType.flight ? GameManager.instance.playerSummon.flightRadius
-        : GameManager.instance.playerSummon.meleeRadius;
+        float safeRadius = stat.type == Data.SummonType.flight ? GM.playerSummon.flightRadius
+        : GM.playerSummon.meleeRadius;
         // 내 위치가 복귀 거리보다 멀다면, 즉 복귀 거리 밖에 존재한다면
         // 그리고 플레이어의 가까이서 추격중이 아니라면
         if (OSD > originComebackDistance
@@ -173,27 +174,48 @@ public class Summon : Entity
     }
 
     float comebackSpeed = 1.4f;
+    float wallX = 9f;
+    float wallY = 5f;
     protected override void Move()
     {
         float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
-        float playerSummonDistance = (GameManager.instance.playerPos - transform.position).sqrMagnitude;
+        float playerSummonDistance = (GM.playerPos - transform.position).sqrMagnitude;
 
-        CheckingOutside(originSummonDistance, playerSummonDistance);
-
-        if (stat.type == Data.SummonType.ranger)
+        // 보스 전투중이 아니거나 쫒고있는 적이 보스가 아닐때 복귀가능
+        if (!GM.playerSummon.combatBoss || !chasingEnemy || !chasingEnemy.isBoss)
         {
-            // 복귀 거리를 벗어나면 복귀
-            if (originSummonDistance > originComebackDistance)
+            CheckingOutside(originSummonDistance, playerSummonDistance);
+
+            if (stat.type == Data.SummonType.ranger)
             {
-                StartComeback();
+                // 복귀 거리를 벗어나면 복귀
+                if (originSummonDistance > originComebackDistance * 1.5f)
+                {
+                    StartComeback();
+                }
             }
-        }
-        else
-        {
-            // 복귀 거리를 벗어나면 복귀
-            if (playerSummonDistance > (originRadius + stat.sight) * (originRadius + stat.sight))
+            else if (stat.type == Data.SummonType.flight)
             {
-                StartComeback();
+                // 화면 밖을 나가려 하면 복귀
+                if (Math.Abs(transform.position.x - GM.playerPos.x) > wallX * GM.camMultiplier
+                || Math.Abs(transform.position.y - GM.playerPos.y) > wallY * GM.camMultiplier)
+                {
+                    StartComeback();
+                }
+
+                // 복귀 거리를 벗어나면 복귀
+                if (playerSummonDistance > (originRadius + stat.sight) * (originRadius + stat.sight))
+                {
+                    StartComeback();
+                }
+            }
+            else
+            {
+                // 복귀 거리를 벗어나면 복귀
+                if (playerSummonDistance > (originRadius + stat.sight) * (originRadius + stat.sight))
+                {
+                    StartComeback();
+                }
             }
         }
 
@@ -205,7 +227,7 @@ public class Summon : Entity
         }
 
         // 쫒던 적이 죽었다면 다시 위치 사수
-        if (chasingEnemy && chasingEnemy.isDied)
+        if (chasingEnemy && (!chasingEnemy.gameObject.activeSelf || chasingEnemy.isDied))
         {
             StartComeback();
         }
@@ -226,12 +248,12 @@ public class Summon : Entity
                 direction = (chasingEnemy.transform.position - transform.position).normalized;
                 rb.velocity = direction * stat.moveSpeed;
 
-                float enemyPlayerDistance = (chasingEnemy.transform.position - GameManager.instance.playerPos).sqrMagnitude;
+                float enemyPlayerDistance = (chasingEnemy.transform.position - GM.playerPos).sqrMagnitude;
 
                 // 따라잡히면 지키기 위해 플레이어와 적 사이로 부스트
                 if (chasingEnemy && (enemyPlayerDistance < playerSummonDistance))
                 {
-                    Vector3 protectDirection = (GameManager.instance.playerPos - transform.position
+                    Vector3 protectDirection = (GM.playerPos - transform.position
                     + chasingEnemy.transform.position - transform.position).normalized;
                     rb.velocity = protectDirection * stat.moveSpeed * protectBoost;
                 }
@@ -255,6 +277,13 @@ public class Summon : Entity
                     SetIsMoving(false);
                 rb.velocity = Vector3.zero;
                 break;
+
+            // 비행 전용
+            case State.stop:
+                if (isMoving)
+                    SetIsMoving(false);
+                rb.velocity = Vector3.zero;
+                break;
         }
     }
 
@@ -262,7 +291,7 @@ public class Summon : Entity
     {
         myOriginPos = new Vector3(pos.x + radius * randomOriginX, pos.y + radius * randomOriginY, pos.z);
         originRadius = radius;
-        originComebackDistance = 0.1f + radius * (0.3f + 0.3f * randomComback);
+        originComebackDistance = 0.3f + radius * (0.3f + 0.3f * randomComback);
         originIdleRange = originComebackDistance * 0.5f;
     }
 
@@ -299,8 +328,11 @@ public class Summon : Entity
     {
         if (chasingEnemy)
         {
-            chasingEnemy.Untargeted(this);
-            chasingEnemy = null;
+            if (chasingEnemy != GM.playerSummon.combatBoss)
+            {
+                chasingEnemy.Untargeted(this);
+                chasingEnemy = null;
+            }
         }
         state = State.comeback;
     }
@@ -308,6 +340,6 @@ public class Summon : Entity
     protected override void Die()
     {
         base.Die();
-        GameManager.instance.playerSummon.DeleteSummon(this);
+        GM.playerSummon.DeleteSummon(this);
     }
 }

@@ -12,6 +12,9 @@ public class Player : MonoBehaviour
     Animator animShadow;
     [SerializeField]
     Camera cam;
+    [SerializeField]
+    CircleCollider2D bodyCollider;
+    [SerializeField]
     Rigidbody2D rb;
 
     Vector3 targetPosition;
@@ -19,7 +22,6 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
         targetPosition = transform.position;
     }
 
@@ -64,11 +66,12 @@ public class Player : MonoBehaviour
         {
             targetPosition = transform.position;
             Vector2 inputVec = new Vector2(horizontal, vertical);
-            Vector2 movement = inputVec.normalized * GameManager.instance.playerData.moveSpeed;
-            rb.velocity = movement;
+            Vector2 forceToAdd = inputVec.normalized * GameManager.instance.playerData.moveSpeed - rb.velocity;
+            rb.AddForce(forceToAdd, ForceMode2D.Impulse);
+
             AnimationAndFlip(inputVec);
         }
-        else 
+        else
         {
             rb.velocity = Vector2.zero;
             AnimationAndFlip(Vector2.zero);
@@ -84,21 +87,22 @@ public class Player : MonoBehaviour
             isMoving = true;
         }
 
-        if (isMoving)
-        {
-            transform.position = Vector3.MoveTowards(transform.position, targetPosition, GameManager.instance.playerData.moveSpeed * Time.deltaTime);
-            Vector3 moveDirection = targetPosition - transform.position;
-            moveDirection.z = 0; // z-축 방향 이동은 무시
-            AnimationAndFlip(moveDirection);
-        }
-
-        if (transform.position == targetPosition)
+        if ((transform.position - targetPosition).sqrMagnitude < 0.1f)
         {
             isMoving = false;
         }
+
+        if (isMoving)
+        {
+            Vector2 moveDirection = targetPosition - transform.position;
+            Vector2 forceToAdd = moveDirection.normalized * GameManager.instance.playerData.moveSpeed - rb.velocity;
+            rb.AddForce(forceToAdd, ForceMode2D.Impulse);
+
+            AnimationAndFlip(moveDirection);
+        }
     }
 
-    void AnimationAndFlip(Vector3 moveDirection)
+    void AnimationAndFlip(Vector2 moveDirection)
     {
         // 애니메이션 속도 설정
         anim.SetFloat("Speed", moveDirection.magnitude);
@@ -111,5 +115,21 @@ public class Player : MonoBehaviour
             scale.x = moveDirection.x > 0 ? 1 : -1; // 오른쪽 이동 시 1, 왼쪽 이동 시 -1
             spriteTF.localScale = scale;
         }
+    }
+
+    public void GainGold(int gold)
+    {
+        GameManager GM = GameManager.instance;
+        Color color = GM.goldColor;
+        string effect = $"+{gold}G";
+
+        float pY = transform.position.y + bodyCollider.radius * Random.Range(2f, 4.8f);
+        float pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);
+        Vector3 textPos = new Vector3(pX, pY, transform.position.z);
+
+        var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
+        damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, 0.8f);
+
+        GM.playerData.gold += gold;
     }
 }

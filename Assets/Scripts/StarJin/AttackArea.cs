@@ -27,7 +27,7 @@ public class AttackArea : MonoBehaviour
     /// </summary>
     public List<Entity> AttackedEntities(Transform attacker, int multi, LayerMask opponentLayer)
     {
-        int numColliders = Physics2D.OverlapCircleNonAlloc(attacker.position, radius, hitColliders, opponentLayer);
+        int numColliders = Physics2D.OverlapCircleNonAlloc(transform.position, radius, hitColliders, opponentLayer);
         nearestEntities.Clear();
         sameDistances.Clear();
 

@@ -16,13 +16,14 @@ public class Data : MonoBehaviour
 
     public enum EnemyIndex
     {
-        adventurer, hunter, knight, officer, samurai, soldier
+        adventurer, hunter, knight, officer, samurai, soldier,
+        swordWarrior, lampSkeleton, lightningGod
     }
 
     /// <summary> 소한수 종류의 총 개수 </summary>
     public const int summonIndexCount = 21;
-    /// <summary> 적 종류의 총 개수 </summary>
-    public const int enemyIndexCount = 6;
+    /// <summary> 적 종류의 총 개수 (보스 제외) </summary>
+    public const int enemyIndexCount = 9;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 

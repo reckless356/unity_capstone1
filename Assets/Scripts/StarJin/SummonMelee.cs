@@ -49,7 +49,7 @@ public class SummonMelee : Summon
         {
             yield return new WaitForSeconds(0.2f);
 
-            if (state == State.idle)
+            if (state == State.idle || GM.playerSummon.combatBoss)
                 FindClosestAndChasing();
         }
     }

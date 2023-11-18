@@ -4,19 +4,10 @@ using UnityEngine;
 
 public class Enemy : Entity
 {
-    // public delegate void EnemyDiedEventHandler(Enemy enemy);
-    // /// <summary> 적이 사망하면 발생하는 이벤트 </summary>
-    // public static event EnemyDiedEventHandler EnemyDied;
+    /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
+    public int targetedMax = 1;
 
-    SpriteRenderer sr;
-
-    public Color hitColor;
-    Color originColor;
-    WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
-
-    Vector3 direction;
-    Level level;
-    LayerMask summonLayer;
+    public List<Summon> targetList = new List<Summon>();
 
     public int maxHp = 100;
     public int damage = 10;
@@ -25,14 +16,18 @@ public class Enemy : Entity
     public float moveSpeed = 1f;
     public int multi = 1;
 
+    SpriteRenderer sr;
+
+    public Color hitColor;
+    Color originColor;
+    WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
+
+    protected Vector3 direction;
+    Level level;
+    LayerMask summonLayer;
+
     float speedMultiplier = 1;
 
-    /// <summary> 최대 몇 명의 소환수에게 타겟이 될 수 있는지 </summary>
-    public int targetedMax = 1;
-
-    public List<Summon> targetList = new List<Summon>();
-
-    // Start is called before the first frame update
     protected override void Awake()
     {
         base.Awake();
@@ -56,7 +51,6 @@ public class Enemy : Entity
     {
         base.OnEnable();
         sr.color = originColor;
-        curHp = maxHp;
         StartCoroutine(GetPlayerDirection());
         StartCoroutine(InitBoost());
     }
@@ -64,11 +58,11 @@ public class Enemy : Entity
     // Stat 초기화
     public void InitiateStat(Data.EnemyIndex index)
     {
-        if (!data)
-            data = GameManager.instance.data;
-        var stat = data.enemyStats[(int)index];
+        if (!GM) GM = GameManager.instance;
+        var stat = GM.data.enemyStats[(int)index];
         maxHp = stat.hp;
-        curHp = stat.hp;
+        if (maxHp == 0) maxHp = stat.originHp;
+        curHp = maxHp;
         defense = stat.defense;
         damage = stat.damage;
         attackSpeed = stat.attackSpeed;
@@ -76,6 +70,7 @@ public class Enemy : Entity
         moveSpeed = stat.moveSpeed;
         multi = stat.multi;
         rb.mass = stat.weight;
+        knockbackMult = 0.3f / rb.mass;
     }
 
     protected override void Move()
@@ -91,12 +86,14 @@ public class Enemy : Entity
         else rb.velocity = v;
     }
 
-    WaitForSeconds wait1Sec = new WaitForSeconds(1);
-    IEnumerator GetPlayerDirection()
+    protected WaitForSeconds wait1Sec = new WaitForSeconds(1);
+    protected virtual IEnumerator GetPlayerDirection()
     {
+        if (!GM) GM = GameManager.instance;
+
         while (!isDied)
         {
-            direction = (GameManager.instance.playerPos - transform.position).normalized;
+            direction = (GM.playerPos - transform.position).normalized;
             yield return wait1Sec;
         }
     }
@@ -128,8 +125,8 @@ public class Enemy : Entity
     // 피격 (외부에서 호출)
     public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0)
     {
-        bodyCollider.isTrigger = true;
-        Knockback(GameManager.instance.playerPos, _power);
+        if (!isBoss) bodyCollider.isTrigger = true;
+        Knockback(GM.playerPos, _power);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
@@ -143,7 +140,7 @@ public class Enemy : Entity
         base.Shooted(projectile);
     }
 
-    IEnumerator HitColorChange()
+    protected IEnumerator HitColorChange()
     {
         sr.color = hitColor;
         yield return hitColorTime;
@@ -188,7 +185,9 @@ public class Enemy : Entity
         base.Die();
 
         // 보상 드랍
-        GameManager.instance.pool.Get(PoolManager.PoolIndex.coin, transform.position);
-        GameManager.instance.level.GetExp();
+        var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
+        float groundDistance = 0.3f + Random.Range(0, 0.3f);
+        Dictionaries.gameobjectDropsDict[coin].SpawnBoucing(groundDistance);
+        GM.level.GetExp();
     }
 }

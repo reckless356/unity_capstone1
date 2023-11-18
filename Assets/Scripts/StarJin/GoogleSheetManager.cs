@@ -8,7 +8,7 @@ using System.Linq;
 public class GoogleSheetManager : MonoBehaviour
 {
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
-    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:I7";
+    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:I10";
     public Data data;
 
     IEnumerator Start()
@@ -38,7 +38,7 @@ public class GoogleSheetManager : MonoBehaviour
     {
         string[] rows = tsv.Split('\n');
         string[] fieldNames = rows[0].Split('\t');
-        
+
         if (rows.Length - 1 != Data.summonIndexCount) // 헤더를 무시한 나머지 행 수 검사
             Debug.LogError("Rows count does not match Data.summonIndexCount");
 
@@ -103,8 +103,8 @@ public class GoogleSheetManager : MonoBehaviour
         string[] rows = tsv.Split('\n');
         string[] fieldNames = rows[0].Split('\t');
 
-        if (rows.Length - 1 != Data.enemyIndexCount) // 헤더를 무시한 나머지 행 수 검사
-            Debug.LogError("Rows count does not match Data.summonIndexCount");
+        // if (rows.Length - 1 != Data.enemyIndexCount) // 헤더를 무시한 나머지 행 수 검사
+        //     Debug.LogError("Rows count does not match Data.summonIndexCount");
 
         // 헤더 이름을 기반으로 해당 데이터 필드에 값을 할당하는 딕셔너리
         var dataMappings = new Dictionary<string, Action<Data.EnemyStat, string>>
@@ -112,7 +112,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "MULTI", (data, value) => data.multi = int.Parse(value) },
             { "MOVSPD", (data, value) => data.moveSpeed = float.Parse(value) },
             { "WEI", (data, value) => data.weight = float.Parse(value) },
-            { "HP", (data, value) => data.originHp = int.Parse(value) },
+            { "HP", (data, value) => data.originHp = int.Parse(value) } ,
             { "DEF", (data, value) => data.defense = int.Parse(value) },
             { "ATK", (data, value) => data.damage = int.Parse(value) },
             { "ATKSPD", (data, value) => data.attackSpeed = float.Parse(value) },
@@ -159,8 +159,8 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].moveSpeed = rowData.star[nextStar - 1].moveSpeed;
             rowData.star[nextStar].sight = rowData.star[nextStar - 1].sight;
             rowData.star[nextStar].weight = rowData.star[nextStar - 1].weight;
-            rowData.star[nextStar].hp = rowData.star[nextStar - 1].hp * 3;
-            rowData.star[nextStar].regen = rowData.star[nextStar - 1].regen * 3;
+            rowData.star[nextStar].hp = rowData.star[nextStar - 1].hp * 2;
+            rowData.star[nextStar].regen = rowData.star[nextStar - 1].regen * 2;
             rowData.star[nextStar].defense = rowData.star[nextStar - 1].defense;
             rowData.star[nextStar].damage = rowData.star[nextStar - 1].damage * 3;
             rowData.star[nextStar].attackSpeed = rowData.star[nextStar - 1].attackSpeed;

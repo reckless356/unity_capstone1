@@ -13,7 +13,7 @@ public class Entity : MonoBehaviour
     protected Animator animShadow;
     protected AttackArea attackArea;
 
-    protected Data data;
+    public GameManager GM;
 
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
@@ -43,8 +43,10 @@ public class Entity : MonoBehaviour
     protected float attackEndTime;
 
     public bool isDummy = false;
+    public bool isBoss = false;
 
     protected float endAttackCooltime = 0;
+    protected float knockbackMult; // = 0.2f / mass
 
     // 유닛이 겹쳐 보이는걸 막기 위해 0~1 사이의 랜덤한 float값을 적용
     protected float randomLayer;
@@ -62,8 +64,10 @@ public class Entity : MonoBehaviour
         randomLayer = Random.Range(0f, 1f);
     }
 
-    private void Start()
+    protected void Start()
     {
+        GM = GameManager.instance;
+
         // attack 애니메이션 길이 구하기
         RuntimeAnimatorController ac = anim.runtimeAnimatorController;
         foreach (var clip in ac.animationClips)
@@ -112,7 +116,7 @@ public class Entity : MonoBehaviour
         // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
         if (isStun || isDied)
         {
-            if (isMoving)
+            if (isMoving && !isBoss)
                 SetIsMoving(false);
             // 넉백 중에는 점점 감속
             rb.velocity *= 0.92f;
@@ -123,7 +127,7 @@ public class Entity : MonoBehaviour
         }
 
         // 자식 Sprite의 z posiiton을 y diff값과 일치시켜 동일 Layer상에서 Order를 명확히 정렬
-        float playerDiffY = transform.position.y - GameManager.instance.playerPos.y;
+        float playerDiffY = transform.position.y - GM.playerPos.y;
         childTF.localPosition = new Vector3(childTF.localPosition.x, childTF.localPosition.y, playerDiffY);
 
         // Sprite 방향 전환은 넉백중이 아닐 때, 공격중이 아닐 때
@@ -200,7 +204,7 @@ public class Entity : MonoBehaviour
     public virtual void Shooted(Projectile projectile)
     {
         Damaged(projectile.damage, projectile.crit);
-        Knockback(GameManager.instance.playerPos, projectile.power);
+        Knockback(GM.playerPos, projectile.power);
     }
 
     // 체력을 깎고, 사망했는지 판단
@@ -216,36 +220,46 @@ public class Entity : MonoBehaviour
 
         int _defense = isSummon ? stat.defense : defense;
         int realDamage = isCrit ? damage * 2 - _defense : damage - _defense;
-        GameManager GM = GameManager.instance;
         Color color;
 
         realDamage = realDamage < 0 ? 0 : realDamage;
         curHp -= realDamage;
 
-        if (GameManager.instance.isDisplayDamage)
+        if (GM.isDisplayDamage)
         {
-            float pY = transform.position.y + bodyCollider.radius * Random.Range(1.5f, 2.5f);
-            float pX = transform.position.x + bodyCollider.radius * Random.Range(-0.5f, 0.5f);
+            float pY;
+            float pX;
+            if (isBoss)
+            {
+                pY = transform.position.y + bodyCollider.radius * Random.Range(0f, 1.8f);
+                pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);
+            }
+            else
+            {
+                pY = transform.position.y + bodyCollider.radius * Random.Range(1.6f, 3.2f);
+                pX = transform.position.x + bodyCollider.radius * Random.Range(-0.8f, 0.8f);
+            }
+
             Vector3 textPos = new Vector3(pX, pY, transform.position.z);
-            var damageEffect = GameManager.instance.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
+            var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
 
             string effect;
 
             if (isSummon)
             {
-                color = (realDamage <= 1 && _defense > 0) ? GM.defensed : GM.attacked;
+                color = (realDamage <= 1 && _defense > 0) ? GM.defensedColor : GM.attackedColor;
                 effect = $"-{realDamage}";
             }
             else
             {
                 if (isCrit)
                 {
-                    color = GM.critical;
+                    color = GM.criticalColor;
                     effect = $"{realDamage}!";
                 }
                 else
                 {
-                    color = GM.normal;
+                    color = GM.normalColor;
                     effect = $"{realDamage}";
                 }
             }
@@ -287,8 +301,8 @@ public class Entity : MonoBehaviour
 
     protected void Knockback(Vector3 opponentPos, float power)
     {
-        // 넉백 시간은 넉백 파워의 20%
-        float knockbackTime = power * 0.2f;
+        // 넉백 시간은 넉백 파워의 20% / 자신의 무게
+        float knockbackTime = power * knockbackMult;
         endStunTime = Time.time + knockbackTime;
         endImmuneTime = Time.time + knockbackTime * 0.5f;
         isStun = true;

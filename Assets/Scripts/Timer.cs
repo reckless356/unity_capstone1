@@ -8,10 +8,14 @@ public class Timer : MonoBehaviour
 {
     private VisualElement bossHp;
     private Label labelTimer;
-    private float curTime = 0, hpScale = 0.0f;
+    private float hpScale = 0.0f;
+
+    public int curTime = 0;
     public bool isBossOn = false;
+    
     int minute;
     int second;
+
     void Start()
     {
         var root = GetComponent<UIDocument>().rootVisualElement;

@@ -32,7 +32,7 @@ public class SummonRanger : Summon
         // 쫒던 적이 살아있다면 공격
         if (state != State.idle && chasingEnemy)
         {
-            if (!chasingEnemy.isDied)
+            if (!(!chasingEnemy.gameObject.activeSelf || chasingEnemy.isDied))
                 CheckingDistanceAndShooting();
             else
             {
@@ -169,8 +169,8 @@ public class SummonRanger : Summon
         {
             yield return new WaitForSeconds(0.2f);
 
-            if (state == State.idle || state == State.shooting)
-                FindClosestAndChasing();
+            if (state == State.idle || state == State.shooting || GM.playerSummon.combatBoss)
+            FindClosestAndChasing();
         }
     }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,21 +11,25 @@ public class GameManager : MonoBehaviour
     public PlayerSummon playerSummon;
 
     public EnemySpawner enemySpawner;
+    public BossSpawner bossSpawner;
     public PoolManager pool;
     public NumberEffectSizing numberEffectSizing;
     public MaterialManager materialManager;
 
     public ShopController shop_Controller;
     public UnitList unitList;
+    public Timer timer;
 
     public Data data;
 
     public Level level;
     public LevelUpEvent levelUpEvent;
 
-    public Color normal, critical, attacked, defensed;
+    public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor;
 
     public Camera cam;
+    public float camOriginSize = 4f;
+    public float camMultiplier = 1;
 
     // Transform.position은 성능에 영향을 끼친다. 따라서 이 변수를 사용
     public Vector3 playerPos;

@@ -215,7 +215,7 @@ Transform:
   m_GameObject: {fileID: 2625429698680298225}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.5, z: -500}
+  m_LocalPosition: {x: 0, y: 0, z: -500}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -303,7 +303,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -397,6 +397,9 @@ MonoBehaviour:
   spriteTF: {fileID: 5288971939374664688}
   anim: {fileID: 5544547993269512922}
   animShadow: {fileID: 4135846319794437875}
+  cam: {fileID: 7233961822091108764}
+  bodyCollider: {fileID: 5651546678423963196}
+  rb: {fileID: 1596241823077226211}
 --- !u!114 &3881182255918928510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -422,9 +425,9 @@ MonoBehaviour:
   baseMeleeRadius: 1.1
   baseFlightRadius: 2
   spawnIndex: 0
-  camVar: 2
-  camMul: 1.6
-  camPow: 0.8
+  camVar: 2.5
+  camMul: 1.5
+  camPow: 0.3
 --- !u!58 &5651546678423963196
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -639,9 +642,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefabs:
-  - {fileID: 6998726158136816857, guid: 73173563c4001ef4bbc149562859b896, type: 3}
+  - {fileID: 6998726158136816857, guid: 3ebe055131419094e81df786d997e5d9, type: 3}
+  - {fileID: 6998726158136816857, guid: 3b3f693f6f66bea469562197762a8343, type: 3}
+  - {fileID: 6998726158136816857, guid: fac09bb41dec48246b81f87012249cda, type: 3}
+  - {fileID: 6998726158136816857, guid: 696ac3a9ee03c3948b2caee841aff415, type: 3}
+  - {fileID: 6998726158136816857, guid: 4f0a0684d0690f44fa6822c633cb8c84, type: 3}
+  - {fileID: 6998726158136816857, guid: 01bf18eda0e755c4f884e4aeb15e1fca, type: 3}
   dataManager: {fileID: 8169543027146350782}
   spawnRadius: 12
+  enemyIndex: 0
 --- !u!114 &8169543027146350782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -766,5 +775,5 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 20, y: 20}
+  m_Size: {x: 40, y: 40}
   m_EdgeRadius: 0

@@ -31,6 +31,7 @@ public class PlayerSummon : MonoBehaviour
     public float baseFlightRadius = 2f;
 
     public int spawnIndex = 0;
+    public Boss combatBoss = null;
 
     void Start()
     {
@@ -75,7 +76,7 @@ public class PlayerSummon : MonoBehaviour
     {
         rangerRadius = baseRangerRadius * Mathf.Pow(rangerSummons.Count, 0.42f);
         meleeRadius = baseMeleeRadius * Mathf.Pow(meleeSummons.Count, 0.4f);
-        flightRadius = baseFlightRadius * Mathf.Pow(flightSummons.Count, 0.5f);
+        flightRadius = baseFlightRadius * Mathf.Pow(flightSummons.Count, 0.46f);
     }
 
     /// <summary>
@@ -135,7 +136,9 @@ public class PlayerSummon : MonoBehaviour
         GameObject newSummon = GameManager.instance.pool.Get(index, transform.position);
 
         Summon summon = newSummon.GetComponent<Summon>();
-        summons.Add(summon);
+        int listIndex = Random.Range(0, summons.Count + 1);
+        summons.Insert(listIndex, summon);
+
         summon.InitiateStat(index, star);
         unitList.summonList[(int)index, star].Add(summon);
         unitList.num[(int)index, star]++;
@@ -148,13 +151,16 @@ public class PlayerSummon : MonoBehaviour
         switch (summon.stat.type)
         {
             case Data.SummonType.melee:
-                meleeSummons.Add(newSummon.GetComponent<SummonMelee>());
+                listIndex = Random.Range(0, meleeSummons.Count + 1);
+                meleeSummons.Insert(listIndex, newSummon.GetComponent<SummonMelee>());
                 break;
             case Data.SummonType.ranger:
-                rangerSummons.Add(newSummon.GetComponent<SummonRanger>());
+                listIndex = Random.Range(0, rangerSummons.Count + 1);
+                rangerSummons.Insert(listIndex, newSummon.GetComponent<SummonRanger>());
                 break;
             case Data.SummonType.flight:
-                flightSummons.Add(newSummon.GetComponent<SummonFlight>());
+                listIndex = Random.Range(0, flightSummons.Count + 1);
+                flightSummons.Insert(listIndex, newSummon.GetComponent<SummonFlight>());
                 break;
         }
 
@@ -211,6 +217,7 @@ public class PlayerSummon : MonoBehaviour
             float smoothedValue = Mathf.Lerp(startValue, endValue, t);
 
             cam.orthographicSize = smoothedValue;
+            GameManager.instance.camMultiplier = smoothedValue / GameManager.instance.camOriginSize;
         }
     }
 }

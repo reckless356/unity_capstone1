@@ -40,10 +40,10 @@ public class EnemyDataManager : MonoBehaviour
         spDelay = spDelay0m * Math.Pow(spDelay30m / spDelay0m, _sec / 1800d);
         hp = (int)(spDelay * dpsTotal);
 
-        // Data의 Enemy Hp 연동
-        foreach (var stat in data.enemyStats)
+        // Data의 Enemy Hp 연동 (일반 적만)
+        for (int i = 0; i < 6; i++)
         {
-            stat.hp = stat.originHp * hp / 50;
+            data.enemyStats[i].hp = data.enemyStats[i].originHp * hp / 50;
         }
     }
 

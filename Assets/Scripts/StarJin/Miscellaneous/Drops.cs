@@ -15,30 +15,27 @@ public class Drops : MonoBehaviour
     public int coinValue;
 
     float groundPos;
-    public float bouncingPower;
+    float bouncingPower;
 
-    public float bouncingPowerMult;
-    public float bouncingPowerTest;
-    public float groundDistance;
-    public float gravity;
+    float bouncingPowerMult = 0.7f;
+    float bouncingPowerOrigin = 1;
+    float gravity = 0.5f;
 
     bool isBoucing = false;
 
     void Awake()
     {
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
-        Drops drops = this;
-        Dictionaries.colliderDropsDict[circleCollider2D] = drops;
+        Dictionaries.colliderDropsDict[circleCollider2D] = this;
+        Dictionaries.gameobjectDropsDict[this.gameObject] = this;
     }
 
     void OnEnable()
     {
         isCollected = false;
         magnet = null;
-        groundPos = transform.position.y - groundDistance;
-        bouncingPower = bouncingPowerTest;
+        bouncingPower = bouncingPowerOrigin;
         rb.gravityScale = gravity;
-        SpawnBoucing();
     }
 
     void Update()
@@ -54,7 +51,7 @@ public class Drops : MonoBehaviour
                 gameObject.SetActive(false);
 
                 // Drops가 코인일 때
-                GameManager.instance.playerData.gold += coinValue;
+                GameManager.instance.player.GainGold(coinValue);
                 GameManager.instance.shop_Controller.Refresh();
             }
 
@@ -71,7 +68,7 @@ public class Drops : MonoBehaviour
                 isBoucing = false;
             }
 
-            if (transform.position.y < groundPos && !isBoucing)
+            if (transform.position.y < groundPos && !isBoucing && rb.velocity.y < 0)
             {
                 isBoucing = true;
 
@@ -99,21 +96,13 @@ public class Drops : MonoBehaviour
         magnet = _transform;
     }
 
-    public float minX = -0.6f, maxX = 0.6f;
-    public float minY = 0.5f, maxY = 1.5f;
-    void SpawnBoucing()
+    public void SpawnBoucing(float _groundDistance, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.5f, float _maxY = 1.5f)
     {
-        float randomX = Random.Range(minX, maxX);
-        float randomY = Random.Range(minY, maxY);
+        float randomX = Random.Range(_minX, _maxX);
+        float randomY = Random.Range(_minY, _maxY);
 
         rb.velocity = new Vector2(randomX, randomY);
-    }
 
-    [ContextMenu("Reset")]
-    public void Reset()
-    {
-        gameObject.SetActive(false);
-        transform.position = new Vector2(transform.position.x, groundPos + groundDistance);
-        gameObject.SetActive(true);
+        groundPos = transform.position.y - _groundDistance;
     }
 }

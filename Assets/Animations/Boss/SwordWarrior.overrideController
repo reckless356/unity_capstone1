@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SwordWarrior
+  m_Controller: {fileID: 9100000, guid: 59149b4b26af8b143908be33191e5757, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 8e8114fcb638685478e045770364a799, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b0f73f85f47a4e949bc742232a03821a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 3e1e8d998847e2043b9dd0928709a516, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b0f73f85f47a4e949bc742232a03821a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: fe9972a2622b67f4d869433f6d9c021e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b0f73f85f47a4e949bc742232a03821a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d575c48b8ca5e3049a3060a9fcf17583, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b0f73f85f47a4e949bc742232a03821a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 63f401c150e61df408a0c4162f50297b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e19144013d164cf478e06e3eed8bb702, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 7a9855ced00da3a4faeb059d6e7b307a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a97fc10d640aaed42af6ff39961a79b1, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: b47f628da58d9c74b88c55c5941cddc9, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ce1a1f66a39130b4fbc0912456bed884, type: 2}

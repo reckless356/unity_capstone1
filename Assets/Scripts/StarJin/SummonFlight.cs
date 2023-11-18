@@ -7,9 +7,6 @@ using Random = UnityEngine.Random;
 
 public class SummonFlight : Summon
 {
-    float wallX = 9f;
-    float wallY = 5f;
-
     // /// <summary> 복귀하는 최대 거리 비율 </summary>
     // public float wallLimit = 0.9f;
 
@@ -42,7 +39,7 @@ public class SummonFlight : Summon
         {
             yield return new WaitForSeconds(0.2f);
 
-            if (state == State.idle)
+            if (state == State.idle || GM.playerSummon.combatBoss)
                 FindRandomAndChasing();
         }
     }
@@ -82,70 +79,6 @@ public class SummonFlight : Summon
                 // 공격 후에는 잠시 정지
                 StartStop();
             }
-        }
-    }
-
-    protected override void Move()
-    {
-        float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
-        float playerSummonDistance = (GameManager.instance.playerPos - transform.position).sqrMagnitude;
-
-        CheckingOutside(originSummonDistance, playerSummonDistance);
-
-        // 화면 밖을 나가려 하면 복귀
-        if (Math.Abs(transform.position.x - GameManager.instance.playerPos.x) > wallX
-        || Math.Abs(transform.position.y - GameManager.instance.playerPos.y) > wallY)
-        {
-            StartComeback();
-        }
-
-        // 복귀 거리를 벗어나면 복귀
-        if (playerSummonDistance > (originRadius + stat.sight) * (originRadius + stat.sight))
-        {
-            StartComeback();
-        }
-
-        // 쫒던 적이 죽었다면 다시 위치 사수
-        if (chasingEnemy && chasingEnemy.isDied)
-        {
-            StartComeback();
-        }
-
-        switch (state)
-        {
-            case State.idle:
-                if (isMoving)
-                    SetIsMoving(false);
-                rb.velocity *= 0.9f;
-                break;
-
-            case State.chasing:
-                if (!isMoving)
-                    SetIsMoving(true);
-
-                // 적을 추격하는 방향
-                direction = (chasingEnemy.transform.position - transform.position).normalized;
-                rb.velocity = direction * stat.moveSpeed;
-                break;
-
-            case State.comeback:
-                if (!isMoving)
-                    SetIsMoving(true);
-                // 원래 자리를 향하는 방향
-                direction = (myOriginPos - transform.position).normalized;
-                if (originSummonDistance < originIdleRange)
-                {
-                    StartIdle();
-                }
-                else rb.velocity = direction * stat.moveSpeed;
-                break;
-
-            // 비행 전용
-            case State.stop:
-                if (isMoving)
-                    SetIsMoving(false);
-                rb.velocity = Vector3.zero;
-                break;
         }
     }
 

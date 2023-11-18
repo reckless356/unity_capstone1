@@ -6,29 +6,19 @@ public class EnemySpawner : MonoBehaviour
 {
     public GameObject[] enemyPrefabs;
     public EnemyDataManager dataManager;
+    GameManager GM;
 
     public float spawnRadius = 12;
-    // public int numberOfEnemies;
-    // public float spawnDelay;
-    // public float spawnTime;
-    // public float spawnTimeIncrease;
 
-    // Start is called before the first frame update
     void Start()
     {
         StartCoroutine(SpawnEnemyCoroutine());
+        GM = GameManager.instance;
     }
 
     public Data.EnemyIndex enemyIndex = 0;
-    // Update is called once per frame
     void Update()
     {
-        // // E 을 눌러서 적 하나 생성
-        // if (Input.GetKeyDown(KeyCode.E))
-        // {
-        //     SpawnEnemy(Data.EnemyIndex.normal);
-        // }
-
         // R 을 눌러서 적 10마리 생성
         if (Input.GetKeyDown(KeyCode.R))
         {
@@ -62,7 +52,7 @@ public class EnemySpawner : MonoBehaviour
     {
         // 랜덤한 각도에서 적 생성
         int randomAngle = Random.Range(0, 360);
-        Vector3 randomPos = Util.CalculateCirclePos(transform.position, spawnRadius, randomAngle);
+        Vector3 randomPos = Util.CalculateCirclePos(transform.position, spawnRadius * GM.camMultiplier, randomAngle);
 
         GameObject enemy = GameManager.instance.pool.Get(index, randomPos);
         Enemy enemyScript = enemy.GetComponent<Enemy>();
@@ -75,7 +65,10 @@ public class EnemySpawner : MonoBehaviour
         {
             // 일단 normal 적만 존재
             yield return new WaitForSeconds((float)dataManager.spDelay);
-            SpawnEnemy(enemyIndex);
+
+            // 보스 전투 중에는 생성 안함
+            if(!GM.playerSummon.combatBoss)
+                SpawnEnemy(enemyIndex);
         }
     }
 }
