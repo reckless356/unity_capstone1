@@ -41,8 +41,6 @@ public class Information : MonoBehaviour
             relics.Add(new GameRelic(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
         }
         
-        AddDamageToSummon(0, 1);
-        
         MakePortraitAddress();
         //UpdateEventUI();
         UpdateRelicUI();
