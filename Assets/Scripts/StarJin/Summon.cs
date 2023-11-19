@@ -286,7 +286,8 @@ public class Summon : Entity
                 {
                     Vector3 protectDirection = (GM.playerPos - transform.position
                     + chasingEnemy.transform.position - transform.position).normalized;
-                    rb.velocity = protectDirection * stat.moveSpeed * protectBoost;
+
+                    Util.MoveToDirection(rb, protectDirection, stat.moveSpeed * protectBoost);
                     if (!isMoving)
                         SetIsMoving(true);
                 }
@@ -294,7 +295,8 @@ public class Summon : Entity
                 {
                     // 적을 추격하는 방향
                     direction = (chasingEnemy.transform.position - transform.position).normalized;
-                    rb.velocity = direction * stat.moveSpeed;
+
+                    Util.MoveToDirection(rb, direction, stat.moveSpeed);
                     if (!isMoving)
                         SetIsMoving(true);
                 }

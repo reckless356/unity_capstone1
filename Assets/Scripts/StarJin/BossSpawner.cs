@@ -23,7 +23,7 @@ public class BossSpawner : MonoBehaviour
         if (GM.timer.curTime == 600) SpawnBoss(0);
 
         if (Input.GetKeyDown(KeyCode.B)) SpawnBoss(spawnIndex % 3);
-        if (Input.GetKeyDown(KeyCode.H)) SpawnElite(spawnIndex % 10);
+        if (Input.GetKeyDown(KeyCode.H)) SpawnElite(spawnIndex % 11);
         if (Input.GetKeyDown(KeyCode.N)) spawnIndex++;
     }
 
@@ -41,7 +41,7 @@ public class BossSpawner : MonoBehaviour
     {
         // 화면 맨 위에 소환
         Vector3 spawnPos = GM.playerPos;
-        spawnPos.y += GM.enemySpawner.spawnRadius * GM.camMultiplier;
+        spawnPos.y += GM.enemySpawner.spawnRadius * GM.camMultiplier * 0.5f;
 
         // 보스와 보스구역 소환
         var boss = Instantiate(bossElitePrefabs[index], spawnPos, Quaternion.identity);

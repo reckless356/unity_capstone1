@@ -5,6 +5,7 @@ using UnityEngine;
 public static class Util
 {
     public static WaitForSeconds wait1sec = new WaitForSeconds(1f);
+    public static WaitForSeconds wait01Sec = new WaitForSeconds(0.1f);
 
     /// <summary>
     /// 쿨타임 중인지 확인하는 함수
@@ -51,5 +52,12 @@ public static class Util
             _sightUse *= 1.1f;
             if (_sightUse > 10) _sightUse = 1;
         }
+    }
+
+    /// <summary> 지정된 방향으로 움직이게 하는 함수 </summary>
+    public static void MoveToDirection(Rigidbody2D rb, Vector2 normalDir, float speed)
+    {
+        Vector2 forceToAdd = normalDir * speed - rb.velocity;
+        rb.AddForce(forceToAdd, ForceMode2D.Impulse);
     }
 }

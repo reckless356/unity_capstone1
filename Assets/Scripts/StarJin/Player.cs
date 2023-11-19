@@ -66,9 +66,7 @@ public class Player : MonoBehaviour
         {
             targetPosition = transform.position;
             Vector2 inputVec = new Vector2(horizontal, vertical);
-            Vector2 forceToAdd = inputVec.normalized * GameManager.instance.playerData.moveSpeed - rb.velocity;
-            rb.AddForce(forceToAdd, ForceMode2D.Impulse);
-
+            Util.MoveToDirection(rb, inputVec.normalized, GameManager.instance.playerData.moveSpeed);
             AnimationAndFlip(inputVec);
         }
         else
@@ -95,8 +93,7 @@ public class Player : MonoBehaviour
         if (isMoving)
         {
             Vector2 moveDirection = targetPosition - transform.position;
-            Vector2 forceToAdd = moveDirection.normalized * GameManager.instance.playerData.moveSpeed - rb.velocity;
-            rb.AddForce(forceToAdd, ForceMode2D.Impulse);
+            Util.MoveToDirection(rb, moveDirection.normalized, GameManager.instance.playerData.moveSpeed);
 
             AnimationAndFlip(moveDirection);
         }

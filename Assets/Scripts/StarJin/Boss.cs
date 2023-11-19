@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Diagnostics;
 
 public class Boss : Enemy
 {
@@ -8,7 +9,7 @@ public class Boss : Enemy
     public BossCircle bossCircle;
     public float bossRadius = 15f;
     [SerializeField]
-    bool isElite = false;
+    bool isMultiAttackAnim = false;
 
     [SerializeField]
     float[] attackAnimTimeArray = new float[4];
@@ -26,6 +27,28 @@ public class Boss : Enemy
         base.Update();
     }
 
+    public bool IsCombatWithMe()
+    {
+        return GM.playerSummon.combatBoss == this;
+    }
+
+    protected override void Move()
+    {
+        if (isAttacking) rb.velocity = Vector2.zero;
+        else if (!IsCombatWithMe() && (bossOriginPos - transform.position).sqrMagnitude < 1f)
+        {
+            if (isMoving)
+                SetIsMoving(false);
+            rb.velocity = Vector2.zero;
+        }
+        else
+        {
+            if (!isMoving)
+                SetIsMoving(true);
+            Util.MoveToDirection(rb, direction, moveSpeed);
+        }
+    }
+
     protected override IEnumerator GetPlayerDirection()
     {
         if (!GM) GM = GameManager.instance;
@@ -33,17 +56,18 @@ public class Boss : Enemy
         while (!isDied)
         {
             // 보스 범위 안에선 플레이어 추격, 밖에선 제자리로
-            direction = GM.playerSummon.combatBoss == this ? (GM.playerPos - transform.position).normalized
+            direction = IsCombatWithMe() ? (GM.playerPos - transform.position).normalized
                 : (bossOriginPos - transform.position).normalized;
-            yield return wait1Sec;
+            yield return Util.wait01Sec;
         }
     }
+
 
     int attackIndex = 0;
     protected override IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0)
     {
-        // 다양한 공격은 보스만
-        if (!isElite)
+        // 다양한 공격인지
+        if (isMultiAttackAnim)
         {
             attackIndex = (attackIndex + 1) % 4;
             anim.SetInteger("AttackIndex", attackIndex);
@@ -58,12 +82,25 @@ public class Boss : Enemy
         bossCircle.StartCoroutine(bossCircle.Appear(false));
         base.Die();
 
+        int goldTotal = gold;
         // 보상 드랍
-        for (int i = 0; i < 20; i++)
+        while (true)
         {
+            int coinGold;
+            if (goldTotal >= 5)
+            {
+                goldTotal -= 5;
+                coinGold = 5;
+            }
+            else if (goldTotal > 0)
+            {
+                coinGold = goldTotal;
+                goldTotal = 0;
+            }
+            else break;
             var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
             float groundDistance = 0.3f + Random.Range(-0.4f, 0.7f);
-            Dictionaries.gameobjectDropsDict[coin].SpawnBoucing(groundDistance, -1, 1, 1f, 4f);
+            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, coinGold, -1, 1, 1f, 4f);
         }
     }
 }

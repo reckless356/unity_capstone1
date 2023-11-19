@@ -18,16 +18,17 @@ public class Data : MonoBehaviour
     {
         adventurer, hunter, knight, officer, samurai, soldier,
         swordWarrior, lampSkeleton, lightningGod,
-        eliteKnight, elite2, elite3, elite4, elite5, elite6, elite7, elite8, elite9, elite10
+        eliteKnight, eliteSkeleton, eliteHunter, eliteGolem, eliteSamurai, eliteArachne, eliteOfficer, eliteMhinoTroll, eliteAcientWeapon,
+        eliteSwordWarrior, eliteLampSkeleton
     }
 
     /// <summary> 소한수 종류의 총 개수 </summary>
     public const int summonIndexCount = 21;
     /// <summary> 적 종류의 총 개수 </summary>
-    public const int enemyIndexCount = 19;
+    public const int enemyIndexCount = 20;
 
     public const int bossIndexCount = 3;
-    public const int eliteIndexCount = 10;
+    public const int eliteIndexCount = 11;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
@@ -159,6 +160,7 @@ public class Data : MonoBehaviour
 
         public float moveSpeed;
         public float weight;
+        public int gold; // 처치 보상
     }
 
     [System.Serializable]

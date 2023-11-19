@@ -59,7 +59,6 @@ public class Information : MonoBehaviour
     //소환수가 데미지를 입히면 호출되서 데미지를 누적데미지에 더해주는 함수
     public void AddDamageToSummon(int index, int damage)
     {
-        print(damage);
         // 해당 인덱스의 소환수를 찾아 데미지를 추가
         foreach (var summon in damageList)
         {

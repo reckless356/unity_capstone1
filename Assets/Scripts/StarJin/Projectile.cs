@@ -105,6 +105,7 @@ public class Projectile : MonoBehaviour
         this.crit = crit;
         initialTime = Time.time;
         projectileType = ProjectileType.normal;
+        summonIndex = _summonIndex;
     }
 
     // 폭발 투사체
