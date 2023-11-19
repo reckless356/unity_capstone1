@@ -195,20 +195,27 @@ public class Entity : MonoBehaviour
         isAttacking = false;
     }
 
+    protected bool IsThisEnemy()
+    {
+        return stat == null ? true : false;
+    }
+
     public virtual void Attacked(Entity opponent, int _damage, float _power, int crit = 0)
     {
-        Damaged(_damage, crit);
+        int realDamage = Damaged(_damage, crit);
+        if (IsThisEnemy()) GM.information.AddDamageToSummon((int)opponent.stat.index, realDamage);
     }
 
     // 일단은 적 전용
     public virtual void Shooted(Projectile projectile)
     {
-        Damaged(projectile.damage, projectile.crit);
+        int realDamage = Damaged(projectile.damage, projectile.crit);
+        if (IsThisEnemy()) GM.information.AddDamageToSummon((int)projectile.summonIndex, realDamage);
         Knockback(GM.playerPos, projectile.power);
     }
 
     // 체력을 깎고, 사망했는지 판단
-    public virtual void Damaged(int damage, int crit = 0)
+    public virtual int Damaged(int damage, int crit = 0)
     {
         bool isSummon = false;
         bool isCrit = Random.Range(0, 100) < crit;
@@ -274,7 +281,15 @@ public class Entity : MonoBehaviour
             animShadow.SetTrigger("TakeHit");
         }
 
-        if (curHp <= 0) Die();
+        if (curHp <= 0)
+        {
+            Die();
+            // 초과된 데미지 보정
+            realDamage += curHp;
+        }
+
+        // 실제로 깎은 데미지 리턴
+        return realDamage;
     }
 
     protected virtual void Die()

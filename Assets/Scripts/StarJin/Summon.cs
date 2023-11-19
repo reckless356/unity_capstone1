@@ -179,14 +179,14 @@ public class Summon : Entity
         base.Attacked(opponent, _damage, _power, crit);
     }
 
-    protected void CheckingOutside(float OSD, float PSSqrD)
+    protected void CheckingOutside(float OSSqrD, float PSSqrD)
     {
         float comeBackRadaius = stat.type == Data.SummonType.ranger ?
         originComebackDistance * originComebackDistance * 1.69f : (originRadius + stat.sight) * (originRadius + stat.sight) * 1.21f;
 
         // 내 위치가 복귀 거리보다 멀다면, 즉 복귀 거리 밖에 존재한다면
         // 그리고 플레이어의 가까이서 추격중이 아니라면
-        if (OSD > originComebackDistance
+        if (OSSqrD > originComebackDistance * originComebackDistance
         && !(chasingEnemy && PSSqrD < comeBackRadaius))
         {
             if (!isOutside)
@@ -210,13 +210,13 @@ public class Summon : Entity
     float wallY = 5f;
     protected override void Move()
     {
-        float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
+        float originSummonSqrD = (myOriginPos - transform.position).sqrMagnitude;
         float playerSummonSqrD = (GM.playerPos - transform.position).sqrMagnitude;
 
         // 보스 전투중이 아니거나 쫒고있는 적이 보스가 아닐때 복귀가능
         if (!GM.playerSummon.combatBoss || !chasingEnemy || !chasingEnemy.isBoss)
         {
-            CheckingOutside(originSummonDistance, playerSummonSqrD);
+            CheckingOutside(originSummonSqrD, playerSummonSqrD);
 
             if (stat.type == Data.SummonType.ranger)
             {
@@ -276,18 +276,24 @@ public class Summon : Entity
                 if (!isMoving)
                     SetIsMoving(true);
 
-                // 적을 추격하는 방향
-                direction = (chasingEnemy.transform.position - transform.position).normalized;
-                rb.velocity = direction * stat.moveSpeed;
-
-                float enemyPlayerDistance = (chasingEnemy.transform.position - GM.playerPos).sqrMagnitude;
-
+                float enemyPlayerSqrD = (chasingEnemy.transform.position - GM.playerPos).sqrMagnitude;
+                float playerOriginSightDist = Vector3.Distance(myOriginPos, GM.playerPos) + stat.sight;
+                if (enemyPlayerSqrD > playerOriginSightDist * playerOriginSightDist)
+                {
+                    if (!FindEnemy()) StartComeback();
+                }
                 // 따라잡히면 지키기 위해 플레이어와 적 사이로 부스트
-                if (chasingEnemy && (enemyPlayerDistance < playerSummonSqrD))
+                else if (chasingEnemy && (enemyPlayerSqrD < playerSummonSqrD))
                 {
                     Vector3 protectDirection = (GM.playerPos - transform.position
                     + chasingEnemy.transform.position - transform.position).normalized;
                     rb.velocity = protectDirection * stat.moveSpeed * protectBoost;
+                }
+                else
+                {
+                    // 적을 추격하는 방향
+                    direction = (chasingEnemy.transform.position - transform.position).normalized;
+                    rb.velocity = direction * stat.moveSpeed;
                 }
                 break;
 
@@ -296,7 +302,7 @@ public class Summon : Entity
                     SetIsMoving(true);
                 // 원래 자리를 향하는 방향
                 direction = (myOriginPos - transform.position).normalized;
-                if (originSummonDistance < originIdleRange)
+                if (originSummonSqrD < originIdleRange * originIdleRange)
                 {
                     StartIdle();
                 }
@@ -350,7 +356,7 @@ public class Summon : Entity
     protected void SetSightAndOrigin()
     {
         float summonPlayerDistance = Vector2.Distance(transform.position, GameManager.instance.playerPos);
-        if(stat.type == Data.SummonType.flight)
+        if (stat.type == Data.SummonType.flight)
             sightOrigin = (myOriginPos + GameManager.instance.playerPos) * 0.5f;
         else
             sightOrigin = (transform.position + GameManager.instance.playerPos) * 0.5f;

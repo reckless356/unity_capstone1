@@ -54,6 +54,7 @@ public class Data : MonoBehaviour
     /// </summary>
     public class SummonStat
     {
+        public SummonIndex index;
         public int cost; // 1, 2, 3, 4코스트
         public SummonType type;
         public int price; // 10, 30, 100, 300골드
@@ -111,7 +112,10 @@ public class Data : MonoBehaviour
             index = (SummonIndex)_index;
             star = new SummonStat[3];
             for (int i = 0; i < 3; i++)
+            {
                 star[i] = new SummonStat();
+                star[i].index = index;
+            }
             prefab = _prefab;
         }
     }
