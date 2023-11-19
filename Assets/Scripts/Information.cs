@@ -40,13 +40,6 @@ public class Information : MonoBehaviour
             //events.Add(new GameEvent(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
             relics.Add(new GameRelic(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
         }
-        //테스트 데미지
-        for (int i = 0; i < 21; i++)
-        {
-            //damageList.Add(new CumulativeDamageSummon(i, Random.Range(0, 1000)));
-            AddDamageToSummon(i, Random.Range(0, 1000));
-        }
-       
         
         MakePortraitAddress();
         //UpdateEventUI();
@@ -95,12 +88,14 @@ public class Information : MonoBehaviour
         // damagePanel의 복사본 생성
         var newPanel = damagePanelTemplate.CloneTree();
         var damage = newPanel.Q<VisualElement>("damage");
+        var damageNum = newPanel.Q<Label>("damageNum");
         var portrait = newPanel.Q<VisualElement>("portrait");
         float damageScale;
 
         portrait.style.backgroundImage = new StyleBackground(shopController.summonPortrait[summon.summonIndex]);
         newPanel.style.height = rootHeight * 0.12f;
-        //Debug.Log(rootHeight);
+        damageNum.text = summon.cumulativeDamage.ToString();
+        Debug.Log(rootHeight);
         damageScale = (float)summon.cumulativeDamage / (float)damageList[0].cumulativeDamage;
         damage.transform.scale = new Vector3 (damageScale, 1.0f, 1.0f);
 
@@ -108,14 +103,12 @@ public class Information : MonoBehaviour
 
         // 복사된 패널을 UI에 추가
         damageRoot.Add(newPanel);
-        
     }
     IEnumerator WaitAndDoSomething()
     {
         // 0.1초 대기
         yield return new WaitForSeconds(0.001f);
 
-    
         CreateDamagePanels();
         infoRoot.style.display = DisplayStyle.None;
         infoRoot.style.opacity = 1.0f;
