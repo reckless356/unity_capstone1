@@ -7,10 +7,10 @@ using Random = UnityEngine.Random;
 
 public class ShopController : MonoBehaviour
 {
-    private Button buyButton1, buyButton2, buyButton3, rerollButton;
+    private Button buyButton1, buyButton2, buyButton3, rerollButton, levelButton;
     public VisualElement buySummon1, buySummon2, buySummon3, expBar, shopRoot, shop, soldOut1, soldOut2, soldOut3;
     public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3;
-    private Vector3 rerollButtonScale, buyButtonScale;
+    private Vector3 rerollButtonScale, buyButtonScale, levelButtonScale;
     Dictionary<string, int> summonDictionary = new Dictionary<string, int>();
     public Sprite[] summonPortrait = new Sprite[21];
     public int[] curBuyIndex = new int[3];
@@ -53,9 +53,10 @@ public class ShopController : MonoBehaviour
 
         shop = root.Q<VisualElement>("shop");
         shopRoot = root.Q<VisualElement>("shopRoot");
-        expBar = root.Q<VisualElement>("expBar");
+        //expBar = root.Q<VisualElement>("expBar");
         
         rerollButton = root.Q<Button>("rerollButton");
+        levelButton = root.Q<Button>("levelButton");
         labelLevel = root.Q<Label>("labelLevel");
         labelGold = root.Q<Label>("labelGold");
         labelSummonNum = root.Q<Label>("labelSummonNum");
@@ -70,6 +71,7 @@ public class ShopController : MonoBehaviour
         
         //버튼 크기 초기값 저장
         rerollButtonScale = rerollButton.transform.scale;
+        levelButtonScale = levelButton.transform.scale;
         buyButtonScale = buyButton1.transform.scale;
         
         //클릭이벤트
@@ -77,6 +79,7 @@ public class ShopController : MonoBehaviour
         buyButton2.RegisterCallback<ClickEvent>(BuyButtonClicked2);
         buyButton3.RegisterCallback<ClickEvent>(BuyButtonClicked3);
         rerollButton.RegisterCallback<ClickEvent>(RerollButtonClicked);
+        levelButton.RegisterCallback<ClickEvent>(LevelButtonClicked);
         shop.style.top = originalPosition; // 아래에서 시작하는 위치 설정
 
         shopRoot.RegisterCallback<MouseEnterEvent>(e => StartCoroutine(AnimateShop(targetPosition)));
@@ -167,12 +170,14 @@ public class ShopController : MonoBehaviour
         labelGold.text = playerData.gold.ToString();
         labelLevel.text = "Lv." + playerData.level.ToString();
         labelSummonNum.text = playerSummon.GetSummonCount().ToString() + "/" + playerData.maxSummon.ToString();
+        /*
         if(level.curExp == 0){
             expBar.transform.scale = new Vector3(0.0f, 1.0f, 1.0f);
         }else{
             expBarScale = (float)level.curExp / (float)level.maxExp;
             expBar.transform.scale = new Vector3(expBarScale, 1.0f, 1.0f);
         } 
+        */
     }
 
 
@@ -267,6 +272,15 @@ public class ShopController : MonoBehaviour
         RandomizeShop();
     }
 
+    private void LevelButtonClicked(ClickEvent evt)
+    {
+        levelButton.transform.scale = levelButtonScale * 0.95f;
+        Invoke("ResetLevelButtonState", 0.05f);
+
+        level.LevelUP();
+        Refresh();
+    }
+
    
 
     //버튼 클릭효과 관련(크기를 원래대로)
@@ -285,6 +299,10 @@ public class ShopController : MonoBehaviour
     void ResetRerollButtonState()
     {
         rerollButton.transform.scale = rerollButtonScale;
+    }
+    void ResetLevelButtonState()
+    {
+        levelButton.transform.scale = levelButtonScale;
     }
 
     // Update is called once per frame

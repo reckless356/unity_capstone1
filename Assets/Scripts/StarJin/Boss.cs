@@ -60,7 +60,7 @@ public class Boss : Enemy
             var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
             float groundDistance = 0.3f + Random.Range(-0.4f, 0.7f);
             Dictionaries.gameobjectDropsDict[coin].SpawnBoucing(groundDistance, -1, 1, 1f, 4f);
-            GM.level.GetExp();
+            //GM.level.GetExp();
         }
     }
 }
