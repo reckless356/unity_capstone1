@@ -101,7 +101,7 @@ public class Information : MonoBehaviour
 
         portrait.style.backgroundImage = new StyleBackground(shopController.summonPortrait[summon.summonIndex]);
         newPanel.style.height = rootHeight * 0.12f;
-        Debug.Log(rootHeight);
+        //Debug.Log(rootHeight);
         damageScale = (float)summon.cumulativeDamage / (float)damageList[0].cumulativeDamage;
         damage.transform.scale = new Vector3 (damageScale, 1.0f, 1.0f);
 

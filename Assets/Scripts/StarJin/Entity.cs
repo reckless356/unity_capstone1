@@ -14,6 +14,7 @@ public class Entity : MonoBehaviour
     protected AttackArea attackArea;
 
     public GameManager GM;
+    Information information;
 
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;

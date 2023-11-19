@@ -16,7 +16,7 @@ public class ShopController : MonoBehaviour
     public int[] curBuyIndex = new int[3];
     public int[] curPriceIndex = new int[3];
     public int pCost10=25, pCost30=25, pCost100=25, pCost300=25;
-    float expBarScale = 1.0f;
+    //float expBarScale = 1.0f;
     public int flagBuy = 0;
     private float targetPosition = 0.0f; // 목표 위치
     private float originalPosition = 300f; // 원래 위치 (아래쪽 방향)
@@ -153,11 +153,11 @@ public class ShopController : MonoBehaviour
 
     private int GetRandomIndexByLevel(){
         int tmp = Random.Range(0, 100);
-        if(tmp < pCost10){
+        if(tmp < data.levelDatas[playerData.level].pCost10){
             return Random.Range(0, 6);
-        }else if(tmp < pCost10 + pCost30){
+        }else if(tmp < data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30){
             return Random.Range(6, 12);
-        }else if(tmp < pCost10 + pCost30+ pCost100){
+        }else if(tmp < data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30+ data.levelDatas[playerData.level].pCost100){
             return Random.Range(12, 18);
         }else{
             return Random.Range(18, 21);
