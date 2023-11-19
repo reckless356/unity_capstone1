@@ -9,7 +9,7 @@ public class ShopController : MonoBehaviour
 {
     private Button buyButton1, buyButton2, buyButton3, rerollButton, levelUpButton;
     public VisualElement buySummon1, buySummon2, buySummon3, expBar, shopRoot, shop, soldOut1, soldOut2, soldOut3;
-    public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3, priceLevelUp, priceReroll;
+    public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3, priceLevelUp, priceReroll, percent1, percent2, percent3, percent4;
     private Vector3 rerollButtonScale, buyButtonScale, levelUpButtonScale;
     Dictionary<string, int> summonDictionary = new Dictionary<string, int>();
     public Sprite[] summonPortrait = new Sprite[21];
@@ -66,6 +66,10 @@ public class ShopController : MonoBehaviour
         priceSummon3 = root.Q<Label>("priceSummon3");
         priceLevelUp = root.Q<Label>("priceLevelUp");
         priceReroll = root.Q<Label>("priceReroll");
+        percent1 = root.Q<Label>("percent1");
+        percent2 = root.Q<Label>("percent2");
+        percent3 = root.Q<Label>("percent3");
+        percent4 = root.Q<Label>("percent4");
 
         //label초기화
         labelLevel.text = "Lv." + playerData.level.ToString();
@@ -175,6 +179,10 @@ public class ShopController : MonoBehaviour
         labelSummonNum.text = playerSummon.GetSummonCount().ToString() + "/" + data.levelDatas[playerData.level].maxSummon.ToString();
         priceLevelUp.text = data.levelDatas[playerData.level].levelUpCost.ToString();
         priceReroll.text = data.levelDatas[playerData.level].rerollCost.ToString();
+        percent1.text = data.levelDatas[playerData.level].pCost10.ToString() + "% ";
+        percent2.text = data.levelDatas[playerData.level].pCost30.ToString() + "% ";
+        percent3.text = data.levelDatas[playerData.level].pCost100.ToString() + "% ";
+        percent4.text = data.levelDatas[playerData.level].pCost300.ToString()+ "% ";
         /*
         if(level.curExp == 0){
             expBar.transform.scale = new Vector3(0.0f, 1.0f, 1.0f);
