@@ -17,13 +17,17 @@ public class Data : MonoBehaviour
     public enum EnemyIndex
     {
         adventurer, hunter, knight, officer, samurai, soldier,
-        swordWarrior, lampSkeleton, lightningGod
+        swordWarrior, lampSkeleton, lightningGod,
+        eliteKnight, elite2, elite3, elite4, elite5, elite6, elite7, elite8, elite9, elite10
     }
 
     /// <summary> 소한수 종류의 총 개수 </summary>
     public const int summonIndexCount = 21;
-    /// <summary> 적 종류의 총 개수 (보스 제외) </summary>
-    public const int enemyIndexCount = 9;
+    /// <summary> 적 종류의 총 개수 </summary>
+    public const int enemyIndexCount = 19;
+
+    public const int bossIndexCount = 3;
+    public const int eliteIndexCount = 10;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
@@ -61,6 +65,7 @@ public class Data : MonoBehaviour
         public int price; // 10, 30, 100, 300골드
         public string name;
 
+        // 스탯 보너스 적용 가능한 목록
         public int multi;
         public float moveSpeed;
         public float sight;
@@ -68,18 +73,76 @@ public class Data : MonoBehaviour
         public int hp;
         public float regen;
         public int defense;
+        public int damage;
+        public float attackSpeed;
+        public float power;
+        public int crit;
+        public int critDamage;
+        public float lifesteal;
+        public float range;
 
+        public int projectileNum;
+        public float projectileSpeed;
+        public float projectileExplosion;
+
+        public StatBonus statBonus = new StatBonus();
+        public StatOrigin statOrigin = new StatOrigin();
+
+        public void ReFreshStat()
+        {
+            multi = statOrigin.multi;
+            moveSpeed = statOrigin.moveSpeed * statBonus.moveSpeedM;
+            sight = statOrigin.sight * statBonus.sightM;
+            range = statOrigin.range * statBonus.rangeM;
+            weight = statOrigin.weight * statBonus.weightM;
+            hp = (int)Mathf.Round(statOrigin.hp * statBonus.hpM);
+            regen = statOrigin.regen * statBonus.regenM;
+            defense = (int)Mathf.Round(statOrigin.defense * statBonus.defenseM);
+            damage = (int)Mathf.Round(statOrigin.damage * statBonus.damageM) + statBonus.damageA;
+            attackSpeed = statOrigin.attackSpeed * statBonus.attackSpeedM;
+            power = statOrigin.power * statBonus.powerM;
+            crit = statOrigin.crit + statBonus.critA;
+            critDamage = 200 + statBonus.critDamageA;
+            lifesteal = statOrigin.lifesteal + statBonus.lifestealA;
+            range = statOrigin.range * statBonus.rangeM;
+        }
+    }
+
+    // M은 multipiler, A는 adder
+    public class StatBonus
+    {
+        public float moveSpeedM = 1;
+        public float sightM = 1;
+        public float rangeM = 1;
+        public float weightM = 1;
+        public float hpM = 1;
+        public float regenM = 1;
+        public float defenseM = 1;
+        public float damageM = 1;
+        public int damageA = 0;
+        public float attackSpeedM = 1;
+        public float powerM = 1;
+        public int critA = 0;
+        public int critDamageA = 0;
+        public float lifestealA = 0;
+    }
+
+    // 본래의 스탯 값
+    public struct StatOrigin
+    {
+        public int multi;
+        public float moveSpeed;
+        public float sight;
+        public float weight;
+        public int hp;
+        public float regen;
+        public int defense;
         public int damage;
         public float attackSpeed;
         public float power;
         public int crit;
         public float lifesteal;
-
-        // 원거리 유닛
         public float range;
-        public int projectileNum;
-        public float projectileSpeed;
-        public float projectileExplosion;
     }
 
     [System.Serializable]

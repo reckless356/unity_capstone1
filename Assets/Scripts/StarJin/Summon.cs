@@ -158,7 +158,7 @@ public class Summon : Entity
         {
             yield return Util.wait1sec;
 
-            float regen = stat.hp * 0.01f;
+            float regen = stat.hp * (0.01f * stat.regen);
             remainRegen += regen % 1;
             if (remainRegen >= 1)
             {
@@ -254,6 +254,8 @@ public class Summon : Entity
         // 공격 중에는 움직이지 않음
         if (isAttacking)
         {
+            if (isMoving)
+                SetIsMoving(false);
             rb.velocity = Vector3.zero;
             return;
         }
@@ -273,9 +275,6 @@ public class Summon : Entity
                 break;
 
             case State.chasing:
-                if (!isMoving)
-                    SetIsMoving(true);
-
                 float enemyPlayerSqrD = (chasingEnemy.transform.position - GM.playerPos).sqrMagnitude;
                 float playerOriginSightDist = Vector3.Distance(myOriginPos, GM.playerPos) + stat.sight;
                 if (enemyPlayerSqrD > playerOriginSightDist * playerOriginSightDist)
@@ -288,25 +287,32 @@ public class Summon : Entity
                     Vector3 protectDirection = (GM.playerPos - transform.position
                     + chasingEnemy.transform.position - transform.position).normalized;
                     rb.velocity = protectDirection * stat.moveSpeed * protectBoost;
+                    if (!isMoving)
+                        SetIsMoving(true);
                 }
                 else
                 {
                     // 적을 추격하는 방향
                     direction = (chasingEnemy.transform.position - transform.position).normalized;
                     rb.velocity = direction * stat.moveSpeed;
+                    if (!isMoving)
+                        SetIsMoving(true);
                 }
                 break;
 
             case State.comeback:
-                if (!isMoving)
-                    SetIsMoving(true);
                 // 원래 자리를 향하는 방향
                 direction = (myOriginPos - transform.position).normalized;
                 if (originSummonSqrD < originIdleRange * originIdleRange)
                 {
                     StartIdle();
                 }
-                else rb.velocity = direction * stat.moveSpeed * comebackSpeed;
+                else
+                {
+                    rb.velocity = direction * stat.moveSpeed * comebackSpeed;
+                    if (!isMoving)
+                        SetIsMoving(true);
+                }
                 break;
 
             // 원거리 전용
