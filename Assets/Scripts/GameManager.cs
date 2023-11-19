@@ -20,7 +20,6 @@ public class GameManager : MonoBehaviour
     public Information information;
     public UnitList unitList;
     public Timer timer;
-    public Information information;
 
     public Data data;
 
