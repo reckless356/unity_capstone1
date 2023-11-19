@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 public class Information : MonoBehaviour
 {
-    public VisualElement infoRoot, eventRoot1, eventRoot2, eventRoot3, relicRoot1, relicRoot2, relicRoot3, temp;
+    public VisualElement infoRoot, relicRoot1, relicRoot2, relicRoot3, relicRoot4, relicRoot5, relicRoot6, temp;
     private List<GameEvent> events = new List<GameEvent>();
     private List<GameRelic> relics = new List<GameRelic>();
     private List<CumulativeDamageSummon> damageList = new List<CumulativeDamageSummon>();
@@ -25,19 +25,19 @@ public class Information : MonoBehaviour
         shopController = GameManager.instance.shop_Controller;
         var root = GetComponent<UIDocument>().rootVisualElement;
         infoRoot = root.Q<VisualElement>("infoRoot");
-        eventRoot1 = root.Q<VisualElement>("eventRoot1");
-        eventRoot2 = root.Q<VisualElement>("eventRoot2");
-        eventRoot3 = root.Q<VisualElement>("eventRoot3");
         relicRoot1 = root.Q<VisualElement>("relicRoot1");
         relicRoot2 = root.Q<VisualElement>("relicRoot2");
         relicRoot3 = root.Q<VisualElement>("relicRoot3");
+        relicRoot4 = root.Q<VisualElement>("relicRoot4");
+        relicRoot5 = root.Q<VisualElement>("relicRoot5");
+        relicRoot6 = root.Q<VisualElement>("relicRoot6");
         damageRoot = root.Q<ScrollView>("damageRoot");
         damagePanelTemplate = Resources.Load<VisualTreeAsset>("UI/damagePanel");
         damageRoot.verticalScroller.visible = false;
 
         // 테스트 이벤트 추가
         for(int i = 0; i < 24; i++){
-            events.Add(new GameEvent(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
+            //events.Add(new GameEvent(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
             relics.Add(new GameRelic(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
         }
         //테스트 데미지
@@ -49,7 +49,7 @@ public class Information : MonoBehaviour
        
         
         MakePortraitAddress();
-        UpdateEventUI();
+        //UpdateEventUI();
         UpdateRelicUI();
         StartCoroutine(WaitAndDoSomething());
         
@@ -119,6 +119,7 @@ public class Information : MonoBehaviour
     
         CreateDamagePanels();
         infoRoot.style.display = DisplayStyle.None;
+        infoRoot.style.opacity = 1.0f;
         
     }
 
@@ -148,6 +149,7 @@ public class Information : MonoBehaviour
         }
     }
 
+/*
     void UpdateEventUI()
     {
         eventRoot1.Clear();
@@ -192,7 +194,7 @@ public class Information : MonoBehaviour
             i++;
             
         }
-    }
+    }*/
 
     void UpdateRelicUI()
     {
@@ -233,6 +235,12 @@ public class Information : MonoBehaviour
                 relicRoot2.Add(relicElement);
             }else if(i < 30){
                 relicRoot3.Add(relicElement);
+            }else if(i < 40){
+                relicRoot4.Add(relicElement);
+            }else if(i < 50){
+                relicRoot5.Add(relicElement);
+            }else{
+                relicRoot6.Add(relicElement);
             }
             i++;
             
