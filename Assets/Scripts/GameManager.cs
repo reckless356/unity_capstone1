@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     public PoolManager pool;
     public NumberEffectSizing numberEffectSizing;
     public MaterialManager materialManager;
+    public StatBounsManager statBounsManager;
 
     public ShopController shop_Controller;
     public Information information;

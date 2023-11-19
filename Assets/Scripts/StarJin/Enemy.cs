@@ -35,6 +35,7 @@ public class Enemy : Entity
         sr = childTF.GetComponent<SpriteRenderer>();
         originColor = sr.color;
         summonLayer = LayerMask.GetMask("Summon");
+        isEnemy = true;
 
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
         Enemy enemyScript = this;
@@ -98,7 +99,7 @@ public class Enemy : Entity
         }
     }
 
-    float boostDuration = 5f;
+    float boostDuration = 3f;
     IEnumerator InitBoost()
     {
         speedMultiplier = boostDuration + 1;
@@ -184,10 +185,12 @@ public class Enemy : Entity
     {
         base.Die();
 
-        // 보상 드랍
-        var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
-        float groundDistance = 0.3f + Random.Range(0, 0.3f);
-        Dictionaries.gameobjectDropsDict[coin].SpawnBoucing(groundDistance);
-        //GM.level.GetExp();
+        // 일반적 보상 드랍
+        if (!isBoss)
+        {
+            var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
+            float groundDistance = 0.3f + Random.Range(0, 0.15f);
+            Dictionaries.gameobjectDropsDict[coin].SpawnBoucing(groundDistance);
+        }
     }
 }

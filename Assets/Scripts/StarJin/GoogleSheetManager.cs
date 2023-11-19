@@ -58,19 +58,19 @@ public class GoogleSheetManager : MonoBehaviour
             { "COST", (data, value) => data.star[0].cost = int.Parse(value) },
             { "TYPE", (data, value) => data.star[0].type = (Data.SummonType)int.Parse(value) },
             { "PRICE", (data, value) => data.star[0].price = int.Parse(value) },
-            { "MULTI", (data, value) => data.star[0].multi = int.Parse(value) },
-            { "MOVSPD", (data, value) => data.star[0].moveSpeed = float.Parse(value) },
-            { "WEI", (data, value) => data.star[0].weight = float.Parse(value) },
-            { "HP", (data, value) => data.star[0].hp = int.Parse(value) },
-            { "REGEN", (data, value) => data.star[0].regen = float.Parse(value) },
-            { "DEF", (data, value) => data.star[0].defense = int.Parse(value) },
-            { "ATK", (data, value) => data.star[0].damage = int.Parse(value) },
-            { "ATKSPD", (data, value) => data.star[0].attackSpeed = float.Parse(value) },
-            { "POWER", (data, value) => data.star[0].power = float.Parse(value) },
-            { "CRIT", (data, value) => data.star[0].crit = int.Parse(value) },
-            { "LIFESTL", (data, value) => data.star[0].lifesteal = float.Parse(value) },
-            { "RANGE", (data, value) => data.star[0].range = float.Parse(value) },
-            { "SIGHT", (data, value) => data.star[0].sight = float.Parse(value) },
+            { "MULTI", (data, value) => data.star[0].statOrigin.multi = int.Parse(value) },
+            { "MOVSPD", (data, value) => data.star[0].statOrigin.moveSpeed = float.Parse(value) },
+            { "WEI", (data, value) => data.star[0].statOrigin.weight = float.Parse(value) },
+            { "HP", (data, value) => data.star[0].statOrigin.hp = int.Parse(value) },
+            { "REGEN", (data, value) => data.star[0].statOrigin.regen = float.Parse(value) },
+            { "DEF", (data, value) => data.star[0].statOrigin.defense = int.Parse(value) },
+            { "ATK", (data, value) => data.star[0].statOrigin.damage = int.Parse(value) },
+            { "ATKSPD", (data, value) => data.star[0].statOrigin.attackSpeed = float.Parse(value) },
+            { "POWER", (data, value) => data.star[0].statOrigin.power = float.Parse(value) },
+            { "CRIT", (data, value) => data.star[0].statOrigin.crit = int.Parse(value) },
+            { "LIFESTL", (data, value) => data.star[0].statOrigin.lifesteal = float.Parse(value) },
+            { "RANGE", (data, value) => data.star[0].statOrigin.range = float.Parse(value) },
+            { "SIGHT", (data, value) => data.star[0].statOrigin.sight = float.Parse(value) },
             { "PNUM", (data, value) => data.star[0].projectileNum = int.Parse(value) },
             { "PEXPL", (data, value) => data.star[0].projectileExplosion = float.Parse(value) },
             { "PSPEED", (data, value) => data.star[0].projectileSpeed = float.Parse(value) },
@@ -99,6 +99,9 @@ public class GoogleSheetManager : MonoBehaviour
                     Debug.LogWarning($"Unrecognized field name '{fieldName}' in TSV data");
                 }
             }
+
+            // Origin 스탯을 적용
+            rowData.star[0].ReFreshStat();
         }
 
         // 다른 초기화 함수를 호출합니다.
@@ -165,22 +168,24 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].cost = rowData.star[nextStar - 1].cost;
             rowData.star[nextStar].type = rowData.star[nextStar - 1].type;
             rowData.star[nextStar].price = rowData.star[nextStar - 1].price * 3;
-            rowData.star[nextStar].multi = rowData.star[nextStar - 1].multi;
-            rowData.star[nextStar].moveSpeed = rowData.star[nextStar - 1].moveSpeed;
-            rowData.star[nextStar].sight = rowData.star[nextStar - 1].sight;
-            rowData.star[nextStar].weight = rowData.star[nextStar - 1].weight;
-            rowData.star[nextStar].hp = rowData.star[nextStar - 1].hp * 2;
-            rowData.star[nextStar].regen = rowData.star[nextStar - 1].regen * 2;
-            rowData.star[nextStar].defense = rowData.star[nextStar - 1].defense;
-            rowData.star[nextStar].damage = rowData.star[nextStar - 1].damage * 3;
-            rowData.star[nextStar].attackSpeed = rowData.star[nextStar - 1].attackSpeed;
-            rowData.star[nextStar].power = rowData.star[nextStar - 1].power;
-            rowData.star[nextStar].crit = rowData.star[nextStar - 1].crit;
-            rowData.star[nextStar].lifesteal = rowData.star[nextStar - 1].lifesteal;
-            rowData.star[nextStar].range = rowData.star[nextStar - 1].range;
+            rowData.star[nextStar].statOrigin.multi = rowData.star[nextStar - 1].statOrigin.multi;
+            rowData.star[nextStar].statOrigin.moveSpeed = rowData.star[nextStar - 1].statOrigin.moveSpeed;
+            rowData.star[nextStar].statOrigin.sight = rowData.star[nextStar - 1].statOrigin.sight;
+            rowData.star[nextStar].statOrigin.weight = rowData.star[nextStar - 1].statOrigin.weight;
+            rowData.star[nextStar].statOrigin.hp = rowData.star[nextStar - 1].statOrigin.hp * 2;
+            rowData.star[nextStar].statOrigin.regen = rowData.star[nextStar - 1].statOrigin.regen * 2;
+            rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense;
+            rowData.star[nextStar].statOrigin.damage = rowData.star[nextStar - 1].statOrigin.damage * 3;
+            rowData.star[nextStar].statOrigin.attackSpeed = rowData.star[nextStar - 1].statOrigin.attackSpeed;
+            rowData.star[nextStar].statOrigin.power = rowData.star[nextStar - 1].statOrigin.power;
+            rowData.star[nextStar].statOrigin.crit = rowData.star[nextStar - 1].statOrigin.crit;
+            rowData.star[nextStar].statOrigin.lifesteal = rowData.star[nextStar - 1].statOrigin.lifesteal;
+            rowData.star[nextStar].statOrigin.range = rowData.star[nextStar - 1].statOrigin.range;
             rowData.star[nextStar].projectileNum = rowData.star[nextStar - 1].projectileNum;
             rowData.star[nextStar].projectileSpeed = rowData.star[nextStar - 1].projectileSpeed;
             rowData.star[nextStar].projectileExplosion = rowData.star[nextStar - 1].projectileExplosion;
+            rowData.star[nextStar].name = rowData.star[nextStar - 1].name;
+            rowData.star[nextStar].ReFreshStat();
         }
     }
     void SheetToShopData(string tsv){

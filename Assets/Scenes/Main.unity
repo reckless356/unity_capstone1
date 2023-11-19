@@ -49730,6 +49730,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1542909627
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1542909629}
+  - component: {fileID: 1542909628}
+  m_Layer: 0
+  m_Name: StatBonusManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1542909628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542909627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6f8ab3e493529e459512709bdbb975a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bonus: 0.1
+--- !u!4 &1542909629
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542909627}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1950247184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1657202709
 GameObject:
   m_ObjectHideFlags: 0
@@ -66251,11 +66296,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73a18c2f5ad550e42b3ab0838129b8bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossPrefabs:
+  bossElitePrefabs:
   - {fileID: 712906232276256475, guid: bb4323d390462cf459fc8512c2cd1fda, type: 3}
   - {fileID: 712906232276256475, guid: 6bb6e60796744044da300217476b004e, type: 3}
   - {fileID: 712906232276256475, guid: 0c9e67fa1f252104f83f671c11210a6f, type: 3}
-  elitePrefabs: []
+  - {fileID: 8926056469854822560, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
   bossCirclePrefab: {fileID: 6435717460213779294, guid: a210f97049275e849bc6a7ed3e690ce0, type: 3}
   spawnIndex: 0
 --- !u!4 &1928855388
@@ -66312,6 +66357,7 @@ MonoBehaviour:
   pool: {fileID: 1499634868}
   numberEffectSizing: {fileID: 1950247188}
   materialManager: {fileID: 1657202710}
+  statBounsManager: {fileID: 1542909628}
   shop_Controller: {fileID: 1788209934}
   information: {fileID: 1118475889}
   unitList: {fileID: 1210929813}
@@ -66346,6 +66392,7 @@ Transform:
   - {fileID: 2110091160}
   - {fileID: 1657202711}
   - {fileID: 1928855388}
+  - {fileID: 1542909629}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1950247187
@@ -66767,6 +66814,10 @@ PrefabInstance:
     - target: {fileID: 83245111345207200, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: maxSummon
       value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 83245111345207200, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: moveSpeed
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 601999759778693240, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_LocalPosition.x

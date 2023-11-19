@@ -32,7 +32,7 @@ public class Entity : MonoBehaviour
     public int curHp;
     public int defense;
 
-    public Data.SummonStat stat;
+    public Data.SummonStat stat = null;
 
     protected float attackAnimSpeed = 1f;
     protected float moveAnimSpeed = 1f;
@@ -44,6 +44,7 @@ public class Entity : MonoBehaviour
 
     public bool isDummy = false;
     public bool isBoss = false;
+    public bool isEnemy = false;
 
     protected float endAttackCooltime = 0;
     protected float knockbackMult; // = 0.2f / mass
@@ -195,22 +196,18 @@ public class Entity : MonoBehaviour
         isAttacking = false;
     }
 
-    protected bool IsThisEnemy()
-    {
-        return stat == null ? true : false;
-    }
 
     public virtual void Attacked(Entity opponent, int _damage, float _power, int crit = 0)
     {
         int realDamage = Damaged(_damage, crit);
-        if (IsThisEnemy()) GM.information.AddDamageToSummon((int)opponent.stat.index, realDamage);
+        if (isEnemy) GM.information.AddDamageToSummon((int)opponent.stat.index, realDamage);
     }
 
     // 일단은 적 전용
     public virtual void Shooted(Projectile projectile)
     {
         int realDamage = Damaged(projectile.damage, projectile.crit);
-        if (IsThisEnemy()) GM.information.AddDamageToSummon((int)projectile.summonIndex, realDamage);
+        if (isEnemy) GM.information.AddDamageToSummon((int)projectile.summonIndex, realDamage);
         Knockback(GM.playerPos, projectile.power);
     }
 
@@ -283,7 +280,8 @@ public class Entity : MonoBehaviour
 
         if (curHp <= 0)
         {
-            Die();
+            if(!isDied)
+                Die();
             // 초과된 데미지 보정
             realDamage += curHp;
         }

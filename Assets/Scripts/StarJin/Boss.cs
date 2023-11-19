@@ -7,6 +7,8 @@ public class Boss : Enemy
     public Vector3 bossOriginPos;
     public BossCircle bossCircle;
     public float bossRadius = 15f;
+    [SerializeField]
+    bool isElite = false;
 
     [SerializeField]
     float[] attackAnimTimeArray = new float[4];
@@ -22,8 +24,6 @@ public class Boss : Enemy
     protected override void Update()
     {
         base.Update();
-
-
     }
 
     protected override IEnumerator GetPlayerDirection()
@@ -42,10 +42,14 @@ public class Boss : Enemy
     int attackIndex = 0;
     protected override IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0)
     {
-        attackIndex = (attackIndex + 1) % 4;
-        anim.SetInteger("AttackIndex", attackIndex);
-        attackAnimTime[0] = attackAnimTimeArray[attackIndex];
-        attackEndTime = attackEndTimeArray[attackIndex];
+        // 다양한 공격은 보스만
+        if (!isElite)
+        {
+            attackIndex = (attackIndex + 1) % 4;
+            anim.SetInteger("AttackIndex", attackIndex);
+            attackAnimTime[0] = attackAnimTimeArray[attackIndex];
+            attackEndTime = attackEndTimeArray[attackIndex];
+        }
         return base.Attack(_damage, _power, multi, opponentLayer, crit);
     }
 
@@ -60,7 +64,6 @@ public class Boss : Enemy
             var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
             float groundDistance = 0.3f + Random.Range(-0.4f, 0.7f);
             Dictionaries.gameobjectDropsDict[coin].SpawnBoucing(groundDistance, -1, 1, 1f, 4f);
-            //GM.level.GetExp();
         }
     }
 }
