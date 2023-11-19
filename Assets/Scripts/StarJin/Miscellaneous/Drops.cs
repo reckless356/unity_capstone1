@@ -103,10 +103,13 @@ public class Drops : MonoBehaviour
         magnet = _transform;
     }
 
-    public void SpawnBoucing(float _groundDistance, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.8f, float _maxY = 1.6f)
+    public void InitiateCoin(float _groundDistance, int gold, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.8f, float _maxY = 1.6f)
     {
         float randomX = Random.Range(_minX, _maxX);
         float randomY = Random.Range(_minY, _maxY);
+        coinValue = gold;
+        float coinScale = 0.5f + coinValue * 0.1f;
+        transform.localScale = new Vector3(coinScale, coinScale, coinScale);
 
         rb.velocity = new Vector2(randomX, randomY);
 

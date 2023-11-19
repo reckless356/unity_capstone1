@@ -15,6 +15,7 @@ public class Enemy : Entity
     public float power = 1f;
     public float moveSpeed = 1f;
     public int multi = 1;
+    public int gold;
 
     SpriteRenderer sr;
 
@@ -72,22 +73,20 @@ public class Enemy : Entity
         multi = stat.multi;
         rb.mass = stat.weight;
         knockbackMult = 0.3f / rb.mass;
+        gold = stat.gold;
     }
 
     protected override void Move()
     {
-        if (isDummy) return;
-
-        if (!isMoving)
-            SetIsMoving(true);
-
-        Vector2 v = direction * moveSpeed * speedMultiplier;
-
-        if (isAttacking) rb.velocity = v * 0.1f;
-        else rb.velocity = v;
+        if (isAttacking) rb.velocity = Vector2.zero;
+        else
+        {
+            if (!isMoving)
+                SetIsMoving(true);
+            Util.MoveToDirection(rb, direction, moveSpeed * speedMultiplier);
+        }
     }
 
-    protected WaitForSeconds wait1Sec = new WaitForSeconds(1);
     protected virtual IEnumerator GetPlayerDirection()
     {
         if (!GM) GM = GameManager.instance;
@@ -95,7 +94,7 @@ public class Enemy : Entity
         while (!isDied)
         {
             direction = (GM.playerPos - transform.position).normalized;
-            yield return wait1Sec;
+            yield return Util.wait1sec;
         }
     }
 
@@ -190,7 +189,7 @@ public class Enemy : Entity
         {
             var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
             float groundDistance = 0.3f + Random.Range(0, 0.15f);
-            Dictionaries.gameobjectDropsDict[coin].SpawnBoucing(groundDistance);
+            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, gold);
         }
     }
 }

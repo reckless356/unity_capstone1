@@ -8,7 +8,7 @@ using System.Linq;
 public class GoogleSheetManager : MonoBehaviour
 {
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
-    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:I10";
+    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:J21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:I21";
     public Data data;
     ShopController shopController;
@@ -131,6 +131,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "ATK", (data, value) => data.damage = int.Parse(value) },
             { "ATKSPD", (data, value) => data.attackSpeed = float.Parse(value) },
             { "POWER", (data, value) => data.power = float.Parse(value) },
+            { "GOLD", (data, value) => data.gold = int.Parse(value) }
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복

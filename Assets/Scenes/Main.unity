@@ -66301,6 +66301,16 @@ MonoBehaviour:
   - {fileID: 712906232276256475, guid: 6bb6e60796744044da300217476b004e, type: 3}
   - {fileID: 712906232276256475, guid: 0c9e67fa1f252104f83f671c11210a6f, type: 3}
   - {fileID: 8926056469854822560, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+  - {fileID: 4204608461452385351, guid: 8ed200a3d9d6eae4a9331d00d16277a4, type: 3}
+  - {fileID: 4204608461452385351, guid: c6a79602241416b47b1010eec1efec84, type: 3}
+  - {fileID: 4204608461452385351, guid: f08ed5190307f274b97a7a0ca1c41d2c, type: 3}
+  - {fileID: 4204608461452385351, guid: 9c51ae30c759f1b4bb70ab17de1b77b9, type: 3}
+  - {fileID: 4204608461452385351, guid: 123962fa55c15c042945fa8460dbf758, type: 3}
+  - {fileID: 4204608461452385351, guid: 2a8a5f6df9ea06448ae3e23710b220c2, type: 3}
+  - {fileID: 4204608461452385351, guid: 7251cf28f08136f4f92bd3c711b2f651, type: 3}
+  - {fileID: 4204608461452385351, guid: ae337d371022dea44a9edab5cfe3c154, type: 3}
+  - {fileID: 4204608461452385351, guid: e98435647cd23a840af77877438c299c, type: 3}
+  - {fileID: 4204608461452385351, guid: 51b5b160a8ebe984a914cdcaf6d4de48, type: 3}
   bossCirclePrefab: {fileID: 6435717460213779294, guid: a210f97049275e849bc6a7ed3e690ce0, type: 3}
   spawnIndex: 0
 --- !u!4 &1928855388
@@ -66359,13 +66369,12 @@ MonoBehaviour:
   materialManager: {fileID: 1657202710}
   statBounsManager: {fileID: 1542909628}
   shop_Controller: {fileID: 1788209934}
-  information: {fileID: 1118475889}
   unitList: {fileID: 1210929813}
   timer: {fileID: 128208845}
-  information: {fileID: 1118475889}
   data: {fileID: 2110091159}
   level: {fileID: 1788209935}
   levelUpEvent: {fileID: 54668750}
+  information: {fileID: 1118475889}
   normalColor: {r: 0.8962264, g: 0.8962264, b: 0.8962264, a: 0}
   criticalColor: {r: 0.9339623, g: 0.3039826, b: 0, a: 0}
   attackedColor: {r: 1, g: 0, b: 0, a: 0}
@@ -66548,6 +66557,7 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+    gold: 0
   - hp: 0
     originHp: 0
     defense: 0
@@ -66557,6 +66567,7 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+    gold: 0
   - hp: 0
     originHp: 0
     defense: 0
@@ -66566,6 +66577,7 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+    gold: 0
   - hp: 0
     originHp: 0
     defense: 0
@@ -66575,6 +66587,7 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+    gold: 0
   - hp: 0
     originHp: 0
     defense: 0
@@ -66584,6 +66597,7 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+    gold: 0
   - hp: 0
     originHp: 0
     defense: 0
@@ -66593,6 +66607,7 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+    gold: 0
   - hp: 0
     originHp: 0
     defense: 0
@@ -66602,6 +66617,7 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+    gold: 0
   - hp: 0
     originHp: 0
     defense: 0
@@ -66611,6 +66627,7 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+    gold: 0
   - hp: 0
     originHp: 0
     defense: 0
@@ -66620,6 +66637,117 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - hp: 0
+    originHp: 0
+    defense: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
   levelDatas:
   - maxSummon: 0
     levelUpCost: 0

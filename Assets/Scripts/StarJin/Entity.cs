@@ -273,7 +273,7 @@ public class Entity : MonoBehaviour
             damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, size);
         }
 
-        if (!isSummon)
+        if (!isSummon && !isBoss)
         {
             anim.SetTrigger("TakeHit");
             animShadow.SetTrigger("TakeHit");
