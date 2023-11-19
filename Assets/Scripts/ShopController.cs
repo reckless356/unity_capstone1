@@ -9,7 +9,7 @@ public class ShopController : MonoBehaviour
 {
     private Button buyButton1, buyButton2, buyButton3, rerollButton, levelButton;
     public VisualElement buySummon1, buySummon2, buySummon3, expBar, shopRoot, shop, soldOut1, soldOut2, soldOut3;
-    public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3;
+    public Label labelLevel, labelGold, labelSummonNum, priceSummon1, priceSummon2, priceSummon3, priceLevelUp, priceReroll;
     private Vector3 rerollButtonScale, buyButtonScale, levelButtonScale;
     Dictionary<string, int> summonDictionary = new Dictionary<string, int>();
     public Sprite[] summonPortrait = new Sprite[21];
@@ -59,10 +59,13 @@ public class ShopController : MonoBehaviour
         levelButton = root.Q<Button>("levelButton");
         labelLevel = root.Q<Label>("labelLevel");
         labelGold = root.Q<Label>("labelGold");
+        
         labelSummonNum = root.Q<Label>("labelSummonNum");
         priceSummon1 = root.Q<Label>("priceSummon1");
         priceSummon2 = root.Q<Label>("priceSummon2");
         priceSummon3 = root.Q<Label>("priceSummon3");
+        priceLevelUp = root.Q<Label>("priceLevelUp");
+        priceReroll = root.Q<Label>("priceReroll");
 
         //label초기화
         labelLevel.text = "Lv." + playerData.level.ToString();
@@ -169,6 +172,8 @@ public class ShopController : MonoBehaviour
         labelGold.text = playerData.gold.ToString();
         labelLevel.text = "Lv." + playerData.level.ToString();
         labelSummonNum.text = playerSummon.GetSummonCount().ToString() + "/" + data.levelDatas[playerData.level].maxSummon.ToString();
+        priceLevelUp.text = data.levelDatas[playerData.level].levelUpCost.ToString();
+        priceReroll.text = data.levelDatas[playerData.level].rerollCost.ToString();
         /*
         if(level.curExp == 0){
             expBar.transform.scale = new Vector3(0.0f, 1.0f, 1.0f);
