@@ -50,7 +50,7 @@ public class SummonMelee : Summon
             yield return new WaitForSeconds(0.2f);
 
             if (state == State.idle || GM.playerSummon.combatBoss)
-                FindClosestAndChasing();
+                FindEnemy();
         }
     }
 
@@ -68,20 +68,18 @@ public class SummonMelee : Summon
     // }
 
     Collider2D[] hitColliders;
-    Vector3 sightOrigin;
-    float sight;
+
     /// <summary> 가장 가까운 적을 추격 (Idle 상태에서만 호출) </summary>
-    void FindClosestAndChasing()
+    protected override bool FindEnemy()
     {
-        float summonPlayerDistance = Vector2.Distance(transform.position, GameManager.instance.playerPos);
-        sightOrigin = (transform.position + GameManager.instance.playerPos) * 0.5f;
-        sight = (summonPlayerDistance + stat.sight * 2) * 0.5f;
+        SetSightAndOrigin();
+
         hitColliders = Physics2D.OverlapCircleAll(sightOrigin, sight * sightUse, enemyLayer);
         // 한번에 3~10마리만 보이게 시야 조정
         Util.SightTuning(hitColliders.Length, ref sightUse, 3, 10);
 
         // 시야 안에 아무도 없으면 가만히
-        if (hitColliders.Length == 0) return;
+        if (hitColliders.Length == 0) return false;
 
         float? optimalScore = null;
         Enemy optimalEnemy = null;
@@ -93,8 +91,8 @@ public class SummonMelee : Summon
             int targetNum = enemy.GetTargetNum();
             if(chasingEnemy == enemy) targetNum--;
 
-            // 적과 플레이어 거리 + 적과 소환수 거리, 그리고 적을 노리는 소환수가 적을수록 우선
-            float score = (enemyPlayerDistance + enemySummonDistance) * (targetNum + 1) + (targetNum * sight);
+            // 적과 플레이어 거리(가중치2배) + 적과 소환수 거리, 그리고 적을 노리는 소환수가 적을수록 우선
+            float score = (enemyPlayerDistance * 2 + enemySummonDistance) * (targetNum + 1);
             if (optimalScore == null || score < optimalScore)
             {
                 optimalScore = score;
@@ -103,5 +101,6 @@ public class SummonMelee : Summon
         }
 
         StartChasing(optimalEnemy);
+        return true;
     }
 }

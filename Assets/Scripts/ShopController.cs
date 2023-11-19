@@ -66,7 +66,7 @@ public class ShopController : MonoBehaviour
         //label초기화
         labelLevel.text = "Lv." + playerData.level.ToString();
         labelGold.text = playerData.gold.ToString();
-        labelSummonNum.text = playerData.curSummon.ToString() + "/" + playerData.maxSummon.ToString();
+        labelSummonNum.text = playerSummon.GetSummonCount().ToString() + "/" + playerData.maxSummon.ToString();
         
         //버튼 크기 초기값 저장
         rerollButtonScale = rerollButton.transform.scale;
@@ -166,7 +166,7 @@ public class ShopController : MonoBehaviour
     {
         labelGold.text = playerData.gold.ToString();
         labelLevel.text = "Lv." + playerData.level.ToString();
-        labelSummonNum.text = playerData.curSummon.ToString() + "/" + playerData.maxSummon.ToString();
+        labelSummonNum.text = playerSummon.GetSummonCount().ToString() + "/" + playerData.maxSummon.ToString();
         if(level.curExp == 0){
             expBar.transform.scale = new Vector3(0.0f, 1.0f, 1.0f);
         }else{
@@ -183,11 +183,10 @@ public class ShopController : MonoBehaviour
         buyButton1.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton1State", 0.05f);
 
-        if(playerData.gold - data.summonDatas[curBuyIndex[0]].star[0].price < 0 || playerData.curSummon == playerData.maxSummon){
+        if(playerData.gold - data.summonDatas[curBuyIndex[0]].star[0].price < 0 || playerSummon.GetSummonCount() == playerData.maxSummon){
             return;
         }else{
             playerData.gold -= data.summonDatas[curBuyIndex[0]].star[0].price;
-            playerData.curSummon++;
             //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
             playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[0], 0);
             labelGold.text = playerData.gold.ToString();
@@ -209,11 +208,10 @@ public class ShopController : MonoBehaviour
         buyButton2.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton2State", 0.05f);
 
-        if(playerData.gold - data.summonDatas[curBuyIndex[1]].star[0].price < 0 || playerData.curSummon == playerData.maxSummon){
+        if(playerData.gold - data.summonDatas[curBuyIndex[1]].star[0].price < 0 || playerSummon.GetSummonCount() == playerData.maxSummon){
             return;
         }else{
             playerData.gold -= data.summonDatas[curBuyIndex[1]].star[0].price;
-            playerData.curSummon++;
             //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
             playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[1], 0);
             labelGold.text = playerData.gold.ToString();
@@ -236,11 +234,10 @@ public class ShopController : MonoBehaviour
         buyButton3.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton3State", 0.05f);
 
-        if(playerData.gold - data.summonDatas[curBuyIndex[2]].star[0].price < 0 || playerData.curSummon == playerData.maxSummon){
+        if(playerData.gold - data.summonDatas[curBuyIndex[2]].star[0].price < 0 || playerSummon.GetSummonCount() == playerData.maxSummon){
             return;
         }else{
             playerData.gold -= data.summonDatas[curBuyIndex[2]].star[0].price;
-            playerData.curSummon++;
             //PlayerSummon temp = GameObject.Find("Player").GetComponent<PlayerSummon>();
             playerSummon.AddSummon((Data.SummonIndex)curBuyIndex[2], 0);
             labelGold.text = playerData.gold.ToString();

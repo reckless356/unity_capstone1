@@ -11,7 +11,8 @@ public class Drops : MonoBehaviour
     bool isCollected = false;
     Transform magnet;
 
-    public float pullSpeed;
+    public float pullSpeedStart = 2.5f;
+    float pullSpeed;
     public int coinValue;
 
     float groundPos;
@@ -32,16 +33,20 @@ public class Drops : MonoBehaviour
 
     void OnEnable()
     {
+        circleCollider2D.enabled = false;
         isCollected = false;
         magnet = null;
         bouncingPower = bouncingPowerOrigin;
         rb.gravityScale = gravity;
+        pullSpeed = pullSpeedStart;
     }
 
     void Update()
     {
+        // 수집 되었다면
         if (isCollected)
         {
+            pullSpeed += Time.deltaTime;
             transform.position = Vector3.MoveTowards(transform.position, magnet.position, pullSpeed * Time.deltaTime);
             float sqrDistance = (transform.position - magnet.position).sqrMagnitude;
 
@@ -76,11 +81,12 @@ public class Drops : MonoBehaviour
                 {
                     rb.gravityScale = 0;
                     rb.velocity = Vector2.zero;
-                    // 바운스가 종료되면 수집 가능
-                    circleCollider2D.enabled = true;
                 }
                 else
                 {
+                    // 첫 바운스 이후 수집 가능
+                    if (!circleCollider2D.enabled) circleCollider2D.enabled = true;
+
                     rb.velocity = new Vector2(rb.velocity.x * bouncingPowerMult, 0);
                     rb.AddForce(Vector2.up * bouncingPower, ForceMode2D.Impulse);
                     bouncingPower *= bouncingPowerMult;
@@ -93,6 +99,7 @@ public class Drops : MonoBehaviour
     {
         circleCollider2D.enabled = false;
         isCollected = true;
+        rb.gravityScale = 0;
         magnet = _transform;
     }
 

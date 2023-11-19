@@ -133,17 +133,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   circleCollider2D: {fileID: 8015197201287500992}
   rb: {fileID: 8201548115766775224}
-  pullSpeed: 2.5
+  pullSpeedStart: 2.5
   coinValue: 5
-  bouncingPower: 0
-  bouncingPowerMult: 0.7
-  bouncingPowerTest: 1
-  groundDistance: 0.3
-  gravity: 0.5
-  minX: -0.6
-  maxX: 0.6
-  minY: 0.5
-  maxY: 1.5
 --- !u!58 &8015197201287500992
 CircleCollider2D:
   m_ObjectHideFlags: 0

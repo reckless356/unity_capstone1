@@ -170,21 +170,21 @@ public class SummonRanger : Summon
             yield return new WaitForSeconds(0.2f);
 
             if (state == State.idle || state == State.shooting || GM.playerSummon.combatBoss)
-            FindClosestAndChasing();
+            FindEnemy();
         }
     }
 
 
     Collider2D[] hitColliders;
     /// <summary> 가장 가까운 적을 추격 (Idle, Shooting 상태에서만 호출) </summary>
-    void FindClosestAndChasing()
+    protected override bool FindEnemy()
     {
         hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight * sightUse, enemyLayer);
 
         Util.SightTuning(hitColliders.Length, ref sightUse, 2, 8);
 
         // 시야 안에 아무도 없으면 가만히
-        if (hitColliders.Length == 0) return;
+        if (hitColliders.Length == 0) return false;
 
         // 원거리도 플레이어와 가까운 적을 우선
         float closestDistanceSqr = float.MaxValue;
@@ -204,6 +204,6 @@ public class SummonRanger : Summon
         Enemy closestEnemy = Dictionaries.colliderEnemyDict[closestCollider as CircleCollider2D];
 
         StartChasing(closestEnemy);
-        return;
+        return true;
     }
 }

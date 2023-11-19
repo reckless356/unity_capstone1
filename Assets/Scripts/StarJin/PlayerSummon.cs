@@ -66,7 +66,7 @@ public class PlayerSummon : MonoBehaviour
     }
 
     /// <summary> 보유 중인 소환수의 총 갯수 </summary>
-    public int NumberOfSummons()
+    public int GetSummonCount()
     {
         return summons.Count;
     }
@@ -104,7 +104,7 @@ public class PlayerSummon : MonoBehaviour
 
             for (int i = 0; i < rangerSummons.Count; i++)
             {
-                float angle = i * angleBetweenSummons;
+                float angle = i * angleBetweenSummons + 120;
                 Vector3 pos = Util.CalculateCirclePos(transform.position, rangerRadius, angle);
 
                 rangerSummons[i].SetMyOriginPos(pos, rangerRadius); // 소환수들에게 자신의 위치 전달
@@ -117,7 +117,7 @@ public class PlayerSummon : MonoBehaviour
 
             for (int i = 0; i < flightSummons.Count; i++)
             {
-                float angle = i * angleBetweenSummons;
+                float angle = i * angleBetweenSummons + 240;
                 Vector3 pos = Util.CalculateCirclePos(transform.position, flightRadius, angle);
 
                 flightSummons[i].SetMyOriginPos(pos, flightRadius); // 소환수들에게 자신의 위치 전달
@@ -198,7 +198,7 @@ public class PlayerSummon : MonoBehaviour
         foreach (var _summon in summons)
             _summon.RePosition(summon.stat.type);
         startValue = cam.orthographicSize;
-        endValue = camVar + Mathf.Pow(NumberOfSummons(), camPow) * camMul;
+        endValue = camVar + Mathf.Pow(GetSummonCount(), camPow) * camMul;
         currentTime = 0;
     }
 

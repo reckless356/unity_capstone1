@@ -98,7 +98,7 @@ public class Enemy : Entity
         }
     }
 
-    float boostDuration = 4f;
+    float boostDuration = 5f;
     IEnumerator InitBoost()
     {
         speedMultiplier = boostDuration + 1;

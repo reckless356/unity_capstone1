@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
@@ -40,30 +41,29 @@ public class SummonFlight : Summon
             yield return new WaitForSeconds(0.2f);
 
             if (state == State.idle || GM.playerSummon.combatBoss)
-                FindRandomAndChasing();
+                FindEnemy();
         }
     }
 
     Collider2D[] hitColliders;
+
     /// <summary> 시야 안의 랜덤한 적을 추격 (Idle 상태에서만 호출) </summary>
-    void FindRandomAndChasing()
+    protected override bool FindEnemy()
     {
-        float summonPlayerDistance = Vector2.Distance(transform.position, GameManager.instance.playerPos);
-        Vector3 sightOrigin = (transform.position + GameManager.instance.playerPos) * 0.5f;
-        float sight = (summonPlayerDistance + stat.sight * 2) * 0.5f;
+        SetSightAndOrigin();
 
         hitColliders = Physics2D.OverlapCircleAll(sightOrigin, sight, enemyLayer);
 
 
         // 시야 안에 아무도 없으면 가만히
-        if (hitColliders.Length == 0) return;
+        if (hitColliders.Length == 0) return false;
 
         // 비행 소환수는 랜덤한 적을 타겟
         Collider2D random = hitColliders[Random.Range(0, hitColliders.Length)];
         Enemy enemy = Dictionaries.colliderEnemyDict[random as CircleCollider2D];
         StartChasing(enemy);
 
-        return;
+        return true;
     }
 
     // 트리거시 공격 (비행 전용)

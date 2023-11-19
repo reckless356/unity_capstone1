@@ -7,15 +7,17 @@ public class EnemyDataManager : MonoBehaviour
 {
     Data data;
 
-    double gold0m = 1;
-    double gold30m = 20;
     int initGold = 10;
-    double goldToDPS = 1;
-    double spDelay0m = 5;
-    double spDelay30m = 0.25f;
+    const double gold0m = 1;
+    const double gold30m = 20;
+    const double spDelay0m = 5;
+    const double spDelay30m = 0.25f;
+    const double goldToDPS0m = 0.7f;
+    const double goldToDPS30m = 5f;
 
     public double goldPerSec;
     public double goldTotal;
+    double goldToDPS;
     double dpsTotal;
 
     public double spDelay = 5;
@@ -35,9 +37,11 @@ public class EnemyDataManager : MonoBehaviour
         double A = Math.Pow(gold30m / gold0m, _sec / 1800d);
         goldPerSec = gold0m * A;
         goldTotal = gold0m * (A - 1) / Math.Log(Math.Pow(gold30m / gold0m, 1 / 1800d)) + initGold;
+        goldToDPS = goldToDPS0m * Math.Pow(goldToDPS30m / goldToDPS0m, _sec / 1800d);
+        spDelay = spDelay0m * Math.Pow(spDelay30m / spDelay0m, _sec / 1800d);
+
         dpsTotal = goldTotal * goldToDPS;
 
-        spDelay = spDelay0m * Math.Pow(spDelay30m / spDelay0m, _sec / 1800d);
         hp = (int)(spDelay * dpsTotal);
 
         // Data의 Enemy Hp 연동 (일반 적만)

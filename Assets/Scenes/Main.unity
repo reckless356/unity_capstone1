@@ -66600,7 +66600,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 83245111345207200, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: maxSummon
-      value: 9
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 601999759778693240, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -66649,6 +66649,18 @@ PrefabInstance:
     - target: {fileID: 2641719158922032893, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3225676214972461765, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_Radius
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3881182255918928510, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: flightRadius
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3881182255918928510, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: baseFlightRadius
+      value: 0.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -179,14 +179,15 @@ public class Summon : Entity
         base.Attacked(opponent, _damage, _power, crit);
     }
 
-    protected void CheckingOutside(float OSD, float PSD)
+    protected void CheckingOutside(float OSD, float PSSqrD)
     {
-        float safeRadius = stat.type == Data.SummonType.flight ? GM.playerSummon.flightRadius
-        : GM.playerSummon.meleeRadius;
+        float comeBackRadaius = stat.type == Data.SummonType.ranger ?
+        originComebackDistance * originComebackDistance * 1.69f : (originRadius + stat.sight) * (originRadius + stat.sight) * 1.21f;
+
         // 내 위치가 복귀 거리보다 멀다면, 즉 복귀 거리 밖에 존재한다면
         // 그리고 플레이어의 가까이서 추격중이 아니라면
         if (OSD > originComebackDistance
-        && !(chasingEnemy && PSD < safeRadius * safeRadius))
+        && !(chasingEnemy && PSSqrD < comeBackRadaius))
         {
             if (!isOutside)
             {
@@ -210,17 +211,17 @@ public class Summon : Entity
     protected override void Move()
     {
         float originSummonDistance = Vector3.Distance(myOriginPos, transform.position);
-        float playerSummonDistance = (GM.playerPos - transform.position).sqrMagnitude;
+        float playerSummonSqrD = (GM.playerPos - transform.position).sqrMagnitude;
 
         // 보스 전투중이 아니거나 쫒고있는 적이 보스가 아닐때 복귀가능
         if (!GM.playerSummon.combatBoss || !chasingEnemy || !chasingEnemy.isBoss)
         {
-            CheckingOutside(originSummonDistance, playerSummonDistance);
+            CheckingOutside(originSummonDistance, playerSummonSqrD);
 
             if (stat.type == Data.SummonType.ranger)
             {
                 // 복귀 거리를 벗어나면 복귀
-                if (originSummonDistance > originComebackDistance * 1.5f)
+                if (playerSummonSqrD > originComebackDistance * originComebackDistance * 1.69f)
                 {
                     StartComeback();
                 }
@@ -234,16 +235,16 @@ public class Summon : Entity
                     StartComeback();
                 }
 
-                // 복귀 거리를 벗어나면 복귀
-                if (playerSummonDistance > (originRadius + stat.sight) * (originRadius + stat.sight))
+                // (자신의 원점+시야)의 1.1배를 벗어나면 복귀
+                if (playerSummonSqrD > (originRadius + stat.sight) * (originRadius + stat.sight) * 1.21f)
                 {
                     StartComeback();
                 }
             }
             else
             {
-                // 복귀 거리를 벗어나면 복귀
-                if (playerSummonDistance > (originRadius + stat.sight) * (originRadius + stat.sight))
+                // (자신의 원점+시야)의 1.1배를 벗어나면 복귀
+                if (playerSummonSqrD > (originRadius + stat.sight) * (originRadius + stat.sight) * 1.21f)
                 {
                     StartComeback();
                 }
@@ -257,10 +258,10 @@ public class Summon : Entity
             return;
         }
 
-        // 쫒던 적이 죽었다면 다시 위치 사수
+        // 쫒던 적이 죽었다면 주변 탐색
         if (chasingEnemy && (!chasingEnemy.gameObject.activeSelf || chasingEnemy.isDied))
         {
-            StartComeback();
+            if (!FindEnemy()) StartComeback();
         }
 
         switch (state)
@@ -282,7 +283,7 @@ public class Summon : Entity
                 float enemyPlayerDistance = (chasingEnemy.transform.position - GM.playerPos).sqrMagnitude;
 
                 // 따라잡히면 지키기 위해 플레이어와 적 사이로 부스트
-                if (chasingEnemy && (enemyPlayerDistance < playerSummonDistance))
+                if (chasingEnemy && (enemyPlayerDistance < playerSummonSqrD))
                 {
                     Vector3 protectDirection = (GM.playerPos - transform.position
                     + chasingEnemy.transform.position - transform.position).normalized;
@@ -318,6 +319,14 @@ public class Summon : Entity
         }
     }
 
+    protected virtual bool FindEnemy()
+    {
+        // 원거리는 가장 가까운적
+        // 근거리는 플레이어와 자신과 동시에 가까운적
+        // 비행은 시야 안의 랜덤 적
+        return false;
+    }
+
     public void SetMyOriginPos(Vector3 pos, float radius)
     {
         myOriginPos = new Vector3(pos.x + radius * randomOriginX, pos.y + radius * randomOriginY, pos.z);
@@ -332,6 +341,20 @@ public class Summon : Entity
         {
             StartComeback();
         }
+    }
+
+    protected Vector3 sightOrigin;
+    protected float sight;
+    // 비행은 자신의 원점에서, 나머지는 자신과 플레이어 기준으로
+    // 자신에서 시야만큼, 플레이어에서 시야만큼까지가 범위
+    protected void SetSightAndOrigin()
+    {
+        float summonPlayerDistance = Vector2.Distance(transform.position, GameManager.instance.playerPos);
+        if(stat.type == Data.SummonType.flight)
+            sightOrigin = (myOriginPos + GameManager.instance.playerPos) * 0.5f;
+        else
+            sightOrigin = (transform.position + GameManager.instance.playerPos) * 0.5f;
+        sight = summonPlayerDistance * 0.5f + stat.sight;
     }
 
     // 위치 사수
