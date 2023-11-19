@@ -267,13 +267,18 @@ public class ShopController : MonoBehaviour
         rerollButton.transform.scale = rerollButtonScale * 0.95f;
         Invoke("ResetRerollButtonState", 0.05f);
 
+        /*
         playerData.gold -= 2;
         if(playerData.gold < 0){
             playerData.gold += 2;
             return;
+        }*/
+        if(playerData.gold >= data.levelDatas[playerData.level].rerollCost){
+            playerData.gold -= data.levelDatas[playerData.level].rerollCost;
+            Refresh();
+            RandomizeShop();
         }
-        Refresh();
-        RandomizeShop();
+        
     }
 
     private void LevelUpButtonClicked(ClickEvent evt)
