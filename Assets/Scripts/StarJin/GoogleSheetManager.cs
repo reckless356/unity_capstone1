@@ -9,14 +9,11 @@ public class GoogleSheetManager : MonoBehaviour
 {
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
     const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:I10";
-    const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:I21";
     public Data data;
-    ShopController shopController;
 
     IEnumerator Start()
     {
         this.data = GameManager.instance.data;
-        this.shopController = GameManager.instance.shop_Controller;
 
         UnityWebRequest www = UnityWebRequest.Get(SummonURL);
         yield return www.SendWebRequest();
@@ -27,13 +24,6 @@ public class GoogleSheetManager : MonoBehaviour
         yield return www.SendWebRequest();
         tsv = www.downloadHandler.text;
         SheetToEnemyData(tsv);
-
-        www = UnityWebRequest.Get(ShopURL);
-        yield return www.SendWebRequest();
-        tsv = www.downloadHandler.text;
-        SheetToShopData(tsv);
-        shopController.RandomizeShop();
-        shopController.Refresh();
     }
 
     private void Update()
@@ -181,47 +171,6 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].projectileNum = rowData.star[nextStar - 1].projectileNum;
             rowData.star[nextStar].projectileSpeed = rowData.star[nextStar - 1].projectileSpeed;
             rowData.star[nextStar].projectileExplosion = rowData.star[nextStar - 1].projectileExplosion;
-        }
-    }
-    void SheetToShopData(string tsv){
-        string[] rows = tsv.Split('\n');
-        string[] fieldNames = rows[0].Split('\t');
-
-        // 헤더 이름을 기반으로 해당 데이터 필드에 값을 할당하는 딕셔너리
-        var dataMappings = new Dictionary<string, Action<Data.LevelData, string>>
-        {
-            { "MAXSUMMON", (data, value) => data.maxSummon = int.Parse(value) },
-            { "LEVELUPCOST", (data, value) => data.levelUpCost = int.Parse(value) },
-            { "PCOST10", (data, value) => data.pCost10 = int.Parse(value) },
-            { "PCOST30", (data, value) => data.pCost30 = int.Parse(value) } ,
-            { "PCOST100", (data, value) => data.pCost100 = int.Parse(value) },
-            { "PCOST300", (data, value) => data.pCost300 = int.Parse(value) },
-            { "SUMOFPERCENT", (data, value) => data.sumOfPercent = int.Parse(value) },
-            { "REROLLCOST", (data, value) => data.rerollCost = int.Parse(value) },
-        };
-
-        // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
-        for (int i = 1; i < rows.Length; i++)
-        {
-            string[] columns = rows[i].Split('\t');
-            Data.LevelData rowData = data.levelDatas[i];
-
-            // 첫 번째 열은 필드 이름이므로 데이터 매핑 시작은 두 번째 열(인덱스 1)부터
-            for (int j = 0; j < columns.Length; j++)
-            {
-                string fieldName = fieldNames[j]; // 현재 열에 해당하는 필드 이름
-                string value = columns[j]; // 현재 셀의 값
-
-                // fieldName을 키로 사용하여 데이터 매핑 딕셔너리에서 매핑 함수를 찾고 실행
-                if (dataMappings.TryGetValue(fieldName.TrimEnd(), out var setData))
-                {
-                    setData(rowData, value);
-                }
-                else
-                {
-                    Debug.LogWarning($"Unrecognized field name '{fieldName}' in TSV data");
-                }
-            }
         }
     }
 }

@@ -13,6 +13,7 @@ public class Projectile : MonoBehaviour
     public AttackArea attackArea;
     public Animator anim;
 
+    public Data.SummonIndex summonIndex; // 이 투사체를 발사한 소환수 인덱스
     public int damage = 1;
     public float power = 1f;
     public int crit = 0;
@@ -92,7 +93,7 @@ public class Projectile : MonoBehaviour
     }
 
     // 일반 투사체
-    public void InitiateNormal(Vector3 _direction, float speed, int damage, float force, int crit = 0)
+    public void InitiateNormal(Vector3 _direction, float speed, int damage, float force, Data.SummonIndex _summonIndex, int crit = 0)
     {
         float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
         childSprite.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
@@ -107,9 +108,9 @@ public class Projectile : MonoBehaviour
     }
 
     // 폭발 투사체
-    public void InitiateExplosion(Vector3 _direction, float speed, int damage, float force, float explosionRadius, int multi, int crit = 0)
+    public void InitiateExplosion(Vector3 _direction, float speed, int damage, float force, float explosionRadius, int multi, Data.SummonIndex _summonIndex, int crit = 0)
     {
-        InitiateNormal(_direction, speed, damage, force, crit);
+        InitiateNormal(_direction, speed, damage, force, _summonIndex, crit);
         this.explosionRadius = explosionRadius;
         this.multi = multi;
         projectileType = ProjectileType.explosion;

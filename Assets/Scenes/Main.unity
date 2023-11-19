@@ -66207,10 +66207,6 @@ MonoBehaviour:
   - {fileID: 0}
   curBuyIndex: 000000000000000000000000
   curPriceIndex: 000000000000000000000000
-  pCost10: 100
-  pCost30: 0
-  pCost100: 0
-  pCost300: 0
   flagBuy: 0
 --- !u!114 &1788209935
 MonoBehaviour:
@@ -66317,8 +66313,10 @@ MonoBehaviour:
   numberEffectSizing: {fileID: 1950247188}
   materialManager: {fileID: 1657202710}
   shop_Controller: {fileID: 1788209934}
+  information: {fileID: 1118475889}
   unitList: {fileID: 1210929813}
   timer: {fileID: 128208845}
+  information: {fileID: 1118475889}
   data: {fileID: 2110091159}
   level: {fileID: 1788209935}
   levelUpEvent: {fileID: 54668750}
@@ -66575,6 +66573,175 @@ MonoBehaviour:
     multi: 0
     moveSpeed: 0
     weight: 0
+  levelDatas:
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    sumOfPercent: 0
+    rerollCost: 0
 --- !u!4 &2110091160
 Transform:
   m_ObjectHideFlags: 0

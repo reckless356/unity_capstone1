@@ -94,9 +94,9 @@ public class SummonRanger : Summon
             case ShootType.single:
                 projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
                 if (stat.projectileExplosion == 0)
-                    projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power);
+                    projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, stat.crit);
                 else
-                    projectile.GetComponent<Projectile>().InitiateExplosion(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+                    projectile.GetComponent<Projectile>().InitiateExplosion(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, stat.crit);
                 break;
             case ShootType.spread:
                 float angle = 360 / stat.projectileNum;
@@ -113,9 +113,9 @@ public class SummonRanger : Summon
                     }
                     projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
                     if (stat.projectileExplosion == 0)
-                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power);
+                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, stat.crit);
                     else
-                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, stat.crit);
                 }
                 break;
             case ShootType.sector:
@@ -130,9 +130,9 @@ public class SummonRanger : Summon
 
                     projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
                     if (stat.projectileExplosion == 0)
-                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power);
+                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, stat.crit);
                     else
-                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi);
+                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, stat.crit);
                 }
                 break;
         }
