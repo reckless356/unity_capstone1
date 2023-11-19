@@ -15,8 +15,8 @@ public class ShopController : MonoBehaviour
     public Sprite[] summonPortrait = new Sprite[21];
     public int[] curBuyIndex = new int[3];
     public int[] curPriceIndex = new int[3];
-    public int pCost10=25, pCost30=25, pCost100=25, pCost300=25;
-    float expBarScale = 1.0f;
+    //public int pCost10=25, pCost30=25, pCost100=25, pCost300=25;
+    //float expBarScale = 1.0f;
     public int flagBuy = 0;
     private float targetPosition = 0.0f; // 목표 위치
     private float originalPosition = 300f; // 원래 위치 (아래쪽 방향)
@@ -148,16 +148,15 @@ public class ShopController : MonoBehaviour
         priceSummon2.text = data.summonDatas[curBuyIndex[1]].star[0].price.ToString();
         priceSummon3.text = data.summonDatas[curBuyIndex[2]].star[0].price.ToString();
         flagBuy = 0;
-        
     }
 
     private int GetRandomIndexByLevel(){
         int tmp = Random.Range(0, 100);
-        if(tmp < pCost10){
+        if(tmp < data.levelDatas[playerData.level].pCost10){
             return Random.Range(0, 6);
-        }else if(tmp < pCost10 + pCost30){
+        }else if(tmp <data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30){
             return Random.Range(6, 12);
-        }else if(tmp < pCost10 + pCost30+ pCost100){
+        }else if(tmp < data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30+ data.levelDatas[playerData.level].pCost100){
             return Random.Range(12, 18);
         }else{
             return Random.Range(18, 21);
@@ -169,7 +168,7 @@ public class ShopController : MonoBehaviour
     {
         labelGold.text = playerData.gold.ToString();
         labelLevel.text = "Lv." + playerData.level.ToString();
-        labelSummonNum.text = playerSummon.GetSummonCount().ToString() + "/" + playerData.maxSummon.ToString();
+        labelSummonNum.text = playerSummon.GetSummonCount().ToString() + "/" + data.levelDatas[playerData.level].maxSummon.ToString();
         /*
         if(level.curExp == 0){
             expBar.transform.scale = new Vector3(0.0f, 1.0f, 1.0f);
@@ -263,9 +262,9 @@ public class ShopController : MonoBehaviour
         rerollButton.transform.scale = rerollButtonScale * 0.95f;
         Invoke("ResetRerollButtonState", 0.05f);
 
-        playerData.gold -= 2;
+        playerData.gold -= data.levelDatas[playerData.level].rerollCost;
         if(playerData.gold < 0){
-            playerData.gold += 2;
+            playerData.gold += data.levelDatas[playerData.level].rerollCost;
             return;
         }
         Refresh();
@@ -276,9 +275,11 @@ public class ShopController : MonoBehaviour
     {
         levelButton.transform.scale = levelButtonScale * 0.95f;
         Invoke("ResetLevelButtonState", 0.05f);
-
-        level.LevelUP();
-        Refresh();
+        if(playerData.gold >= data.levelDatas[playerData.level].levelUpCost){
+            playerData.gold -= data.levelDatas[playerData.level].levelUpCost;
+            level.LevelUP();
+            Refresh();
+        }
     }
 
    
