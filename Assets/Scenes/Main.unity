@@ -66319,6 +66319,7 @@ MonoBehaviour:
   shop_Controller: {fileID: 1788209934}
   unitList: {fileID: 1210929813}
   timer: {fileID: 128208845}
+  information: {fileID: 1118475889}
   data: {fileID: 2110091159}
   level: {fileID: 1788209935}
   levelUpEvent: {fileID: 54668750}
