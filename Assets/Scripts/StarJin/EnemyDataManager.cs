@@ -13,7 +13,7 @@ public class EnemyDataManager : MonoBehaviour
     const double spDelay0m = 5;
     const double spDelay30m = 0.25f;
     const double goldToDPS0m = 0.7f;
-    const double goldToDPS30m = 5f;
+    const double goldToDPS30m = 3f;
 
     public double goldPerSec;
     public double goldTotal;

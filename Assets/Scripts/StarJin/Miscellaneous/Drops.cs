@@ -103,7 +103,7 @@ public class Drops : MonoBehaviour
         magnet = _transform;
     }
 
-    public void SpawnBoucing(float _groundDistance, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.5f, float _maxY = 1.5f)
+    public void SpawnBoucing(float _groundDistance, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.8f, float _maxY = 1.6f)
     {
         float randomX = Random.Range(_minX, _maxX);
         float randomY = Random.Range(_minY, _maxY);
