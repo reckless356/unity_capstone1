@@ -29,6 +29,7 @@ public class Level : MonoBehaviour
 
     public void LevelUP(){
         playerData.level++;
+        
         levelUpEvent.ActivateEventUI();
     }
 

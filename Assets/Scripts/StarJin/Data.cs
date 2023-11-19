@@ -34,6 +34,7 @@ public class Data : MonoBehaviour
     /// </summary>
     public SummonData[] summonDatas = new SummonData[summonIndexCount];
     public EnemyStat[] enemyStats = new EnemyStat[enemyIndexCount];
+    public LevelData[] levelDatas = new LevelData[21];
 
     private void Awake()
     {
@@ -119,4 +120,19 @@ public class Data : MonoBehaviour
             prefab = _prefab;
         }
     }
+
+    [System.Serializable]
+    public class LevelData
+    {
+        public int maxSummon; // 최대소환수
+        public int levelUpCost; // 레벨업 비용
+        public int pCost10; // 1코 확률
+
+        public int pCost30; // 2코 확률
+        public int pCost100; // 3코 확률
+        public int pCost300; // 4코 확률
+        public int sumOfPercent; //확률 합계
+        public int rerollCost; //리롤 비용
+    }
+    
 }

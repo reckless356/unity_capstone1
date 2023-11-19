@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     public MaterialManager materialManager;
 
     public ShopController shop_Controller;
+    public Information information;
     public UnitList unitList;
     public Timer timer;
     public Information information;

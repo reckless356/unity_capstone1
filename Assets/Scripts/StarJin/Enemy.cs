@@ -188,6 +188,6 @@ public class Enemy : Entity
         var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
         float groundDistance = 0.3f + Random.Range(0, 0.3f);
         Dictionaries.gameobjectDropsDict[coin].SpawnBoucing(groundDistance);
-        GM.level.GetExp();
+        //GM.level.GetExp();
     }
 }
