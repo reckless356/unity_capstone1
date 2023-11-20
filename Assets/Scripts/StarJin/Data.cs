@@ -160,7 +160,7 @@ public class Data : MonoBehaviour
 
         public float moveSpeed;
         public float weight;
-        public int gold; // 처치 보상
+        public float gold; // 처치 보상
     }
 
     [System.Serializable]

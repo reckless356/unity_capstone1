@@ -66313,6 +66313,8 @@ MonoBehaviour:
   - {fileID: 4204608461452385351, guid: 51b5b160a8ebe984a914cdcaf6d4de48, type: 3}
   bossCirclePrefab: {fileID: 6435717460213779294, guid: a210f97049275e849bc6a7ed3e690ce0, type: 3}
   spawnIndex: 0
+  curElites: 0
+  leftTime: 60
 --- !u!4 &1928855388
 Transform:
   m_ObjectHideFlags: 0
@@ -66998,7 +67000,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3225676214972461765, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_Radius
-      value: 1.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3881182255918928510, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: flightRadius
@@ -67007,6 +67009,10 @@ PrefabInstance:
     - target: {fileID: 3881182255918928510, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: baseFlightRadius
       value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169543027146350782, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: sec
+      value: -10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

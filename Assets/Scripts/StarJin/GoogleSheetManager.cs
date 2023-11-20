@@ -23,16 +23,18 @@ public class GoogleSheetManager : MonoBehaviour
         string tsv = www.downloadHandler.text;
         SheetToSummonData(tsv);
 
+        www = UnityWebRequest.Get(ShopURL);
+        yield return www.SendWebRequest();
+        tsv = www.downloadHandler.text;
+        SheetToShopData(tsv);
+
         www = UnityWebRequest.Get(EnemyURL);
         yield return www.SendWebRequest();
         tsv = www.downloadHandler.text;
         SheetToEnemyData(tsv);
 
-        www = UnityWebRequest.Get(ShopURL);
-        yield return www.SendWebRequest();
-        tsv = www.downloadHandler.text;
-        SheetToShopData(tsv);
-        
+        Debug.Log("Load Finish");
+
         shopController.RandomizeShop();
         shopController.Refresh();
     }
@@ -108,8 +110,6 @@ public class GoogleSheetManager : MonoBehaviour
         // 다른 초기화 함수를 호출합니다.
         SetNextStar(1);
         SetNextStar(2);
-
-        Debug.Log("Load Finish");
     }
 
     void SheetToEnemyData(string tsv)
@@ -131,7 +131,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "ATK", (data, value) => data.damage = int.Parse(value) },
             { "ATKSPD", (data, value) => data.attackSpeed = float.Parse(value) },
             { "POWER", (data, value) => data.power = float.Parse(value) },
-            { "GOLD", (data, value) => data.gold = int.Parse(value) }
+            { "GOLD", (data, value) => data.gold = float.Parse(value) }
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
