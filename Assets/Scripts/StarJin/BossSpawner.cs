@@ -12,6 +12,8 @@ public class BossSpawner : MonoBehaviour
     GameObject bossCirclePrefab;
 
     public int spawnIndex = 0;
+    public int curElites = 0;
+    int eliteIndex = 0;
 
     void Start()
     {
@@ -27,22 +29,69 @@ public class BossSpawner : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.N)) spawnIndex++;
     }
 
+    public void EliteKilled()
+    {
+        curElites--;
+        leftTime /= 2;
+    }
+
+    public int leftTime = 60;
+    bool isSpawning = false;
+    public IEnumerator StartEliteRoutine()
+    {
+        while (eliteIndex < Data.eliteIndexCount)
+        {
+            if (curElites == 0)
+            {
+                if (!isSpawning)
+                {
+                    isSpawning = true;
+                    leftTime = 60;
+                }
+            }
+            else if (curElites == 1)
+            {
+                if (!isSpawning)
+                {
+                    isSpawning = true;
+                    leftTime = 120;
+                }
+            }
+
+            // 0초가 되면 다음 엘리트 스폰
+            if (leftTime <= 0)
+            {
+                SpawnElite(eliteIndex++);
+                isSpawning = false;
+            }
+
+            leftTime--;
+            yield return Util.wait1sec;
+        }
+    }
+
     public void SpawnBoss(int bossIndex)
-    {
-        SpawnBossElite(bossIndex);
-    }
-
-    public void SpawnElite(int eliteIndex)
-    {
-        SpawnBossElite(eliteIndex + Data.bossIndexCount);
-    }
-
-    public void SpawnBossElite(int index)
     {
         // 화면 맨 위에 소환
         Vector3 spawnPos = GM.playerPos;
         spawnPos.y += GM.enemySpawner.spawnRadius * GM.camMultiplier * 0.5f;
 
+        SpawnBossElite(bossIndex, spawnPos);
+    }
+
+    public void SpawnElite(int eliteIndex)
+    {
+        // 플레이어 기준 위쪽 부채꼴 180도 50~100m 에 소환
+        float randomRadius = Random.Range(50, 100f);
+        float randomDegree = Random.Range(0, 180f);
+        Vector3 spawnPos = Util.CalculateCirclePos(GM.playerPos, randomRadius, randomDegree);
+
+        SpawnBossElite(eliteIndex + Data.bossIndexCount, spawnPos);
+        curElites++;
+    }
+
+    public void SpawnBossElite(int index, Vector2 spawnPos)
+    {
         // 보스와 보스구역 소환
         var boss = Instantiate(bossElitePrefabs[index], spawnPos, Quaternion.identity);
         var bossCircle = Instantiate(bossCirclePrefab, spawnPos, Quaternion.identity);

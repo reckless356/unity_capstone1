@@ -82,11 +82,11 @@ public class Boss : Enemy
         bossCircle.StartCoroutine(bossCircle.Appear(false));
         base.Die();
 
-        int goldTotal = gold;
+        float goldTotal = gold;
         // 보상 드랍
         while (true)
         {
-            int coinGold;
+            float coinGold;
             if (goldTotal >= 5)
             {
                 goldTotal -= 5;
@@ -100,7 +100,10 @@ public class Boss : Enemy
             else break;
             var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
             float groundDistance = 0.3f + Random.Range(-0.4f, 0.7f);
-            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, coinGold, -1, 1, 1f, 4f);
+            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, -1, 1, 1f, 4f);
         }
+
+        // 엘리트는 사망을 알린다
+        GM.bossSpawner.EliteKilled();
     }
 }

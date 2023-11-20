@@ -6,6 +6,8 @@ using UnityEngine.UIElements;
 
 public class Timer : MonoBehaviour
 {
+    GameManager GM;
+
     private VisualElement bossHp;
     private Label labelTimer;
     private float hpScale = 0.0f;
@@ -18,6 +20,7 @@ public class Timer : MonoBehaviour
 
     void Start()
     {
+        GM = GameManager.instance;
         var root = GetComponent<UIDocument>().rootVisualElement;
         bossHp = root.Q<VisualElement>("bossHp");
         labelTimer = root.Q<Label>("labelTimer");
@@ -46,6 +49,8 @@ public class Timer : MonoBehaviour
                 }
             }
             labelTimer.text = minute.ToString("00") + ":" + second.ToString("00");
+
+            if(curTime == 60) GM.bossSpawner.StartCoroutine(GM.bossSpawner.StartEliteRoutine());
             yield return new WaitForSeconds(1.0f);
         }
      }

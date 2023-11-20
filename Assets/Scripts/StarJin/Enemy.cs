@@ -15,7 +15,7 @@ public class Enemy : Entity
     public float power = 1f;
     public float moveSpeed = 1f;
     public int multi = 1;
-    public int gold;
+    public float gold;
 
     SpriteRenderer sr;
 
@@ -57,23 +57,24 @@ public class Enemy : Entity
         StartCoroutine(InitBoost());
     }
 
+    Data.EnemyStat enemyStat;
     // Stat 초기화
     public void InitiateStat(Data.EnemyIndex index)
     {
         if (!GM) GM = GameManager.instance;
-        var stat = GM.data.enemyStats[(int)index];
-        maxHp = stat.hp;
-        if (maxHp == 0) maxHp = stat.originHp;
+        enemyStat = GM.data.enemyStats[(int)index];
+        maxHp = enemyStat.hp;
+        if (maxHp == 0) maxHp = enemyStat.originHp;
         curHp = maxHp;
-        defense = stat.defense;
-        damage = stat.damage;
-        attackSpeed = stat.attackSpeed;
-        power = stat.power;
-        moveSpeed = stat.moveSpeed;
-        multi = stat.multi;
-        rb.mass = stat.weight;
+        defense = enemyStat.defense;
+        damage = enemyStat.damage;
+        attackSpeed = enemyStat.attackSpeed;
+        power = enemyStat.power;
+        moveSpeed = enemyStat.moveSpeed;
+        multi = enemyStat.multi;
+        rb.mass = enemyStat.weight;
         knockbackMult = 0.3f / rb.mass;
-        gold = stat.gold;
+        gold = enemyStat.gold;
     }
 
     protected override void Move()
@@ -187,9 +188,14 @@ public class Enemy : Entity
         // 일반적 보상 드랍
         if (!isBoss)
         {
-            var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
             float groundDistance = 0.3f + Random.Range(0, 0.15f);
-            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, gold);
+            int coinNum = GM.player.AddGold(enemyStat.gold);
+            int coinValue = coinNum == 1 ? GM.player.coinValue : 0;
+            if (coinValue != 0)
+            {
+                var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
+                Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, coinValue);
+            }
         }
     }
 }
