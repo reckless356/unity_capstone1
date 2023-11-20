@@ -12,6 +12,9 @@ public class Boss : Enemy
     bool isMultiAttackAnim = false;
 
     [SerializeField]
+    Indicator indicator;
+
+    [SerializeField]
     float[] attackAnimTimeArray = new float[4];
     [SerializeField]
     float[] attackEndTimeArray = new float[4];
@@ -20,6 +23,11 @@ public class Boss : Enemy
     {
         base.Awake();
         isBoss = true;
+    }
+
+    protected override void Start()
+    {
+        base.Start();
     }
 
     protected override void Update()
@@ -102,6 +110,9 @@ public class Boss : Enemy
             float groundDistance = 0.3f + Random.Range(-0.4f, 0.7f);
             Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, -1, 1, 1f, 4f);
         }
+
+        // Indicator 파괴해주기
+        Destroy(indicator.indicator.gameObject);
 
         // 엘리트는 사망을 알린다
         GM.bossSpawner.EliteKilled();

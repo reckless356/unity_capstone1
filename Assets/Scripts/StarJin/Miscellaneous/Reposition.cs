@@ -6,11 +6,11 @@ public class Reposition : MonoBehaviour
 {
     public int size = 40;
 
-    const float minDiff = 0.1f;
+    const float minDiff = 1f;
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        Vector3 playerPos = GameManager.instance.playerPos;
+        Vector3 playerPos = GameManager.instance.player.transform.position;
         Vector3 myPos = transform.position;
 
         float diffX = Mathf.Abs(playerPos.x - myPos.x);

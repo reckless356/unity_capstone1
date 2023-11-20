@@ -43,6 +43,11 @@ public class Enemy : Entity
         Dictionaries.colliderEnemyDict[bodyCollider] = enemyScript;
     }
 
+    protected override void Start()
+    {
+        base.Start();
+    }
+
     // Update is called once per frame
     protected override void FixedUpdate()
     {
