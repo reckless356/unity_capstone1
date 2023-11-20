@@ -81,8 +81,8 @@ public class BossSpawner : MonoBehaviour
 
     public void SpawnElite(int eliteIndex)
     {
-        // 플레이어 기준 위쪽 부채꼴 180도 50~100m 에 소환
-        float randomRadius = Random.Range(50, 100f);
+        // 플레이어 기준 위쪽 부채꼴 180도 20~40m 에 소환
+        float randomRadius = Random.Range(20, 40);
         float randomDegree = Random.Range(0, 180f);
         Vector3 spawnPos = Util.CalculateCirclePos(GM.playerPos, randomRadius, randomDegree);
 

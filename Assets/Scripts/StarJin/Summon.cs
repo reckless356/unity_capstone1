@@ -131,7 +131,7 @@ public class Summon : Entity
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(myOriginPos, originComebackDistance * 1.5f);
+        Gizmos.DrawWireSphere(myOriginPos, originComebackDistance * 1.3f);
 
         // Gizmos.color = Color.blue;
         // Gizmos.DrawWireSphere(transform.position, stat.sight * sightUse);
@@ -221,7 +221,7 @@ public class Summon : Entity
             if (stat.type == Data.SummonType.ranger)
             {
                 // 복귀 거리를 벗어나면 복귀
-                if (playerSummonSqrD > originComebackDistance * originComebackDistance * 1.69f)
+                if (originSummonSqrD > originComebackDistance * originComebackDistance * 1.69f)
                 {
                     StartComeback();
                 }

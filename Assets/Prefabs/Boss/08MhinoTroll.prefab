@@ -104,9 +104,17 @@ PrefabInstance:
       propertyPath: m_Radius
       value: 3.17
       objectReference: {fileID: 0}
+    - target: {fileID: 3214993119219456449, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_text
+      value: 08
+      objectReference: {fileID: 0}
     - target: {fileID: 4380484685749325828, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Radius
       value: 1.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652251711949824122, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.45
       objectReference: {fileID: 0}
     - target: {fileID: 4675479944872445101, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_LocalPosition.x
@@ -152,6 +160,26 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.131
+      objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.01
+      objectReference: {fileID: 0}
     - target: {fileID: 5764844100301696181, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Controller
       value: 
@@ -160,14 +188,26 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.45
       objectReference: {fileID: 0}
+    - target: {fileID: 8010634749188477130, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 2112471030, guid: 0adab55ee88b8a342a1427cdbfcaac7a, type: 3}
+    - target: {fileID: 8261131557162752273, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.017
+      objectReference: {fileID: 0}
     - target: {fileID: 8434082735933626932, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: 0352604727c6b434d912e29c596bdd32, type: 2}
     - target: {fileID: 8926056469854822560, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Name
-      value: 08
+      value: 08MhinoTroll
       objectReference: {fileID: 0}
+    - target: {fileID: 9002695822989276982, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 2112471030, guid: 0adab55ee88b8a342a1427cdbfcaac7a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

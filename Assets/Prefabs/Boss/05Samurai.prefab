@@ -84,9 +84,25 @@ PrefabInstance:
       propertyPath: m_Radius
       value: 2.2
       objectReference: {fileID: 0}
+    - target: {fileID: 3214993119219456449, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_text
+      value: 05
+      objectReference: {fileID: 0}
     - target: {fileID: 4380484685749325828, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Radius
       value: 1.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652251711949824122, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652251711949824122, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.019
+      objectReference: {fileID: 0}
+    - target: {fileID: 4652251711949824122, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.313
       objectReference: {fileID: 0}
     - target: {fileID: 4675479944872445101, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_LocalPosition.x
@@ -128,6 +144,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.005
+      objectReference: {fileID: 0}
+    - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.077
+      objectReference: {fileID: 0}
     - target: {fileID: 5764844100301696181, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Controller
       value: 
@@ -144,14 +180,22 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.313
       objectReference: {fileID: 0}
+    - target: {fileID: 8010634749188477130, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -929173233, guid: 8f3611dca8363734984f7d9bb8c9a4f1, type: 3}
     - target: {fileID: 8434082735933626932, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: dcf3528c89a238a46890186cf28708d9, type: 2}
     - target: {fileID: 8926056469854822560, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Name
-      value: 05
+      value: 05Samurai
       objectReference: {fileID: 0}
+    - target: {fileID: 9002695822989276982, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -929173233, guid: 8f3611dca8363734984f7d9bb8c9a4f1, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

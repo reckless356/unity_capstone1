@@ -66,7 +66,7 @@ public class Entity : MonoBehaviour
         randomLayer = Random.Range(0f, 1f);
     }
 
-    protected void Start()
+    protected virtual void Start()
     {
         GM = GameManager.instance;
 
@@ -156,7 +156,7 @@ public class Entity : MonoBehaviour
         animShadow.SetFloat("Speed", speed);
     }
 
-    protected void FlipSprite(bool _isLeft)
+    protected virtual void FlipSprite(bool _isLeft)
     {
         isLeft = _isLeft;
         Vector3 scale = transform.localScale;
