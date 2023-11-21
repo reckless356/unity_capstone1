@@ -448,4 +448,30 @@ public class Summon : Entity
         }
         gameObject.SetActive(false);
     }
+
+    public virtual void Upgrade()
+    {
+        liststate = 0;
+        anim.SetTrigger("Die");
+        animShadow.SetTrigger("Die");
+        isDied = true;
+
+        StartCoroutine(Upgrading());
+
+        GM.playerSummon.DeleteSummon(this);
+        Debug.Log(0);
+    }
+
+    protected virtual IEnumerator Upgrading()
+    {
+        bodyCollider.enabled = false;
+        for (float f = 1.0f; f > 0; f -= 0.01f)
+        {
+            Color fadeColor = childSR.color;
+            fadeColor.a = f;
+            childSR.color = fadeColor;
+            yield return new WaitForSeconds(0.01f);
+        }
+        gameObject.SetActive(false);
+    }
 }

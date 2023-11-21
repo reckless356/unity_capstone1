@@ -201,9 +201,9 @@ public class UnitList : MonoBehaviour
 
     private void UpgradeUnit(int i, int j)
     {
-        summonList[i, j][2].Sell();
-        summonList[i, j][1].Sell();
-        summonList[i, j][0].Sell();
+        summonList[i, j][2].Upgrade();
+        summonList[i, j][1].Upgrade();
+        summonList[i, j][0].Upgrade();
         /*summonList[i, j].RemoveRange(0,3);
         num[i,j] -= 3;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {
