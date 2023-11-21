@@ -283,7 +283,7 @@ public class Entity : MonoBehaviour
         if (curHp <= 0)
         {
             if(!isDied)
-                Die();
+                Die(0);
             // 초과된 데미지 보정
             realDamage += curHp;
         }
@@ -295,11 +295,11 @@ public class Entity : MonoBehaviour
     public virtual void DeleteUnit() {
         if(!isDied) {
             liststate = 0;
-            Die();
+            Die(1);
         }
     }
 
-    protected virtual void Die()
+    protected virtual void Die(int flag)
     {
         anim.SetTrigger("Die");
         animShadow.SetTrigger("Die");

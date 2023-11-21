@@ -125,7 +125,7 @@ public class UnitList : MonoBehaviour
     }
 
     public void SellRandomUnit(Summon summon) {
-        int i, j, k, randomValue;
+        int i, j, k;
 
         for (i = 0; i < 21; i++)
         {
@@ -145,6 +145,10 @@ public class UnitList : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void GetRandomUnit() {
+        int randomValue;
 
         randomValue = Random.Range(18, 20);
         playerSummon.AddSummon((Data.SummonIndex)randomValue, 0);
@@ -183,6 +187,11 @@ public class UnitList : MonoBehaviour
             if (mostNum < tempNum) {
                 mostUnit = i;
                 mostNum = tempNum;
+            }
+            else if (mostNum == tempNum) {
+                if (true) {
+                    
+                }
             }
             tempNum = 0;
         }

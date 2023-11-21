@@ -77,10 +77,10 @@ public class Boss : Enemy
         return base.Attack(_damage, _power, multi, opponentLayer, crit);
     }
 
-    protected override void Die()
+    protected override void Die(int flag)
     {
         bossCircle.StartCoroutine(bossCircle.Appear(false));
-        base.Die();
+        base.Die(flag);
 
         int goldTotal = gold;
         // 보상 드랍
