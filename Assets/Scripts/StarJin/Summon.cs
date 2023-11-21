@@ -418,9 +418,17 @@ public class Summon : Entity
         state = State.comeback;
     }
 
-    protected override void Die(int flag)
+    protected override void Die()
     {
-        base.Die(flag);
-        GM.playerSummon.DeleteSummon(this, flag);
+        base.Die();
+        GM.playerSummon.DeleteSummon(this);
+        Debug.Log(1);
+    }
+
+    public override void Sell()
+    {
+        base.Sell();
+        GM.playerSummon.DeleteSummon(this);
+        Debug.Log(0);
     }
 }

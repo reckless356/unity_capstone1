@@ -282,8 +282,8 @@ public class Entity : MonoBehaviour
 
         if (curHp <= 0)
         {
-            if(!isDied)
-                Die(0);
+            if (!isDied)
+                Die();
             // 초과된 데미지 보정
             realDamage += curHp;
         }
@@ -292,14 +292,30 @@ public class Entity : MonoBehaviour
         return realDamage;
     }
 
-    public virtual void DeleteUnit() {
-        if(!isDied) {
-            liststate = 0;
-            Die(1);
-        }
+    public virtual void Sell()
+    {
+        liststate = 0;
+        anim.SetTrigger("Die");
+        animShadow.SetTrigger("Die");
+        isDied = true;
+
+        StartCoroutine(Selling());
     }
 
-    protected virtual void Die(int flag)
+    protected virtual IEnumerator Selling()
+    {
+        bodyCollider.enabled = false;
+        for (float f = 1.0f; f > 0; f -= 0.01f)
+        {
+            Color fadeColor = childSR.color;
+            fadeColor.a = f;
+            childSR.color = fadeColor;
+            yield return new WaitForSeconds(0.01f);
+        }
+        gameObject.SetActive(false);
+    }
+
+    protected virtual void Die()
     {
         anim.SetTrigger("Die");
         animShadow.SetTrigger("Die");

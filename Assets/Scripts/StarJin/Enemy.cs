@@ -180,9 +180,9 @@ public class Enemy : Entity
         targetList.Remove(summon);
     }
 
-    protected override void Die(int flag)
+    protected override void Die()
     {
-        base.Die(flag);
+        base.Die();
 
         // 일반적 보상 드랍
         if (!isBoss)
