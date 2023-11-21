@@ -174,6 +174,7 @@ public class PlayerSummon : MonoBehaviour
     public void DeleteSummon(Summon summon)
     {
         summons.Remove(summon);
+        unitList.DeathUnit(summon);
 
         switch (summon.stat.type)
         {

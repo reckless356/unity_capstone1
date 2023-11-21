@@ -32,6 +32,7 @@ public class Entity : MonoBehaviour
     // 이하 능력치
     public int curHp;
     public int defense;
+    public int liststate;
 
     public Data.SummonStat stat = null;
 
@@ -289,6 +290,13 @@ public class Entity : MonoBehaviour
 
         // 실제로 깎은 데미지 리턴
         return realDamage;
+    }
+
+    public virtual void DeleteUnit() {
+        if(!isDied) {
+            liststate = 0;
+            Die();
+        }
     }
 
     protected virtual void Die()

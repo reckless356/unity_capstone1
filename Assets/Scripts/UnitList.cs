@@ -24,11 +24,16 @@ public class UnitList : MonoBehaviour
     private Label infoRange;
     private Label infoCrit;
     private Sprite[] summonPortrait = new Sprite[21];
-    public List<Summon>[,] summonList = new List<Summon>[21,3];
+    public List<Summon>[,] summonList = new List<Summon>[21, 3];
     PlayerData playerData;
     PlayerSummon playerSummon;
     Data data;
     Level level;
+    private bool leftbutton = false;
+    private bool rightbutton = false;
+    private int pressedCur;
+    private int pressedIdx;
+    private int pressedStar;
 
     // Start is called before the first frame update
     void Start()
@@ -36,9 +41,11 @@ public class UnitList : MonoBehaviour
         int i, j;
         string s;
 
-        for(i=0;i<21;i++) {
-            for(j=0;j<3;j++) {
-                summonList[i,j] = new List<Summon>();
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                summonList[i, j] = new List<Summon>();
             }
         }
 
@@ -101,6 +108,7 @@ public class UnitList : MonoBehaviour
         summonPortrait[20] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
 
         root.RegisterCallback<MouseDownEvent>(OnMouseDown, TrickleDown.TrickleDown);
+        root.RegisterCallback<MouseUpEvent>(OnMouseUp, TrickleDown.TrickleDown);
         root.RegisterCallback<MouseOverEvent>(OnMouseOver, TrickleDown.TrickleDown);
 
         refresh();
@@ -108,29 +116,57 @@ public class UnitList : MonoBehaviour
 
     private void UpgradeUnit(int i, int j)
     {
-        summonList[i,j][2].Damaged(10000);
-        summonList[i,j][1].Damaged(10000);
-        summonList[i,j][0].Damaged(10000);
-        summonList[i, j].RemoveRange(0,3);
+        summonList[i, j][2].DeleteUnit();
+        summonList[i, j][1].DeleteUnit();
+        summonList[i, j][0].DeleteUnit();
+        /*summonList[i, j].RemoveRange(0,3);
         num[i,j] -= 3;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {
             totalnum--;
-        }
+        }*/
 
-        playerSummon.AddSummon((Data.SummonIndex)i,j+1);
+        playerSummon.AddSummon((Data.SummonIndex)i, j + 1);
 
         refresh();
     }
 
     private void SellUnit(int i, int j)
     {
-        summonList[i,j][0].Damaged(10000);
-        summonList[i, j].RemoveAt(0);
+        summonList[i, j][0].DeleteUnit();
+        /*summonList[i, j].RemoveAt(0);
         num[i,j]--;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {
             totalnum--;
-        }
+        }*/
         refresh();
+    }
+
+    public void DeathUnit(Summon summon)
+    {
+        int i, j, k;
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = 0; k < summonList[i, j].Count; k++)
+                    {
+                        if (summonList[i, j][k] == summon)
+                        {
+                            //PaintUnit(summonList[i,j][k]);
+                            summonList[i, j].RemoveAt(k);
+                            num[i, j]--;
+                            if (num[i, 0] + num[i, 1] + num[i, 2] == 0)
+                            {
+                                totalnum--;
+                            }
+                            refresh();
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private void OnMouseDown(MouseDownEvent evt)
@@ -152,12 +188,65 @@ public class UnitList : MonoBehaviour
                     if (curIdx[i] > -1)
                     {
                         if (leftMouseButtonPressed && num[curIdx[i], j] > 2 && j < 2)
-                            UpgradeUnit(curIdx[i], j);
+                        {
+                            leftbutton = true;
+                            pressedCur = i;
+                            pressedIdx = curIdx[i];
+                            pressedStar = j;
+                            summonList[curIdx[i], j][0].liststate = 1;
+                            summonList[curIdx[i], j][1].liststate = 1;
+                            summonList[curIdx[i], j][2].liststate = 1;
+                            //UpgradeUnit(curIdx[i], j);
+                        }
 
                         if (rightMouseButtonPressed && num[curIdx[i], j] > 0)
-                            SellUnit(curIdx[i], j);
+                        {
+                            rightbutton = true;
+                            pressedCur = i;
+                            pressedIdx = curIdx[i];
+                            pressedStar = j;
+                            summonList[curIdx[i], j][0].liststate = 2;
+                            Debug.Log(pressedIdx);
+                            //SellUnit(curIdx[i], j);
+                        }
                     }
                 }
+            }
+        }
+    }
+
+    private void OnMouseUp(MouseUpEvent evt)
+    {
+        string s;
+
+        VisualElement targetElement = (VisualElement)evt.target;
+        s = "summonImage" + (pressedCur * 3 + pressedStar + 1);
+        if (targetElement.name == s)
+        {
+            if (leftbutton == true && num[pressedIdx, pressedStar] > 2 && pressedStar < 2)
+            {
+                UpgradeUnit(pressedIdx, pressedStar);
+            }
+
+            if (rightbutton == true && num[pressedIdx, pressedStar] > 0)
+            {
+                SellUnit(pressedIdx, pressedStar);
+                Debug.Log(pressedIdx);
+            }
+        }
+        else
+        {
+            if (leftbutton && num[pressedIdx, pressedStar] > 2 && pressedStar < 2)
+            {
+                leftbutton = false;
+                summonList[pressedIdx, pressedStar][0].liststate = 0;
+                summonList[pressedIdx, pressedStar][1].liststate = 0;
+                summonList[pressedIdx, pressedStar][2].liststate = 0;
+            }
+            if (rightbutton && num[pressedIdx, pressedStar] > 0)
+            {
+                rightbutton = false;
+                summonList[pressedIdx, pressedStar][0].liststate = 0;
             }
         }
     }
@@ -167,25 +256,29 @@ public class UnitList : MonoBehaviour
         var root = GetComponent<UIDocument>().rootVisualElement;
         VisualElement targetElement = (VisualElement)evt.target;
 
-        
+
         int i, j;
         string s, buttonS, nameS, imageS;
         string hpS, defS, atkS, atkspdS, rangeS, critS;
 
-        for(i=0;i<12;i++) {
-            for(j=0;j<3;j++) {
-                s = "summonImage" + (i*3+j+1);
-                if(targetElement.name == s && curIdx[i] > -1) {
-                    if (num[curIdx[i], j] > 0) {
-                        buttonS = "button" + (i*3+j+1);
-                        nameS = "infoName" + (i*3+j+1);
-                        imageS = "infoImage" + (i*3+j+1);
-                        hpS = "hptxt" + (i*3+j+1);
-                        defS = "deftxt" + (i*3+j+1);
-                        atkS = "atktxt" + (i*3+j+1);
-                        atkspdS = "atkspdtxt" + (i*3+j+1);
-                        rangeS = "rangetxt" + (i*3+j+1);
-                        critS = "crittxt" + (i*3+j+1);
+        for (i = 0; i < 12; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                s = "summonImage" + (i * 3 + j + 1);
+                if (targetElement.name == s && curIdx[i] > -1)
+                {
+                    if (num[curIdx[i], j] > 0)
+                    {
+                        buttonS = "button" + (i * 3 + j + 1);
+                        nameS = "infoName" + (i * 3 + j + 1);
+                        imageS = "infoImage" + (i * 3 + j + 1);
+                        hpS = "hptxt" + (i * 3 + j + 1);
+                        defS = "deftxt" + (i * 3 + j + 1);
+                        atkS = "atktxt" + (i * 3 + j + 1);
+                        atkspdS = "atkspdtxt" + (i * 3 + j + 1);
+                        rangeS = "rangetxt" + (i * 3 + j + 1);
+                        critS = "crittxt" + (i * 3 + j + 1);
                         infoMsg = root.Q<VisualElement>(buttonS);
                         infoName = root.Q<Label>(nameS);
                         infoImg = root.Q<VisualElement>(imageS);
@@ -239,9 +332,11 @@ public class UnitList : MonoBehaviour
 
         if (totalnum == 0)
         {
-            for(i=0;i<12;i++) {
-                for(j=0;j<3;j++) {
-                    sImage[i,j].style.backgroundImage = null;
+            for (i = 0; i < 12; i++)
+            {
+                for (j = 0; j < 3; j++)
+                {
+                    sImage[i, j].style.backgroundImage = null;
                 }
             }
             return;
@@ -324,6 +419,18 @@ public class UnitList : MonoBehaviour
         }
         else
         {
+            if (leftbutton && num[pressedIdx, pressedStar] > 2 && pressedStar < 2)
+            {
+                leftbutton = false;
+                summonList[pressedIdx, pressedStar][0].liststate = 0;
+                summonList[pressedIdx, pressedStar][1].liststate = 0;
+                summonList[pressedIdx, pressedStar][2].liststate = 0;
+            }
+            if (rightbutton && num[pressedIdx, pressedStar] > 0)
+            {
+                rightbutton = false;
+                summonList[pressedIdx, pressedStar][0].liststate = 0;
+            }
             main.style.opacity = 0.3f;
         }
 
