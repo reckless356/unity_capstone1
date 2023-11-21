@@ -194028,7 +194028,7 @@ MonoBehaviour:
   pool: {fileID: 1499634868}
   numberEffectSizing: {fileID: 1950247188}
   materialManager: {fileID: 1657202710}
-  relicManager: {fileID: 0}
+  relicManager: {fileID: 1950247189}
   shop_Controller: {fileID: 1788209934}
   unitList: {fileID: 1210929813}
   timer: {fileID: 128208845}
