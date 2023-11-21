@@ -1,19 +1,30 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class Drops : MonoBehaviour
 {
+    public enum DropsType
+    {
+        coin, relic
+    }
+    GameManager GM;
+
     [SerializeField]
     CircleCollider2D circleCollider2D;
     [SerializeField]
     Rigidbody2D rb;
+    [SerializeField]
+    DropsType dropsType;
+
     bool isCollected = false;
-    Transform magnet;
+    Transform targetMagnet;
 
     public float pullSpeedStart = 2.5f;
     float pullSpeed;
     public int coinValue;
+    public int relicIndex;
 
     float groundPos;
     float bouncingPower;
@@ -31,11 +42,15 @@ public class Drops : MonoBehaviour
         Dictionaries.gameobjectDropsDict[this.gameObject] = this;
     }
 
+    private void Start() {
+        GM = GameManager.instance;
+    }
+
     void OnEnable()
     {
         circleCollider2D.enabled = false;
         isCollected = false;
-        magnet = null;
+        targetMagnet = null;
         bouncingPower = bouncingPowerOrigin;
         rb.gravityScale = gravity;
         pullSpeed = pullSpeedStart;
@@ -46,17 +61,25 @@ public class Drops : MonoBehaviour
         // 수집 되었다면
         if (isCollected)
         {
-            transform.position = Vector3.MoveTowards(transform.position, magnet.position, pullSpeed * Time.deltaTime);
-            float sqrDistance = (transform.position - magnet.position).sqrMagnitude;
+            transform.position = Vector3.MoveTowards(transform.position, targetMagnet.position, pullSpeed * Time.deltaTime);
+            float sqrDistance = (transform.position - targetMagnet.position).sqrMagnitude;
 
             // 대상에 딱 붙으면 사라짐
             if (sqrDistance < 0.02f)
             {
-                gameObject.SetActive(false);
+                if (dropsType == DropsType.coin)
+                {
+                    GM.player.GainGold(coinValue);
+                    GM.shopController.Refresh();
+                    gameObject.SetActive(false);
+                }
 
-                // Drops가 코인일 때
-                GameManager.instance.player.GainGold(coinValue);
-                GameManager.instance.shop_Controller.Refresh();
+                else if (dropsType == DropsType.relic)
+                {
+                    GM.relicManager.GetRelic(relicIndex);
+                    Destroy(gameObject);
+                }
+
             }
 
         }
@@ -100,19 +123,28 @@ public class Drops : MonoBehaviour
         circleCollider2D.enabled = false;
         isCollected = true;
         rb.gravityScale = 0;
-        magnet = _transform;
+        targetMagnet = _transform;
     }
 
     public void InitiateCoin(float _groundDistance, int gold, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.8f, float _maxY = 1.6f)
     {
-        float randomX = Random.Range(_minX, _maxX);
-        float randomY = Random.Range(_minY, _maxY);
         coinValue = gold;
         float coinScale = 0.5f + coinValue * 0.1f;
         transform.localScale = new Vector3(coinScale, coinScale, coinScale);
 
+        float randomX = UnityEngine.Random.Range(_minX, _maxX);
+        float randomY = UnityEngine.Random.Range(_minY, _maxY);
         rb.velocity = new Vector2(randomX, randomY);
+        groundPos = transform.position.y - _groundDistance;
+    }
 
+    public void InitiateRelic(float _groundDistance, int index, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.8f, float _maxY = 1.6f)
+    {
+        relicIndex = index;
+
+        float randomX = UnityEngine.Random.Range(_minX, _maxX);
+        float randomY = UnityEngine.Random.Range(_minY, _maxY);
+        rb.velocity = new Vector2(randomX, randomY);
         groundPos = transform.position.y - _groundDistance;
     }
 }

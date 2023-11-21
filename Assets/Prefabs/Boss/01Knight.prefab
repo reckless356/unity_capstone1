@@ -397,6 +397,7 @@ MonoBehaviour:
   bossCircle: {fileID: 0}
   bossRadius: 15
   isMultiAttackAnim: 0
+  isElite: 1
   indicator: {fileID: 3701119411746356885}
   attackAnimTimeArray:
   - 0

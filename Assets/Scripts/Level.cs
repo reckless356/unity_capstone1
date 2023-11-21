@@ -14,7 +14,7 @@ public class Level : MonoBehaviour
     void Start()
     {
         playerData = GameManager.instance.playerData;
-        shopController = GameManager.instance.shop_Controller;
+        shopController = GameManager.instance.shopController;
         levelUpEvent = GameManager.instance.levelUpEvent;
     }
 

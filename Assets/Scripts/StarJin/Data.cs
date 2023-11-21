@@ -22,6 +22,11 @@ public class Data : MonoBehaviour
         eliteSwordWarrior, eliteLampSkeleton
     }
 
+    public enum RelicGrade
+    {
+        common, uncommon, rare, epic, legendary
+    }
+
     /// <summary> 소한수 종류의 총 개수 </summary>
     public const int summonIndexCount = 21;
     /// <summary> 적 종류의 총 개수 </summary>
@@ -29,6 +34,8 @@ public class Data : MonoBehaviour
 
     public const int bossIndexCount = 3;
     public const int eliteIndexCount = 11;
+
+    public const int LastRelicIndex = 90;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
@@ -40,6 +47,7 @@ public class Data : MonoBehaviour
     public SummonData[] summonDatas = new SummonData[summonIndexCount];
     public EnemyStat[] enemyStats = new EnemyStat[enemyIndexCount];
     public LevelData[] levelDatas = new LevelData[21];
+    public RelicData[] relicDatas = new RelicData[LastRelicIndex];
 
     private void Awake()
     {
@@ -51,6 +59,11 @@ public class Data : MonoBehaviour
         for (int i = 0; i < enemyIndexCount; i++)
         {
             enemyStats[i] = new EnemyStat();
+        }
+
+        for (int i = 0; i < LastRelicIndex; i++)
+        {
+            relicDatas[i] = new RelicData();
         }
     }
 
@@ -198,5 +211,15 @@ public class Data : MonoBehaviour
         public int pCost300; // 4코 확률
         public int sumOfPercent; //확률 합계
         public int rerollCost; //리롤 비용
+    }
+    
+    [System.Serializable]
+    public class RelicData
+    {
+        public int index;
+        public string name;
+        public string info;
+        public RelicGrade grade;
+        public List<int> combines = new List<int>();
     }
 }

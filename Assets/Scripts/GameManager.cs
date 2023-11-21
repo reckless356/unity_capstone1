@@ -16,8 +16,9 @@ public class GameManager : MonoBehaviour
     public NumberEffectSizing numberEffectSizing;
     public MaterialManager materialManager;
     public RelicManager relicManager;
+    public RelicDropsSpawner relicDropsSpawner;
 
-    public ShopController shop_Controller;
+    public ShopController shopController;
     public UnitList unitList;
     public Timer timer;
 

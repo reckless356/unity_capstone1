@@ -4,8 +4,7 @@ using UnityEngine;
 
 public partial class RelicManager : MonoBehaviour
 {
-    public const int LastRelicIndex = 90;
-    public int[] ownedRelic = new int[LastRelicIndex];
+    public int[] ownedRelic = new int[Data.LastRelicIndex];
 
     public void GetRelic(int index, bool get = true)
     {

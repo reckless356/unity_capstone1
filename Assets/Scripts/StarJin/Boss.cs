@@ -10,6 +10,8 @@ public class Boss : Enemy
     public float bossRadius = 15f;
     [SerializeField]
     bool isMultiAttackAnim = false;
+    [SerializeField]
+    public bool isElite;
 
     [SerializeField]
     Indicator indicator;
@@ -91,7 +93,7 @@ public class Boss : Enemy
         base.Die();
 
         float goldTotal = gold;
-        // 보상 드랍
+        // 코인 드랍
         while (true)
         {
             float coinGold;
@@ -111,10 +113,14 @@ public class Boss : Enemy
             Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, -1, 1, 1f, 4f);
         }
 
-        // Indicator 파괴해주기
-        Destroy(indicator.indicator.gameObject);
+        if (isElite)
+        {
+            // Indicator 파괴해주기
+            Destroy(indicator.indicator.gameObject);
+            GM.bossSpawner.EliteKilled();
 
-        // 엘리트는 사망을 알린다
-        GM.bossSpawner.EliteKilled();
+            int randomRelic = GM.relicDropsSpawner.RandomRelic(Data.RelicGrade.common);
+            GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+        }
     }
 }

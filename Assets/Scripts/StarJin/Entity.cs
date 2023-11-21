@@ -158,10 +158,13 @@ public class Entity : MonoBehaviour
 
     protected virtual void FlipSprite(bool _isLeft)
     {
-        isLeft = _isLeft;
-        Vector3 scale = transform.localScale;
-        scale.x *= -1;
-        transform.localScale = scale;
+        if (!isDied)
+        {
+            isLeft = _isLeft;
+            Vector3 scale = transform.localScale;
+            scale.x *= -1;
+            transform.localScale = scale;
+        }
     }
 
     protected virtual void Move()
@@ -281,7 +284,7 @@ public class Entity : MonoBehaviour
 
         if (curHp <= 0)
         {
-            if(!isDied)
+            if (!isDied)
                 Die();
             // 초과된 데미지 보정
             realDamage += curHp;
@@ -308,7 +311,7 @@ public class Entity : MonoBehaviour
             Color fadeColor = childSR.color;
             fadeColor.a = f;
             childSR.color = fadeColor;
-            yield return new WaitForSeconds(0.01f);
+            yield return new WaitForSeconds(0.02f);
         }
         gameObject.SetActive(false);
     }

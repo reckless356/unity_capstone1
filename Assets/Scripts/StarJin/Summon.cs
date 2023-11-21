@@ -83,7 +83,7 @@ public class Summon : Entity
         {
             float startColor = 0.5f, endColor = 0.9f;
             float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.1f);
-            childSR.color = new Color(1, colorGB, colorGB);
+            childSR.color = new Color(1, colorGB, colorGB, childSR.color.a);
         }
         else if (childSR.color != Color.white) childSR.color = Color.white;
 

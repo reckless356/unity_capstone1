@@ -22,7 +22,7 @@ public class Information : MonoBehaviour
 
     void Start()
     {
-        shopController = GameManager.instance.shop_Controller;
+        shopController = GameManager.instance.shopController;
         var root = GetComponent<UIDocument>().rootVisualElement;
         infoRoot = root.Q<VisualElement>("infoRoot");
         relicRoot1 = root.Q<VisualElement>("relicRoot1");
