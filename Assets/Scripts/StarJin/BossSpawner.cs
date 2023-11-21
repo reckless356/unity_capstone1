@@ -57,6 +57,12 @@ public class BossSpawner : MonoBehaviour
                     leftTime = 120;
                 }
             }
+            
+            if (curElites == 2)
+            {
+                leftTime = 999;
+            }
+            else leftTime--;
 
             // 0초가 되면 다음 엘리트 스폰
             if (leftTime <= 0)
@@ -65,7 +71,6 @@ public class BossSpawner : MonoBehaviour
                 isSpawning = false;
             }
 
-            leftTime--;
             yield return Util.wait1sec;
         }
     }

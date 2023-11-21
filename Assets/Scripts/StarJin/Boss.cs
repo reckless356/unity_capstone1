@@ -72,7 +72,7 @@ public class Boss : Enemy
 
 
     int attackIndex = 0;
-    protected override IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0)
+    protected override IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0, int critDamage = 200)
     {
         // 다양한 공격인지
         if (isMultiAttackAnim)
@@ -82,7 +82,7 @@ public class Boss : Enemy
             attackAnimTime[0] = attackAnimTimeArray[attackIndex];
             attackEndTime = attackEndTimeArray[attackIndex];
         }
-        return base.Attack(_damage, _power, multi, opponentLayer, crit);
+        return base.Attack(_damage, _power, multi, opponentLayer, crit, critDamage);
     }
 
     protected override void Die()

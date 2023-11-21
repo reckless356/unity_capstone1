@@ -21,7 +21,6 @@ public class Player : MonoBehaviour
     bool isMoving = false;
 
     public float savedGold = 0f;
-    public int coinValue = 5;
 
     private void Start()
     {
@@ -33,12 +32,12 @@ public class Player : MonoBehaviour
         MovePlayer();
     }
 
-    // gold만큼을 더하고, 5원짜리 동전이 몇개 생성될지를 리턴
-    public int AddGold(float gold)
+    // gold만큼을 더하고, coin원짜리 동전이 몇개 생성될지를 리턴
+    public int AddGold(float gold, int coin)
     {
         savedGold += gold;
-        int coinNum = (int)savedGold / coinValue;
-        savedGold -= coinNum * coinValue;
+        int coinNum = (int)savedGold / coin;
+        savedGold -= coinNum * coin;
         return coinNum;
     }
 

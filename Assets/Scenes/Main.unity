@@ -193759,6 +193759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6f8ab3e493529e459512709bdbb975a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  GM: {fileID: 0}
   bonus: 0.1
 --- !u!4 &1542909629
 Transform:
@@ -193998,6 +193999,7 @@ GameObject:
   - component: {fileID: 1950247184}
   - component: {fileID: 1950247183}
   - component: {fileID: 1950247187}
+  - component: {fileID: 1950247189}
   - component: {fileID: 1950247188}
   m_Layer: 0
   m_Name: GameManager
@@ -194026,7 +194028,7 @@ MonoBehaviour:
   pool: {fileID: 1499634868}
   numberEffectSizing: {fileID: 1950247188}
   materialManager: {fileID: 1657202710}
-  statBounsManager: {fileID: 1542909628}
+  relicManager: {fileID: 0}
   shop_Controller: {fileID: 1788209934}
   unitList: {fileID: 1210929813}
   timer: {fileID: 128208845}
@@ -194091,6 +194093,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bestDamage: 0
   minSize: 0.6
+--- !u!114 &1950247189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1950247182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eaaa132d596c7345a7c3af59b6d5159, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ownedRelic: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 --- !u!1 &2061092202
 GameObject:
   m_ObjectHideFlags: 0
@@ -258553,6 +258568,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258563,6 +258579,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258573,6 +258590,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258583,6 +258601,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258593,6 +258612,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258603,6 +258623,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258613,6 +258634,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258623,6 +258645,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258633,6 +258656,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258643,6 +258667,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258653,6 +258678,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258663,6 +258689,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258673,6 +258700,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258683,6 +258711,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258693,6 +258722,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258703,6 +258733,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258713,6 +258744,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258723,6 +258755,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258733,6 +258766,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -258743,6 +258777,7 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    defenseMult: 0
     damage: 0
     attackSpeed: 0
     power: 0

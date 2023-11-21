@@ -1,0 +1,152 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Dynamic;
+using UnityEngine;
+
+public partial class RelicManager : MonoBehaviour
+{
+    GameManager GM;
+    public StatBonusDelegate moveSpeedM, hpM, regenM, defenseM, defenseA, 
+        damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA;
+
+    void Start()
+    {
+        GM = GameManager.instance;
+
+        moveSpeedM = new StatBonusDelegate(MoveSpeedMBonus);
+        hpM = new StatBonusDelegate(HPMBonus);
+        regenM = new StatBonusDelegate(RegenMBonus);
+        defenseM = new StatBonusDelegate(DefenseMBonus);
+        defenseA = new StatBonusDelegate(DefenseABonus);
+        damageM = new StatBonusDelegate(DamageMBonus);
+        damageA = new StatBonusDelegate(DamageABonus);
+        attackSpeedM = new StatBonusDelegate(AttackSpeedMBonus);
+        powerM = new StatBonusDelegate(PowerMBonus);
+        critA = new StatBonusDelegate(CritABonus);
+        critDamageA = new StatBonusDelegate(CritDamageABonus);
+        lifeStealA = new StatBonusDelegate(LifeStealABonus);
+    }
+
+    // [조건들]
+    // 모든 소환수, 근접/원거리/비행 소환수, 3성 소환수
+    // 1/2/3/4코 소환수, 가장 비싼 소환수, 가장 많은 소환수
+    // 리롤 가격, 리롤 할때마다, 상점 가격 (소환수/유물)
+    // 플레이어가, 일반 적, 최대 인구, 보스/엘리트
+
+    // 모든 소환수
+    public void AllSummons(StatBonusDelegate sbDelegate, float bonus)
+    {
+        var summonDatas = GM.data.summonDatas;
+
+        // 21가지의 소환수
+        for (int i = 0; i < Data.summonIndexCount; i++)
+        {
+            // 1, 2, 3성
+            for (int s = 0; s < 3; s++)
+            {
+                var stat = summonDatas[i].star[s];
+                sbDelegate(stat, bonus);
+                stat.ReFreshStat();
+            }
+        }
+    }
+
+    // 근접/원거리/비행 소환수
+    public void TypeSummons(Data.SummonType summonType, StatBonusDelegate sbDelegate, float bonus)
+    {
+        var summonDatas = GM.data.summonDatas;
+
+        // 21가지의 소환수
+        for (int i = 0; i < Data.summonIndexCount; i++)
+        {
+            // 1, 2, 3성
+            for (int s = 0; s < 3; s++)
+            {
+                var stat = summonDatas[i].star[s];
+                if (stat.type == summonType)
+                {
+                    sbDelegate(stat, bonus);
+                    stat.ReFreshStat();
+                }
+            }
+        }
+    }
+
+    // 1/2/3성 소환수 (_star 는 0/1/2)
+    public void StarSummons(int _star, StatBonusDelegate sbDelegate, float bonus)
+    {
+        var summonDatas = GM.data.summonDatas;
+
+        // 21가지의 소환수
+        for (int i = 0; i < Data.summonIndexCount; i++)
+        {
+            var stat = summonDatas[i].star[_star];
+            sbDelegate(stat, bonus);
+            stat.ReFreshStat();
+        }
+    }
+
+    public delegate void StatBonusDelegate(Data.SummonStat stat, float bonus);
+
+    public void MoveSpeedMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.moveSpeedM += bonus;
+    }
+
+    // Sight, Range, Weight은 아직 보너스 없음
+
+    public void HPMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.hpM += bonus;
+    }
+
+    public void RegenMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.regenM += bonus;
+    }
+
+    public void DefenseMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.regenM += bonus;
+    }
+
+    public void DefenseABonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.defenseA += (int)bonus;
+    }
+
+    public void DamageMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.damageM += bonus;
+    }
+
+    public void DamageABonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.damageA += (int)bonus;
+    }
+
+    public void AttackSpeedMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.attackSpeedM += bonus;
+    }
+
+    public void PowerMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.powerM += bonus;
+    }
+
+    public void CritABonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.critA += (int)bonus;
+    }
+
+    public void CritDamageABonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.critDamageA += (int)bonus;
+    }
+
+    public void LifeStealABonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.lifestealA += (int)bonus;
+    }
+}

@@ -171,12 +171,12 @@ public class Summon : Entity
     }
 
     // 피격 (외부에서 호출)
-    public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0)
+    public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
     {
         Knockback(opponent.transform.position, _power);
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
-        base.Attacked(opponent, _damage, _power, crit);
+        base.Attacked(opponent, _damage, _power, crit, critDamage);
     }
 
     protected void CheckingOutside(float OSSqrD, float PSSqrD)
