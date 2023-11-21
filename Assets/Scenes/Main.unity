@@ -64769,6 +64769,99 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1038968107
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1038968109}
+  - component: {fileID: 1038968108}
+  m_Layer: 0
+  m_Name: RelicDropsSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1038968108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038968107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab1264812d3b0842a340fe1da1c7b91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sprites:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: ebf7c12dc750ad641b54c89841d6ca34, type: 3}
+  - {fileID: 21300000, guid: 3781d150c766f254d81db755aadb67ea, type: 3}
+  - {fileID: 21300000, guid: 0c26e11a8b466294f903f6a4e57afa99, type: 3}
+  - {fileID: 21300000, guid: 40860caf38cb82142a078e28d9218a1e, type: 3}
+  - {fileID: 21300000, guid: 1427d1db90844944184f47f38bca8ebf, type: 3}
+  - {fileID: 21300000, guid: 2ae1a7a9af6b43d46b65ef83e5a681d7, type: 3}
+  - {fileID: 21300000, guid: e5c9c91d811bcb944b8f6c0f9fd2a7bd, type: 3}
+  - {fileID: 21300000, guid: ff3af998bfedb2a4bb2c24628a0bc4d0, type: 3}
+  - {fileID: 21300000, guid: 7dda904dc612d8e42a39a6ec784c4333, type: 3}
+  - {fileID: 21300000, guid: 7d45a207c697f1b43af2a529743823b6, type: 3}
+  - {fileID: 21300000, guid: da0bfd8023c326944bfa082bd2630019, type: 3}
+  - {fileID: 21300000, guid: fb50bcccd372bc541b02caa6eacb8ee1, type: 3}
+  - {fileID: 21300000, guid: df8449b8bea0c654da4a500eb9045577, type: 3}
+  - {fileID: 21300000, guid: c6f49a8c4ccd7a843b9af460ff45ae76, type: 3}
+  - {fileID: 21300000, guid: 94eac91ed207a63489fd58f5425a3f92, type: 3}
+  - {fileID: 21300000, guid: bbc3a080d5df26e4082abb2771251536, type: 3}
+  - {fileID: 21300000, guid: 571e52d7f31e3e743bdc830a855a1a20, type: 3}
+  - {fileID: 21300000, guid: b42a643d1c8b27a46b142dbbfe496b1c, type: 3}
+  - {fileID: 21300000, guid: 079cb0122b8efb043a8e78a4c5db0280, type: 3}
+  - {fileID: 21300000, guid: 79b4b7a574c6b1844922e8850e9b2d78, type: 3}
+  - {fileID: 21300000, guid: 17124b3e23131f64bb024b87a578d7b1, type: 3}
+  - {fileID: 21300000, guid: 31dbc9f9e73ce2a4ead28ee0d0b3c654, type: 3}
+  - {fileID: 21300000, guid: 8c55c2594cd771446a1362772917741b, type: 3}
+  - {fileID: 21300000, guid: d6870dc1497e1fa48bb31a73bd8b5379, type: 3}
+  - {fileID: 21300000, guid: 20c17d0dd8937d44ca1e1e33bb7b0e86, type: 3}
+  - {fileID: 21300000, guid: 822f77f637a4cb34cb2a240a851bdc60, type: 3}
+  - {fileID: 21300000, guid: 4d93bfb2a4671c846b475747ef3b97b9, type: 3}
+  - {fileID: 21300000, guid: 9c38ea86ff45a3e4a8d4667867222ea2, type: 3}
+  - {fileID: 21300000, guid: 9127bc5d2255e8f498c24339778466a9, type: 3}
+  - {fileID: 21300000, guid: 305ed3e815148194aa458a2c9256082e, type: 3}
+  - {fileID: 21300000, guid: 3dd726f764e0b0242b524d726fd48116, type: 3}
+  - {fileID: 21300000, guid: eeb4f264b23fc904b90bff0deb7369a5, type: 3}
+  - {fileID: 21300000, guid: cb3fe429997a26a4e951b78ee6a2e3f2, type: 3}
+  - {fileID: 21300000, guid: c04446b859e45d84e9f97bb6e38fac90, type: 3}
+  - {fileID: 21300000, guid: 0d18508fe45e184479c43d78c20b4792, type: 3}
+  - {fileID: 21300000, guid: c1e4d054ffb46b143b41c9896c2707fe, type: 3}
+  - {fileID: 21300000, guid: 8e9c1bb66a4556943aa89bb7352f3f1e, type: 3}
+  - {fileID: 21300000, guid: fe045ea6aaff71c44a17ac9c4d17c749, type: 3}
+  gradeMaterials:
+  - {fileID: 2100000, guid: f2bc654230f343749a95dbd98936b507, type: 2}
+  - {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}
+  - {fileID: 2100000, guid: 1cf7a24db47aa354ab90398a2ffda7de, type: 2}
+  - {fileID: 2100000, guid: cf6346424d6be0e4990a46a806861c5c, type: 2}
+  - {fileID: 2100000, guid: 740b23159c8d9184ea5374a3bec9181f, type: 2}
+  relicDropsPrefab: {fileID: 513495143448210903, guid: 8260ecd7c38bd2542a5f0a7d9d413424, type: 3}
+--- !u!4 &1038968109
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038968107}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1950247184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1118475886
 GameObject:
   m_ObjectHideFlags: 0
@@ -193730,52 +193823,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1542909627
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1542909629}
-  - component: {fileID: 1542909628}
-  m_Layer: 0
-  m_Name: StatBonusManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1542909628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1542909627}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6f8ab3e493529e459512709bdbb975a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  GM: {fileID: 0}
-  bonus: 0.1
---- !u!4 &1542909629
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1542909627}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1950247184}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1657202709
 GameObject:
   m_ObjectHideFlags: 0
@@ -194029,7 +194076,8 @@ MonoBehaviour:
   numberEffectSizing: {fileID: 1950247188}
   materialManager: {fileID: 1657202710}
   relicManager: {fileID: 1950247189}
-  shop_Controller: {fileID: 1788209934}
+  relicDropsSpawner: {fileID: 1038968108}
+  shopController: {fileID: 1788209934}
   unitList: {fileID: 1210929813}
   timer: {fileID: 128208845}
   data: {fileID: 2110091159}
@@ -194063,7 +194111,7 @@ Transform:
   - {fileID: 2110091160}
   - {fileID: 1657202711}
   - {fileID: 1928855388}
-  - {fileID: 1542909629}
+  - {fileID: 1038968109}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1950247187
@@ -258954,6 +259002,457 @@ MonoBehaviour:
     pCost300: 0
     sumOfPercent: 0
     rerollCost: 0
+  relicDatas:
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
+  - index: 0
+    name: 
+    info: 
+    grade: 0
+    combines: 
 --- !u!4 &2110091160
 Transform:
   m_ObjectHideFlags: 0
@@ -258968,6 +259467,52 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1950247184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2111482437
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2111482439}
+  - component: {fileID: 2111482438}
+  m_Layer: 0
+  m_Name: Tester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2111482438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2111482437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a06787f106e5de445984456830ac228a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GM: {fileID: 1950247183}
+  grade: 0
+--- !u!4 &2111482439
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2111482437}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.97, y: 0.3, z: -499.8892}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1607836956833685162
 PrefabInstance:
@@ -259077,3 +259622,4 @@ SceneRoots:
   - {fileID: 1118475888}
   - {fileID: 1201452244}
   - {fileID: 957088941}
+  - {fileID: 2111482439}
