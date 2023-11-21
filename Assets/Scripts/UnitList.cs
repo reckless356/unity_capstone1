@@ -29,6 +29,7 @@ public class UnitList : MonoBehaviour
     PlayerSummon playerSummon;
     Data data;
     Level level;
+    ShopController shop_Controller;
     private bool leftbutton = false;
     private bool rightbutton = false;
     private int pressedCur;
@@ -52,6 +53,7 @@ public class UnitList : MonoBehaviour
         playerData = GameManager.instance.playerData;
         playerSummon = GameManager.instance.playerSummon;
         data = GameManager.instance.data;
+        shop_Controller = GameManager.instance.shop_Controller;
 
         var root = GetComponent<UIDocument>().rootVisualElement;
         main = root.Q<VisualElement>("main");
@@ -133,6 +135,8 @@ public class UnitList : MonoBehaviour
     private void SellUnit(int i, int j)
     {
         summonList[i, j][0].DeleteUnit();
+        playerData.gold += (int)(data.summonDatas[i].star[j].price * 0.5f);
+        shop_Controller.Refresh();
         /*summonList[i, j].RemoveAt(0);
         num[i,j]--;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {
@@ -206,7 +210,6 @@ public class UnitList : MonoBehaviour
                             pressedIdx = curIdx[i];
                             pressedStar = j;
                             summonList[curIdx[i], j][0].liststate = 2;
-                            Debug.Log(pressedIdx);
                             //SellUnit(curIdx[i], j);
                         }
                     }
@@ -231,7 +234,6 @@ public class UnitList : MonoBehaviour
             if (rightbutton == true && num[pressedIdx, pressedStar] > 0)
             {
                 SellUnit(pressedIdx, pressedStar);
-                Debug.Log(pressedIdx);
             }
         }
         else
