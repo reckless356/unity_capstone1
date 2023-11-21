@@ -428,8 +428,6 @@ public class Summon : Entity
     public virtual void Sell()
     {
         liststate = 0;
-        anim.SetTrigger("Die");
-        animShadow.SetTrigger("Die");
         isDied = true;
 
         StartCoroutine(Selling());
