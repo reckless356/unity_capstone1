@@ -75,7 +75,7 @@ public class ShopController : MonoBehaviour
         //label초기화
         labelLevel.text = "Lv." + playerData.level.ToString();
         labelGold.text = playerData.gold.ToString();
-        labelSummonNum.text = playerSummon.GetSummonCount().ToString() + "/" + playerData.maxSummon.ToString();
+        labelSummonNum.text = playerSummon.GetSummonCount().ToString() + "/" + data.levelDatas[playerData.level].maxSummon.ToString();
         
         //버튼 크기 초기값 저장
         levelUpButtonScale = levelUpButton.transform.scale;
@@ -201,7 +201,7 @@ public class ShopController : MonoBehaviour
         buyButton1.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton1State", 0.05f);
 
-        if(playerData.gold - data.summonDatas[curBuyIndex[0]].star[0].price < 0 || playerSummon.GetSummonCount() == playerData.maxSummon){
+        if(playerData.gold - data.summonDatas[curBuyIndex[0]].star[0].price < 0 || playerSummon.GetSummonCount() == data.levelDatas[playerData.level].maxSummon){
             return;
         }else{
             playerData.gold -= data.summonDatas[curBuyIndex[0]].star[0].price;
@@ -226,7 +226,7 @@ public class ShopController : MonoBehaviour
         buyButton2.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton2State", 0.05f);
 
-        if(playerData.gold - data.summonDatas[curBuyIndex[1]].star[0].price < 0 || playerSummon.GetSummonCount() == playerData.maxSummon){
+        if(playerData.gold - data.summonDatas[curBuyIndex[1]].star[0].price < 0 || playerSummon.GetSummonCount() == data.levelDatas[playerData.level].maxSummon){
             return;
         }else{
             playerData.gold -= data.summonDatas[curBuyIndex[1]].star[0].price;
@@ -252,7 +252,7 @@ public class ShopController : MonoBehaviour
         buyButton3.transform.scale = buyButtonScale * 0.95f;
         Invoke("ResetBuyButton3State", 0.05f);
 
-        if(playerData.gold - data.summonDatas[curBuyIndex[2]].star[0].price < 0 || playerSummon.GetSummonCount() == playerData.maxSummon){
+        if(playerData.gold - data.summonDatas[curBuyIndex[2]].star[0].price < 0 || playerSummon.GetSummonCount() == data.levelDatas[playerData.level].maxSummon){
             return;
         }else{
             playerData.gold -= data.summonDatas[curBuyIndex[2]].star[0].price;

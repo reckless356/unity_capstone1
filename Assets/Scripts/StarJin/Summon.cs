@@ -144,7 +144,7 @@ public class Summon : Entity
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(myOriginPos, originComebackDistance * 1.5f);
+        Gizmos.DrawWireSphere(myOriginPos, originComebackDistance * 1.3f);
 
         // Gizmos.color = Color.blue;
         // Gizmos.DrawWireSphere(transform.position, stat.sight * sightUse);
@@ -184,12 +184,12 @@ public class Summon : Entity
     }
 
     // 피격 (외부에서 호출)
-    public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0)
+    public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
     {
         Knockback(opponent.transform.position, _power);
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
-        base.Attacked(opponent, _damage, _power, crit);
+        base.Attacked(opponent, _damage, _power, crit, critDamage);
     }
 
     protected void CheckingOutside(float OSSqrD, float PSSqrD)
@@ -234,7 +234,7 @@ public class Summon : Entity
             if (stat.type == Data.SummonType.ranger)
             {
                 // 복귀 거리를 벗어나면 복귀
-                if (playerSummonSqrD > originComebackDistance * originComebackDistance * 1.69f)
+                if (originSummonSqrD > originComebackDistance * originComebackDistance * 1.69f)
                 {
                     StartComeback();
                 }

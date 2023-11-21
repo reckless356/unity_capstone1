@@ -79,7 +79,7 @@ public class Data : MonoBehaviour
         public float power;
         public int crit;
         public int critDamage;
-        public float lifesteal;
+        public int lifesteal;
         public float range;
 
         public int projectileNum;
@@ -98,9 +98,9 @@ public class Data : MonoBehaviour
             weight = statOrigin.weight * statBonus.weightM;
             hp = (int)Mathf.Round(statOrigin.hp * statBonus.hpM);
             regen = statOrigin.regen * statBonus.regenM;
-            defense = (int)Mathf.Round(statOrigin.defense * statBonus.defenseM);
+            defense = (int)Mathf.Round(statOrigin.defense * statBonus.defenseM) + statBonus.defenseA;
             damage = (int)Mathf.Round(statOrigin.damage * statBonus.damageM) + statBonus.damageA;
-            attackSpeed = statOrigin.attackSpeed * statBonus.attackSpeedM;
+            attackSpeed = statOrigin.attackSpeed / statBonus.attackSpeedM;
             power = statOrigin.power * statBonus.powerM;
             crit = statOrigin.crit + statBonus.critA;
             critDamage = 200 + statBonus.critDamageA;
@@ -119,13 +119,14 @@ public class Data : MonoBehaviour
         public float hpM = 1;
         public float regenM = 1;
         public float defenseM = 1;
+        public int defenseA = 0;
         public float damageM = 1;
         public int damageA = 0;
         public float attackSpeedM = 1;
         public float powerM = 1;
         public int critA = 0;
         public int critDamageA = 0;
-        public float lifestealA = 0;
+        public int lifestealA = 0;
     }
 
     // 본래의 스탯 값
@@ -142,7 +143,7 @@ public class Data : MonoBehaviour
         public float attackSpeed;
         public float power;
         public int crit;
-        public float lifesteal;
+        public int lifesteal;
         public float range;
     }
 
@@ -152,6 +153,7 @@ public class Data : MonoBehaviour
         public int hp; // 시간에 따라 달라지는 체력
         public int originHp; // 0분 시점의 체력
         public int defense;
+        public float defenseMult; // 일반 적의 방어 배율
 
         public int damage;
         public float attackSpeed;
@@ -160,7 +162,7 @@ public class Data : MonoBehaviour
 
         public float moveSpeed;
         public float weight;
-        public int gold; // 처치 보상
+        public float gold; // 처치 보상
     }
 
     [System.Serializable]

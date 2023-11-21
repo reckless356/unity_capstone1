@@ -46,7 +46,6 @@ public class Drops : MonoBehaviour
         // 수집 되었다면
         if (isCollected)
         {
-            pullSpeed += Time.deltaTime;
             transform.position = Vector3.MoveTowards(transform.position, magnet.position, pullSpeed * Time.deltaTime);
             float sqrDistance = (transform.position - magnet.position).sqrMagnitude;
 
@@ -93,6 +92,7 @@ public class Drops : MonoBehaviour
                 }
             }
         }
+        else pullSpeed *= 1.05f;
     }
 
     public void Collected(Transform _transform)

@@ -67,7 +67,7 @@ public class Entity : MonoBehaviour
         randomLayer = Random.Range(0f, 1f);
     }
 
-    protected void Start()
+    protected virtual void Start()
     {
         GM = GameManager.instance;
 
@@ -157,7 +157,7 @@ public class Entity : MonoBehaviour
         animShadow.SetFloat("Speed", speed);
     }
 
-    protected void FlipSprite(bool _isLeft)
+    protected virtual void FlipSprite(bool _isLeft)
     {
         isLeft = _isLeft;
         Vector3 scale = transform.localScale;
@@ -171,7 +171,7 @@ public class Entity : MonoBehaviour
     }
 
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
-    protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0)
+    protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0, int critDamage = 200)
     {
         float attackFinish = attackEndTime;
         anim.SetTrigger("Attack");
@@ -189,7 +189,7 @@ public class Entity : MonoBehaviour
             {
                 foreach (Entity opponent in opponents)
                 {
-                    opponent.Attacked(this, _damage, _power, crit);
+                    opponent.Attacked(this, _damage, _power, crit, critDamage);
                 }
             }
         }
@@ -199,22 +199,22 @@ public class Entity : MonoBehaviour
     }
 
 
-    public virtual void Attacked(Entity opponent, int _damage, float _power, int crit = 0)
+    public virtual void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
     {
-        int realDamage = Damaged(_damage, crit);
+        int realDamage = Damaged(_damage, crit, critDamage);
         if (isEnemy) GM.information.AddDamageToSummon((int)opponent.stat.index, realDamage);
     }
 
     // 일단은 적 전용
     public virtual void Shooted(Projectile projectile)
     {
-        int realDamage = Damaged(projectile.damage, projectile.crit);
+        int realDamage = Damaged(projectile.damage, projectile.crit, projectile.critDamage);
         if (isEnemy) GM.information.AddDamageToSummon((int)projectile.summonIndex, realDamage);
         Knockback(GM.playerPos, projectile.power);
     }
 
     // 체력을 깎고, 사망했는지 판단
-    public virtual int Damaged(int damage, int crit = 0)
+    public virtual int Damaged(int damage, int crit = 0, int critDamage = 200)
     {
         bool isSummon = false;
         bool isCrit = Random.Range(0, 100) < crit;
@@ -225,7 +225,7 @@ public class Entity : MonoBehaviour
             isSummon = false;
 
         int _defense = isSummon ? stat.defense : defense;
-        int realDamage = isCrit ? damage * 2 - _defense : damage - _defense;
+        int realDamage = isCrit ? (int)(damage * (critDamage * 0.01f)) - _defense : damage - _defense;
         Color color;
 
         realDamage = realDamage < 0 ? 0 : realDamage;

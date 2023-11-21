@@ -31,13 +31,13 @@ public class SummonMelee : Summon
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
         {
-            StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer, stat.crit));
+            StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer, stat.crit, stat.critDamage));
         }
     }
 
-    protected override IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0)
+    protected override IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0, int critDamage = 200)
     {
-        StartCoroutine(base.Attack(_damage, _power, multi, opponentLayer, crit));
+        StartCoroutine(base.Attack(_damage, _power, multi, opponentLayer, crit, critDamage));
 
         yield return new WaitForSeconds(attackEndTime);
         StartIdle();

@@ -15,7 +15,7 @@ public class Enemy : Entity
     public float power = 1f;
     public float moveSpeed = 1f;
     public int multi = 1;
-    public int gold;
+    public float gold;
 
     SpriteRenderer sr;
 
@@ -43,6 +43,11 @@ public class Enemy : Entity
         Dictionaries.colliderEnemyDict[bodyCollider] = enemyScript;
     }
 
+    protected override void Start()
+    {
+        base.Start();
+    }
+
     // Update is called once per frame
     protected override void FixedUpdate()
     {
@@ -57,23 +62,24 @@ public class Enemy : Entity
         StartCoroutine(InitBoost());
     }
 
+    Data.EnemyStat enemyStat;
     // Stat 초기화
     public void InitiateStat(Data.EnemyIndex index)
     {
         if (!GM) GM = GameManager.instance;
-        var stat = GM.data.enemyStats[(int)index];
-        maxHp = stat.hp;
-        if (maxHp == 0) maxHp = stat.originHp;
+        enemyStat = GM.data.enemyStats[(int)index];
+        maxHp = enemyStat.hp;
+        if (maxHp == 0) maxHp = enemyStat.originHp;
         curHp = maxHp;
-        defense = stat.defense;
-        damage = stat.damage;
-        attackSpeed = stat.attackSpeed;
-        power = stat.power;
-        moveSpeed = stat.moveSpeed;
-        multi = stat.multi;
-        rb.mass = stat.weight;
+        defense = enemyStat.defense;
+        damage = enemyStat.damage;
+        attackSpeed = enemyStat.attackSpeed;
+        power = enemyStat.power;
+        moveSpeed = enemyStat.moveSpeed;
+        multi = enemyStat.multi;
+        rb.mass = enemyStat.weight;
         knockbackMult = 0.3f / rb.mass;
-        gold = stat.gold;
+        gold = enemyStat.gold;
     }
 
     protected override void Move()
@@ -123,14 +129,14 @@ public class Enemy : Entity
     }
 
     // 피격 (외부에서 호출)
-    public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0)
+    public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
     {
         if (!isBoss) bodyCollider.isTrigger = true;
         Knockback(GM.playerPos, _power);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
-        base.Attacked(opponent, _damage, _power, crit);
+        base.Attacked(opponent, _damage, _power, crit, critDamage);
     }
 
     public override void Shooted(Projectile projectile)
@@ -187,9 +193,15 @@ public class Enemy : Entity
         // 일반적 보상 드랍
         if (!isBoss)
         {
-            var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
             float groundDistance = 0.3f + Random.Range(0, 0.15f);
-            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, gold);
+            int coinValue = 2;
+            int coinNum = GM.player.AddGold(enemyStat.gold, coinValue);
+
+            for (; coinNum > 0; coinNum--)
+            {
+                var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
+                Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, coinValue);
+            }
         }
     }
 }

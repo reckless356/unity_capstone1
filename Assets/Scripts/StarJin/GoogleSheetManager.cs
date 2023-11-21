@@ -8,7 +8,7 @@ using System.Linq;
 public class GoogleSheetManager : MonoBehaviour
 {
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
-    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:J21";
+    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:K21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:I21";
     public Data data;
     ShopController shopController;
@@ -23,16 +23,18 @@ public class GoogleSheetManager : MonoBehaviour
         string tsv = www.downloadHandler.text;
         SheetToSummonData(tsv);
 
+        www = UnityWebRequest.Get(ShopURL);
+        yield return www.SendWebRequest();
+        tsv = www.downloadHandler.text;
+        SheetToShopData(tsv);
+
         www = UnityWebRequest.Get(EnemyURL);
         yield return www.SendWebRequest();
         tsv = www.downloadHandler.text;
         SheetToEnemyData(tsv);
 
-        www = UnityWebRequest.Get(ShopURL);
-        yield return www.SendWebRequest();
-        tsv = www.downloadHandler.text;
-        SheetToShopData(tsv);
-        
+        Debug.Log("Load Finish");
+
         shopController.RandomizeShop();
         shopController.Refresh();
     }
@@ -69,7 +71,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "ATKSPD", (data, value) => data.star[0].statOrigin.attackSpeed = float.Parse(value) },
             { "POWER", (data, value) => data.star[0].statOrigin.power = float.Parse(value) },
             { "CRIT", (data, value) => data.star[0].statOrigin.crit = int.Parse(value) },
-            { "LIFESTL", (data, value) => data.star[0].statOrigin.lifesteal = float.Parse(value) },
+            { "LIFESTL", (data, value) => data.star[0].statOrigin.lifesteal = int.Parse(value) },
             { "RANGE", (data, value) => data.star[0].statOrigin.range = float.Parse(value) },
             { "SIGHT", (data, value) => data.star[0].statOrigin.sight = float.Parse(value) },
             { "PNUM", (data, value) => data.star[0].projectileNum = int.Parse(value) },
@@ -108,8 +110,6 @@ public class GoogleSheetManager : MonoBehaviour
         // 다른 초기화 함수를 호출합니다.
         SetNextStar(1);
         SetNextStar(2);
-
-        Debug.Log("Load Finish");
     }
 
     void SheetToEnemyData(string tsv)
@@ -128,10 +128,11 @@ public class GoogleSheetManager : MonoBehaviour
             { "WEI", (data, value) => data.weight = float.Parse(value) },
             { "HP", (data, value) => data.originHp = int.Parse(value) } ,
             { "DEF", (data, value) => data.defense = int.Parse(value) },
+            { "DEFMULT", (data, value) => data.defenseMult = float.Parse(value) },
             { "ATK", (data, value) => data.damage = int.Parse(value) },
             { "ATKSPD", (data, value) => data.attackSpeed = float.Parse(value) },
             { "POWER", (data, value) => data.power = float.Parse(value) },
-            { "GOLD", (data, value) => data.gold = int.Parse(value) }
+            { "GOLD", (data, value) => data.gold = float.Parse(value) }
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복

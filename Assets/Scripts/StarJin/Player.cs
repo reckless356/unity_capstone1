@@ -20,6 +20,8 @@ public class Player : MonoBehaviour
     Vector3 targetPosition;
     bool isMoving = false;
 
+    public float savedGold = 0f;
+
     private void Start()
     {
         targetPosition = transform.position;
@@ -28,6 +30,15 @@ public class Player : MonoBehaviour
     private void Update()
     {
         MovePlayer();
+    }
+
+    // gold만큼을 더하고, coin원짜리 동전이 몇개 생성될지를 리턴
+    public int AddGold(float gold, int coin)
+    {
+        savedGold += gold;
+        int coinNum = (int)savedGold / coin;
+        savedGold -= coinNum * coin;
+        return coinNum;
     }
 
     void MovePlayer()
