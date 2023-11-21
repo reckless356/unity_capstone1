@@ -146,6 +146,10 @@ public class PlayerSummon : MonoBehaviour
         {
             unitList.totalnum++;
         }
+        if (unitList.num[(int)index, 0] * unitList.num[(int)index, 1] * unitList.num[(int)index, 2] != 0)
+        {
+            unitList.unitFlag[(int)index] = true;
+        }
         unitList.refresh();
 
         switch (summon.stat.type)

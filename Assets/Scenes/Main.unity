@@ -665,7 +665,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2df40f6351829c149aab29672f69edce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  size: 80
 --- !u!19719996 &1133110793
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -17057,7 +17056,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2df40f6351829c149aab29672f69edce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  size: 80
 --- !u!19719996 &1203255333
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -49635,7 +49633,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2df40f6351829c149aab29672f69edce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  size: 80
 --- !u!19719996 &1444662511
 TilemapCollider2D:
   m_ObjectHideFlags: 0
@@ -49956,7 +49953,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2df40f6351829c149aab29672f69edce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  size: 80
 --- !u!19719996 &1787761110
 TilemapCollider2D:
   m_ObjectHideFlags: 0

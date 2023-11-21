@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 public class UnitList : MonoBehaviour
 {
     public int[,] num = new int[21, 3];
+    public bool[] unitFlag = new bool[21];
     private int index = 0;
     private int[] curIdx = new int[12];
     public int totalnum = 0;
@@ -35,6 +36,9 @@ public class UnitList : MonoBehaviour
     private int pressedCur;
     private int pressedIdx;
     private int pressedStar;
+    public float sellPercent = 0.5f;
+    public bool flagUpgrade = false;
+    public int flagReroll = 0;
 
     // Start is called before the first frame update
     void Start()
@@ -47,7 +51,9 @@ public class UnitList : MonoBehaviour
             for (j = 0; j < 3; j++)
             {
                 summonList[i, j] = new List<Summon>();
+                num[i, j] = 0;
             }
+            unitFlag[i] = false;
         }
 
         playerData = GameManager.instance.playerData;
@@ -78,13 +84,6 @@ public class UnitList : MonoBehaviour
             }
         }
 
-        for (i = 0; i < 21; i++)
-        {
-            for (j = 0; j < 3; j++)
-            {
-                num[i, j] = 0;
-            }
-        }
         totalnum = 0;
 
         summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
@@ -116,6 +115,81 @@ public class UnitList : MonoBehaviour
         refresh();
     }
 
+    public int ReturnThreeUnitNum() {
+        int i, unitNum=0;
+        for(i=0;i<21;i++) {
+            unitNum += num[i,2];
+        }
+
+        return unitNum;
+    }
+
+    public void SellRandomUnit(Summon summon) {
+        int i, j, k, randomValue;
+
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = 0; k < summonList[i, j].Count; k++)
+                    {
+                        if (summonList[i, j][k] == summon)
+                        {
+                            summonList[i, j][k].DeleteUnit();
+                            playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
+                            shop_Controller.Refresh();
+                        }
+                    }
+                }
+            }
+        }
+
+        randomValue = Random.Range(18, 20);
+        playerSummon.AddSummon((Data.SummonIndex)randomValue, 0);
+    }
+
+    public void SellAllUnit() {
+        int i, j, k;
+
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = summonList[i,j].Count-1; k >= 0; k--)
+                    {
+                        summonList[i, j][k].DeleteUnit();
+                        playerData.gold += data.summonDatas[i].star[j].price * 2;
+                    }
+                }
+            }
+        }
+        shop_Controller.Refresh();
+    }
+
+    public Data.SummonIndex MostHavingUnit() {
+        int i, j;
+        int mostUnit = -1;
+        int mostNum = 0;
+        int tempNum = 0;
+
+        for(i=0;i<21;i++) {
+            for(j=0;j<3;j++) {
+                tempNum += num[i,j];
+            }
+            if (mostNum < tempNum) {
+                mostUnit = i;
+                mostNum = tempNum;
+            }
+            tempNum = 0;
+        }
+
+        return (Data.SummonIndex) mostUnit;
+    }
+
     private void UpgradeUnit(int i, int j)
     {
         summonList[i, j][2].DeleteUnit();
@@ -127,15 +201,25 @@ public class UnitList : MonoBehaviour
             totalnum--;
         }*/
 
-        playerSummon.AddSummon((Data.SummonIndex)i, j + 1);
+        if (flagUpgrade && j == 1) {
+            playerData.gold += data.summonDatas[i].star[1].price;
+            if (flagReroll == 0) {
+                shop_Controller.Refresh();
+            }
+        }
 
-        refresh();
+        if (flagReroll > 0) {
+            shop_Controller.freeReroll += flagReroll;
+            shop_Controller.Refresh();
+        }
+
+        playerSummon.AddSummon((Data.SummonIndex)i, j + 1);
     }
 
     private void SellUnit(int i, int j)
     {
         summonList[i, j][0].DeleteUnit();
-        playerData.gold += (int)(data.summonDatas[i].star[j].price * 0.5f);
+        playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
         shop_Controller.Refresh();
         /*summonList[i, j].RemoveAt(0);
         num[i,j]--;
@@ -164,6 +248,10 @@ public class UnitList : MonoBehaviour
                             if (num[i, 0] + num[i, 1] + num[i, 2] == 0)
                             {
                                 totalnum--;
+                            }
+                            if (num[i, 0] * num[i, 1] * num[i, 2] == 0)
+                            {
+                                unitFlag[i] = false;
                             }
                             refresh();
                         }
