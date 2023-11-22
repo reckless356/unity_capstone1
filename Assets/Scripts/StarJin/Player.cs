@@ -1,34 +1,39 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class Player : MonoBehaviour
+public class Player : Entity
 {
     [SerializeField]
     Transform spriteTF;
     [SerializeField]
-    Animator anim;
-    [SerializeField]
-    Animator animShadow;
-    [SerializeField]
     Camera cam;
     [SerializeField]
-    CircleCollider2D bodyCollider;
+    Slider hpSlider;
     [SerializeField]
-    Rigidbody2D rb;
+    Image hpFillImage;
+
+    public int maxHp = 100;
+    public float hpRegen = 1f;
 
     Vector3 targetPosition;
-    bool isMoving = false;
+    bool isMouseMoving = false;
 
     public float savedGold = 0f;
 
-    private void Start()
+    protected override void Start()
     {
+        base.Start();
         targetPosition = transform.position;
+        curHp = maxHp;
+        RefreshHpSlider();
+        StartCoroutine(RegenerateHP());
     }
 
-    private void Update()
+    protected override void Update()
     {
+        base.Update();
         MovePlayer();
     }
 
@@ -39,6 +44,40 @@ public class Player : MonoBehaviour
         int coinNum = (int)savedGold / coin;
         savedGold -= coinNum * coin;
         return coinNum;
+    }
+
+    float remainRegen;
+    // 1초마다 체력 1% 회복
+    IEnumerator RegenerateHP()
+    {
+        while (!isDied)
+        {
+            yield return Util.wait1sec;
+
+            float regen = maxHp * (0.01f * hpRegen);
+            remainRegen += regen % 1;
+            if (remainRegen >= 1)
+            {
+                remainRegen--;
+                regen++;
+            }
+            curHp += (int)regen;
+            if (curHp > maxHp) curHp = maxHp;
+            RefreshHpSlider();
+        }
+    }
+
+    void RefreshHpSlider()
+    {
+        if(curHp <= 0) hpFillImage.enabled = false;
+        hpSlider.value = curHp / (float)maxHp;
+    }
+
+    public override int Damaged(int damage, int crit = 0, int critDamage = 200)
+    {
+        int ret = base.Damaged(damage, crit, critDamage);
+        RefreshHpSlider();
+        return ret;
     }
 
     void MovePlayer()
@@ -93,15 +132,15 @@ public class Player : MonoBehaviour
         {
             targetPosition = cam.ScreenToWorldPoint(Input.mousePosition);
             targetPosition.z = transform.position.z; // z-좌표는 변경하지 않음
-            isMoving = true;
+            isMouseMoving = true;
         }
 
         if ((transform.position - targetPosition).sqrMagnitude < 0.1f)
         {
-            isMoving = false;
+            isMouseMoving = false;
         }
 
-        if (isMoving)
+        if (isMouseMoving)
         {
             Vector2 moveDirection = targetPosition - transform.position;
             Util.MoveToDirection(rb, moveDirection.normalized, GameManager.instance.playerData.moveSpeed);

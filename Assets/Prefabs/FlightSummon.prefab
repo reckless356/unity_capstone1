@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35ac8aaad7e3d374993878a0fd3e80cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  GM: {fileID: 0}
   isStun: 0
   isImmune: 0
   isLeft: 0
@@ -55,6 +56,7 @@ MonoBehaviour:
   curHp: 0
   defense: 0
   stat:
+    index: 0
     cost: 0
     type: 0
     price: 0
@@ -70,6 +72,7 @@ MonoBehaviour:
     attackSpeed: 0
     power: 0
     crit: 0
+    critDamage: 0
     lifesteal: 0
     range: 0
     projectileNum: 0
@@ -80,6 +83,9 @@ MonoBehaviour:
   - 0
   - 0
   isDummy: 0
+  isBoss: 0
+  isEnemy: 0
+  hitColor: {r: 1, g: 0.5411765, b: 0.5411765, a: 1}
   textureOutline: {fileID: 5727839825701039204}
   chasingEnemy: {fileID: 0}
   state: 0
@@ -349,12 +355,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sr: {fileID: 887097797897054495}
-  textureFromMaterial: {fileID: 0}
-  outlineColor: {r: 1.8821331, g: 0.67222726, b: 0.47053328, a: 1}
-  star:
-  - {r: 1.8821331, g: 0.67222726, b: 0.47053328, a: 1}
-  - {r: 1.6981132, g: 1.6981132, b: 1.6981132, a: 1}
-  - {r: 3.0109582, g: 2.2781088, b: 0.18917017, a: 1}
 --- !u!1 &8640289228053004913
 GameObject:
   m_ObjectHideFlags: 0

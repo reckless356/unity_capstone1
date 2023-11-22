@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
 
 public class AttackArea : MonoBehaviour
 {
+    GameManager GM;
+
     public float radius = 0.5f;
     public int maxColliders;
 
@@ -22,6 +25,11 @@ public class AttackArea : MonoBehaviour
         hitColliders = new Collider2D[maxColliders];
     }
 
+    private void Start()
+    {
+        GM = GameManager.instance;
+    }
+
     /// <summary>
     /// 공격당할 적들의 배열을 반환
     /// </summary>
@@ -37,11 +45,14 @@ public class AttackArea : MonoBehaviour
             float distance = (attacker.position - collider.transform.position).sqrMagnitude;
 
             Entity entity = null;
+            Summon summon;
 
             if ((opponentLayer & (1 << LayerMask.NameToLayer("Enemy"))) != 0)
                 entity = Dictionaries.colliderEnemyDict[collider as CircleCollider2D];
             else if ((opponentLayer & (1 << LayerMask.NameToLayer("Summon"))) != 0)
-                entity = Dictionaries.colliderSummonDict[collider as CircleCollider2D];
+                if (Dictionaries.colliderSummonDict.TryGetValue(collider as CircleCollider2D, out summon))
+                    entity = summon;
+                else entity = GM.player;
 
             if (entity != null)
             {

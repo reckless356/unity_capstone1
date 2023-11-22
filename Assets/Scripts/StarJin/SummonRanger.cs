@@ -141,28 +141,6 @@ public class SummonRanger : Summon
         isAttacking = false;
     }
 
-    void StartShooting()
-    {
-        state = State.shooting;
-    }
-
-    // 추격
-    public override void StartChasing(Enemy chasing)
-    {
-        // 현재 추격중인 적이 아닌 새로운 적이라면
-        if (chasingEnemy != chasing)
-        {
-            chasingEnemy = chasing;
-        }
-        state = State.chasing;
-    }
-
-    // 강제 복귀
-    public override void StartComeback()
-    {
-        state = State.comeback;
-    }
-
     IEnumerator FindCorutine()
     {
         while (!isDied)
@@ -173,7 +151,6 @@ public class SummonRanger : Summon
             FindEnemy();
         }
     }
-
 
     Collider2D[] hitColliders;
     /// <summary> 가장 가까운 적을 추격 (Idle, Shooting 상태에서만 호출) </summary>
@@ -205,5 +182,27 @@ public class SummonRanger : Summon
 
         StartChasing(closestEnemy);
         return true;
+    }
+
+    void StartShooting()
+    {
+        state = State.shooting;
+    }
+
+    // 추격
+    public override void StartChasing(Enemy chasing)
+    {
+        // 현재 추격중인 적이 아닌 새로운 적이라면
+        if (chasingEnemy != chasing)
+        {
+            chasingEnemy = chasing;
+        }
+        state = State.chasing;
+    }
+
+    // 강제 복귀
+    public override void StartComeback()
+    {
+        state = State.comeback;
     }
 }

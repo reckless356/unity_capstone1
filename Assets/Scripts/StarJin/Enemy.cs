@@ -17,12 +17,6 @@ public class Enemy : Entity
     public int multi = 1;
     public float gold;
 
-    SpriteRenderer sr;
-
-    public Color hitColor;
-    Color originColor;
-    WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
-
     protected Vector3 direction;
     Level level;
     LayerMask summonLayer;
@@ -33,9 +27,7 @@ public class Enemy : Entity
     {
         base.Awake();
         this.bodyCollider = GetComponent<CircleCollider2D>();
-        sr = childTF.GetComponent<SpriteRenderer>();
-        originColor = sr.color;
-        summonLayer = LayerMask.GetMask("Summon");
+        summonLayer = LayerMask.GetMask("Summon", "Player");
         isEnemy = true;
 
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
@@ -57,7 +49,7 @@ public class Enemy : Entity
     protected override void OnEnable()
     {
         base.OnEnable();
-        sr.color = originColor;
+        childSR.color = originColor;
         StartCoroutine(GetPlayerDirection());
         StartCoroutine(InitBoost());
     }
@@ -85,6 +77,14 @@ public class Enemy : Entity
     protected override void Move()
     {
         if (isAttacking) rb.velocity = Vector2.zero;
+
+        // 플레이어가 보스와 전투 중일때는 추격 중단
+        else if (GM.playerSummon.combatBoss)
+        {
+            if (isMoving)
+                SetIsMoving(false);
+            rb.velocity = Vector2.zero;
+        }
         else
         {
             if (!isMoving)
@@ -116,10 +116,10 @@ public class Enemy : Entity
     }
 
     // 충돌시 공격
-    private void OnCollisionEnter2D(Collision2D other)
+    private void OnCollisionStay2D(Collision2D other)
     {
         // 소환수와의 충돌만 감지
-        if (!other.gameObject.CompareTag("Summon")) return;
+        if (!(other.gameObject.CompareTag("Summon") || other.gameObject.CompareTag("Player"))) return;
 
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackSpeed, ref endAttackCooltime))
@@ -133,24 +133,9 @@ public class Enemy : Entity
     {
         if (!isBoss) bodyCollider.isTrigger = true;
         Knockback(GM.playerPos, _power);
-        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
         base.Attacked(opponent, _damage, _power, crit, critDamage);
-    }
-
-    public override void Shooted(Projectile projectile)
-    {
-        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
-
-        base.Shooted(projectile);
-    }
-
-    protected IEnumerator HitColorChange()
-    {
-        sr.color = hitColor;
-        yield return hitColorTime;
-        sr.color = originColor;
     }
 
     protected override void EndImmuneTime()

@@ -311,7 +311,8 @@ public class Summon : Entity
                 }
                 else
                 {
-                    rb.velocity = direction * stat.moveSpeed * comebackSpeed;
+                    Util.MoveToDirection(rb, direction, stat.moveSpeed * comebackSpeed);
+
                     if (!isMoving)
                         SetIsMoving(true);
                 }

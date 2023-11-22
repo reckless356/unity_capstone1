@@ -82,12 +82,6 @@ public class SummonFlight : Summon
         }
     }
 
-    // public override void StartIdle()
-    // {
-    //     base.StartIdle();
-    //     rb.velocity = Vector3.zero;
-    // }
-
     // 추격
     public override void StartChasing(Enemy chasing)
     {

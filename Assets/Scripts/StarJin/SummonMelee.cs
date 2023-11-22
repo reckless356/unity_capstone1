@@ -23,7 +23,7 @@ public class SummonMelee : Summon
     }
 
     // 충돌시 공격 (근거리 전용)
-    private void OnCollisionStay2D(Collision2D other)
+    private void OnTriggerStay2D (Collider2D other)
     {
         // 적과의 충돌만 감지
         if (!other.gameObject.CompareTag("Enemy")) return;
@@ -90,6 +90,7 @@ public class SummonMelee : Summon
             float enemySummonDistance = Vector2.Distance(enemy.transform.position, transform.position);
             int targetNum = enemy.GetTargetNum();
             if (chasingEnemy == enemy) targetNum--;
+            if (chasingEnemy == GM.playerSummon.combatBoss) targetNum = 0;
 
             // 적과 플레이어 거리(가중치2배) + 적과 소환수 거리, 그리고 적을 노리는 소환수가 적을수록 우선
             float score = (enemyPlayerDistance * 2 + enemySummonDistance) * (targetNum + 1);

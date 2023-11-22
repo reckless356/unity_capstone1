@@ -46,6 +46,11 @@ public class Entity : MonoBehaviour
     public bool isDummy = false;
     public bool isBoss = false;
     public bool isEnemy = false;
+    public bool isPlayer = false;
+
+    public Color hitColor;
+    protected Color originColor;
+    protected WaitForSeconds hitColorTime = new WaitForSeconds(0.1f);
 
     protected float endAttackCooltime = 0;
     protected float knockbackMult; // = 0.2f / mass
@@ -58,10 +63,12 @@ public class Entity : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         bodyCollider = GetComponent<CircleCollider2D>();
         childTF = transform.Find("Sprite");
+        if(childTF == null) childTF = transform.Find("SpriteParent").transform.Find("Sprite"); // 플레이어 전용 
         childSR = childTF.GetComponent<SpriteRenderer>();
         anim = childTF.GetComponent<Animator>();
         animShadow = childTF.Find("Shadow").GetComponent<Animator>();
         attackArea = GetComponentInChildren<AttackArea>();
+        originColor = childSR.color;
 
         randomLayer = Random.Range(0f, 1f);
     }
@@ -132,8 +139,8 @@ public class Entity : MonoBehaviour
         float playerDiffY = transform.position.y - GM.playerPos.y;
         childTF.localPosition = new Vector3(childTF.localPosition.x, childTF.localPosition.y, playerDiffY);
 
-        // Sprite 방향 전환은 넉백중이 아닐 때, 공격중이 아닐 때
-        if (!isStun && !isAttacking)
+        // Sprite 방향 전환은 넉백중이 아닐 때, 공격중이 아닐 때, 플레이어는 알아서 Flip 하고 있음
+        if (!isStun && !isAttacking && !isPlayer)
         {
             if (isLeft && rb.velocity.x > 0.1f)
             {
@@ -150,6 +157,8 @@ public class Entity : MonoBehaviour
 
     protected void SetIsMoving(bool _isMoving)
     {
+        if(!isEnemy) bodyCollider.isTrigger = _isMoving;
+
         isMoving = _isMoving;
         float speed = isMoving ? 1 : 0;
         anim.SetFloat("Speed", speed);
@@ -205,6 +214,7 @@ public class Entity : MonoBehaviour
     {
         int realDamage = Damaged(_damage, crit, critDamage);
         if (isEnemy) GM.information.AddDamageToSummon((int)opponent.stat.index, realDamage);
+        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
     }
 
     // 일단은 적 전용
@@ -213,6 +223,14 @@ public class Entity : MonoBehaviour
         int realDamage = Damaged(projectile.damage, projectile.crit, projectile.critDamage);
         if (isEnemy) GM.information.AddDamageToSummon((int)projectile.summonIndex, realDamage);
         Knockback(GM.playerPos, projectile.power);
+        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
+    }
+
+    protected IEnumerator HitColorChange()
+    {
+        childSR.color = hitColor;
+        yield return hitColorTime;
+        childSR.color = originColor;
     }
 
     // 체력을 깎고, 사망했는지 판단
@@ -253,7 +271,7 @@ public class Entity : MonoBehaviour
 
             string effect;
 
-            if (isSummon)
+            if (isSummon || isPlayer)
             {
                 color = (realDamage <= 1 && _defense > 0) ? GM.defensedColor : GM.attackedColor;
                 effect = $"-{realDamage}";
