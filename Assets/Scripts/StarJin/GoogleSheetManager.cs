@@ -10,7 +10,7 @@ public class GoogleSheetManager : MonoBehaviour
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
     const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:K21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:I21";
-    const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=135322531&&range=B2:F89";
+    const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=135322531&&range=B2:G89";
 
     public Data data;
     ShopController shopController;
@@ -256,7 +256,7 @@ public class GoogleSheetManager : MonoBehaviour
         return Data.RelicGrade.common;
     }
 
-    List<int> StringToCombine(string str, int index)
+    List<int> StringToCombineFormula(string str, int index)
     {
         List<int> list = new List<int>();
 
@@ -267,14 +267,18 @@ public class GoogleSheetManager : MonoBehaviour
                 if (str[i + 1] == '=')
                 {
                     list.Add(index - (int)char.GetNumericValue(str[i]));
+                    // 리스트 마지막은 조합 결과 인덱스
                     list.Add(index + (int)char.GetNumericValue(str[i + 2]));
                     break;
                 }
                 else if (str[i + 1] == '+')
                 {
+                    // 리스트의 앞부분은 조합 재료 인덱스
                     list.Add(index - (int)char.GetNumericValue(str[i]));
                 }
             }
+            // Count가 1인 리스트는 조합식의 정보 인덱스
+            else list.Add(index - (int)char.GetNumericValue(str[i]));
         }
 
         return list;
@@ -294,7 +298,8 @@ public class GoogleSheetManager : MonoBehaviour
             { "NAME", (data, value) => data.name = value },
             { "INFO", (data, value) => data.info = value },
             { "GRADE", (data, value) => data.grade = StringToGrade(value) },
-            { "COMBINE", (data, value) => data.combines = StringToCombine(value, data.index) }
+            { "COMBINE", (data, value) => data.combines = StringToCombineFormula(value, data.index) },
+            { "DROPNUM", (data, value) => data.dropNum = int.Parse(value)}
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복

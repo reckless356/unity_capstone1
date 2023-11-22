@@ -119,7 +119,7 @@ public class Boss : Enemy
             Destroy(indicator.indicator.gameObject);
             GM.bossSpawner.EliteKilled();
 
-            int randomRelic = GM.relicDropsSpawner.RandomRelic(Data.RelicGrade.common);
+            int randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common);
             GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
         }
     }

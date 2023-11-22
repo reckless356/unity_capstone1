@@ -11,18 +11,19 @@ public class EnemyDataManager : MonoBehaviour
     int initGold = 20;
     const double gold0m = 2;
     const double gold30m = 25;
-    const double goldToDPS0m = 0.7f;
-    const double goldToDPS30m = 3f;
+    const double goldToDPS0m = 0.7d;
+    const double goldToDPS30m = 3d;
     const double spDelay0m = 1;
-    const double spDelay30m = 0.1f;
-    const double damage0m = 0.8f;
-    const double hpBouns0m = 1f;
-    const double hpBouns30m = 2f;
+    const double spDelay30m = 0.1d;
+    const double damage0m = 0.8d;
+    const double hpBouns0m = 1d;
+    const double hpBouns30m = 2d;
     const double attackMult0m = 1;
     const double attackMult30m = 6;
     double difficult = 0.6f;
-    double meleeRatio = 0.5f;
+    const double meleeRatio = 0.5d;
     int earningSec = 10;
+    const double expectDefenseCoe = 0.2857142857d;
 
     public double goldPerSec;
     public double goldTotal;
@@ -34,6 +35,7 @@ public class EnemyDataManager : MonoBehaviour
     double summonHpPerOne;
     double summonHptotal;
     double hpBonus;
+    double expectDefense;
 
     public double spDelay = 5;
     public int hp;
@@ -52,6 +54,8 @@ public class EnemyDataManager : MonoBehaviour
     void CalculateValue(int _sec)
     {
         if (_sec < 0) _sec = 0;
+        int min = _sec / 60;
+
         // level은 0~119초에 1, 120~239초에 2, ...
         int level = _sec / 120 + 1;
         int maxSummon = data.levelDatas[level].maxSummon;
@@ -72,8 +76,9 @@ public class EnemyDataManager : MonoBehaviour
         spDelay = spDelay0m * Math.Pow(spDelay30m / spDelay0m, _sec / 1800d);
         dpsTotal = goldTotal * goldToDPS;
         dpsPerOne = dpsTotal / maxSummon;
+        expectDefense = min * expectDefenseCoe;
 
-        damage = summonHptotal * spDelay * damage0m / 250.205d;
+        damage = summonHptotal * spDelay * damage0m / 250.205d + expectDefense;
         hp = (int)(spDelay * dpsTotal * difficult);
         dropGold = goldPerSec * spDelay;
         defense = (int)Math.Round(dpsPerOne * 0.1d / attackMult);

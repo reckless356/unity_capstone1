@@ -111,7 +111,7 @@ public class Data : MonoBehaviour
             weight = statOrigin.weight * statBonus.weightM;
             hp = (int)Mathf.Round(statOrigin.hp * statBonus.hpM);
             regen = statOrigin.regen * statBonus.regenM;
-            defense = (int)Mathf.Round(statOrigin.defense * statBonus.defenseM) + statBonus.defenseA;
+            defense = (int)Mathf.Round((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
             damage = (int)Mathf.Round(statOrigin.damage * statBonus.damageM) + statBonus.damageA;
             attackSpeed = statOrigin.attackSpeed / statBonus.attackSpeedM;
             power = statOrigin.power * statBonus.powerM;
@@ -212,7 +212,7 @@ public class Data : MonoBehaviour
         public int sumOfPercent; //확률 합계
         public int rerollCost; //리롤 비용
     }
-    
+
     [System.Serializable]
     public class RelicData
     {
@@ -221,5 +221,6 @@ public class Data : MonoBehaviour
         public string info;
         public RelicGrade grade;
         public List<int> combines = new List<int>();
+        public int dropNum;
     }
 }

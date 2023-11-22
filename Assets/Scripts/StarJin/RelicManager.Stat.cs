@@ -45,7 +45,7 @@ public partial class RelicManager : MonoBehaviour
             for (int s = 0; s < 3; s++)
             {
                 var stat = summonDatas[i].star[s];
-                sbDelegate(stat, bonus);
+                sbDelegate(stat, plus * bonus);
                 stat.ReFreshStat();
             }
         }
@@ -65,7 +65,7 @@ public partial class RelicManager : MonoBehaviour
                 var stat = summonDatas[i].star[s];
                 if (stat.type == summonType)
                 {
-                    sbDelegate(stat, bonus);
+                    sbDelegate(stat, plus * bonus);
                     stat.ReFreshStat();
                 }
             }
@@ -81,8 +81,29 @@ public partial class RelicManager : MonoBehaviour
         for (int i = 0; i < Data.summonIndexCount; i++)
         {
             var stat = summonDatas[i].star[_star];
-            sbDelegate(stat, bonus);
+            sbDelegate(stat, plus * bonus);
             stat.ReFreshStat();
+        }
+    }
+
+    // 1/2/3/4코 소환수
+    public void CostSummons(int _cost, StatBonusDelegate sbDelegate, float bonus)
+    {
+        var summonDatas = GM.data.summonDatas;
+
+        // 21가지의 소환수
+        for (int i = 0; i < Data.summonIndexCount; i++)
+        {
+            // 1, 2, 3성
+            for (int s = 0; s < 3; s++)
+            {
+                var stat = summonDatas[i].star[s];
+                if (stat.cost == _cost)
+                {
+                    sbDelegate(stat, plus * bonus);
+                    stat.ReFreshStat();
+                }
+            }
         }
     }
 
