@@ -6,12 +6,14 @@ using UnityEngine;
 public partial class RelicManager : MonoBehaviour
 {
     GameManager GM;
+    UnitList unitList;
     public StatBonusDelegate moveSpeedM, hpM, regenM, defenseM, defenseA, 
         damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA;
 
     void Start()
     {
         GM = GameManager.instance;
+        unitList = GameManager.instance.unitList;
 
         moveSpeedM = new StatBonusDelegate(MoveSpeedMBonus);
         hpM = new StatBonusDelegate(HPMBonus);

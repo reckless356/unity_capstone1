@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 public class UnitList : MonoBehaviour
 {
     public int[,] num = new int[21, 3];
+    public bool[] unitFlag = new bool[21];
     private int index = 0;
     private int[] curIdx = new int[12];
     public int totalnum = 0;
@@ -24,11 +25,21 @@ public class UnitList : MonoBehaviour
     private Label infoRange;
     private Label infoCrit;
     private Sprite[] summonPortrait = new Sprite[21];
-    public List<Summon>[,] summonList = new List<Summon>[21,3];
+    public List<Summon>[,] summonList = new List<Summon>[21, 3];
     PlayerData playerData;
     PlayerSummon playerSummon;
     Data data;
     Level level;
+    ShopController shop_Controller;
+    private bool leftbutton = false;
+    private bool rightbutton = false;
+    private int pressedCur;
+    private int pressedIdx;
+    private int pressedStar;
+    public float sellPercent = 0.5f;
+    public bool flagUpgrade = false;
+    public int flagReroll = 0;
+    public float attM = 0.0f;
 
     // Start is called before the first frame update
     void Start()
@@ -36,15 +47,20 @@ public class UnitList : MonoBehaviour
         int i, j;
         string s;
 
-        for(i=0;i<21;i++) {
-            for(j=0;j<3;j++) {
-                summonList[i,j] = new List<Summon>();
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                summonList[i, j] = new List<Summon>();
+                num[i, j] = 0;
             }
+            unitFlag[i] = false;
         }
 
         playerData = GameManager.instance.playerData;
         playerSummon = GameManager.instance.playerSummon;
         data = GameManager.instance.data;
+        shop_Controller = GameManager.instance.shop_Controller;
 
         var root = GetComponent<UIDocument>().rootVisualElement;
         main = root.Q<VisualElement>("main");
@@ -69,13 +85,6 @@ public class UnitList : MonoBehaviour
             }
         }
 
-        for (i = 0; i < 21; i++)
-        {
-            for (j = 0; j < 3; j++)
-            {
-                num[i, j] = 0;
-            }
-        }
         totalnum = 0;
 
         summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
@@ -101,36 +110,168 @@ public class UnitList : MonoBehaviour
         summonPortrait[20] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
 
         root.RegisterCallback<MouseDownEvent>(OnMouseDown, TrickleDown.TrickleDown);
+        root.RegisterCallback<MouseUpEvent>(OnMouseUp, TrickleDown.TrickleDown);
         root.RegisterCallback<MouseOverEvent>(OnMouseOver, TrickleDown.TrickleDown);
 
         refresh();
     }
 
+    public int ReturnThreeUnitNum() {
+        int i, unitNum=0;
+        for(i=0;i<21;i++) {
+            unitNum += num[i,2];
+        }
+
+        return unitNum;
+    }
+
+    public void SellRandomUnit() {
+        int i, j, k, randomValue;
+        Summon summon;
+        randomValue = Random.Range(0,playerSummon.summons.Count-1);
+        summon = playerSummon.summons[randomValue];
+
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = 0; k < summonList[i, j].Count; k++)
+                    {
+                        if (summonList[i, j][k] == summon)
+                        {
+                            summonList[i, j][k].Sell();
+                            playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
+                            shop_Controller.Refresh();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public void GetRandomUnit() {
+        int randomValue;
+
+        randomValue = Random.Range(18, 20);
+        playerSummon.AddSummon((Data.SummonIndex)randomValue, 0);
+    }
+
+    public void SellAllUnit() {
+        int i, j, k;
+
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = summonList[i,j].Count-1; k >= 0; k--)
+                    {
+                        summonList[i, j][k].Sell();
+                        playerData.gold += data.summonDatas[i].star[j].price * 2;
+                    }
+                }
+            }
+        }
+        shop_Controller.Refresh();
+    }
+
+    public Data.SummonIndex MostHavingUnit() {
+        int i, j;
+        int mostUnit = -1;
+        int mostNum = 0;
+        int tempNum = 0;
+
+        for(i=0;i<21;i++) {
+            for(j=0;j<3;j++) {
+                tempNum += num[i,j];
+            }
+            if (mostNum < tempNum) {
+                mostUnit = i;
+                mostNum = tempNum;
+            }
+            else if (mostNum == tempNum) {
+                if (true) {
+
+                }
+            }
+            tempNum = 0;
+        }
+
+        return (Data.SummonIndex) mostUnit;
+    }
+
     private void UpgradeUnit(int i, int j)
     {
-        summonList[i,j][2].Damaged(10000);
-        summonList[i,j][1].Damaged(10000);
-        summonList[i,j][0].Damaged(10000);
-        summonList[i, j].RemoveRange(0,3);
+        summonList[i, j][2].Upgrade();
+        summonList[i, j][1].Upgrade();
+        summonList[i, j][0].Upgrade();
+        /*summonList[i, j].RemoveRange(0,3);
         num[i,j] -= 3;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {
             totalnum--;
+        }*/
+
+        if (flagUpgrade && j == 1) {
+            playerData.gold += data.summonDatas[i].star[1].price;
+            if (flagReroll == 0) {
+                shop_Controller.Refresh();
+            }
         }
 
-        playerSummon.AddSummon((Data.SummonIndex)i,j+1);
+        if (flagReroll > 0) {
+            shop_Controller.freeReroll += flagReroll;
+            shop_Controller.Refresh();
+        }
 
-        refresh();
+        playerSummon.AddSummon((Data.SummonIndex)i, j + 1);
     }
 
     private void SellUnit(int i, int j)
     {
-        summonList[i,j][0].Damaged(10000);
-        summonList[i, j].RemoveAt(0);
+        summonList[i, j][0].Sell();
+        playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
+        shop_Controller.Refresh();
+        /*summonList[i, j].RemoveAt(0);
         num[i,j]--;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {
             totalnum--;
-        }
+        }*/
         refresh();
+    }
+
+    public void DeathUnit(Summon summon)
+    {
+        int i, j, k;
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = 0; k < summonList[i, j].Count; k++)
+                    {
+                        if (summonList[i, j][k] == summon)
+                        {
+                            //PaintUnit(summonList[i,j][k]);
+                            summonList[i, j].RemoveAt(k);
+                            num[i, j]--;
+                            if (num[i, 0] + num[i, 1] + num[i, 2] == 0)
+                            {
+                                totalnum--;
+                            }
+                            if (num[i, 0] * num[i, 1] * num[i, 2] == 0)
+                            {
+                                unitFlag[i] = false;
+                            }
+                            refresh();
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private void OnMouseDown(MouseDownEvent evt)
@@ -152,12 +293,63 @@ public class UnitList : MonoBehaviour
                     if (curIdx[i] > -1)
                     {
                         if (leftMouseButtonPressed && num[curIdx[i], j] > 2 && j < 2)
-                            UpgradeUnit(curIdx[i], j);
+                        {
+                            leftbutton = true;
+                            pressedCur = i;
+                            pressedIdx = curIdx[i];
+                            pressedStar = j;
+                            summonList[curIdx[i], j][0].liststate = 1;
+                            summonList[curIdx[i], j][1].liststate = 1;
+                            summonList[curIdx[i], j][2].liststate = 1;
+                            //UpgradeUnit(curIdx[i], j);
+                        }
 
                         if (rightMouseButtonPressed && num[curIdx[i], j] > 0)
-                            SellUnit(curIdx[i], j);
+                        {
+                            rightbutton = true;
+                            pressedCur = i;
+                            pressedIdx = curIdx[i];
+                            pressedStar = j;
+                            summonList[curIdx[i], j][0].liststate = 2;
+                            //SellUnit(curIdx[i], j);
+                        }
                     }
                 }
+            }
+        }
+    }
+
+    private void OnMouseUp(MouseUpEvent evt)
+    {
+        string s;
+
+        VisualElement targetElement = (VisualElement)evt.target;
+        s = "summonImage" + (pressedCur * 3 + pressedStar + 1);
+        if (targetElement.name == s)
+        {
+            if (leftbutton == true && num[pressedIdx, pressedStar] > 2 && pressedStar < 2)
+            {
+                UpgradeUnit(pressedIdx, pressedStar);
+            }
+
+            if (rightbutton == true && num[pressedIdx, pressedStar] > 0)
+            {
+                SellUnit(pressedIdx, pressedStar);
+            }
+        }
+        else
+        {
+            if (leftbutton && num[pressedIdx, pressedStar] > 2 && pressedStar < 2)
+            {
+                leftbutton = false;
+                summonList[pressedIdx, pressedStar][0].liststate = 0;
+                summonList[pressedIdx, pressedStar][1].liststate = 0;
+                summonList[pressedIdx, pressedStar][2].liststate = 0;
+            }
+            if (rightbutton && num[pressedIdx, pressedStar] > 0)
+            {
+                rightbutton = false;
+                summonList[pressedIdx, pressedStar][0].liststate = 0;
             }
         }
     }
@@ -167,25 +359,29 @@ public class UnitList : MonoBehaviour
         var root = GetComponent<UIDocument>().rootVisualElement;
         VisualElement targetElement = (VisualElement)evt.target;
 
-        
+
         int i, j;
         string s, buttonS, nameS, imageS;
         string hpS, defS, atkS, atkspdS, rangeS, critS;
 
-        for(i=0;i<12;i++) {
-            for(j=0;j<3;j++) {
-                s = "summonImage" + (i*3+j+1);
-                if(targetElement.name == s && curIdx[i] > -1) {
-                    if (num[curIdx[i], j] > 0) {
-                        buttonS = "button" + (i*3+j+1);
-                        nameS = "infoName" + (i*3+j+1);
-                        imageS = "infoImage" + (i*3+j+1);
-                        hpS = "hptxt" + (i*3+j+1);
-                        defS = "deftxt" + (i*3+j+1);
-                        atkS = "atktxt" + (i*3+j+1);
-                        atkspdS = "atkspdtxt" + (i*3+j+1);
-                        rangeS = "rangetxt" + (i*3+j+1);
-                        critS = "crittxt" + (i*3+j+1);
+        for (i = 0; i < 12; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                s = "summonImage" + (i * 3 + j + 1);
+                if (targetElement.name == s && curIdx[i] > -1)
+                {
+                    if (num[curIdx[i], j] > 0)
+                    {
+                        buttonS = "button" + (i * 3 + j + 1);
+                        nameS = "infoName" + (i * 3 + j + 1);
+                        imageS = "infoImage" + (i * 3 + j + 1);
+                        hpS = "hptxt" + (i * 3 + j + 1);
+                        defS = "deftxt" + (i * 3 + j + 1);
+                        atkS = "atktxt" + (i * 3 + j + 1);
+                        atkspdS = "atkspdtxt" + (i * 3 + j + 1);
+                        rangeS = "rangetxt" + (i * 3 + j + 1);
+                        critS = "crittxt" + (i * 3 + j + 1);
                         infoMsg = root.Q<VisualElement>(buttonS);
                         infoName = root.Q<Label>(nameS);
                         infoImg = root.Q<VisualElement>(imageS);
@@ -239,9 +435,11 @@ public class UnitList : MonoBehaviour
 
         if (totalnum == 0)
         {
-            for(i=0;i<12;i++) {
-                for(j=0;j<3;j++) {
-                    sImage[i,j].style.backgroundImage = null;
+            for (i = 0; i < 12; i++)
+            {
+                for (j = 0; j < 3; j++)
+                {
+                    sImage[i, j].style.backgroundImage = null;
                 }
             }
             return;
@@ -324,6 +522,18 @@ public class UnitList : MonoBehaviour
         }
         else
         {
+            if (leftbutton && num[pressedIdx, pressedStar] > 2 && pressedStar < 2)
+            {
+                leftbutton = false;
+                summonList[pressedIdx, pressedStar][0].liststate = 0;
+                summonList[pressedIdx, pressedStar][1].liststate = 0;
+                summonList[pressedIdx, pressedStar][2].liststate = 0;
+            }
+            if (rightbutton && num[pressedIdx, pressedStar] > 0)
+            {
+                rightbutton = false;
+                summonList[pressedIdx, pressedStar][0].liststate = 0;
+            }
             main.style.opacity = 0.3f;
         }
 

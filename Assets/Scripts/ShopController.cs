@@ -21,6 +21,7 @@ public class ShopController : MonoBehaviour
     private float targetPosition = 0.0f; // 목표 위치
     private float originalPosition = 300f; // 원래 위치 (아래쪽 방향)
     private float duration = 0.5f; // 애니메이션 지속 시간 (초)
+    public int freeReroll = 0;
 
     // 애니메이션의 시작 위치 및 종료 위치
    
