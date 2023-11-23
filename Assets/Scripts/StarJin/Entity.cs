@@ -32,7 +32,6 @@ public class Entity : MonoBehaviour
     // 이하 능력치
     public int curHp;
     public int defense;
-    public int liststate;
 
     public Data.SummonStat stat = null;
 

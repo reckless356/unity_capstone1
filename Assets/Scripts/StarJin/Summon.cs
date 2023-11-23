@@ -45,8 +45,6 @@ public class Summon : Entity
     public enum State { idle, chasing, shooting, stop, comeback }
     public State state;
 
-    UnitList unitList;
-
     // Start is called before the first frame update
     protected override void Awake()
     {
@@ -55,7 +53,6 @@ public class Summon : Entity
         CircleCollider2D circleCollider2D = GetComponent<CircleCollider2D>();
         Dictionaries.colliderSummonDict[circleCollider2D] = this;
         enemyLayer = LayerMask.GetMask("Enemy");
-        unitList = GameManager.instance.unitList;
     }
 
     // 새로 태어났을때마다 호출
@@ -81,18 +78,8 @@ public class Summon : Entity
     {
         base.Update();
 
-        if (liststate == 1) {
-            float startColor = 0.5f, endColor = 0.9f;
-            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.1f);
-            childSR.color = new Color(1, colorGB, colorGB);
-        }
-        else if (liststate == 2) {
-            float startColor = 0.5f, endColor = 0.9f;
-            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.1f);
-            childSR.color = new Color(1, colorGB, colorGB);
-        }
         // 체력이 10% 이하라면 빨개지자
-        else if (curHp * 10 <= stat.hp)
+        if (curHp * 10 <= stat.hp)
         {
             float startColor = 0.5f, endColor = 0.9f;
             float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.1f);
@@ -423,53 +410,5 @@ public class Summon : Entity
     {
         base.Die();
         GM.playerSummon.DeleteSummon(this);
-    }
-
-    public virtual void Sell()
-    {
-        liststate = 0;
-        isDied = true;
-
-        StartCoroutine(Selling());
-
-        GM.playerSummon.DeleteSummon(this);
-    }
-
-    protected virtual IEnumerator Selling()
-    {
-        bodyCollider.enabled = false;
-        for (float f = 1.0f; f > 0; f -= 0.01f)
-        {
-            Color fadeColor = childSR.color;
-            fadeColor.a = f;
-            childSR.color = fadeColor;
-            yield return new WaitForSeconds(0.01f);
-        }
-        gameObject.SetActive(false);
-    }
-
-    public virtual void Upgrade()
-    {
-        liststate = 0;
-        anim.SetTrigger("Die");
-        animShadow.SetTrigger("Die");
-        isDied = true;
-
-        StartCoroutine(Upgrading());
-
-        GM.playerSummon.DeleteSummon(this);
-    }
-
-    protected virtual IEnumerator Upgrading()
-    {
-        bodyCollider.enabled = false;
-        for (float f = 1.0f; f > 0; f -= 0.01f)
-        {
-            Color fadeColor = childSR.color;
-            fadeColor.a = f;
-            childSR.color = fadeColor;
-            yield return new WaitForSeconds(0.01f);
-        }
-        gameObject.SetActive(false);
     }
 }

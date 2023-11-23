@@ -135,10 +135,6 @@ public class Player : Entity
             isMouseMoving = true;
         }
 
-        if (Input.mousePosition.x <= Screen.width * 0.15) {
-            isMoving = false;
-        }
-
         if ((transform.position - targetPosition).sqrMagnitude < 0.1f)
         {
             isMouseMoving = false;

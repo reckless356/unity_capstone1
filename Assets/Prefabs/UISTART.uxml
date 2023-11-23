@@ -1,8 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/UI/cardpanel001.png?fileID=21300000&amp;guid=1734acbc1e1d84c4492a79d5dd349a40&amp;type=3#cardpanel001&apos;);">
-        <ui:VisualElement name="Title" style="flex-grow: 1; position: absolute; width: 60%; height: 15%; left: 20%; top: 20%; background-image: url(&apos;project://database/Assets/Sprites/UI/panel001.png?fileID=21300000&amp;guid=9461a283081bdff428ade230df953b6e&amp;type=3#panel001&apos;);" />
-        <ui:VisualElement name="GameStart" style="flex-grow: 1; position: absolute; width: 30%; height: 8%; left: 35%; top: 50%; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/UI.png?fileID=-8390244&amp;guid=d71a3dc7aa20fad4f9a99fc76a9254ba&amp;type=3#Panel&apos;);" />
-        <ui:VisualElement name="GameOption" style="flex-grow: 1; position: absolute; width: 30%; height: 8%; left: 35%; top: 60%; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/UI.png?fileID=-8390244&amp;guid=d71a3dc7aa20fad4f9a99fc76a9254ba&amp;type=3#Panel&apos;);" />
-        <ui:VisualElement name="GameExit" style="flex-grow: 1; position: absolute; width: 30%; height: 8%; left: 35%; top: 70%; background-image: url(&apos;project://database/Assets/Undead%20Survivor/Sprites/UI.png?fileID=-8390244&amp;guid=d71a3dc7aa20fad4f9a99fc76a9254ba&amp;type=3#Panel&apos;);" />
-    </ui:VisualElement>
-</ui:UXML>
