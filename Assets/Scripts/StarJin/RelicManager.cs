@@ -99,10 +99,6 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case 26: // 황금 수집가
-                // 3성1당 공3%
-                break;
-
-            case 26: // 황금 수집가
                 unitList.attM = 0.03f;
                 break;
 
@@ -119,7 +115,7 @@ public partial class RelicManager : MonoBehaviour
                 StarSummons(2, critA, 40);
                 StarSummons(2, hpM, 0.40f);
                 StarSummons(2, defenseM, 0.40f);
-                // 3성1당 공5%
+                unitList.attM = 0.05f;
                 break;
 
             case 30: // 선봉대
@@ -163,10 +159,6 @@ public partial class RelicManager : MonoBehaviour
                 CostSummons(2, defenseA, 4);
                 CostSummons(3, defenseA, 2);
                 // 인구 감소
-                break;
-
-            case 29: // 황금의 궁전
-                unitList.attM = 0.05f;
                 break;
 
             case 38: // 소환 의식
