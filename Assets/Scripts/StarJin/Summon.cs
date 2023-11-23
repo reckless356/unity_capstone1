@@ -423,7 +423,6 @@ public class Summon : Entity
     {
         base.Die();
         GM.playerSummon.DeleteSummon(this);
-        Debug.Log(1);
     }
 
     public virtual void Sell()
@@ -434,7 +433,6 @@ public class Summon : Entity
         StartCoroutine(Selling());
 
         GM.playerSummon.DeleteSummon(this);
-        Debug.Log(0);
     }
 
     protected virtual IEnumerator Selling()
@@ -460,7 +458,6 @@ public class Summon : Entity
         StartCoroutine(Upgrading());
 
         GM.playerSummon.DeleteSummon(this);
-        Debug.Log(0);
     }
 
     protected virtual IEnumerator Upgrading()
