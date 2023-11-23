@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.ConstrainedExecution;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,9 +14,9 @@ public class Information : MonoBehaviour
     private VisualElement currentInfoBox; // 현재 활성화된 정보 상자
     private ScrollView damageRoot;
     private VisualTreeAsset damagePanelTemplate;
-    public Sprite[] eventPortrait = new Sprite[21];
+    //public Sprite[] relicPortrait = new Sprite[21];
     public Sprite[] relicPortrait = new Sprite[21];
-    public Sprite panel;
+    public Sprite panel, panel2;
     private float initialRootHeight = -1.0f;
 
     ShopController shopController;
@@ -36,9 +37,9 @@ public class Information : MonoBehaviour
         damageRoot.verticalScroller.visible = false;
 
         // 테스트 이벤트 추가
-        for(int i = 0; i < 24; i++){
+        for(int i = 0; i < 19; i++){
             //events.Add(new GameEvent(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
-            relics.Add(new GameRelic(0, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
+            relics.Add(new GameRelic(i, "이벤트\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가\n징동은 어떻게 강팀이 되었는가"));
         }
         
         MakePortraitAddress();
@@ -151,7 +152,7 @@ public class Information : MonoBehaviour
             var eventElement = new VisualElement();
             eventElement.AddToClassList("eventItem"); // 스타일 클래스 추가
             eventElement.style.width = Length.Percent(10);
-            eventElement.style.backgroundImage = new StyleBackground(eventPortrait[gameEvent.eventIndex]);
+            eventElement.style.backgroundImage = new StyleBackground(relicPortrait[gameEvent.eventIndex]);
 
             // 정보창 추가
             var infoBox = new Label(gameEvent.eventDescription);
@@ -193,11 +194,23 @@ public class Information : MonoBehaviour
         relicRoot1.Clear();
         int i = 0;
         foreach (var gameRelic in relics)
-        {   
+        {   var relicContainer = new VisualElement();
+            relicContainer.AddToClassList("relicContainer");
+            relicContainer.style.width = Length.Percent(9);
+            relicContainer.style.backgroundImage = new StyleBackground(panel2);
+            relicContainer.style.unitySliceScale= 2;
+            relicContainer.style.marginLeft = Length.Percent(1);
+            relicContainer.style.marginBottom = Length.Percent(1);
+            relicContainer.style.paddingLeft = Length.Percent(1);
+            relicContainer.style.paddingRight = Length.Percent(1);
+            relicContainer.style.paddingTop = Length.Percent(1);
+            relicContainer.style.paddingBottom = Length.Percent(1);
+
             var relicElement = new VisualElement();
             relicElement.AddToClassList("eventItem"); // 스타일 클래스 추가
-            relicElement.style.width = Length.Percent(10);
-            relicElement.style.backgroundImage = new StyleBackground(eventPortrait[gameRelic.relicIndex]);
+            relicElement.style.width = Length.Percent(98);
+            relicElement.style.height = Length.Percent(98);
+            relicElement.style.backgroundImage = new StyleBackground(relicPortrait[gameRelic.relicIndex]);
 
             // 정보창 추가
             var infoBox = new Label(gameRelic.relicDescription);
@@ -216,23 +229,24 @@ public class Information : MonoBehaviour
             infoBox.style.position = Position.Absolute;
             infoBox.style.top = relicElement.resolvedStyle.height;
             relicElement.Add(infoBox);
+            relicContainer.Add(relicElement);
 
             // 마우스 이벤트 추가
-            relicElement.RegisterCallback<MouseEnterEvent>(e => ShowInfoBox(infoBox));
+            relicContainer.RegisterCallback<MouseEnterEvent>(e => ShowInfoBox(infoBox));
             relicElement.RegisterCallback<MouseLeaveEvent>(e => HideInfoBox(infoBox));
 
             if(i < 10){
-                relicRoot1.Add(relicElement);
+                relicRoot1.Add(relicContainer);
             }else if(i < 20){
-                relicRoot2.Add(relicElement);
+                relicRoot2.Add(relicContainer);
             }else if(i < 30){
-                relicRoot3.Add(relicElement);
+                relicRoot3.Add(relicContainer);
             }else if(i < 40){
-                relicRoot4.Add(relicElement);
+                relicRoot4.Add(relicContainer);
             }else if(i < 50){
-                relicRoot5.Add(relicElement);
+                relicRoot5.Add(relicContainer);
             }else{
-                relicRoot6.Add(relicElement);
+                relicRoot6.Add(relicContainer);
             }
             i++;
             
@@ -252,29 +266,12 @@ public class Information : MonoBehaviour
     {
         infoBox.style.display = DisplayStyle.None;
     }
-    private void MakePortraitAddress(){
+    public void MakePortraitAddress(){
         panel = Resources.Load<Sprite>("UI/event/cardpanel003");
-        eventPortrait[0] = Resources.Load<Sprite>("UI/event/heart");
-        eventPortrait[1] = Resources.Load<Sprite>("UI/summon/Skeleton");
-        eventPortrait[2] = Resources.Load<Sprite>("UI/summon/Slime");
-        eventPortrait[3] = Resources.Load<Sprite>("UI/summon/Crab");
-        eventPortrait[4] = Resources.Load<Sprite>("UI/summon/Mushroom");
-        eventPortrait[5] = Resources.Load<Sprite>("UI/summon/Bat");
-        eventPortrait[6] = Resources.Load<Sprite>("UI/summon/GhostWolf");
-        eventPortrait[7] = Resources.Load<Sprite>("UI/summon/GroundFrog");
-        eventPortrait[8] = Resources.Load<Sprite>("UI/summon/Golem");
-        eventPortrait[9] = Resources.Load<Sprite>("UI/summon/FireWorm");
-        eventPortrait[10] = Resources.Load<Sprite>("UI/summon/Huntress");
-        eventPortrait[11] = Resources.Load<Sprite>("UI/summon/Demon");
-        eventPortrait[12] = Resources.Load<Sprite>("UI/summon/Arachne");
-        eventPortrait[13] = Resources.Load<Sprite>("UI/summon/DarkKnight");
-        eventPortrait[14] = Resources.Load<Sprite>("UI/summon/Minotaur");
-        eventPortrait[15] = Resources.Load<Sprite>("UI/summon/FireDemon");
-        eventPortrait[16] = Resources.Load<Sprite>("UI/summon/DemonMage");
-        eventPortrait[17] = Resources.Load<Sprite>("UI/summon/BabyDragon");
-        eventPortrait[18] = Resources.Load<Sprite>("UI/summon/RhinoTroll");
-        eventPortrait[19] = Resources.Load<Sprite>("UI/summon/Mage");
-        eventPortrait[20] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
+        panel2 = Resources.Load<Sprite>("UI/relic/cardpanel001");
+        for(int i = 3; i < 14; i++){
+            relicPortrait[i] = Resources.Load<Sprite>("UI/relic/" + i.ToString());
+        }
     }
 }
 
