@@ -39,6 +39,7 @@ public class UnitList : MonoBehaviour
     public float sellPercent = 0.5f;
     public bool flagUpgrade = false;
     public int flagReroll = 0;
+    public float attM = 0.0f;
 
     // Start is called before the first frame update
     void Start()
@@ -124,8 +125,11 @@ public class UnitList : MonoBehaviour
         return unitNum;
     }
 
-    public void SellRandomUnit(Summon summon) {
-        int i, j, k;
+    public void SellRandomUnit() {
+        int i, j, k, randomValue;
+        Summon summon;
+        randomValue = Random.Range(0,playerSummon.summons.Count-1);
+        summon = playerSummon.summons[randomValue];
 
         for (i = 0; i < 21; i++)
         {
