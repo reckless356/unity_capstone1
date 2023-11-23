@@ -205,9 +205,12 @@ public class UnitList : MonoBehaviour
 
     private void UpgradeUnit(int i, int j)
     {
-        summonList[i, j][2].Upgrade();
-        summonList[i, j][1].Upgrade();
-        summonList[i, j][0].Upgrade();
+        var upgradeSummon = summonList[i, j][0];
+        summonList[i, j][2].Upgrade(upgradeSummon.transform);
+        summonList[i, j][1].Upgrade(upgradeSummon.transform);
+
+        StartCoroutine(playerSummon.UpgradeSummon(upgradeSummon, j));
+
         /*summonList[i, j].RemoveRange(0,3);
         num[i,j] -= 3;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {
@@ -225,8 +228,6 @@ public class UnitList : MonoBehaviour
             shopController.freeReroll += flagReroll;
             shopController.Refresh();
         }
-
-        playerSummon.AddSummon((Data.SummonIndex)i, j + 1);
     }
 
     private void SellUnit(int i, int j)
@@ -298,9 +299,9 @@ public class UnitList : MonoBehaviour
                             pressedCur = i;
                             pressedIdx = curIdx[i];
                             pressedStar = j;
-                            summonList[curIdx[i], j][0].liststate = 1;
-                            summonList[curIdx[i], j][1].liststate = 1;
-                            summonList[curIdx[i], j][2].liststate = 1;
+                            // summonList[curIdx[i], j][0].liststate = 1;
+                            // summonList[curIdx[i], j][1].liststate = 1;
+                            // summonList[curIdx[i], j][2].liststate = 1;
                             //UpgradeUnit(curIdx[i], j);
                         }
 
