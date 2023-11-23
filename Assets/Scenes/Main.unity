@@ -129390,7 +129390,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ce3e2b858444204e9935675be9d9484, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  unitFlag: 000000000000000000000000000000000000000000
   totalnum: 0
+  sellPercent: 0.5
+  flagUpgrade: 0
+  flagReroll: 0
+  attM: 0
 --- !u!114 &1210929814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193867,6 +193872,7 @@ MonoBehaviour:
   projectileStart: 0
   prefabs:
   - {fileID: 845782588785072500, guid: e646070ce394df54fa5cb41c16f2e43c, type: 3}
+  - {fileID: 514676265731401974, guid: 0325b12dfbc75be49a5b2adaa5a14eae, type: 3}
   - {fileID: 8808847266488290425, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
   projectilePrefabs:
   - {fileID: 8526995027417326747, guid: 047d5f10d09f60940b233cb72f81bdd6, type: 3}
@@ -194026,6 +194032,7 @@ MonoBehaviour:
   curBuyIndex: 000000000000000000000000
   curPriceIndex: 000000000000000000000000
   flagBuy: 0
+  freeReroll: 0
 --- !u!114 &1788209935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -194145,6 +194152,7 @@ MonoBehaviour:
   materialManager: {fileID: 1657202710}
   relicManager: {fileID: 1950247189}
   relicDropsSpawner: {fileID: 1038968108}
+  vTester: {fileID: 2111482440}
   shopController: {fileID: 1788209934}
   unitList: {fileID: 1210929813}
   timer: {fileID: 128208845}
@@ -259076,451 +259084,541 @@ MonoBehaviour:
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
+    dropNum: 0
 --- !u!4 &2110091160
 Transform:
   m_ObjectHideFlags: 0
@@ -259546,6 +259644,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2111482439}
   - component: {fileID: 2111482438}
+  - component: {fileID: 2111482440}
   m_Layer: 0
   m_Name: Tester
   m_TagString: Untagged
@@ -259582,6 +259681,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2111482440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2111482437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 947f25d4e87af71478c85cdcaf9f269d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soulSpeed: 30
+  startSoulSpeed: 0.2
 --- !u!1001 &1607836956833685162
 PrefabInstance:
   m_ObjectHideFlags: 0

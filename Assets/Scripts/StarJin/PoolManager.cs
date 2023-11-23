@@ -8,7 +8,7 @@ public class PoolManager : MonoBehaviour
 
     public enum PoolIndex
     {
-        damageEffect, coin
+        damageEffect, upgradeSoul, coin
     }
     /// <summary> 소환수 풀의 시작 인덱스 </summary>
     public int summonStart;
