@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     public Level level;
     public LevelUpEvent levelUpEvent;
     public Information information;
+    public LVEvent lvEvent;
 
     public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor;
 

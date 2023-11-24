@@ -7,8 +7,8 @@ public class RelicDropsSpawner : MonoBehaviour
 {
     GameManager GM;
 
-    [SerializeField]
-    Sprite[] sprites; // index는 3부터 시작
+    
+    public Sprite[] sprites; // index는 3부터 시작
     [SerializeField]
     Material[] gradeMaterials = new Material[5];
     [SerializeField]
