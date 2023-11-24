@@ -82,11 +82,11 @@ public class RelicDropsSpawner : MonoBehaviour
         relicSeeds[(int)grade].Clear();
 
         int shuffles = 1;
-        Shuffle(all);
+        Util.Shuffle(all);
         // 유효한 시드가 나올때까지 반복
         while (!IsValidSeed(all))
         {
-            Shuffle(all);
+            Util.Shuffle(all);
             shuffles++;
         }
         relicSeeds[(int)grade] = all;
@@ -95,20 +95,6 @@ public class RelicDropsSpawner : MonoBehaviour
         return shuffles;
     }
 
-    static System.Random rng = new System.Random();
-    // Fisher-Yates shuffle algorithm
-    void Shuffle<T>(List<T> list)
-    {
-        int n = list.Count;
-        while (n > 1)
-        {
-            n--;
-            int k = rng.Next(n + 1);
-            T value = list[k];
-            list[k] = list[n];
-            list[n] = value;
-        }
-    }
 
     // 인접한 2칸 이내에 동일한 유물이 있으면 안됨
     bool IsValidSeed(List<int> list)

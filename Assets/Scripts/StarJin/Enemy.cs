@@ -51,12 +51,11 @@ public class Enemy : Entity
         base.OnEnable();
         childSR.color = originColor;
         StartCoroutine(GetPlayerDirection());
-        StartCoroutine(InitBoost());
     }
 
     Data.EnemyStat enemyStat;
     // Stat 초기화
-    public void InitiateStat(Data.EnemyIndex index)
+    public void InitiateStat(Data.EnemyIndex index, SpawnSeedManager.Special special, int isGiant = 0)
     {
         if (!GM) GM = GameManager.instance;
         enemyStat = GM.data.enemyStats[(int)index];
@@ -72,6 +71,48 @@ public class Enemy : Entity
         rb.mass = enemyStat.weight;
         knockbackMult = 0.3f / rb.mass;
         gold = enemyStat.gold;
+        boostDuration = boostOrigin;
+        isLeft = false;
+
+        if (!isBoss)
+            switch (special)
+            {
+                case SpawnSeedManager.Special.normal:
+                    childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
+                    break;
+                case SpawnSeedManager.Special.armor:
+                    defense *= 2;
+                    defense += 2;
+                    childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
+                    break;
+                case SpawnSeedManager.Special.boots:
+                    moveSpeed *= 2f;
+                    boostDuration = boostOrigin * 0.5f;
+                    childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
+                    break;
+                case SpawnSeedManager.Special.anger:
+                    damage = (int)(damage * 1.5f);
+                    attackSpeed *= 1.5f;
+                    power *= 1.5f;
+                    childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
+                    break;
+            }
+
+        if (isGiant > 0)
+        {
+            int n = isGiant;
+            float sqrt = Mathf.Sqrt(isGiant);
+            maxHp *= n;
+            curHp = maxHp;
+            gold *= n;
+            damage = (int)(damage * sqrt);
+            power *= sqrt;
+            rb.mass *= sqrt;
+            transform.localScale = Vector3.one * sqrt;
+        }
+        else transform.localScale = Vector3.one;
+
+        StartCoroutine(InitBoost());
     }
 
     protected override void Move()
@@ -104,6 +145,7 @@ public class Enemy : Entity
         }
     }
 
+    float boostOrigin = 3f;
     float boostDuration = 3f;
     IEnumerator InitBoost()
     {
@@ -178,9 +220,9 @@ public class Enemy : Entity
         // 일반적 보상 드랍
         if (!isBoss)
         {
-            float groundDistance = 0.3f + Random.Range(0, 0.15f);
+            float groundDistance = 0.3f + UnityEngine.Random.Range(0, 0.15f);
             int coinValue = 2;
-            int coinNum = GM.player.AddGold(enemyStat.gold, coinValue);
+            int coinNum = GM.player.AddGold(gold, coinValue);
 
             for (; coinNum > 0; coinNum--)
             {

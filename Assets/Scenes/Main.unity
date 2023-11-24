@@ -339,6 +339,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cd995eaa178aa14199bc123f40100e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &791014505
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 791014506}
+  - component: {fileID: 791014507}
+  m_Layer: 0
+  m_Name: SpawnSeedManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &791014506
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791014505}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1060828620}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &791014507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791014505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e444d8d739dd4dd43b2bd91a0c5056d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!20 &793124982 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 7233961822091108764, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
@@ -64862,6 +64906,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1950247184}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1060828620 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3722269451881502325, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+  m_PrefabInstance: {fileID: 1607836956833685162}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1118475886
 GameObject:
   m_ObjectHideFlags: 0
@@ -193930,6 +193979,11 @@ MonoBehaviour:
   - {r: 0.16981131, g: 0.013412509, b: 0, a: 1}
   - {r: 1.2167858, g: 1.2167858, b: 1.2167858, a: 1}
   - {r: 1.4980392, g: 1.1334254, b: 0.09411766, a: 1}
+  specialColor:
+  - {r: 0.99999994, g: 0.99999994, b: 0.99999994, a: 0}
+  - {r: 0.11887969, g: 0.5469433, b: 4.5412054, a: 1}
+  - {r: 0.12918158, g: 0.95061666, b: 1.3041189, a: 1}
+  - {r: 2.9960787, g: 0, b: 0, a: 1}
 --- !u!4 &1657202711
 Transform:
   m_ObjectHideFlags: 0
@@ -194146,6 +194200,7 @@ MonoBehaviour:
   playerData: {fileID: 448327942}
   playerSummon: {fileID: 448327939}
   enemySpawner: {fileID: 775147398}
+  spawnSeedManager: {fileID: 791014507}
   bossSpawner: {fileID: 1928855387}
   pool: {fileID: 1499634868}
   numberEffectSizing: {fileID: 1950247188}
@@ -258692,6 +258747,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258703,6 +258760,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258714,6 +258773,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258725,6 +258786,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258736,6 +258799,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258747,6 +258812,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258758,6 +258825,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258769,6 +258838,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258780,6 +258851,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258791,6 +258864,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258802,6 +258877,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258813,6 +258890,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258824,6 +258903,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258835,6 +258916,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258846,6 +258929,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258857,6 +258942,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258868,6 +258955,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258879,6 +258968,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258890,6 +258981,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -258901,6 +258994,8 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
+    damageMult: 0
+    hpMult: 0
     defenseMult: 0
     damage: 0
     attackSpeed: 0
@@ -259755,9 +259850,40 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3722269451881502325, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3722269451881502325, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3722269451881502325, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3722269451881502325, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169543027146350782, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: sec
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169543027146350782, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: spDelay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9213031707726847686, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: enemyIndex.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3722269451881502325, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 791014506}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
 --- !u!1660057539 &9223372036854775807

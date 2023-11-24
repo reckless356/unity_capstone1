@@ -8,15 +8,18 @@ using System.Linq;
 public class GoogleSheetManager : MonoBehaviour
 {
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
-    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:K21";
+    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:M21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:I21";
     const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=135322531&&range=B2:G89";
+
+    GameManager GM;
 
     public Data data;
     ShopController shopController;
 
     IEnumerator Start()
     {
+        GM = GameManager.instance;
         this.data = GameManager.instance.data;
         this.shopController = GameManager.instance.shopController;
 
@@ -41,6 +44,7 @@ public class GoogleSheetManager : MonoBehaviour
         SheetToRelicData(tsv);
 
         Debug.Log("Load Finish");
+        GM.spawnSeedManager.StartCoroutine(GM.spawnSeedManager.PlayGame());
 
         shopController.RandomizeShop();
         shopController.Refresh();
@@ -135,11 +139,13 @@ public class GoogleSheetManager : MonoBehaviour
             { "WEI", (data, value) => data.weight = float.Parse(value) },
             { "HP", (data, value) => data.originHp = int.Parse(value) } ,
             { "DEF", (data, value) => data.defense = int.Parse(value) },
-            { "DEFMULT", (data, value) => data.defenseMult = float.Parse(value) },
             { "ATK", (data, value) => data.damage = int.Parse(value) },
             { "ATKSPD", (data, value) => data.attackSpeed = float.Parse(value) },
             { "POWER", (data, value) => data.power = float.Parse(value) },
-            { "GOLD", (data, value) => data.gold = float.Parse(value) }
+            { "GOLD", (data, value) => data.gold = float.Parse(value) },
+            { "ATKMULT", (data, value) => data.damageMult = float.Parse(value) },
+            { "HPMULT", (data, value) => data.hpMult = float.Parse(value) },
+            { "DEFMULT", (data, value) => data.defenseMult = float.Parse(value) }
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
@@ -183,8 +189,8 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].statOrigin.sight = rowData.star[nextStar - 1].statOrigin.sight;
             rowData.star[nextStar].statOrigin.weight = rowData.star[nextStar - 1].statOrigin.weight;
             rowData.star[nextStar].statOrigin.hp = rowData.star[nextStar - 1].statOrigin.hp * 2;
-            rowData.star[nextStar].statOrigin.regen = rowData.star[nextStar - 1].statOrigin.regen * 2;
-            rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense;
+            rowData.star[nextStar].statOrigin.regen = rowData.star[nextStar - 1].statOrigin.regen;
+            rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense + 1;
             rowData.star[nextStar].statOrigin.damage = rowData.star[nextStar - 1].statOrigin.damage * 3;
             rowData.star[nextStar].statOrigin.attackSpeed = rowData.star[nextStar - 1].statOrigin.attackSpeed;
             rowData.star[nextStar].statOrigin.power = rowData.star[nextStar - 1].statOrigin.power;

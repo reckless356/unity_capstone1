@@ -32,6 +32,7 @@ public class Data : MonoBehaviour
     /// <summary> 적 종류의 총 개수 </summary>
     public const int enemyIndexCount = 20;
 
+    public const int normalEnemyCount = 6;
     public const int bossIndexCount = 3;
     public const int eliteIndexCount = 11;
 
@@ -166,6 +167,9 @@ public class Data : MonoBehaviour
         public int hp; // 시간에 따라 달라지는 체력
         public int originHp; // 0분 시점의 체력
         public int defense;
+
+        public float damageMult;
+        public float hpMult;
         public float defenseMult; // 일반 적의 방어 배율
 
         public int damage;

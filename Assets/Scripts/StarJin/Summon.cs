@@ -7,9 +7,6 @@ using System;
 
 public class Summon : Entity
 {
-    [SerializeField]
-    TextureOutline textureOutline;
-
     /// <summary> 나의 원래 위치 </summary>
     protected Vector3 myOriginPos = Vector3.zero;
     /// <summary> Idle 위치 범위(반지름), 움직임을 멈추는 공간 </summary>
