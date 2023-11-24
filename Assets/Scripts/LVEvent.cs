@@ -3,23 +3,25 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class LVEvent : MonoBehaviour
 {
     public GameObject canvas;
     public Button[] button = new Button[3];
     public Image[] portrait = new Image[3];
-    public TextMeshPro[] relicName = new TextMeshPro[3];
-    public TextMeshPro[] relicGrade = new TextMeshPro[3];
+    public TextMeshProUGUI[] relicName = new TextMeshProUGUI[3];
+    public TextMeshProUGUI[] relicGrade = new TextMeshProUGUI[3];
     private int [] relicIndex = new int[3];
+    public TextMeshProUGUI[] relicInfo = new TextMeshProUGUI[3];
 
-
-    
-    public TextMeshPro[] relicInfo = new TextMeshPro[3];
+    public Color commonColor, uncommonColor, rareColor, epicColor, legendaryColor;
+    public Material commonMaterial, uncommonMaterial, rareMaterial, epicMaterial, legendaryMaterial;
     public PlayerData playerData;
     public RelicDropsSpawner relicDropsSpawner;
     public RelicManager relicManager;
     public Data data;
+    
 
     void Start()
     {
@@ -64,6 +66,30 @@ public class LVEvent : MonoBehaviour
 
     public void SetRelic(int buttonIndex){
         portrait[buttonIndex].sprite = relicDropsSpawner.sprites[relicIndex[buttonIndex]];
+        relicName[buttonIndex].text = data.relicDatas[relicIndex[buttonIndex]].name;
+        if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.common){
+            relicGrade[buttonIndex].text = "Common";
+            relicGrade[buttonIndex].color = commonColor;
+            portrait[buttonIndex].material = commonMaterial;
+        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.uncommon){
+            relicGrade[buttonIndex].text = "Uncommon";
+            relicGrade[buttonIndex].color = uncommonColor;
+            portrait[buttonIndex].material = uncommonMaterial;
+        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.rare){
+            relicGrade[buttonIndex].text = "Rare";
+            relicGrade[buttonIndex].color = rareColor;
+            portrait[buttonIndex].material = rareMaterial;
+        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.epic){
+            relicGrade[buttonIndex].text = "Epic";
+            relicGrade[buttonIndex].color = epicColor;
+            portrait[buttonIndex].material = epicMaterial;
+        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.legendary){
+            relicGrade[buttonIndex].text = "Legendary";
+            relicGrade[buttonIndex].color = legendaryColor;
+            portrait[buttonIndex].material = legendaryMaterial;
+        }
+        
+        relicInfo[buttonIndex].text = data.relicDatas[relicIndex[buttonIndex]].info;
     }
 
     public void OnButtonClick(int buttonIndex){
