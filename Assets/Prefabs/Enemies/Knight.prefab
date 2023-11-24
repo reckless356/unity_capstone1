@@ -25,8 +25,16 @@ PrefabInstance:
       value: Knight
       objectReference: {fileID: 0}
     - target: {fileID: 3073538240925418333, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
+      propertyPath: m_Radius
+      value: 0.20448536
+      objectReference: {fileID: 0}
+    - target: {fileID: 3073538240925418333, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.013200849
+      objectReference: {fileID: 0}
+    - target: {fileID: 3073538240925418333, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_Offset.y
-      value: 0
+      value: 0.081845134
       objectReference: {fileID: 0}
     - target: {fileID: 3450310744827631929, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_LocalPosition.x

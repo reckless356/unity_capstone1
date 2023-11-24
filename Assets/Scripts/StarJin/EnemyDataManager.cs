@@ -78,9 +78,13 @@ public class EnemyDataManager : MonoBehaviour
         dpsPerOne = dpsTotal / maxSummon;
         expectDefense = min * expectDefenseCoe;
 
+        // 최종 적 공격력
         damage = summonHptotal * spDelay * damage0m / 250.205d + expectDefense;
+        // 최종 적 체력
         hp = (int)(spDelay * dpsTotal * difficult);
+        // 최종 적 골드
         dropGold = goldPerSec * spDelay;
+        // 최종 적 방어력
         defense = (int)Math.Round(dpsPerOne * 0.1d / attackMult);
 
         // Enemy Data 연동 (일반 적만)

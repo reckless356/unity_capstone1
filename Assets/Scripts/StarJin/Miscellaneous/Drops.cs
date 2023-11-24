@@ -21,7 +21,7 @@ public class Drops : MonoBehaviour
     bool isCollected = false;
     Transform targetMagnet;
 
-    public float pullSpeedStart = 2.5f;
+    public float pullSpeedStart = 2f;
     float pullSpeed;
     public int coinValue;
     public int relicIndex;
@@ -29,9 +29,11 @@ public class Drops : MonoBehaviour
     float groundPos;
     float bouncingPower;
 
-    float bouncingPowerMult = 0.7f;
-    float bouncingPowerOrigin = 1;
+    float bouncingPowerMult = 0.72f;
+    float bouncingPowerOrigin = 1.2f;
     float gravity = 0.5f;
+
+    float limitTime = 10f;
 
     bool isBoucing = false;
 
@@ -42,7 +44,8 @@ public class Drops : MonoBehaviour
         Dictionaries.gameobjectDropsDict[this.gameObject] = this;
     }
 
-    private void Start() {
+    private void Start()
+    {
         GM = GameManager.instance;
     }
 
@@ -81,8 +84,10 @@ public class Drops : MonoBehaviour
                 }
 
             }
-
+            pullSpeed *= 1.02f;
         }
+        else if (Time.time > limitTime)
+            Collected(GM.player.transform);
     }
 
     void FixedUpdate()
@@ -115,7 +120,6 @@ public class Drops : MonoBehaviour
                 }
             }
         }
-        else pullSpeed *= 1.05f;
     }
 
     public void Collected(Transform _transform)
@@ -136,6 +140,7 @@ public class Drops : MonoBehaviour
         float randomY = UnityEngine.Random.Range(_minY, _maxY);
         rb.velocity = new Vector2(randomX, randomY);
         groundPos = transform.position.y - _groundDistance;
+        limitTime = Time.time + 10f;
     }
 
     public void InitiateRelic(float _groundDistance, int index, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.8f, float _maxY = 1.6f)
@@ -146,5 +151,6 @@ public class Drops : MonoBehaviour
         float randomY = UnityEngine.Random.Range(_minY, _maxY);
         rb.velocity = new Vector2(randomX, randomY);
         groundPos = transform.position.y - _groundDistance;
+        limitTime = Time.time + 10f;
     }
 }

@@ -138,13 +138,14 @@ public class Summon : Entity
         }
 
         childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, s));
+        childSR.color = originColor;
     }
 
     // 디버깅용
     private void OnDrawGizmos()
     {
-        Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(myOriginPos, originComebackDistance * 1.3f);
+        // Gizmos.color = Color.blue;
+        // Gizmos.DrawWireSphere(GM.playerPos, (originRadius + stat.sight) * 1.1f);
 
         // Gizmos.color = Color.blue;
         // Gizmos.DrawWireSphere(transform.position, stat.sight * sightUse);
@@ -432,6 +433,7 @@ public class Summon : Entity
         StartCoroutine(Selling());
         GM.playerSummon.DeleteSummon(this);
     }
+
     protected virtual IEnumerator Selling()
     {
         bodyCollider.enabled = false;
@@ -444,15 +446,21 @@ public class Summon : Entity
         }
         gameObject.SetActive(false);
     }
-    public virtual void Upgrade()
+
+    public virtual void Upgrade(Transform target)
     {
         liststate = 0;
         anim.SetTrigger("Die");
         animShadow.SetTrigger("Die");
         isDied = true;
+
+        var soul = GM.pool.Get(PoolManager.PoolIndex.upgradeSoul, transform.position);
+        soul.GetComponent<UpgradeSoul>().SetTarget(target);
+
         StartCoroutine(Upgrading());
         GM.playerSummon.DeleteSummon(this);
     }
+    
     protected virtual IEnumerator Upgrading()
     {
         bodyCollider.enabled = false;

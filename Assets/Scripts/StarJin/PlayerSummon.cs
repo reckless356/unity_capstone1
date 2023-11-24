@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Net;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class PlayerSummon : MonoBehaviour
 {
@@ -194,6 +195,27 @@ public class PlayerSummon : MonoBehaviour
         }
 
         ReFreshInfos(summon);
+    }
+
+    public IEnumerator UpgradeSummon(Summon summon, int star)
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        int nextStar = star + 1;
+        var index = summon.stat.index;
+        summon.InitiateStat(index, nextStar);
+        unitList.DeathUnit(summon);
+        unitList.summonList[(int)index, nextStar].Add(summon);
+        unitList.num[(int)index, nextStar]++;
+        if (unitList.num[(int)index, 0] + unitList.num[(int)index, 1] + unitList.num[(int)index, 2] == 1)
+        {
+            unitList.totalnum++;
+        }
+        if (unitList.num[(int)index, 0] * unitList.num[(int)index, 1] * unitList.num[(int)index, 2] != 0)
+        {
+            unitList.unitFlag[(int)index] = true;
+        }
+        unitList.refresh();
     }
 
     void ReFreshInfos(Summon summon)

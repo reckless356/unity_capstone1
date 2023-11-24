@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     public MaterialManager materialManager;
     public RelicManager relicManager;
     public RelicDropsSpawner relicDropsSpawner;
+    public ValueTester vTester;
 
     public ShopController shopController;
     public UnitList unitList;
