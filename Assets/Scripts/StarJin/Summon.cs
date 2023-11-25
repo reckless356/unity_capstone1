@@ -136,10 +136,10 @@ public class Summon : Entity
                 transform.localScale = Vector3.one;
                 break;
             case 1:
-                transform.localScale = Vector3.one * 1.1f;
+                transform.localScale = Vector3.one * 1.15f;
                 break;
             case 2:
-                transform.localScale = Vector3.one * 1.25f;
+                transform.localScale = Vector3.one * 1.32f;
                 break;
         }
 

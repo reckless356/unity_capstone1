@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class EnemyDataManager : MonoBehaviour
 {
+    GameManager GM;
     Data data;
 
     int initGold = 20;
@@ -47,6 +48,7 @@ public class EnemyDataManager : MonoBehaviour
 
     private void Start()
     {
+        GM = GameManager.instance;
         data = GameManager.instance.data;
     }
 
@@ -107,6 +109,8 @@ public class EnemyDataManager : MonoBehaviour
             CalculateValue(sec);
             yield return Util.wait1sec;
             sec++;
+
+            if (sec == 60) GM.bossSpawner.StartCoroutine(GM.bossSpawner.StartEliteRoutine());
         }
     }
 }

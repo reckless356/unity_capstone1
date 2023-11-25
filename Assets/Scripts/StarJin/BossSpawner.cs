@@ -22,8 +22,6 @@ public class BossSpawner : MonoBehaviour
 
     void Update()
     {
-        if (GM.timer.curTime == 600) SpawnBoss(0);
-
         if (Input.GetKeyDown(KeyCode.B)) SpawnBoss(spawnIndex % 3);
         if (Input.GetKeyDown(KeyCode.H)) SpawnElite(spawnIndex % 11);
         if (Input.GetKeyDown(KeyCode.N)) spawnIndex++;
@@ -39,6 +37,7 @@ public class BossSpawner : MonoBehaviour
     bool isSpawning = false;
     public IEnumerator StartEliteRoutine()
     {
+        int sec = 60;
         while (eliteIndex < Data.eliteIndexCount)
         {
             if (curElites == 0)
@@ -57,7 +56,7 @@ public class BossSpawner : MonoBehaviour
                     leftTime = 120;
                 }
             }
-            
+
             if (curElites == 2)
             {
                 leftTime = 999;
@@ -70,6 +69,8 @@ public class BossSpawner : MonoBehaviour
                 SpawnElite(eliteIndex++);
                 isSpawning = false;
             }
+
+            if (sec++ == 600)  SpawnBoss(0);
 
             yield return Util.wait1sec;
         }
