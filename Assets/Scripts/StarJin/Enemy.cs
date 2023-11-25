@@ -75,28 +75,27 @@ public class Enemy : Entity
         isLeft = false;
 
         if (!isBoss)
+        {
             switch (special)
             {
                 case SpawnSeedManager.Special.normal:
-                    childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
                     break;
                 case SpawnSeedManager.Special.armor:
                     defense *= 2;
                     defense += 2;
-                    childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
                     break;
                 case SpawnSeedManager.Special.boots:
                     moveSpeed *= 2f;
                     boostDuration = boostOrigin * 0.5f;
-                    childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
                     break;
                 case SpawnSeedManager.Special.anger:
                     damage = (int)(damage * 1.5f);
                     attackSpeed *= 1.5f;
                     power *= 1.5f;
-                    childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
                     break;
             }
+            childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
+        }
 
         if (isGiant > 0)
         {

@@ -83,7 +83,6 @@ public class SummonRanger : Summon
         float attackFinish = attackEndTime;
 
         isAttacking = true;
-        print("attackStart");
         anim.SetTrigger("Attack");
         animShadow.SetTrigger("Attack");
         if (bodyCollider.isTrigger) bodyCollider.isTrigger = false;
@@ -144,7 +143,6 @@ public class SummonRanger : Summon
 
         if (!bodyCollider.isTrigger) bodyCollider.isTrigger = true;
         isAttacking = false;
-        print("attackfinish");
     }
 
     IEnumerator FindCorutine()

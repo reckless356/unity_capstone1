@@ -141,8 +141,8 @@ public class UnitList : MonoBehaviour
                     {
                         if (summonList[i, j][k] == summon)
                         {
-                            summonList[i, j][k].Sell();
-                            playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
+                            int sellPrice = (int)(data.summonDatas[i].star[j].price * sellPercent);
+                            summonList[i, j][k].Sell(sellPrice);
                             shopController.Refresh();
                         }
                     }
@@ -169,8 +169,9 @@ public class UnitList : MonoBehaviour
                 {
                     for (k = summonList[i,j].Count-1; k >= 0; k--)
                     {
-                        summonList[i, j][k].Sell();
-                        playerData.gold += data.summonDatas[i].star[j].price * 2;
+                        int sellPrice = (int)(data.summonDatas[i].star[j].price * 2);
+                        summonList[i, j][k].Sell(sellPrice);
+                        playerData.gold += sellPrice;
                     }
                 }
             }
@@ -232,8 +233,8 @@ public class UnitList : MonoBehaviour
 
     private void SellUnit(int i, int j)
     {
-        summonList[i, j][0].Sell();
-        playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
+        int sellPrice = (int)(data.summonDatas[i].star[j].price * sellPercent);
+        summonList[i, j][0].Sell(sellPrice);
         shopController.Refresh();
         /*summonList[i, j].RemoveAt(0);
         num[i,j]--;

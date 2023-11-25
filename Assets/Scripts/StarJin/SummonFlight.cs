@@ -14,7 +14,6 @@ public class SummonFlight : Summon
     protected override void Awake()
     {
         base.Awake();
-        bodyCollider = childTF.GetComponent<CircleCollider2D>();
     }
 
     protected override void OnEnable()

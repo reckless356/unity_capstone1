@@ -168,12 +168,11 @@ public class Player : Entity
         }
     }
 
-    public void GainGold(int gold)
+    // 골드 습득 후 텍스트 띄우기 (플레이어 버전)
+    public void GainGold(int gold, float textSize)
     {
-        GameManager GM = GameManager.instance;
         Color color = GM.goldColor;
         string effect = $"+{gold}G";
-        float textSize = 0.5f + gold * 0.1f;
 
         float pY = transform.position.y + bodyCollider.radius * Random.Range(2f, 4.8f);
         float pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);

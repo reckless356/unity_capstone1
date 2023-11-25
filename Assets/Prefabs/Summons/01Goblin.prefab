@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: 01Goblin
       objectReference: {fileID: 0}
+    - target: {fileID: 2949258447487126550, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.185
+      objectReference: {fileID: 0}
     - target: {fileID: 3158541853374511387, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Controller
       value: 
@@ -35,6 +39,38 @@ PrefabInstance:
     - target: {fileID: 3850082750722594195, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: attackAnimTime.Array.data[0]
       value: 0.5167
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971611561600859517, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: lengthInSec
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971611561600859517, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: InitialModule.startSpeed.scalar
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971611561600859517, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971611561600859517, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: InitialModule.startSpeed.minScalar
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971611561600859517, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: InitialModule.gravityModifier.scalar
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971611561600859517, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: InitialModule.startSpeed.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971611561600859517, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: LifetimeByEmitterSpeedModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971611561600859517, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: InitialModule.startSpeed.maxCurve.m_Curve.Array.data[1].value
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4391037438361429636, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Radius

@@ -137,10 +137,11 @@ public class PlayerSummon : MonoBehaviour
         GameObject newSummon = GameManager.instance.pool.Get(index, transform.position);
 
         Summon summon = newSummon.GetComponent<Summon>();
-        int listIndex = Random.Range(0, summons.Count + 1);
-        summons.Insert(listIndex, summon);
-
         summon.InitiateStat(index, star);
+
+        int listIndex;
+        summons.Add(summon);
+
         unitList.summonList[(int)index, star].Add(summon);
         unitList.num[(int)index, star]++;
         if (unitList.num[(int)index, 0] + unitList.num[(int)index, 1] + unitList.num[(int)index, 2] == 1)
@@ -199,11 +200,9 @@ public class PlayerSummon : MonoBehaviour
 
     public IEnumerator UpgradeSummon(Summon summon, int star)
     {
-        yield return new WaitForSeconds(0.5f);
-
         int nextStar = star + 1;
         var index = summon.stat.index;
-        summon.InitiateStat(index, nextStar);
+
         unitList.DeathUnit(summon);
         unitList.summonList[(int)index, nextStar].Add(summon);
         unitList.num[(int)index, nextStar]++;
@@ -216,6 +215,10 @@ public class PlayerSummon : MonoBehaviour
             unitList.unitFlag[(int)index] = true;
         }
         unitList.refresh();
+
+        yield return new WaitForSeconds(0.5f);
+
+        summon.InitiateStat(index, nextStar);
     }
 
     void ReFreshInfos(Summon summon)

@@ -5,9 +5,9 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
+    public Transform childTF;
     protected Rigidbody2D rb;
     protected CircleCollider2D bodyCollider;
-    protected Transform childTF;
     protected SpriteRenderer childSR;
     protected Animator anim;
     protected Animator animShadow;
@@ -93,8 +93,11 @@ public class Entity : MonoBehaviour
     protected virtual void OnEnable()
     {
         isDied = false;
-        bodyCollider.enabled = true;
-        bodyCollider.isTrigger = false;
+        if (bodyCollider)
+        {
+            bodyCollider.enabled = true;
+            bodyCollider.isTrigger = false;
+        }
         isAttacking = false;
 
         Color originColor = childSR.color;

@@ -7,6 +7,9 @@ using System;
 
 public class Summon : Entity
 {
+    [SerializeField]
+    ParticleSystem sellParticle;
+
     /// <summary> 나의 원래 위치 </summary>
     protected Vector3 myOriginPos = Vector3.zero;
     /// <summary> Idle 위치 범위(반지름), 움직임을 멈추는 공간 </summary>
@@ -53,6 +56,9 @@ public class Summon : Entity
         Dictionaries.colliderSummonDict[circleCollider2D] = this;
         enemyLayer = LayerMask.GetMask("Enemy");
         unitList = GameManager.instance.unitList;
+        Vector2 sellParticlePos = sellParticle.transform.position;
+        sellParticlePos.y += circleCollider2D.radius;
+        sellParticle.transform.position = sellParticlePos;
     }
 
     // 새로 태어났을때마다 호출
@@ -78,24 +84,26 @@ public class Summon : Entity
     {
         base.Update();
 
-        if (liststate == 1) {
-            float startColor = 0.5f, endColor = 0.9f;
-            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.1f);
-            childSR.color = new Color(1, colorGB, colorGB);
-        }
-        else if (liststate == 2) {
-            float startColor = 0.5f, endColor = 0.9f;
-            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.1f);
-            childSR.color = new Color(1, colorGB, colorGB);
-        }
-        // 체력이 10% 이하라면 빨개지자
-        else if (curHp * 10 <= stat.hp)
+        if (liststate == 1)
         {
             float startColor = 0.5f, endColor = 0.9f;
-            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.1f);
+            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.5f);
+            childSR.color = new Color(1, colorGB, colorGB);
+        }
+        else if (liststate == 2)
+        {
+            float startColor = 0.5f, endColor = 0.9f;
+            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.5f);
+            childSR.color = new Color(1, colorGB, colorGB);
+        }
+        // 체력이 20% 이하라면 빨개지자
+        else if (curHp * 20 <= stat.hp)
+        {
+            float startColor = 0.3f, endColor = 0.9f;
+            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.5f);
             childSR.color = new Color(1, colorGB, colorGB, childSR.color.a);
         }
-        else if (childSR.color != Color.white) childSR.color = Color.white;
+        else if (childSR.color != Color.white) childSR.color = new Color(1, 1, 1, childSR.color.a);
 
 
         // 디버깅용 코드
@@ -110,6 +118,7 @@ public class Summon : Entity
     {
         Debug.DrawRay(transform.position, chasingEnemy.transform.position - transform.position, color);
     }
+
 
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
@@ -423,24 +432,31 @@ public class Summon : Entity
         GM.playerSummon.DeleteSummon(this);
     }
 
-    public virtual void Sell()
+    public virtual void Sell(int sellPrice)
     {
         liststate = 0;
         isDied = true;
+
+        GainGold(sellPrice, 1f);
+        sellParticle.Clear();
+        sellParticle.Play();
+
         StartCoroutine(Selling());
         GM.playerSummon.DeleteSummon(this);
     }
 
+
     protected virtual IEnumerator Selling()
     {
         bodyCollider.enabled = false;
-        for (float f = 1.0f; f > 0; f -= 0.01f)
+        for (float f = 1.0f; f > 0; f -= 0.02f)
         {
             Color fadeColor = childSR.color;
             fadeColor.a = f;
             childSR.color = fadeColor;
             yield return new WaitForSeconds(0.01f);
         }
+        sellParticle.Stop();
         gameObject.SetActive(false);
     }
 
@@ -457,7 +473,7 @@ public class Summon : Entity
         StartCoroutine(Upgrading());
         GM.playerSummon.DeleteSummon(this);
     }
-    
+
     protected virtual IEnumerator Upgrading()
     {
         bodyCollider.enabled = false;
@@ -469,5 +485,21 @@ public class Summon : Entity
             yield return new WaitForSeconds(0.01f);
         }
         gameObject.SetActive(false);
+    }
+
+    // 골드 습득 후 텍스트 띄우기 (소환수 판매 버전)
+    public void GainGold(int gold, float textSize)
+    {
+        Color color = GM.goldColor;
+        string effect = $"+{gold}G";
+
+        float pY = transform.position.y + bodyCollider.radius * UnityEngine.Random.Range(0f, 1f);
+        float pX = transform.position.x + bodyCollider.radius * UnityEngine.Random.Range(-0.5f, 0.5f);
+        Vector3 textPos = new Vector3(pX, pY, transform.position.z);
+
+        var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
+        damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, textSize);
+
+        GM.playerData.gold += gold;
     }
 }

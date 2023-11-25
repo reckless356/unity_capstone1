@@ -34,6 +34,7 @@ Transform:
   m_Children:
   - {fileID: 276222451857477134}
   - {fileID: 4433201622823724067}
+  - {fileID: 5963193114468603221}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3850082750722594195
@@ -48,6 +49,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c1c494ec79a8864fa0ff8932b204687, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  childTF: {fileID: 0}
+  textureOutline: {fileID: 4231229309248898522}
   GM: {fileID: 0}
   isStun: 0
   isImmune: 0
@@ -56,6 +59,7 @@ MonoBehaviour:
   isDied: 0
   curHp: 0
   defense: 0
+  liststate: 0
   stat:
     index: 0
     cost: 0
@@ -83,11 +87,13 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  attackEndTime: 0
   isDummy: 0
   isBoss: 0
   isEnemy: 0
+  isPlayer: 0
   hitColor: {r: 1, g: 0.5411765, b: 0.5411765, a: 1}
-  textureOutline: {fileID: 4231229309248898522}
+  sellParticle: {fileID: 5562409299779724350}
   chasingEnemy: {fileID: 0}
   state: 0
 --- !u!58 &4391037438361429636
@@ -461,3 +467,70 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1001 &3759211316741245672
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8476941990247022703}
+    m_Modifications:
+    - target: {fileID: 5207383435279181500, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_Name
+      value: SellParticle
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+--- !u!198 &5562409299779724350 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 8726501697331834582, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+  m_PrefabInstance: {fileID: 3759211316741245672}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5963193114468603221 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+  m_PrefabInstance: {fileID: 3759211316741245672}
+  m_PrefabAsset: {fileID: 0}
