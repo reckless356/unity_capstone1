@@ -15,6 +15,8 @@ public class Entity : MonoBehaviour
 
     [SerializeField]
     protected TextureOutline textureOutline;
+    [SerializeField]
+    protected GameObject hpCanvas;
 
     public GameManager GM;
     Information information;
@@ -179,6 +181,13 @@ public class Entity : MonoBehaviour
             Vector3 scale = transform.localScale;
             scale.x = isLeft ? -Mathf.Abs(scale.x) : Mathf.Abs(scale.x);
             transform.localScale = scale;
+
+            if (hpCanvas)
+            {
+                Vector3 one = Vector3.one;
+                one.x = isLeft ? -1 : 1;
+                hpCanvas.transform.localScale = one;
+            }
         }
     }
 

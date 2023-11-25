@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: 01Goblin
       objectReference: {fileID: 0}
+    - target: {fileID: 1820615033703133545, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2949258447487126550, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.185
@@ -74,7 +78,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4391037438361429636, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Radius
-      value: 0.20724255
+      value: 0.21
       objectReference: {fileID: 0}
     - target: {fileID: 4391037438361429636, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Offset.y
@@ -108,6 +112,14 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: 1e705afa4063a764ca466eb5631301d9, type: 2}
+    - target: {fileID: 7479588743800577271, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7479588743800577271, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7584232779935740294, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Sprite
       value: 

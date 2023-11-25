@@ -185,7 +185,7 @@ PrefabInstance:
       objectReference: {fileID: 22100000, guid: d7d8a2899897d1b41b1d91931170d7d0, type: 2}
     - target: {fileID: 5558669919670010972, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Radius
-      value: 0.5841735
+      value: 0.67
       objectReference: {fileID: 0}
     - target: {fileID: 5558669919670010972, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Offset.x
@@ -197,19 +197,19 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 5bc84183d3e676e4e8f8faf9224798ab, type: 3}
     - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Radius
-      value: 0.27196676
+      value: 0.33
       objectReference: {fileID: 0}
     - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Offset.x
-      value: 0.106526904
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Offset.y
-      value: -0.08717784
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6833435846521116642, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.258
+      value: 0.146
       objectReference: {fileID: 0}
     - target: {fileID: 6833435846521116642, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -372,6 +372,8 @@ MonoBehaviour:
   isPlayer: 0
   hitColor: {r: 0, g: 0, b: 0, a: 0}
   sellParticle: {fileID: 3328536692976031614}
+  hpSlider: {fileID: 0}
+  hpCanvas: {fileID: 0}
   chasingEnemy: {fileID: 0}
   state: 0
   breath: {fileID: 5875566174788495624}

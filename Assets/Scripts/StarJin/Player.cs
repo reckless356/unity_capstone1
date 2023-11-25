@@ -11,8 +11,6 @@ public class Player : Entity
     Camera cam;
     [SerializeField]
     Slider hpSlider;
-    [SerializeField]
-    Image hpFillImage;
 
     public int maxHp = 100;
     public float hpRegen = 1f;
@@ -46,6 +44,12 @@ public class Player : Entity
         return coinNum;
     }
 
+    protected void RefreshHpSlider()
+    {
+        if (curHp <= 0) hpSlider.value = 0;
+        else hpSlider.value = curHp / (float)maxHp;
+    }
+
     float remainRegen;
     // 1초마다 체력 1% 회복
     IEnumerator RegenerateHP()
@@ -65,12 +69,6 @@ public class Player : Entity
             if (curHp > maxHp) curHp = maxHp;
             RefreshHpSlider();
         }
-    }
-
-    void RefreshHpSlider()
-    {
-        if(curHp <= 0) hpFillImage.enabled = false;
-        hpSlider.value = curHp / (float)maxHp;
     }
 
     public override int Damaged(int damage, int crit = 0, int critDamage = 200)

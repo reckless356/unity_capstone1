@@ -4,11 +4,14 @@ using UnityEngine;
 using System.Linq;
 using UnityEngine.Rendering;
 using System;
+using UnityEngine.UI;
 
 public class Summon : Entity
 {
     [SerializeField]
     ParticleSystem sellParticle;
+    [SerializeField]
+    Slider hpSlider;
 
     /// <summary> 나의 원래 위치 </summary>
     protected Vector3 myOriginPos = Vector3.zero;
@@ -56,9 +59,12 @@ public class Summon : Entity
         Dictionaries.colliderSummonDict[circleCollider2D] = this;
         enemyLayer = LayerMask.GetMask("Enemy");
         unitList = GameManager.instance.unitList;
-        Vector2 sellParticlePos = sellParticle.transform.position;
-        sellParticlePos.y += circleCollider2D.radius;
-        sellParticle.transform.position = sellParticlePos;
+        Vector2 originPos = sellParticle.transform.position;
+        originPos.y += circleCollider2D.radius;
+        sellParticle.transform.position = originPos;
+
+        originPos.y -= circleCollider2D.radius * 2.1f;
+        hpCanvas.transform.position = originPos;
     }
 
     // 새로 태어났을때마다 호출
@@ -70,6 +76,7 @@ public class Summon : Entity
         randomOriginX = UnityEngine.Random.Range(-randomRange, randomRange);
         randomOriginY = UnityEngine.Random.Range(-randomRange, randomRange);
         comebackSpeed = 1.4f + UnityEngine.Random.Range(0f, 0.2f);
+        isHpSliderShow = false;
 
         StartCoroutine(RegenerateHP());
     }
@@ -96,11 +103,11 @@ public class Summon : Entity
             float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.5f);
             childSR.color = new Color(1, colorGB, colorGB);
         }
-        // 체력이 20% 이하라면 빨개지자
-        else if (curHp * 20 <= stat.hp)
+        // 체력이 50% 이하라면 빨개지자
+        else if (curHp * 2 <= stat.hp)
         {
-            float startColor = 0.3f, endColor = 0.9f;
-            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.5f);
+            float startColor = 0.3f, endColor = 0.99f;
+            float colorGB = Mathf.Lerp(startColor, endColor, (float)curHp / stat.hp * 2);
             childSR.color = new Color(1, colorGB, colorGB, childSR.color.a);
         }
         else if (childSR.color != Color.white) childSR.color = new Color(1, 1, 1, childSR.color.a);
@@ -170,6 +177,28 @@ public class Summon : Entity
         return false;
     }
 
+    bool isHpSliderShow = false;
+    [ContextMenu("ShowHpSlider")]
+    public void ShowHpSlider()
+    {
+        hpCanvas.SetActive(true);
+        isHpSliderShow = true;
+        RefreshHpSlider();
+    }
+
+    [ContextMenu("HideHpSlider")]
+    public void HideHpSlider()
+    {
+        hpCanvas.SetActive(false);
+        isHpSliderShow = false;
+    }
+
+    protected void RefreshHpSlider()
+    {
+        if (curHp <= 0) hpSlider.value = 0;
+        else hpSlider.value = curHp / (float)stat.hp;
+    }
+
     float remainRegen;
     // 1초마다 체력 1% 회복
     IEnumerator RegenerateHP()
@@ -187,6 +216,7 @@ public class Summon : Entity
             }
             curHp += (int)regen;
             if (curHp > stat.hp) curHp = stat.hp;
+            if (isHpSliderShow) RefreshHpSlider();
         }
     }
 
@@ -194,6 +224,7 @@ public class Summon : Entity
     public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
     {
         Knockback(opponent.transform.position, _power);
+        if (isHpSliderShow) RefreshHpSlider();
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
         base.Attacked(opponent, _damage, _power, crit, critDamage);
