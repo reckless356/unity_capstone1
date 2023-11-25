@@ -104,8 +104,9 @@ public class Enemy : Entity
             float sqrt = Mathf.Sqrt(isGiant);
             maxHp *= n;
             curHp = maxHp;
+            defense += 2;
             gold *= n;
-            damage = (int)(damage * sqrt);
+            damage = (int)Mathf.Round(damage * sqrt);
             power *= sqrt;
             rb.mass *= sqrt;
             transform.localScale = Vector3.one * sqrt;
@@ -141,7 +142,7 @@ public class Enemy : Entity
         while (!isDied)
         {
             direction = (GM.playerPos - transform.position).normalized;
-            yield return Util.wait1sec;
+            yield return Util.wait05Sec;
         }
     }
 

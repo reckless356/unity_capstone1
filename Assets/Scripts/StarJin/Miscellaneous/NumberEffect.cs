@@ -8,7 +8,7 @@ public class NumberEffect : MonoBehaviour
     [SerializeField]
     TextMeshPro tmp;
 
-    int defaultSize = 36;
+    int defaultSize = 30;
 
     public void Initiate(float number, Color color, float size = 1)
     {

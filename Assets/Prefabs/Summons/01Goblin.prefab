@@ -38,7 +38,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4391037438361429636, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Radius
-      value: 0.13816175
+      value: 0.20724255
       objectReference: {fileID: 0}
     - target: {fileID: 4391037438361429636, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Offset.y
@@ -67,7 +67,7 @@ PrefabInstance:
     - target: {fileID: 5771732838212936902, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1874885425, guid: 29476bbc7ac371b49882232531a40db2, type: 3}
+      objectReference: {fileID: 1515847906, guid: 663bfafefb087d14e83e353d5e1e1171, type: 3}
     - target: {fileID: 6648251837568681144, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
       propertyPath: m_Controller
       value: 

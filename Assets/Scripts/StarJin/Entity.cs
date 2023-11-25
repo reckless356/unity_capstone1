@@ -95,6 +95,7 @@ public class Entity : MonoBehaviour
         isDied = false;
         bodyCollider.enabled = true;
         bodyCollider.isTrigger = false;
+        isAttacking = false;
 
         Color originColor = childSR.color;
         originColor.a = 1.0f;
@@ -161,8 +162,6 @@ public class Entity : MonoBehaviour
 
     protected void SetIsMoving(bool _isMoving)
     {
-        if (!isEnemy) bodyCollider.isTrigger = _isMoving;
-
         isMoving = _isMoving;
         float speed = isMoving ? 1 : 0;
         anim.SetFloat("Speed", speed);

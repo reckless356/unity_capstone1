@@ -43,7 +43,7 @@ Material:
     m_Floats:
     - _Thickness: 0.0005
     m_Colors:
-    - _Color: {r: 0.17988375, g: 0.08116954, b: 3.4415903, a: 0.14117648}
+    - _Color: {r: 4.594794, g: 4.594794, b: 4.594794, a: 0}
     - _FixedOffset: {r: 1.26, g: 6.6666665, b: 0, a: 0}
     - _WidthHeight: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

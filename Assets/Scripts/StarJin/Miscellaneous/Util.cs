@@ -5,6 +5,7 @@ using UnityEngine;
 public static class Util
 {
     public static WaitForSeconds wait1sec = new WaitForSeconds(1f);
+    public static WaitForSeconds wait05Sec = new WaitForSeconds(0.5f);
     public static WaitForSeconds wait01Sec = new WaitForSeconds(0.1f);
 
     /// <summary>

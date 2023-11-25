@@ -8,11 +8,41 @@ public partial class RelicManager : MonoBehaviour
     public int[] ownedRelic = new int[Data.LastRelicIndex];
     float plus;
 
+    void CheckCombineFormula(int index)
+    {
+        List<int> formula = GM.data.relicDatas[index].combines;
+
+        // 조합식이 없으면 조합 불가능한 유물
+        // 조합식이 1개면 해당 인덱스 유물에 조합식이 들어있다
+        if (formula.Count == 0) return;
+        else if (formula.Count == 1)
+        {
+            if (ownedRelic[formula[0]] <= 0) return;
+            formula = GM.data.relicDatas[formula[0]].combines;
+        }
+
+        // 조합 재료가 전부 있는지 확인
+        for (int i = 0; i < formula.Count - 1; i++)
+        {
+            if (ownedRelic[formula[i]] <= 0) return;
+        }
+
+        // 전부 있다면 재료를 모두 잃고 조합 유물을 얻는다
+        for (int i = 0; i < formula.Count - 1; i++)
+        {
+            GetRelic(formula[i], false);
+        }
+        GetRelic(formula[formula.Count - 1], true);
+    }
+
     public void GetRelic(int index, bool get = true)
     {
         // 두번째 매개변수가 false라면 유물을 잃는 것
         // ex) 정보를 갱신해야 할때, 조합 재료로 쓰여서 조합되었을때
         plus = get ? 1 : -1;
+
+        if (get) print($"Get Relic {index}");
+        else print($"Loss Relic {index}");
 
         switch (index)
         {
@@ -165,7 +195,7 @@ public partial class RelicManager : MonoBehaviour
                 unitList.SellRandomUnit();
                 unitList.GetRandomUnit();
                 break;
-            
+
             case 39: // 우두머리 소환수
                 break;
 
@@ -214,7 +244,7 @@ public partial class RelicManager : MonoBehaviour
 
             case 84: // 팀 유니폼
                 break;
-            
+
             case 85: // 대가족
                 break;
 
@@ -226,6 +256,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
         }
 
+        if (get) CheckCombineFormula(index);
         ownedRelic[index] += (int)plus;
 
         // 일단은 정보 갱신을 위해 반복 호출되면서 여러개가 드랍될 아이템은 없음

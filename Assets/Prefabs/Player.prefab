@@ -660,6 +660,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 131f532f7492d9b4097b5604382efeba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  textureOutline: {fileID: 0}
   GM: {fileID: 0}
   isStun: 0
   isImmune: 0
@@ -668,6 +669,7 @@ MonoBehaviour:
   isDied: 0
   curHp: 0
   defense: 0
+  liststate: 0
   stat:
     index: 0
     cost: 0
@@ -695,6 +697,7 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  attackEndTime: 0
   isDummy: 0
   isBoss: 0
   isEnemy: 0
@@ -932,9 +935,10 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 7261225674420870820}
   m_Father: {fileID: 601999759778693240}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9213031707726847686
@@ -957,8 +961,8 @@ MonoBehaviour:
   - {fileID: 6998726158136816857, guid: 4f0a0684d0690f44fa6822c633cb8c84, type: 3}
   - {fileID: 6998726158136816857, guid: 01bf18eda0e755c4f884e4aeb15e1fca, type: 3}
   dataManager: {fileID: 8169543027146350782}
+  enemyIndex: 00000000
   spawnRadius: 12
-  enemyIndex: 0
 --- !u!114 &8169543027146350782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -973,12 +977,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   goldPerSec: 0
   goldTotal: 0
-  spDelay: 3
+  spDelay: 1
   hp: 0
   damage: 0
   dropGold: 0
   defense: 0
-  sec: -10
+  sec: 0
 --- !u!1 &5149116271927233177
 GameObject:
   m_ObjectHideFlags: 0
@@ -1124,6 +1128,50 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 80, y: 80}
   m_EdgeRadius: 0
+--- !u!1 &9125915526844598744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7261225674420870820}
+  - component: {fileID: 3253491862584078441}
+  m_Layer: 0
+  m_Name: SpawnSeedManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7261225674420870820
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9125915526844598744}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3722269451881502325}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3253491862584078441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9125915526844598744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e444d8d739dd4dd43b2bd91a0c5056d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &9134739961588455570
 GameObject:
   m_ObjectHideFlags: 0

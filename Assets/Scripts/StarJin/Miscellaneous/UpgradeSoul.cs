@@ -44,7 +44,7 @@ public class UpgradeSoul : MonoBehaviour
 
             transform.position = Vector2.Lerp(start, target.position, t);
 
-            if (t >= 1f || (target.position - transform.position).sqrMagnitude < 0.1f)
+            if (moveTime >= arrivalTime || (target.position - transform.position).sqrMagnitude < 0.1f)
             {
                 transform.position = target.position;
                 isMoving = false;

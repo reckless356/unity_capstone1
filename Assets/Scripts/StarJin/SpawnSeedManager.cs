@@ -41,7 +41,7 @@ public class SpawnSeedManager : MonoBehaviour
         Special special;
         int tick = 0;
         List<Data.EnemyIndex> enemyTypes = new List<Data.EnemyIndex>();
-        EnemyType enemyType;
+        EnemyType enemySelect;
 
         // 어떤 주기로 소환할지
         spawnType = (Type)Util.RandomSelect4(typePercent[0], typePercent[1], typePercent[2], typePercent[3]);
@@ -71,15 +71,15 @@ public class SpawnSeedManager : MonoBehaviour
         }
 
         // 적들의 종류를 1종류로? 여러종류로?
-        enemyType = (EnemyType)Util.RandomSelect5(enemyPercent[0], enemyPercent[1], enemyPercent[2], enemyPercent[3], enemyPercent[4]);
+        enemySelect = (EnemyType)Util.RandomSelect5(enemyPercent[0], enemyPercent[1], enemyPercent[2], enemyPercent[3], enemyPercent[4]);
 
         // 그 종류들은 정확히 누구누구?
-        switch (enemyType)
+        switch (enemySelect)
         {
             // single의 적은 1분마다 바뀜
             case EnemyType.single:
                 int min = sec / 60;
-                enemyTypes.Add((Data.EnemyIndex)min);
+                enemyTypes.Add((Data.EnemyIndex)(min % 6));
                 break;
 
             case EnemyType.ran1:
@@ -124,6 +124,10 @@ public class SpawnSeedManager : MonoBehaviour
         }
     }
 
+    // 시드 정보
+    [TextArea(5, 100)]
+    public string SeedInfo;
+
     List<Data.EnemyIndex> temp = new List<Data.EnemyIndex>();
     // 시드에 포함된 쓰레드 하나를 플레이 시작
     public IEnumerator PlayThread(List<SpawnBlock> spawnThread, int blockIndex)
@@ -132,7 +136,7 @@ public class SpawnSeedManager : MonoBehaviour
         int totalTick = block.tick;
         int curTick = 0;
 
-        print($"{block.spawnType}, {block.spawnHow}, {block.special}, {block.tick}, {block.enemyTypes[0]}, {block.enemyTypes.Count}");
+        SeedInfo += $"{block.spawnType}, {block.spawnHow}, {block.special}, {block.tick}, {block.enemyTypes[0]}, {block.enemyTypes.Count}\n";
 
         int tickMiddle = 0, n = 0, hillStart = 0, hillIndex = 0, hillFlag = 0;
         switch (block.spawnType)

@@ -173,13 +173,14 @@ public class Player : Entity
         GameManager GM = GameManager.instance;
         Color color = GM.goldColor;
         string effect = $"+{gold}G";
+        float textSize = 0.5f + gold * 0.1f;
 
         float pY = transform.position.y + bodyCollider.radius * Random.Range(2f, 4.8f);
         float pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);
         Vector3 textPos = new Vector3(pX, pY, transform.position.z);
 
         var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
-        damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, 0.8f);
+        damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, textSize);
 
         GM.playerData.gold += gold;
     }
