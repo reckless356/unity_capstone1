@@ -117,7 +117,7 @@ public class ShopManager : MonoBehaviour
         }
     } 
     public void OnLevelUpButtonClick(){
-        if(playerData.gold >= data.levelDatas[playerData.level].levelUpCost){
+        if(playerData.gold >= data.levelDatas[playerData.level].levelUpCost && playerData.level < playerData.maxLevel){
             playerData.gold -= data.levelDatas[playerData.level].levelUpCost;
             level.LevelUP();
             Refresh();
