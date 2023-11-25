@@ -72,8 +72,11 @@ public class Drops : MonoBehaviour
             {
                 if (dropsType == DropsType.coin)
                 {
-                    GM.player.GainGold(coinValue);
+                    //GM.player.GainGold(coinValue);
                     GM.shopManager.Refresh();
+                    //GM.shopController.Refresh();
+                    float textSize = 0.5f + coinValue * 0.1f;
+                    GM.player.GainGold(coinValue, textSize);
                     //GM.shopController.Refresh();
                     gameObject.SetActive(false);
                 }

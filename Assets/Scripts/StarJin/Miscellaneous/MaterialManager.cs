@@ -5,19 +5,35 @@ using UnityEngine.Rendering;
 
 public class MaterialManager : MonoBehaviour
 {
-    public MaterialPropertyBlock[,] MPBs = new MaterialPropertyBlock[21, 3];
-    public bool[,] MPBSetting = new bool[21, 3];
+    const int stars = 3;
+    const int specials = 4;
+
+    public MaterialPropertyBlock[,] summonMPBs = new MaterialPropertyBlock[Data.summonIndexCount, stars];
+    public MaterialPropertyBlock[,] enemyMPBs = new MaterialPropertyBlock[Data.normalEnemyCount, specials];
+    public bool[,] summonMPBset = new bool[Data.summonIndexCount, stars];
+    public bool[,] enemyMPBset = new bool[Data.normalEnemyCount, specials];
 
     [ColorUsage(true, true)]
-    public Color[] starColor = new Color[3];
+    public Color[] starColor = new Color[stars];
+
+    [ColorUsage(true, true)]
+    public Color[] specialColor = new Color[specials];
 
     private void Start()
     {
-        for (int i = 0; i < 21; i++)
+        for (int i = 0; i < Data.summonIndexCount; i++)
         {
-            for (int j = 0; j < 3; j++)
+            for (int j = 0; j < stars; j++)
             {
-                MPBs[i, j] = new MaterialPropertyBlock();
+                summonMPBs[i, j] = new MaterialPropertyBlock();
+            }
+        }
+
+        for (int i = 0; i < Data.normalEnemyCount; i++)
+        {
+            for (int j = 0; j < specials; j++)
+            {
+                enemyMPBs[i, j] = new MaterialPropertyBlock();
             }
         }
     }

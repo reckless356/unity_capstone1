@@ -48,7 +48,6 @@ public class EnemyDataManager : MonoBehaviour
     private void Start()
     {
         data = GameManager.instance.data;
-        StartCoroutine(SecondTimer());
     }
 
     void CalculateValue(int _sec)
@@ -94,13 +93,15 @@ public class EnemyDataManager : MonoBehaviour
             data.enemyStats[i].damage = (int)Math.Round(damage);
             data.enemyStats[i].gold = (float)dropGold;
             data.enemyStats[i].defense = (int)(data.enemyStats[i].defenseMult * defense);
+
+            data.enemyStats[i].damage = (int)(data.enemyStats[i].damage * data.enemyStats[i].damageMult);
+            data.enemyStats[i].hp = (int)(data.enemyStats[i].hp * data.enemyStats[i].hpMult);
+            data.enemyStats[i].defense = (int)(data.enemyStats[i].defense * data.enemyStats[i].defenseMult);
         }
     }
 
-    IEnumerator SecondTimer()
+    public IEnumerator DataCaluateTimer()
     {
-        yield return new WaitForSeconds(3);
-
         while (sec < 1800)
         {
             CalculateValue(sec);

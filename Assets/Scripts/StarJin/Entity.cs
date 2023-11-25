@@ -5,13 +5,16 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
+    public Transform childTF;
     protected Rigidbody2D rb;
     protected CircleCollider2D bodyCollider;
-    protected Transform childTF;
     protected SpriteRenderer childSR;
     protected Animator anim;
     protected Animator animShadow;
     protected AttackArea attackArea;
+
+    [SerializeField]
+    protected TextureOutline textureOutline;
 
     public GameManager GM;
     Information information;
@@ -42,7 +45,7 @@ public class Entity : MonoBehaviour
     [SerializeField]
     [Tooltip("실제 공격 적용 시간")]
     protected float[] attackAnimTime = new float[3];
-    protected float attackEndTime;
+    public float attackEndTime;
 
     public bool isDummy = false;
     public bool isBoss = false;
@@ -64,7 +67,7 @@ public class Entity : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         bodyCollider = GetComponent<CircleCollider2D>();
         childTF = transform.Find("Sprite");
-        if(childTF == null) childTF = transform.Find("SpriteParent").transform.Find("Sprite"); // 플레이어 전용 
+        if (childTF == null) childTF = transform.Find("SpriteParent").transform.Find("Sprite"); // 플레이어 전용 
         childSR = childTF.GetComponent<SpriteRenderer>();
         anim = childTF.GetComponent<Animator>();
         animShadow = childTF.Find("Shadow").GetComponent<Animator>();
@@ -90,8 +93,12 @@ public class Entity : MonoBehaviour
     protected virtual void OnEnable()
     {
         isDied = false;
-        bodyCollider.enabled = true;
-        bodyCollider.isTrigger = false;
+        if (bodyCollider)
+        {
+            bodyCollider.enabled = true;
+            bodyCollider.isTrigger = false;
+        }
+        isAttacking = false;
 
         Color originColor = childSR.color;
         originColor.a = 1.0f;
@@ -158,8 +165,6 @@ public class Entity : MonoBehaviour
 
     protected void SetIsMoving(bool _isMoving)
     {
-        if(!isEnemy) bodyCollider.isTrigger = _isMoving;
-
         isMoving = _isMoving;
         float speed = isMoving ? 1 : 0;
         anim.SetFloat("Speed", speed);
@@ -172,7 +177,7 @@ public class Entity : MonoBehaviour
         {
             isLeft = _isLeft;
             Vector3 scale = transform.localScale;
-            scale.x *= -1;
+            scale.x = isLeft ? -Mathf.Abs(scale.x) : Mathf.Abs(scale.x);
             transform.localScale = scale;
         }
     }

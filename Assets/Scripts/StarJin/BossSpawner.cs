@@ -108,6 +108,6 @@ public class BossSpawner : MonoBehaviour
         bossScript.bossCircle = bossCircleScript;
         bossCircleScript.boss = bossScript;
         bossCircleScript.radius = bossScript.bossRadius;
-        bossScript.InitiateStat((Data.EnemyIndex)(6 + index));
+        bossScript.InitiateStat((Data.EnemyIndex)(6 + index), 0);
     }
 }

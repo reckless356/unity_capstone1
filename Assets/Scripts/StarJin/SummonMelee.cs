@@ -15,6 +15,7 @@ public class SummonMelee : Summon
         base.OnEnable();
 
         StartCoroutine(FindCorutine());
+        if (!bodyCollider.isTrigger) bodyCollider.isTrigger = true;
     }
 
     protected override void Update()
@@ -25,6 +26,13 @@ public class SummonMelee : Summon
     // 충돌시 공격 (근거리 전용)
     private void OnTriggerStay2D (Collider2D other)
     {
+        // 적과의 충돌만 감지
+        if (!other.gameObject.CompareTag("Enemy")) return;
+
+        if (bodyCollider.isTrigger) bodyCollider.isTrigger = false;
+    }
+
+    private void OnCollisionStay2D(Collision2D other) {
         // 적과의 충돌만 감지
         if (!other.gameObject.CompareTag("Enemy")) return;
 
@@ -40,6 +48,7 @@ public class SummonMelee : Summon
         StartCoroutine(base.Attack(_damage, _power, multi, opponentLayer, crit, critDamage));
 
         yield return new WaitForSeconds(attackEndTime);
+        if (!bodyCollider.isTrigger) bodyCollider.isTrigger = true;
         StartIdle();
     }
 

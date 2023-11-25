@@ -47,6 +47,7 @@ public class SummonRanger : Summon
         base.OnEnable();
 
         StartCoroutine(FindCorutine());
+        if (!bodyCollider.isTrigger) bodyCollider.isTrigger = true;
     }
 
     /// <summary> 사거리 내에 있다면 발사 </summary>
@@ -84,6 +85,7 @@ public class SummonRanger : Summon
         isAttacking = true;
         anim.SetTrigger("Attack");
         animShadow.SetTrigger("Attack");
+        if (bodyCollider.isTrigger) bodyCollider.isTrigger = false;
 
         yield return new WaitForSeconds(attackAnimTime[0]);
         attackFinish -= attackAnimTime[0];
@@ -138,6 +140,8 @@ public class SummonRanger : Summon
         }
 
         yield return new WaitForSeconds(attackFinish);
+
+        if (!bodyCollider.isTrigger) bodyCollider.isTrigger = true;
         isAttacking = false;
     }
 

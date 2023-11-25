@@ -183,13 +183,33 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: d7d8a2899897d1b41b1d91931170d7d0, type: 2}
+    - target: {fileID: 5558669919670010972, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+      propertyPath: m_Radius
+      value: 0.5841735
+      objectReference: {fileID: 0}
+    - target: {fileID: 5558669919670010972, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+      propertyPath: m_Offset.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5687515695870043778, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 5bc84183d3e676e4e8f8faf9224798ab, type: 3}
+    - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+      propertyPath: m_Radius
+      value: 0.27196676
+      objectReference: {fileID: 0}
+    - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.106526904
+      objectReference: {fileID: 0}
+    - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.08717784
+      objectReference: {fileID: 0}
     - target: {fileID: 6833435846521116642, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.413
+      value: 0.258
       objectReference: {fileID: 0}
     - target: {fileID: 6833435846521116642, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -307,6 +327,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a05061f66a9e5849a0fbaf6f87847cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  childTF: {fileID: 0}
+  textureOutline: {fileID: 7943952656552952497}
+  GM: {fileID: 0}
   isStun: 0
   isImmune: 0
   isLeft: 0
@@ -314,7 +337,9 @@ MonoBehaviour:
   isDied: 0
   curHp: 0
   defense: 0
+  liststate: 0
   stat:
+    index: 0
     cost: 0
     type: 0
     price: 0
@@ -330,6 +355,7 @@ MonoBehaviour:
     attackSpeed: 0
     power: 0
     crit: 0
+    critDamage: 0
     lifesteal: 0
     range: 0
     projectileNum: 0
@@ -339,13 +365,23 @@ MonoBehaviour:
   - 0.2667
   - 0
   - 0
+  attackEndTime: 0
   isDummy: 0
-  textureOutline: {fileID: 7943952656552952497}
+  isBoss: 0
+  isEnemy: 0
+  isPlayer: 0
+  hitColor: {r: 0, g: 0, b: 0, a: 0}
+  sellParticle: {fileID: 3328536692976031614}
   chasingEnemy: {fileID: 0}
   state: 0
   breath: {fileID: 5875566174788495624}
   breathStart: {fileID: 9173797526301290003}
   breathSR: {fileID: 6684463447367544003}
+--- !u!198 &3328536692976031614 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1113127291871984043, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+  m_PrefabInstance: {fileID: 2396980580788137685}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6118119137515843258 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8476941990247022703, guid: aeb52674e40d5484abf52f151061783b, type: 3}

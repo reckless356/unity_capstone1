@@ -168,9 +168,9 @@ public class Player : Entity
         }
     }
 
-    public void GainGold(int gold)
+    // 골드 습득 후 텍스트 띄우기 (플레이어 버전)
+    public void GainGold(int gold, float textSize)
     {
-        GameManager GM = GameManager.instance;
         Color color = GM.goldColor;
         string effect = $"+{gold}G";
 
@@ -179,7 +179,7 @@ public class Player : Entity
         Vector3 textPos = new Vector3(pX, pY, transform.position.z);
 
         var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
-        damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, 0.8f);
+        damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, textSize);
 
         GM.playerData.gold += gold;
     }
