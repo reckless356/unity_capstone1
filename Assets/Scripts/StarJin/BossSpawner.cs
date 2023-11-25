@@ -22,7 +22,7 @@ public class BossSpawner : MonoBehaviour
 
     void Update()
     {
-        if (GM.timer.curTime == 600) SpawnBoss(0);
+        if (GM.timerManager.curTime == 600) SpawnBoss(0);
 
         if (Input.GetKeyDown(KeyCode.B)) SpawnBoss(spawnIndex % 3);
         if (Input.GetKeyDown(KeyCode.H)) SpawnElite(spawnIndex % 11);

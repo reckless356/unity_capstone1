@@ -50,10 +50,10 @@ public class ShopManager : MonoBehaviour
         numberOfSummon.text = playerSummon.GetSummonCount().ToString()+ " / " + data.levelDatas[playerData.level].maxSummon.ToString();
         rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
         levelUpPrice.text = data.levelDatas[playerData.level].levelUpCost.ToString();
-        percent[0].text = data.levelDatas[playerData.level].pCost10.ToString();
-        percent[1].text = data.levelDatas[playerData.level].pCost30.ToString();
-        percent[2].text = data.levelDatas[playerData.level].pCost100.ToString();
-        percent[3].text = data.levelDatas[playerData.level].pCost300.ToString();
+        percent[0].text = data.levelDatas[playerData.level].pCost10.ToString() + "%";
+        percent[1].text = data.levelDatas[playerData.level].pCost30.ToString() + "%";
+        percent[2].text = data.levelDatas[playerData.level].pCost100.ToString() + "%";
+        percent[3].text = data.levelDatas[playerData.level].pCost300.ToString() + "%";
 
 
         for(int i = 0; i < 3; i++){
