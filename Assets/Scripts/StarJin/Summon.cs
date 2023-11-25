@@ -265,7 +265,7 @@ public class Summon : Entity
         float playerSummonSqrD = (GM.playerPos - transform.position).sqrMagnitude;
 
         // 보스 전투중이 아니거나 쫒고있는 적이 보스가 아닐때 복귀가능
-        if (!GM.playerSummon.combatBoss || !chasingEnemy || !chasingEnemy.isBoss)
+        if (!GM.playerSummon.combatBoss || !chasingEnemy || !chasingEnemy.isNamed)
         {
             CheckingOutside(originSummonSqrD, playerSummonSqrD);
 

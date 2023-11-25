@@ -24,7 +24,7 @@ public class Boss : Enemy
     protected override void Awake()
     {
         base.Awake();
-        isBoss = true;
+        isNamed = true;
     }
 
     protected override void Start()
@@ -87,6 +87,15 @@ public class Boss : Enemy
         return base.Attack(_damage, _power, multi, opponentLayer, crit, critDamage);
     }
 
+
+    public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
+    {
+        if (isNamed && !isElite) GM.timerManager.RefreshBossHp(curHp, maxHp);
+
+        // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
+        base.Attacked(opponent, _damage, _power, crit, critDamage);
+    }
+
     protected override void Die()
     {
         bossCircle.StartCoroutine(bossCircle.Appear(false));
@@ -109,7 +118,7 @@ public class Boss : Enemy
             }
             else break;
             var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
-            float groundDistance = 0.3f + Random.Range(-0.4f, 0.7f);
+            float groundDistance = 0.3f + Random.Range(-0.5f, 1f);
             Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, -1, 1, 1f, 4f);
         }
 
@@ -120,6 +129,13 @@ public class Boss : Enemy
             GM.bossSpawner.EliteKilled();
 
             int randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common);
+            GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+        }
+        else
+        {
+            GM.bossSpawner.BossKilled();
+
+            int randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
             GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
         }
     }

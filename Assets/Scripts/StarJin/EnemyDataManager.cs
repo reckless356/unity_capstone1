@@ -110,7 +110,8 @@ public class EnemyDataManager : MonoBehaviour
             yield return Util.wait1sec;
             sec++;
 
-            if (sec == 60) GM.bossSpawner.StartCoroutine(GM.bossSpawner.StartEliteRoutine());
+            // TimerManager.cs 로 이동
+            //if (sec == 60) GM.bossSpawner.StartCoroutine(GM.bossSpawner.StartEliteRoutine());
         }
     }
 }

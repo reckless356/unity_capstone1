@@ -74,7 +74,7 @@ public class Enemy : Entity
         boostDuration = boostOrigin;
         isLeft = false;
 
-        if (!isBoss)
+        if (!isNamed)
         {
             switch (special)
             {
@@ -173,7 +173,7 @@ public class Enemy : Entity
     // 피격 (외부에서 호출)
     public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
     {
-        if (!isBoss) bodyCollider.isTrigger = true;
+        if (!isNamed) bodyCollider.isTrigger = true;
         Knockback(GM.playerPos, _power);
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
@@ -218,7 +218,7 @@ public class Enemy : Entity
         base.Die();
 
         // 일반적 보상 드랍
-        if (!isBoss)
+        if (!isNamed)
         {
             float groundDistance = 0.3f + UnityEngine.Random.Range(0, 0.15f);
             int coinValue = 2;

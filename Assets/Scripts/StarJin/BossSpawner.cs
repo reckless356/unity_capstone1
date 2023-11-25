@@ -15,6 +15,8 @@ public class BossSpawner : MonoBehaviour
     public int curElites = 0;
     int eliteIndex = 0;
 
+    public Boss curBoss;
+
     void Start()
     {
         GM = GameManager.instance;
@@ -22,8 +24,6 @@ public class BossSpawner : MonoBehaviour
 
     void Update()
     {
-        if (GM.timerManager.curTime == 600) SpawnBoss(0);
-
         if (Input.GetKeyDown(KeyCode.B)) SpawnBoss(spawnIndex % 3);
         if (Input.GetKeyDown(KeyCode.H)) SpawnElite(spawnIndex % 11);
         if (Input.GetKeyDown(KeyCode.N)) spawnIndex++;
@@ -35,11 +35,15 @@ public class BossSpawner : MonoBehaviour
         leftTime /= 2;
     }
 
+    public void BossKilled()
+    {
+        GM.timerManager.isBossOn = false;
+    }
+
     public int leftTime = 60;
     bool isSpawning = false;
     public IEnumerator StartEliteRoutine()
     {
-        int sec = 60;
         while (eliteIndex < Data.eliteIndexCount)
         {
             if (curElites == 0)
@@ -71,8 +75,6 @@ public class BossSpawner : MonoBehaviour
                 SpawnElite(eliteIndex++);
                 isSpawning = false;
             }
-
-            if (sec++ == 600)  SpawnBoss(0);
 
             yield return Util.wait1sec;
         }
@@ -112,5 +114,7 @@ public class BossSpawner : MonoBehaviour
         bossCircleScript.boss = bossScript;
         bossCircleScript.radius = bossScript.bossRadius;
         bossScript.InitiateStat((Data.EnemyIndex)(6 + index), 0);
+
+        if(!bossScript.isElite) curBoss = bossScript;
     }
 }

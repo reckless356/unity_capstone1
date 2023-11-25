@@ -50,7 +50,7 @@ public class Entity : MonoBehaviour
     public float attackEndTime;
 
     public bool isDummy = false;
-    public bool isBoss = false;
+    public bool isNamed = false;
     public bool isEnemy = false;
     public bool isPlayer = false;
 
@@ -135,7 +135,7 @@ public class Entity : MonoBehaviour
         // 스턴 시에는 이동하지 않는다 (즉, 넉백중이라면)
         if (isStun || isDied)
         {
-            if (isMoving && !isBoss)
+            if (isMoving && !isNamed)
                 SetIsMoving(false);
             // 넉백 중에는 점점 감속
             rb.velocity *= 0.92f;
@@ -270,7 +270,7 @@ public class Entity : MonoBehaviour
         {
             float pY;
             float pX;
-            if (isBoss)
+            if (isNamed)
             {
                 pY = transform.position.y + bodyCollider.radius * Random.Range(0f, 1.8f);
                 pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);
@@ -309,7 +309,7 @@ public class Entity : MonoBehaviour
             damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, size);
         }
 
-        if (!isSummon && !isBoss)
+        if (!isSummon && !isNamed)
         {
             anim.SetTrigger("TakeHit");
             animShadow.SetTrigger("TakeHit");

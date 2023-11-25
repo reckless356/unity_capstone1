@@ -202934,6 +202934,7 @@ MonoBehaviour:
   bossCirclePrefab: {fileID: 6435717460213779294, guid: a210f97049275e849bc6a7ed3e690ce0, type: 3}
   spawnIndex: 0
   curElites: 0
+  curBoss: {fileID: 0}
   leftTime: 60
 --- !u!4 &1928855388
 Transform:
