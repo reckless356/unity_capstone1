@@ -10,12 +10,14 @@ public class Level : MonoBehaviour
     PlayerData playerData;
     LevelUpEvent levelUpEvent;
     LVEvent lVEvent;
+    ShopManager shopManager;
 
     public int maxExp = 10, curExp = 0;
     void Start()
     {
         playerData = GameManager.instance.playerData;
         shopController = GameManager.instance.shopController;
+        shopManager = GameManager.instance.shopManager;
         levelUpEvent = GameManager.instance.levelUpEvent;
         lVEvent = GameManager.instance.lvEvent;
     }
@@ -26,13 +28,14 @@ public class Level : MonoBehaviour
             curExp = 0;  
             LevelUP();
         }
-        shopController.Refresh();
+        //shopController.Refresh();
     }
 
     public void LevelUP(){
         playerData.level++;
         //levelUpEvent.ActivateEventUI();
         lVEvent.ActiveLevelUpUI();
+        shopManager.Refresh();
     }
 
 

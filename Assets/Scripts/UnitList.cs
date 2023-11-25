@@ -30,7 +30,7 @@ public class UnitList : MonoBehaviour
     PlayerSummon playerSummon;
     Data data;
     Level level;
-    ShopController shopController;
+    ShopManager shopManager;
     private bool leftbutton = false;
     private bool rightbutton = false;
     private int pressedCur;
@@ -60,7 +60,7 @@ public class UnitList : MonoBehaviour
         playerData = GameManager.instance.playerData;
         playerSummon = GameManager.instance.playerSummon;
         data = GameManager.instance.data;
-        shopController = GameManager.instance.shopController;
+        shopManager = GameManager.instance.shopManager;
 
         var root = GetComponent<UIDocument>().rootVisualElement;
         main = root.Q<VisualElement>("main");
@@ -143,7 +143,7 @@ public class UnitList : MonoBehaviour
                         {
                             summonList[i, j][k].Sell();
                             playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
-                            shopController.Refresh();
+                            shopManager.Refresh();
                         }
                     }
                 }
@@ -175,7 +175,7 @@ public class UnitList : MonoBehaviour
                 }
             }
         }
-        shopController.Refresh();
+        shopManager.Refresh();
     }
 
     public Data.SummonIndex MostHavingUnit() {
@@ -220,13 +220,13 @@ public class UnitList : MonoBehaviour
         if (flagUpgrade && j == 1) {
             playerData.gold += data.summonDatas[i].star[1].price;
             if (flagReroll == 0) {
-                shopController.Refresh();
+                shopManager.Refresh();
             }
         }
 
         if (flagReroll > 0) {
-            shopController.freeReroll += flagReroll;
-            shopController.Refresh();
+            shopManager.freeReroll += flagReroll;
+            shopManager.Refresh();
         }
     }
 
@@ -234,7 +234,7 @@ public class UnitList : MonoBehaviour
     {
         summonList[i, j][0].Sell();
         playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
-        shopController.Refresh();
+        shopManager.Refresh();
         /*summonList[i, j].RemoveAt(0);
         num[i,j]--;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {

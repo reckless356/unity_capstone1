@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
     public ValueTester vTester;
 
     public ShopController shopController;
+    public ShopManager shopManager;
     public UnitList unitList;
     public Timer timer;
 

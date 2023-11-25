@@ -73,7 +73,8 @@ public class Drops : MonoBehaviour
                 if (dropsType == DropsType.coin)
                 {
                     GM.player.GainGold(coinValue);
-                    GM.shopController.Refresh();
+                    GM.shopManager.Refresh();
+                    //GM.shopController.Refresh();
                     gameObject.SetActive(false);
                 }
 

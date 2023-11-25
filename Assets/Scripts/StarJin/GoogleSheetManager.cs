@@ -13,12 +13,12 @@ public class GoogleSheetManager : MonoBehaviour
     const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=135322531&&range=B2:G89";
 
     public Data data;
-    ShopController shopController;
+    ShopManager shopManager;
 
     IEnumerator Start()
     {
         this.data = GameManager.instance.data;
-        this.shopController = GameManager.instance.shopController;
+        this.shopManager = GameManager.instance.shopManager;
 
         UnityWebRequest www = UnityWebRequest.Get(SummonURL);
         yield return www.SendWebRequest();
@@ -42,8 +42,9 @@ public class GoogleSheetManager : MonoBehaviour
 
         Debug.Log("Load Finish");
 
-        shopController.RandomizeShop();
-        shopController.Refresh();
+        shopManager.RandomizeShop();
+        //shopController.RandomizeShop();
+        //shopController.Refresh();
     }
 
     private void Update()
