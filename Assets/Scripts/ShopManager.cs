@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
-using System.Data.Common;
+using UnityEngine.EventSystems;
 
 public class ShopManager : MonoBehaviour
 {
-    public GameObject canvas;
+    public CanvasGroup root;
     public Button[] buyButton = new Button[3];
     public Button rerollButton, levelUpButton;
     public Image[] portrait = new Image[3];
@@ -19,6 +19,7 @@ public class ShopManager : MonoBehaviour
     public TextMeshProUGUI[] percent = new TextMeshProUGUI[5];
 
     public int[] summonIndex = new int[3];
+    
     public Material cost10Material, cost30Material, cost100Material, cost300Material, rerlicMaterial;
     private int buyFlag = 0;
     public int freeReroll = 0;
