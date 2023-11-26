@@ -272619,9 +272619,9 @@ GameObject:
   - component: {fileID: 2111482438}
   - component: {fileID: 2111482440}
   m_Layer: 0
-  m_Name: Tester
+  m_Name: RelicTester
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 7250588514170254948, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -272639,6 +272639,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GM: {fileID: 1950247183}
   grade: 0
+  relicIndex: 0
 --- !u!4 &2111482439
 Transform:
   m_ObjectHideFlags: 0
@@ -272941,13 +272942,25 @@ PrefabInstance:
       propertyPath: m_FillAmount
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3780297755162846502, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: maxHp
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 4258179369168813764, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5651546678423963196, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_Radius
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 7400026739998496972, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.33
+      value: -0.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 7742293652614349211, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.78
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -272969,9 +272982,9 @@ SceneRoots:
   - {fileID: 1118475888}
   - {fileID: 1201452244}
   - {fileID: 957088941}
-  - {fileID: 2111482439}
   - {fileID: 1315823476}
   - {fileID: 981634697}
   - {fileID: 1332837241}
   - {fileID: 1410520269}
   - {fileID: 701689825}
+  - {fileID: 2111482439}

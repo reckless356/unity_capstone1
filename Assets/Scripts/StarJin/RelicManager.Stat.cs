@@ -36,7 +36,7 @@ public partial class RelicManager : MonoBehaviour
     // 플레이어가, 일반 적, 최대 인구, 보스/엘리트
 
     // 모든 소환수
-    public void AllSummons(StatBonusDelegate sbDelegate, float bonus)
+    public void AllSummons(StatBonusDelegate sbDelegate, float bonus, float plus)
     {
         var summonDatas = GM.data.summonDatas;
 
@@ -54,7 +54,7 @@ public partial class RelicManager : MonoBehaviour
     }
 
     // 근접/원거리/비행 소환수
-    public void TypeSummons(Data.SummonType summonType, StatBonusDelegate sbDelegate, float bonus)
+    public void TypeSummons(Data.SummonType summonType, StatBonusDelegate sbDelegate, float bonus, float plus)
     {
         var summonDatas = GM.data.summonDatas;
 
@@ -75,7 +75,7 @@ public partial class RelicManager : MonoBehaviour
     }
 
     // 1/2/3성 소환수 (_star 는 0/1/2)
-    public void StarSummons(int _star, StatBonusDelegate sbDelegate, float bonus)
+    public void StarSummons(int _star, StatBonusDelegate sbDelegate, float bonus, float plus)
     {
         var summonDatas = GM.data.summonDatas;
 
@@ -89,7 +89,7 @@ public partial class RelicManager : MonoBehaviour
     }
 
     // 1/2/3/4코 소환수
-    public void CostSummons(int _cost, StatBonusDelegate sbDelegate, float bonus)
+    public void CostSummons(int _cost, StatBonusDelegate sbDelegate, float bonus, float plus)
     {
         var summonDatas = GM.data.summonDatas;
 

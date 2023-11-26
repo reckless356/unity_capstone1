@@ -172,6 +172,7 @@ public class Data : MonoBehaviour
         public int cost; // 1, 2, 3, 4코스트
         public SummonType type;
         public int price; // 10, 30, 100, 300골드
+        public int star;
         public string name;
 
         // 스탯 보너스 적용 가능한 목록
@@ -217,6 +218,7 @@ public class Data : MonoBehaviour
         }
     }
 
+    [Serializable]
     // M은 multipiler, A는 adder
     public class StatBonus
     {

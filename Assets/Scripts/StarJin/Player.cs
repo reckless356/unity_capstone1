@@ -35,13 +35,16 @@ public class Player : Entity
         MovePlayer();
     }
 
-    // gold만큼을 더하고, coin원짜리 동전이 몇개 생성될지를 리턴
-    public int AddGold(float gold, int coin)
+    // 소수점 gold만큼을 더하고 1원을 넘는다면 true
+    public bool AddGold(float gold)
     {
         savedGold += gold;
-        int coinNum = (int)savedGold / coin;
-        savedGold -= coinNum * coin;
-        return coinNum;
+        if (savedGold > 1)
+        {
+            savedGold -= 1;
+            return true;
+        }
+        else return false;
     }
 
     protected void RefreshHpSlider()
@@ -133,7 +136,8 @@ public class Player : Entity
             isMouseMoving = true;
         }
 
-        if (Input.mousePosition.x <= Screen.width * 0.15) {
+        if (Input.mousePosition.x <= Screen.width * 0.15)
+        {
             isMouseMoving = false;
         }
 

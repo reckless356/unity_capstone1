@@ -101,26 +101,8 @@ public class Boss : Enemy
         bossCircle.StartCoroutine(bossCircle.Appear(false));
         base.Die();
 
-        float goldTotal = gold;
-        // 코인 드랍
-        while (true)
-        {
-            float coinGold;
-            if (goldTotal >= 5)
-            {
-                goldTotal -= 5;
-                coinGold = 5;
-            }
-            else if (goldTotal > 0)
-            {
-                coinGold = goldTotal;
-                goldTotal = 0;
-            }
-            else break;
-            var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
-            float groundDistance = 0.3f + Random.Range(-0.5f, 1f);
-            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, -1, 1, 1f, 4f);
-        }
+        // 보스나 엘리트
+        DropCoin(gold, 2);
 
         if (isElite)
         {

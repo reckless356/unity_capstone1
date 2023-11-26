@@ -40,10 +40,13 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
+    public bool isSpawnStop = false;
     public void SpawnEnemy(List<Data.EnemyIndex> index, SpawnSeedManager.How how, SpawnSeedManager.Special special, int num = 1, bool isGiant = false)
     {
         // 보스 전투 중에는 생성 안함
         if (GM.playerSummon.combatBoss) return;
+
+        if (isSpawnStop) return;
 
         // 랜덤한 각도에서 적 생성
         int randomAngle = Random.Range(0, 360);

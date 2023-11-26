@@ -7,10 +7,17 @@ public class ContextTester : MonoBehaviour
     public GameManager GM;
     public Data.RelicGrade grade;
 
-    [ContextMenu("Test one")]
-    void TestOne()
+    [ContextMenu("SpawnRandomRelic")]
+    void Test1()
     {
         int randomRelic = GM.relicDropsSpawner.GetRandomRelic(grade);
         GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+    }
+
+    public Data.RelicIndex relicIndex;
+    [ContextMenu("GetRelic")]
+    public void GetRelic()
+    {
+        GM.relicManager.GetRelic(relicIndex);
     }
 }

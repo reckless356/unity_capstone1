@@ -1,12 +1,55 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
 
 public class PlayerData : MonoBehaviour
 {
-    public float moveSpeed = 5f;
-    public int gold = 5;
+    GameManager GM;
+
+    public float moveSpeed = 1.5f;
+    public int gold = 20;
     public int level = 1;
-    //public int curSummon = 0;
     public int maxLevel = 15;
+
+    void Start()
+    {
+        GM = GameManager.instance;
+    }
+
+    // Savings bank	4초마다 보유한 100골드당 1골드를 이자로 받습니다. 이자는 최대 n골드까지만 받을 수 있습니다.
+    public int interestDelay = 4;
+    public IEnumerator RelicInterest()
+    {
+        int maxInterest, interest;
+        while (true)
+        {
+            yield return new WaitForSeconds(interestDelay);
+
+            maxInterest = (int)GM.enemySpawner.dataManager.goldPerSec * 2;
+            interest = gold / 100;
+            if (interest > maxInterest) interest = maxInterest;
+
+            // 유물 능력
+            GM.player.DropCoin(interest, 1);
+        }
+    }
+
+    // voracity	플레이어의 체력이 40% 증가합니다. 이동속도가 20% 감소합니다.
+    // trot 플레이어의 이동속도가 20% 증가합니다.
+    // Healthy body 플레이어의 체력이 50%, 이동속도가 20% 증가합니다.
+    public float hpM = 1;
+    public float moveSpeedM = 1;
+    int hpOrigin = 50;
+    float moveSpeedOrigin = 1.5f;
+    public void RelicRefreshPlayerStat()
+    {
+        int _maxHp = (int)(hpOrigin * hpM);
+        int moreHp = _maxHp - GM.player.maxHp;
+        GM.player.maxHp = _maxHp;
+        GM.player.curHp += moreHp;
+
+        float _moveSpeed = moveSpeedOrigin * moveSpeedM;
+        moveSpeed = _moveSpeed;
+    }
 }
