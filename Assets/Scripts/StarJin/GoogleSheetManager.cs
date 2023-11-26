@@ -202,6 +202,7 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].projectileSpeed = rowData.star[nextStar - 1].projectileSpeed;
             rowData.star[nextStar].projectileExplosion = rowData.star[nextStar - 1].projectileExplosion;
             rowData.star[nextStar].name = rowData.star[nextStar - 1].name;
+            rowData.star[nextStar].star = nextStar;
             rowData.star[nextStar].ReFreshStat();
         }
     }

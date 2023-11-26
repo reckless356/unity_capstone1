@@ -112,7 +112,6 @@ public class Summon : Entity
         }
         else if (childSR.color != Color.white) childSR.color = new Color(1, 1, 1, childSR.color.a);
 
-
         // 디버깅용 코드
         if (chasingEnemy)
         {

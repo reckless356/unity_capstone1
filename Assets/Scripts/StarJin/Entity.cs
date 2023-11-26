@@ -123,10 +123,6 @@ public class Entity : MonoBehaviour
         }
     }
 
-    private void LateUpdate()
-    {
-    }
-
     protected bool isMoving = false;
     protected virtual void FixedUpdate()
     {
@@ -372,5 +368,70 @@ public class Entity : MonoBehaviour
     protected virtual void EndImmuneTime()
     {
         isImmune = false;
+    }
+
+    /// <summary> type 0 = 일반몹, 1 = 유물능력, 2 = 네임드 </summary>
+    public void DropCoin(float goldTotal, int type)
+    {
+        float power = 0, groundDistance = 0;
+        int maxValue = 5;
+        int coinGold;
+
+        while (goldTotal > 0)
+        {
+            switch (type)
+            {
+                case 0:
+                    maxValue = 2;
+                    power = 0.3f;
+                    groundDistance = bodyCollider.radius + Random.Range(0, 0.15f);
+                    break;
+                case 1:
+                    maxValue = 3;
+                    power = 0.55f;
+                    groundDistance = bodyCollider.radius + Random.Range(0.05f, 0.45f);
+                    break;
+                case 2:
+                    maxValue = 5;
+                    power = Mathf.Sqrt(goldTotal) * 0.05f;
+                    groundDistance = bodyCollider.radius * 0.5f + Random.Range(-power * 0.5f, power * 3f);
+                    break;
+            }
+
+            // 남은 골드가 코인 1개보다 많으면 코인 1개 생성
+            if (goldTotal > maxValue)
+            {
+                goldTotal -= maxValue;
+                coinGold = maxValue;
+            }
+            // 남은 골드가 코인 1개보다 적으면 작은 코인을 생성할지, 여분을 플레이어에 저장할지
+            else
+            {
+                int coinInt = (int)goldTotal;
+                // goldTotal이 1원을 넘는다
+                if (coinInt > 0)
+                {
+                    coinGold = coinInt;
+                    if (GM.player.AddGold(goldTotal - coinInt)) coinGold++;
+                    goldTotal = 0;
+                }
+                // goldTotal이 소수점이다
+                else
+                {
+                    if (GM.player.AddGold(goldTotal))
+                    {
+                        coinGold = 1;
+                        goldTotal = 0;
+                    }
+                    else break;
+
+                }
+            }
+
+            Vector3 pos = transform.position;
+            if (type != 2) pos.y += bodyCollider.radius;
+            var coin = GM.pool.Get(PoolManager.PoolIndex.coin, pos);
+            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, -power, power, power * 4, power * 5);
+        }
     }
 }

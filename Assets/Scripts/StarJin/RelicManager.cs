@@ -7,7 +7,6 @@ using UnityEngine.Rendering;
 public partial class RelicManager : MonoBehaviour
 {
     public int[] ownedRelic = new int[Data.relicIndexCount];
-    float plus;
 
     bool CheckCombineFormula(Data.RelicIndex index)
     {
@@ -39,150 +38,160 @@ public partial class RelicManager : MonoBehaviour
 
     public void GetRelic(Data.RelicIndex index, bool get = true)
     {
-        // 두번째 매개변수가 false라면 유물을 잃는 것
-        // ex) 정보를 갱신해야 할때, 조합 재료로 쓰여서 조합되었을때
-        plus = get ? 1 : -1;
-
         if (get)
         {
             // 먹었다면 드랍 풀에서 1개 제거
             GM.data.relicDatas[(int)index].dropNum--;
 
             if (!CheckCombineFormula(index))
-                ownedRelic[(int)index] += (int)plus;
+                ownedRelic[(int)index] += 1;
 
             // 만약 조합이 성공했다면 지금 유물도 얻지 않는다.
             else return;
         }
+        else ownedRelic[(int)index] -= 1;
 
         if (get) print($"Get Relic {index}");
         else print($"Loss Relic {index}");
 
+        ApplyRelic(index, get);
+
+        // 일단은 정보 갱신을 위해 반복 호출되면서 여러개가 드랍될 아이템은 없음
+        if (ownedRelic[(int)index] > 1) print("Owned Relic more than 1 !");
+        if (ownedRelic[(int)index] < 0) print("Owned Relic less than 0 !");
+    }
+
+    public void ApplyRelic(Data.RelicIndex index, bool get)
+    {
+        // 두번째 매개변수가 false라면 유물을 잃는 것
+        // ex) 정보를 갱신해야 할때, 조합 재료로 쓰여서 조합되었을때
+        float plus = get ? 1 : -1;
+
         switch (index)
         {
             case Data.RelicIndex.WindBoots: // case 3
-                AllSummons(moveSpeedM, 0.2f);
+                AllSummons(moveSpeedM, 0.2f, plus);
                 break;
             case Data.RelicIndex.WindGloves: // case 4
-                AllSummons(attackSpeedM, 0.1f);
+                AllSummons(attackSpeedM, 0.1f, plus);
                 break;
             case Data.RelicIndex.ProtectionOfWind: // case 5
-                AllSummons(moveSpeedM, 0.25f);
-                AllSummons(attackSpeedM, 0.25f);
+                AllSummons(moveSpeedM, 0.25f, plus);
+                AllSummons(attackSpeedM, 0.25f, plus);
                 break;
             case Data.RelicIndex.HeartJelly: // case 6
-                AllSummons(hpM, 0.15f);
+                AllSummons(hpM, 0.15f, plus);
                 break;
             case Data.RelicIndex.HeartDiamond: // case 7
-                AllSummons(hpM, 0.4f);
+                AllSummons(hpM, 0.4f, plus);
                 break;
             case Data.RelicIndex.BraceletOfLife: // case 8
-                AllSummons(regenM, 0.4f);
+                AllSummons(regenM, 0.4f, plus);
                 break;
             case Data.RelicIndex.ProtectionOfLife: // case 9
-                AllSummons(hpM, 0.6f);
-                AllSummons(regenM, 0.6f);
+                AllSummons(hpM, 0.6f, plus);
+                AllSummons(regenM, 0.6f, plus);
                 break;
             case Data.RelicIndex.WoodenSword: // case 10
-                AllSummons(damageM, 0.10f);
+                AllSummons(damageM, 0.10f, plus);
                 break;
             case Data.RelicIndex.LongSword: // case 11
-                AllSummons(damageM, 0.25f);
+                AllSummons(damageM, 0.25f, plus);
                 break;
             case Data.RelicIndex.Excalibur: // case 12
-                AllSummons(damageM, 0.60f);
+                AllSummons(damageM, 0.60f, plus);
                 break;
             case Data.RelicIndex.Needle: // case 13
-                AllSummons(damageA, 6);
+                AllSummons(damageA, 6, plus);
                 break;
             case Data.RelicIndex.Spear: // case 14
-                AllSummons(damageA, 18);
+                AllSummons(damageA, 18, plus);
                 break;
             case Data.RelicIndex.SpearOfLonginus: // case 15
-                AllSummons(damageA, 50);
+                AllSummons(damageA, 50, plus);
                 break;
             case Data.RelicIndex.WoodenShield: // case 16
-                AllSummons(defenseA, 1);
+                AllSummons(defenseA, 1, plus);
                 break;
             case Data.RelicIndex.SteelShield: // case 17
-                AllSummons(defenseA, 2);
-                TypeSummons(Data.SummonType.melee, defenseA, 1);
+                AllSummons(defenseA, 2, plus);
+                TypeSummons(Data.SummonType.melee, defenseA, 1, plus);
                 break;
             case Data.RelicIndex.Aegis: // case 18
-                AllSummons(defenseA, 5);
-                TypeSummons(Data.SummonType.melee, defenseA, 3);
+                AllSummons(defenseA, 5, plus);
+                TypeSummons(Data.SummonType.melee, defenseA, 3, plus);
                 break;
             case Data.RelicIndex.AresGodOfWar: // case 19
-                AllSummons(damageM, 1.00f);
-                AllSummons(damageA, 80);
-                AllSummons(defenseA, 6);
-                TypeSummons(Data.SummonType.melee, defenseA, 4);
+                AllSummons(damageM, 1.00f, plus);
+                AllSummons(damageA, 80, plus);
+                AllSummons(defenseA, 6, plus);
+                TypeSummons(Data.SummonType.melee, defenseA, 4, plus);
                 break;
             case Data.RelicIndex.RubberHammer: // case 20
-                TypeSummons(Data.SummonType.melee, powerM, 0.25f);
+                TypeSummons(Data.SummonType.melee, powerM, 0.25f, plus);
                 break;
             case Data.RelicIndex.RubberArrow: // case 21
-                TypeSummons(Data.SummonType.ranger, powerM, 0.75f);
+                TypeSummons(Data.SummonType.ranger, powerM, 0.75f, plus);
                 break;
             case Data.RelicIndex.ElasticEquipment: // case 22
-                TypeSummons(Data.SummonType.melee, powerM, 0.30f);
-                TypeSummons(Data.SummonType.ranger, powerM, 0.90f);
-                TypeSummons(Data.SummonType.flight, powerM, 0.30f);
+                TypeSummons(Data.SummonType.melee, powerM, 0.30f, plus);
+                TypeSummons(Data.SummonType.ranger, powerM, 0.90f, plus);
+                TypeSummons(Data.SummonType.flight, powerM, 0.30f, plus);
                 break;
             case Data.RelicIndex.LaserPointer: // case 23
-                AllSummons(critA, 10);
+                AllSummons(critA, 10, plus);
                 break;
             case Data.RelicIndex.SniperScope: // case 24
-                AllSummons(critDamageA, 60);
+                AllSummons(critDamageA, 60, plus);
                 break;
             case Data.RelicIndex.Sniper: // case 25
-                AllSummons(critA, 15);
-                AllSummons(critDamageA, 75);
+                AllSummons(critA, 15, plus);
+                AllSummons(critDamageA, 75, plus);
                 break;
             case Data.RelicIndex.GoldenCollector: // case 26
                 unitList.attM = 0.03f;
                 break;
             case Data.RelicIndex.GoldenSword: // case 27
-                StarSummons(2, damageM, 0.20f);
-                StarSummons(2, critA, 20);
+                StarSummons(2, damageM, 0.20f, plus);
+                StarSummons(2, critA, 20, plus);
                 break;
             case Data.RelicIndex.GoldenArmor: // case 28
-                StarSummons(2, hpM, 0.30f);
-                StarSummons(2, defenseM, 0.30f);
+                StarSummons(2, hpM, 0.30f, plus);
+                StarSummons(2, defenseM, 0.30f, plus);
                 break;
             case Data.RelicIndex.GoldenPalace: // case 29
-                StarSummons(2, critA, 40);
-                StarSummons(2, hpM, 0.40f);
-                StarSummons(2, defenseM, 0.40f);
+                StarSummons(2, critA, 40, plus);
+                StarSummons(2, hpM, 0.40f, plus);
+                StarSummons(2, defenseM, 0.40f, plus);
                 unitList.attM = 0.05f;
                 break;
             case Data.RelicIndex.Vanguard: // case 30
-                TypeSummons(Data.SummonType.melee, hpM, 0.30f);
-                TypeSummons(Data.SummonType.melee, defenseM, 0.30f);
+                TypeSummons(Data.SummonType.melee, hpM, 0.30f, plus);
+                TypeSummons(Data.SummonType.melee, defenseM, 0.30f, plus);
                 break;
             case Data.RelicIndex.Latecomers: // case 31
-                TypeSummons(Data.SummonType.ranger, critA, 0.25f);
+                TypeSummons(Data.SummonType.ranger, critA, 0.25f, plus);
                 break;
             case Data.RelicIndex.Scout: // case 32
-                TypeSummons(Data.SummonType.flight, moveSpeedM, 0.20f);
-                TypeSummons(Data.SummonType.flight, attackSpeedM, 0.20f);
+                TypeSummons(Data.SummonType.flight, moveSpeedM, 0.20f, plus);
+                TypeSummons(Data.SummonType.flight, attackSpeedM, 0.20f, plus);
                 break;
             case Data.RelicIndex.PerfectTeamWork: // case 33
-                AllSummons(hpM, 0.30f);
-                AllSummons(defenseM, 0.30f);
-                AllSummons(critA, 0.25f);
-                AllSummons(moveSpeedM, 0.20f);
-                AllSummons(attackSpeedM, 0.20f);
+                AllSummons(hpM, 0.30f, plus);
+                AllSummons(defenseM, 0.30f, plus);
+                AllSummons(critA, 0.25f, plus);
+                AllSummons(moveSpeedM, 0.20f, plus);
+                AllSummons(attackSpeedM, 0.20f, plus);
                 break;
             case Data.RelicIndex.SmallGiant: // case 34
-                CostSummons(1, hpM, 0.60f);
-                CostSummons(2, hpM, 0.40f);
-                CostSummons(3, hpM, 0.20f);
+                CostSummons(1, hpM, 0.60f, plus);
+                CostSummons(2, hpM, 0.40f, plus);
+                CostSummons(3, hpM, 0.20f, plus);
                 break;
             case Data.RelicIndex.SmallArmor: // case 35
-                CostSummons(1, defenseA, 4);
-                CostSummons(2, defenseA, 2);
-                CostSummons(3, defenseA, 1);
+                CostSummons(1, defenseA, 4, plus);
+                CostSummons(2, defenseA, 2, plus);
+                CostSummons(3, defenseA, 1, plus);
                 break;
             case Data.RelicIndex.SmallFood: // case 36
                                             // Logic for Small Food
@@ -246,35 +255,63 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.SavingsBank:
-                // Logic for SavingsBank
+                if (get)
+                {
+                    // 이자 코루틴 시작
+                    StartCoroutine(GM.playerData.RelicInterest());
+                    GM.playerData.interestDelay = 4;
+                }
                 break;
 
             case Data.RelicIndex.InvestmentGenius: // case 52
+                if (get)
+                {
+                    GM.playerData.interestDelay = 3;
+                }
                 unitList.sellPercent = 0.99f;
                 break;
 
             case Data.RelicIndex.HermesGodOfCommerce: // case 53
+                if (get)
+                {
+                    GM.playerData.interestDelay = 2;
+                }
                 unitList.sellPercent = 1.0f;
                 break;
 
             case Data.RelicIndex.Voracity:
-                // Logic for Voracity
+                GM.playerData.hpM += 0.4f * plus;
+                GM.playerData.moveSpeedM += -0.2f * plus;
+                GM.playerData.RelicRefreshPlayerStat();
                 break;
 
             case Data.RelicIndex.Trot:
-                // Logic for Trot
+                GM.playerData.moveSpeedM += 0.2f * plus;
+                GM.playerData.RelicRefreshPlayerStat();
                 break;
 
             case Data.RelicIndex.HealthyBody:
-                // Logic for HealthyBody
+                GM.playerData.hpM += 0.5f * plus;
+                GM.playerData.moveSpeedM += 0.2f * plus;
+                GM.playerData.RelicRefreshPlayerStat();
                 break;
 
             case Data.RelicIndex.SilverMine:
-                // Logic for SilverMine
+                if (get)
+                {
+                    silverMineCoroutine = SilverMine(15);
+                    StartCoroutine(silverMineCoroutine);
+                }
+                else StopCoroutine(silverMineCoroutine);
                 break;
 
             case Data.RelicIndex.GoldenMine:
-                // Logic for GoldenMine
+                if (get)
+                {
+                    goldenMineCoroutine = GoldenMine(5);
+                    StartCoroutine(goldenMineCoroutine);
+                }
+                else StopCoroutine(goldenMineCoroutine);
                 break;
 
             case Data.RelicIndex.Larger:
@@ -400,9 +437,5 @@ public partial class RelicManager : MonoBehaviour
                 unitList.SellAllUnit();
                 break;
         }
-
-        // 일단은 정보 갱신을 위해 반복 호출되면서 여러개가 드랍될 아이템은 없음
-        if (ownedRelic[(int)index] > 1) print("Owned Relic more than 1 !");
-        if (ownedRelic[(int)index] < 0) print("Owned Relic less than 0 !");
     }
 }

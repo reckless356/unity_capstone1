@@ -220,15 +220,8 @@ public class Enemy : Entity
         // 일반적 보상 드랍
         if (!isNamed)
         {
-            float groundDistance = 0.3f + UnityEngine.Random.Range(0, 0.15f);
-            int coinValue = 2;
-            int coinNum = GM.player.AddGold(gold, coinValue);
-
-            for (; coinNum > 0; coinNum--)
-            {
-                var coin = GM.pool.Get(PoolManager.PoolIndex.coin, transform.position);
-                Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, coinValue);
-            }
+            // 일반 적
+            DropCoin(gold, 0);
         }
     }
 }
