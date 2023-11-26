@@ -16,7 +16,8 @@ public class PopUp : MonoBehaviour
 
     } 
     public void ShowPopUp(int relicIndex){
-        gameObject.SetActive(true);
+        gameManager = GameManager.instance;
+        
         relicName.text = gameManager.data.relicDatas[relicIndex].name;
         if(gameManager.data.relicDatas[relicIndex].grade == Data.RelicGrade.common){
             grade.text = "Common";
@@ -35,6 +36,8 @@ public class PopUp : MonoBehaviour
             grade.color = gameManager.lvEvent.legendaryColor;
         }
         info.text = gameManager.data.relicDatas[relicIndex].info;
+        gameObject.SetActive(true);
+       
 
     }
 }
