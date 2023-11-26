@@ -22,6 +22,100 @@ public class Data : MonoBehaviour
         eliteSwordWarrior, eliteLampSkeleton
     }
 
+    public enum RelicIndex
+    {
+        none0,
+        none1,
+        none2,
+        WindBoots,
+        WindGloves,
+        ProtectionOfWind,
+        HeartJelly,
+        HeartDiamond,
+        BraceletOfLife,
+        ProtectionOfLife,
+        WoodenSword,
+        LongSword,
+        Excalibur,
+        Needle,
+        Spear,
+        SpearOfLonginus,
+        WoodenShield,
+        SteelShield,
+        Aegis,
+        AresGodOfWar,
+        RubberHammer,
+        RubberArrow,
+        ElasticEquipment,
+        LaserPointer,
+        SniperScope,
+        Sniper,
+        GoldenCollector,
+        GoldenSword,
+        GoldenArmor,
+        GoldenPalace,
+        Vanguard,
+        Latecomers,
+        Scout,
+        PerfectTeamWork,
+        SmallGiant,
+        SmallArmor,
+        SmallFood,
+        DwarfCountry,
+        SummoningRitual,
+        Guv,
+        LegendarySummon,
+        HalfPriceCoupon,
+        FreeCoupon,
+        Resection,
+        LargeShoppingMall,
+        SummonDiscount,
+        RelicDiscount,
+        Clearance,
+        SpecialDiscountEvent,
+        Thrifty,
+        LoanShark,
+        SavingsBank,
+        InvestmentGenius,
+        HermesGodOfCommerce,
+        Voracity,
+        Trot,
+        HealthyBody,
+        SilverMine,
+        GoldenMine,
+        Larger,
+        More,
+        Strongly,
+        EndlessTrials,
+        VampiresTeeth,
+        BloodRage,
+        EndlessAnger,
+        Legacy,
+        RevengeOfTheSameRace,
+        EndlessRevenge,
+        NemesisGodOfRevenge,
+        Hut,
+        House,
+        HighRiseBuilding,
+        Subsidy,
+        Breakthrough,
+        EfficientLearning,
+        InfinitePotential,
+        StolenTreasure,
+        GoldenGoblin,
+        BountyHunter,
+        RichTreasureHunter,
+        Payback,
+        OnceMore,
+        InfinitePower,
+        TeamUniform,
+        LargeFamily,
+        TribalSociety,
+        PiggyBank,
+        ThinkAboutItLater,
+        Restart
+    }
+
     public enum RelicGrade
     {
         common, uncommon, rare, epic, legendary
@@ -36,7 +130,7 @@ public class Data : MonoBehaviour
     public const int bossIndexCount = 3;
     public const int eliteIndexCount = 11;
 
-    public const int LastRelicIndex = 90;
+    public const int relicIndexCount = 90;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
@@ -48,7 +142,7 @@ public class Data : MonoBehaviour
     public SummonData[] summonDatas = new SummonData[summonIndexCount];
     public EnemyStat[] enemyStats = new EnemyStat[enemyIndexCount];
     public LevelData[] levelDatas = new LevelData[21];
-    public RelicData[] relicDatas = new RelicData[LastRelicIndex];
+    public RelicData[] relicDatas = new RelicData[relicIndexCount];
 
     private void Awake()
     {
@@ -62,7 +156,7 @@ public class Data : MonoBehaviour
             enemyStats[i] = new EnemyStat();
         }
 
-        for (int i = 0; i < LastRelicIndex; i++)
+        for (int i = 0; i < relicIndexCount; i++)
         {
             relicDatas[i] = new RelicData();
         }

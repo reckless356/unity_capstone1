@@ -2,266 +2,407 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public partial class RelicManager : MonoBehaviour
 {
-    public int[] ownedRelic = new int[Data.LastRelicIndex];
+    public int[] ownedRelic = new int[Data.relicIndexCount];
     float plus;
 
-    void CheckCombineFormula(int index)
+    bool CheckCombineFormula(Data.RelicIndex index)
     {
-        List<int> formula = GM.data.relicDatas[index].combines;
+        List<int> formula = GM.data.relicDatas[(int)index].combines;
 
         // 조합식이 없으면 조합 불가능한 유물
         // 조합식이 1개면 해당 인덱스 유물에 조합식이 들어있다
-        if (formula.Count == 0) return;
+        if (formula.Count == 0) return false;
         else if (formula.Count == 1)
         {
-            if (ownedRelic[formula[0]] <= 0) return;
+            if (ownedRelic[formula[0]] <= 0) return false;
             formula = GM.data.relicDatas[formula[0]].combines;
         }
 
         // 조합 재료가 전부 있는지 확인
         for (int i = 0; i < formula.Count - 1; i++)
         {
-            if (ownedRelic[formula[i]] <= 0) return;
+            if (ownedRelic[formula[i]] <= 0) return false;
         }
 
         // 전부 있다면 재료를 모두 잃고 조합 유물을 얻는다
         for (int i = 0; i < formula.Count - 1; i++)
         {
-            GetRelic(formula[i], false);
+            GetRelic((Data.RelicIndex)formula[i], false);
         }
-        GetRelic(formula[formula.Count - 1], true);
+        GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
+        return true;
     }
 
-    public void GetRelic(int index, bool get = true)
+    public void GetRelic(Data.RelicIndex index, bool get = true)
     {
         // 두번째 매개변수가 false라면 유물을 잃는 것
         // ex) 정보를 갱신해야 할때, 조합 재료로 쓰여서 조합되었을때
         plus = get ? 1 : -1;
+
+        if (get)
+        {
+            // 먹었다면 드랍 풀에서 1개 제거
+            GM.data.relicDatas[(int)index].dropNum--;
+
+            if (!CheckCombineFormula(index))
+                ownedRelic[(int)index] += (int)plus;
+
+            // 만약 조합이 성공했다면 지금 유물도 얻지 않는다.
+            else return;
+        }
 
         if (get) print($"Get Relic {index}");
         else print($"Loss Relic {index}");
 
         switch (index)
         {
-            // case 3 to case 90
-
-            case 3: // 바람 부츠
+            case Data.RelicIndex.WindBoots: // case 3
                 AllSummons(moveSpeedM, 0.2f);
                 break;
-            case 4: // 바람 장갑
+            case Data.RelicIndex.WindGloves: // case 4
                 AllSummons(attackSpeedM, 0.1f);
                 break;
-            case 5: // 바람의 가호
+            case Data.RelicIndex.ProtectionOfWind: // case 5
                 AllSummons(moveSpeedM, 0.25f);
                 AllSummons(attackSpeedM, 0.25f);
                 break;
-            case 6: // 하트 젤리
+            case Data.RelicIndex.HeartJelly: // case 6
                 AllSummons(hpM, 0.15f);
                 break;
-            case 7: // 하트 다이아몬드
+            case Data.RelicIndex.HeartDiamond: // case 7
                 AllSummons(hpM, 0.4f);
                 break;
-            case 8: // 생명의 팔찌
+            case Data.RelicIndex.BraceletOfLife: // case 8
                 AllSummons(regenM, 0.4f);
                 break;
-            case 9: // 생명의 가호
+            case Data.RelicIndex.ProtectionOfLife: // case 9
                 AllSummons(hpM, 0.6f);
                 AllSummons(regenM, 0.6f);
                 break;
-            case 10: // 목검
+            case Data.RelicIndex.WoodenSword: // case 10
                 AllSummons(damageM, 0.10f);
                 break;
-            case 11: // 롱소드
+            case Data.RelicIndex.LongSword: // case 11
                 AllSummons(damageM, 0.25f);
                 break;
-            case 12: // 엑스칼리버
+            case Data.RelicIndex.Excalibur: // case 12
                 AllSummons(damageM, 0.60f);
                 break;
-            case 13: // 바늘
+            case Data.RelicIndex.Needle: // case 13
                 AllSummons(damageA, 6);
                 break;
-            case 14: // 장창
+            case Data.RelicIndex.Spear: // case 14
                 AllSummons(damageA, 18);
                 break;
-            case 15: // 롱기누스의 창
+            case Data.RelicIndex.SpearOfLonginus: // case 15
                 AllSummons(damageA, 50);
                 break;
-            case 16: // 나무 방패
+            case Data.RelicIndex.WoodenShield: // case 16
                 AllSummons(defenseA, 1);
                 break;
-            case 17: // 강철 방패
+            case Data.RelicIndex.SteelShield: // case 17
                 AllSummons(defenseA, 2);
                 TypeSummons(Data.SummonType.melee, defenseA, 1);
                 break;
-            case 18: // 아이기스
+            case Data.RelicIndex.Aegis: // case 18
                 AllSummons(defenseA, 5);
                 TypeSummons(Data.SummonType.melee, defenseA, 3);
                 break;
-            case 19: // 전쟁의 신, 아레스
+            case Data.RelicIndex.AresGodOfWar: // case 19
                 AllSummons(damageM, 1.00f);
                 AllSummons(damageA, 80);
                 AllSummons(defenseA, 6);
                 TypeSummons(Data.SummonType.melee, defenseA, 4);
                 break;
-            case 20: // 고무 망치
+            case Data.RelicIndex.RubberHammer: // case 20
                 TypeSummons(Data.SummonType.melee, powerM, 0.25f);
                 break;
-            case 21: // 고무 화살
+            case Data.RelicIndex.RubberArrow: // case 21
                 TypeSummons(Data.SummonType.ranger, powerM, 0.75f);
                 break;
-            case 22: // 탄성 장비
+            case Data.RelicIndex.ElasticEquipment: // case 22
                 TypeSummons(Data.SummonType.melee, powerM, 0.30f);
                 TypeSummons(Data.SummonType.ranger, powerM, 0.90f);
                 TypeSummons(Data.SummonType.flight, powerM, 0.30f);
                 break;
-            case 23: // 레이저 포인터
+            case Data.RelicIndex.LaserPointer: // case 23
                 AllSummons(critA, 10);
                 break;
-            case 24: // 저격 스코프
+            case Data.RelicIndex.SniperScope: // case 24
                 AllSummons(critDamageA, 60);
                 break;
-            case 25: // 스나이퍼
+            case Data.RelicIndex.Sniper: // case 25
                 AllSummons(critA, 15);
                 AllSummons(critDamageA, 75);
                 break;
-
-            case 26: // 황금 수집가
+            case Data.RelicIndex.GoldenCollector: // case 26
                 unitList.attM = 0.03f;
                 break;
-
-            case 27: // 황금 검
+            case Data.RelicIndex.GoldenSword: // case 27
                 StarSummons(2, damageM, 0.20f);
                 StarSummons(2, critA, 20);
                 break;
-            case 28: // 황금 갑옷
+            case Data.RelicIndex.GoldenArmor: // case 28
                 StarSummons(2, hpM, 0.30f);
                 StarSummons(2, defenseM, 0.30f);
                 break;
-
-            case 29: // 황금의 궁전
+            case Data.RelicIndex.GoldenPalace: // case 29
                 StarSummons(2, critA, 40);
                 StarSummons(2, hpM, 0.40f);
                 StarSummons(2, defenseM, 0.40f);
                 unitList.attM = 0.05f;
                 break;
-
-            case 30: // 선봉대
+            case Data.RelicIndex.Vanguard: // case 30
                 TypeSummons(Data.SummonType.melee, hpM, 0.30f);
                 TypeSummons(Data.SummonType.melee, defenseM, 0.30f);
                 break;
-            case 31: // 저격수
+            case Data.RelicIndex.Latecomers: // case 31
                 TypeSummons(Data.SummonType.ranger, critA, 0.25f);
                 break;
-            case 32: // 정찰대
+            case Data.RelicIndex.Scout: // case 32
                 TypeSummons(Data.SummonType.flight, moveSpeedM, 0.20f);
                 TypeSummons(Data.SummonType.flight, attackSpeedM, 0.20f);
                 break;
-            case 33: // 완벽한 팀워크
+            case Data.RelicIndex.PerfectTeamWork: // case 33
                 AllSummons(hpM, 0.30f);
                 AllSummons(defenseM, 0.30f);
                 AllSummons(critA, 0.25f);
                 AllSummons(moveSpeedM, 0.20f);
                 AllSummons(attackSpeedM, 0.20f);
                 break;
-            case 34: // 작은 거인
+            case Data.RelicIndex.SmallGiant: // case 34
                 CostSummons(1, hpM, 0.60f);
                 CostSummons(2, hpM, 0.40f);
                 CostSummons(3, hpM, 0.20f);
                 break;
-            case 35: // 작은 갑옷
+            case Data.RelicIndex.SmallArmor: // case 35
                 CostSummons(1, defenseA, 4);
                 CostSummons(2, defenseA, 2);
                 CostSummons(3, defenseA, 1);
                 break;
-
-            case 36: // 작은 식량
-                // 인구 감소
+            case Data.RelicIndex.SmallFood: // case 36
+                                            // Logic for Small Food
                 break;
 
-            case 37: // 소인국
-                CostSummons(1, hpM, 1.00f);
-                CostSummons(2, hpM, 0.50f);
-                CostSummons(3, hpM, 0.25f);
-                CostSummons(1, defenseA, 6);
-                CostSummons(2, defenseA, 4);
-                CostSummons(3, defenseA, 2);
-                // 인구 감소
+            case Data.RelicIndex.DwarfCountry: // case 37
+                                               // Logic for Dwarf Country
                 break;
 
-            case 38: // 소환 의식
-                unitList.SellRandomUnit();
-                unitList.GetRandomUnit();
+            case Data.RelicIndex.SummoningRitual: // case 38
+                                                  // Logic for Summoning Ritual
                 break;
 
-            case 39: // 우두머리 소환수
+            case Data.RelicIndex.Guv: // case 39
+                                      // Logic for Guv
                 break;
 
-            case 40: // 전설의 소환수
+            case Data.RelicIndex.LegendarySummon: // case 40
+                                                  // Logic for Legendary Summon
                 break;
 
-            case 49: // 알뜰살뜰
+            case Data.RelicIndex.HalfPriceCoupon:
+                // Logic for HalfPriceCoupon
+                break;
+
+            case Data.RelicIndex.FreeCoupon:
+                // Logic for FreeCoupon
+                break;
+
+            case Data.RelicIndex.Resection:
+                // Logic for Resection
+                break;
+
+            case Data.RelicIndex.LargeShoppingMall:
+                // Logic for LargeShoppingMall
+                break;
+
+            case Data.RelicIndex.SummonDiscount:
+                // Logic for SummonDiscount
+                break;
+
+            case Data.RelicIndex.RelicDiscount:
+                // Logic for RelicDiscount
+                break;
+
+            case Data.RelicIndex.Clearance:
+                // Logic for Clearance
+                break;
+
+            case Data.RelicIndex.SpecialDiscountEvent:
+                // Logic for SpecialDiscountEvent
+                break;
+
+
+            case Data.RelicIndex.Thrifty: // case 49
                 unitList.sellPercent = 0.9f;
                 break;
 
-            case 50: // 사채업자
+            case Data.RelicIndex.LoanShark: // case 50
+                                            // Logic for Loan Shark
                 break;
 
-            case 52: // 투자의 귀재
+            case Data.RelicIndex.SavingsBank:
+                // Logic for SavingsBank
+                break;
+
+            case Data.RelicIndex.InvestmentGenius: // case 52
                 unitList.sellPercent = 0.99f;
                 break;
 
-            case 53: // 상업의 신, 헤르메스
+            case Data.RelicIndex.HermesGodOfCommerce: // case 53
                 unitList.sellPercent = 1.0f;
                 break;
 
-            case 66: // 유산
+            case Data.RelicIndex.Voracity:
+                // Logic for Voracity
                 break;
 
-            case 67: // 동족의 복수
+            case Data.RelicIndex.Trot:
+                // Logic for Trot
                 break;
 
-            case 68: // 끝없는 복수
+            case Data.RelicIndex.HealthyBody:
+                // Logic for HealthyBody
                 break;
 
-            case 69: // 복수의 신, 네메시스
+            case Data.RelicIndex.SilverMine:
+                // Logic for SilverMine
                 break;
 
-            case 81: // 페이백
+            case Data.RelicIndex.GoldenMine:
+                // Logic for GoldenMine
+                break;
+
+            case Data.RelicIndex.Larger:
+                // Logic for Larger
+                break;
+
+            case Data.RelicIndex.More:
+                // Logic for More
+                break;
+
+            case Data.RelicIndex.Strongly:
+                // Logic for Strongly
+                break;
+
+            case Data.RelicIndex.EndlessTrials:
+                // Logic for EndlessTrials
+                break;
+
+            case Data.RelicIndex.VampiresTeeth:
+                // Logic for VampiresTeeth
+                break;
+
+            case Data.RelicIndex.BloodRage:
+                // Logic for BloodRage
+                break;
+
+            case Data.RelicIndex.EndlessAnger:
+                // Logic for EndlessAnger
+                break;
+
+            case Data.RelicIndex.Legacy: // case 66
+                                         // Logic 
+                break;
+
+            case Data.RelicIndex.RevengeOfTheSameRace: // case 67
+                                                       // Logic for Revenge of the Same Race
+                break;
+
+            case Data.RelicIndex.EndlessRevenge: // case 68
+                                                 // Logic for Endless Revenge
+                break;
+
+            case Data.RelicIndex.NemesisGodOfRevenge: // case 69
+                                                      // Logic for Nemesis, God of Revenge
+                break;
+
+            case Data.RelicIndex.Hut:
+                // Logic for Hut
+                break;
+
+            case Data.RelicIndex.House:
+                // Logic for House
+                break;
+
+            case Data.RelicIndex.HighRiseBuilding:
+                // Logic for HighRiseBuilding
+                break;
+
+            case Data.RelicIndex.Subsidy:
+                // Logic for Subsidy
+                break;
+
+            case Data.RelicIndex.Breakthrough:
+                // Logic for Breakthrough
+                break;
+
+            case Data.RelicIndex.EfficientLearning:
+                // Logic for EfficientLearning
+                break;
+
+            case Data.RelicIndex.InfinitePotential:
+                // Logic for InfinitePotential
+                break;
+
+            case Data.RelicIndex.StolenTreasure:
+                // Logic for StolenTreasure
+                break;
+
+            case Data.RelicIndex.GoldenGoblin:
+                // Logic for GoldenGoblin
+                break;
+
+            case Data.RelicIndex.BountyHunter:
+                // Logic for BountyHunter
+                break;
+
+            case Data.RelicIndex.RichTreasureHunter:
+                // Logic for RichTreasureHunter
+                break;
+
+            case Data.RelicIndex.Payback: // case 81
                 unitList.flagUpgrade = true;
                 break;
 
-            case 82: // 한 번 더
+            case Data.RelicIndex.OnceMore: // case 82
                 unitList.flagReroll = 1;
                 break;
 
-            case 83: // 무한 동력
+            case Data.RelicIndex.InfinitePower: // case 83
                 unitList.flagUpgrade = true;
                 unitList.flagReroll = 2;
                 break;
 
-            case 84: // 팀 유니폼
+            case Data.RelicIndex.TeamUniform: // case 84
+                                              // Logic for Team Uniform
                 break;
 
-            case 85: // 대가족
+            case Data.RelicIndex.LargeFamily: // case 85
+                                              // Logic for Large Family
                 break;
 
-            case 86: // 부족 사회
+            case Data.RelicIndex.TribalSociety: // case 86
+                                                // Logic for Tribal Society
                 break;
 
-            case 89: // 다시 시작
+            case Data.RelicIndex.PiggyBank:
+                break;
+
+            case Data.RelicIndex.ThinkAboutItLater:
+                break;
+
+            case Data.RelicIndex.Restart: // case 89
                 unitList.SellAllUnit();
                 break;
         }
 
-        if (get) CheckCombineFormula(index);
-        ownedRelic[index] += (int)plus;
-
         // 일단은 정보 갱신을 위해 반복 호출되면서 여러개가 드랍될 아이템은 없음
-        if (get) GM.data.relicDatas[index].dropNum--;
-        if (ownedRelic[index] > 1) print("Owned Relic more than 1 !");
-        if (ownedRelic[index] < 0) print("Owned Relic less than 0 !");
+        if (ownedRelic[(int)index] > 1) print("Owned Relic more than 1 !");
+        if (ownedRelic[(int)index] < 0) print("Owned Relic less than 0 !");
     }
 }

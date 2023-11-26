@@ -15,7 +15,6 @@ public class RelicDropsSpawner : MonoBehaviour
     GameObject relicDropsPrefab;
 
     public List<int>[] relicSeeds = new List<int>[5];
-    int NUMTEMP = 40; // 현재는 40번까지만 존재
 
     void Start()
     {
@@ -69,7 +68,7 @@ public class RelicDropsSpawner : MonoBehaviour
     int SetRandomSeed(Data.RelicGrade grade)
     {
         List<int> all = new List<int>();
-        for (int i = 3; i < NUMTEMP; i++)
+        for (int i = 3; i < Data.relicIndexCount; i++)
         {
             var relicData = GM.data.relicDatas[i];
             if (relicData.grade == grade)

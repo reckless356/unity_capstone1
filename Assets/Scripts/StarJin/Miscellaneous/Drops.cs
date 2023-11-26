@@ -81,7 +81,7 @@ public class Drops : MonoBehaviour
 
                 else if (dropsType == DropsType.relic)
                 {
-                    GM.relicManager.GetRelic(relicIndex);
+                    GM.relicManager.GetRelic((Data.RelicIndex)relicIndex);
                     Destroy(gameObject);
                 }
 

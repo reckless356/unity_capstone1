@@ -310,6 +310,11 @@ PrefabInstance:
       insertIndex: 1
       addedObject: {fileID: 4192222677985060139}
   m_SourcePrefab: {fileID: 100100000, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+--- !u!1 &1183121355106212447 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3542225941045064842, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+  m_PrefabInstance: {fileID: 2396980580788137685}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2839145980391698662 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 442871298458869299, guid: aeb52674e40d5484abf52f151061783b, type: 3}
@@ -329,6 +334,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   childTF: {fileID: 0}
   textureOutline: {fileID: 7943952656552952497}
+  hpCanvas: {fileID: 1183121355106212447}
   GM: {fileID: 0}
   isStun: 0
   isImmune: 0
@@ -367,13 +373,12 @@ MonoBehaviour:
   - 0
   attackEndTime: 0
   isDummy: 0
-  isBoss: 0
+  isNamed: 0
   isEnemy: 0
   isPlayer: 0
   hitColor: {r: 0, g: 0, b: 0, a: 0}
   sellParticle: {fileID: 3328536692976031614}
-  hpSlider: {fileID: 0}
-  hpCanvas: {fileID: 0}
+  hpSlider: {fileID: 4179849390084533153}
   chasingEnemy: {fileID: 0}
   state: 0
   breath: {fileID: 5875566174788495624}
@@ -384,6 +389,17 @@ ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 1113127291871984043, guid: aeb52674e40d5484abf52f151061783b, type: 3}
   m_PrefabInstance: {fileID: 2396980580788137685}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4179849390084533153 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1964141169319200116, guid: aeb52674e40d5484abf52f151061783b, type: 3}
+  m_PrefabInstance: {fileID: 2396980580788137685}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &6118119137515843258 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8476941990247022703, guid: aeb52674e40d5484abf52f151061783b, type: 3}

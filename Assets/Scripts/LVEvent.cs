@@ -93,7 +93,7 @@ public class LVEvent : MonoBehaviour
     }
 
     public void OnButtonClick(int buttonIndex){
-        relicManager.GetRelic(relicIndex[buttonIndex]);
+        relicManager.GetRelic((Data.RelicIndex)relicIndex[buttonIndex]);
         canvas.SetActive(!canvas.activeSelf);
         Time.timeScale = 1.0f;
     }
