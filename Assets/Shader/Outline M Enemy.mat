@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Outline M Enemy
-  m_Shader: {fileID: -6465566751694194690, guid: d98de1227f828d841805ebd9036f8535, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0f2f72acefc18a340ba9377f7bf9aaf7, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -41,6 +41,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
     - _Thickness: 0.0005
     m_Colors:
     - _Color: {r: 4.594794, g: 4.594794, b: 4.594794, a: 0}
