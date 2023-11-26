@@ -70,7 +70,7 @@ PrefabInstance:
       objectReference: {fileID: -1496411241, guid: 68df4b39cda2e2d49b43a28edf2f9ec5, type: 3}
     - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Radius
-      value: 0.4
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Offset.x

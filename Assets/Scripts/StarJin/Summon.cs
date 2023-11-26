@@ -60,10 +60,10 @@ public class Summon : Entity
         enemyLayer = LayerMask.GetMask("Enemy");
         unitList = GameManager.instance.unitList;
         Vector2 originPos = sellParticle.transform.position;
-        originPos.y += circleCollider2D.radius;
+        originPos.y += circleCollider2D.radius * 1.5f;
         sellParticle.transform.position = originPos;
 
-        originPos.y -= circleCollider2D.radius * 2.1f;
+        originPos.y -= circleCollider2D.radius * 3.5f;
         hpCanvas.transform.position = originPos;
     }
 
