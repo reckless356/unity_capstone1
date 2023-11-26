@@ -197,7 +197,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 5bc84183d3e676e4e8f8faf9224798ab, type: 3}
     - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Radius
-      value: 0.33
+      value: 0.16
       objectReference: {fileID: 0}
     - target: {fileID: 6359985543059613915, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Offset.x
@@ -349,6 +349,7 @@ MonoBehaviour:
     cost: 0
     type: 0
     price: 0
+    star: 0
     name: 
     multi: 0
     moveSpeed: 0
@@ -367,6 +368,22 @@ MonoBehaviour:
     projectileNum: 0
     projectileSpeed: 0
     projectileExplosion: 0
+    statBonus:
+      moveSpeedM: 1
+      sightM: 1
+      rangeM: 1
+      weightM: 1
+      hpM: 1
+      regenM: 1
+      defenseM: 1
+      defenseA: 0
+      damageM: 1
+      damageA: 0
+      attackSpeedM: 1
+      powerM: 1
+      critA: 0
+      critDamageA: 0
+      lifestealA: 0
   attackAnimTime:
   - 0.2667
   - 0

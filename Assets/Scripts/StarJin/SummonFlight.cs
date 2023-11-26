@@ -39,7 +39,7 @@ public class SummonFlight : Summon
         {
             yield return new WaitForSeconds(0.2f);
 
-            if (state == State.idle || GM.playerSummon.combatBoss)
+            if (state == State.idle)
                 FindEnemy();
         }
     }
@@ -95,10 +95,6 @@ public class SummonFlight : Summon
     // 정지
     public void StartStop()
     {
-        if (chasingEnemy)
-        {
-            chasingEnemy = null;
-        }
         state = State.stop;
     }
 }
