@@ -25,7 +25,8 @@ public class InfoManager : MonoBehaviour
                 Transform childTransform = newImage.transform.Find("Image");
                 Image portrait = childTransform.GetComponent<Image>();
                 portrait.sprite = gameManager.relicDropsSpawner.sprites[i];
-                portrait.maskable = true;
+                SetAlphaMouseEventInfo relicInfo = newImage.AddComponent<SetAlphaMouseEventInfo>();
+                relicInfo.relicIndex = i;
                 
                 if(gameManager.data.relicDatas[i].grade == Data.RelicGrade.common){
                      portrait.material = gameManager.lvEvent.commonMaterial;
@@ -37,8 +38,7 @@ public class InfoManager : MonoBehaviour
                      portrait.material = gameManager.lvEvent.epicMaterial;
                 }else if(gameManager.data.relicDatas[i].grade == Data.RelicGrade.legendary){
                      portrait.material = gameManager.lvEvent.legendaryMaterial;
-                }
-            
+                } 
             }
         }
         

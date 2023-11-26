@@ -4636,6 +4636,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa78f8279c8124028b0abba8feaeb43d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  relicName: {fileID: 1946039681}
+  grade: {fileID: 2025159789}
+  info: {fileID: 1028256491}
 --- !u!1 &701689821
 GameObject:
   m_ObjectHideFlags: 0
@@ -70586,6 +70589,17 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1028256491 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2155804522446751082, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+  m_PrefabInstance: {fileID: 1215372376}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1038968107
 GameObject:
   m_ObjectHideFlags: 0
@@ -204237,6 +204251,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1950247184}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1946039681 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9029885204889982877, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+  m_PrefabInstance: {fileID: 1215372376}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1950247182
 GameObject:
   m_ObjectHideFlags: 0
@@ -204928,6 +204953,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2022109641}
   m_CullTransparentMesh: 1
+--- !u!114 &2025159789 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4353769924636041303, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+  m_PrefabInstance: {fileID: 1215372376}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2032558341
 GameObject:
   m_ObjectHideFlags: 0
