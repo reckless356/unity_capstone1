@@ -459,6 +459,7 @@ public class Summon : Entity
     protected override void Die()
     {
         base.Die();
+        if (GM.relicManager.canBloodRage) GM.relicManager.BloodRage();
         GM.playerSummon.DeleteSummon(this);
     }
 

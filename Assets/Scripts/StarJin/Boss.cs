@@ -101,24 +101,36 @@ public class Boss : Enemy
         bossCircle.StartCoroutine(bossCircle.Appear(false));
         base.Die();
 
-        // 보스나 엘리트
-        DropCoin(gold, 2);
-
+        int randomRelic;
+        float dropGold = gold * GM.relicManager.bountyHunterM;
         if (isElite)
         {
+            DropCoin(dropGold, 2);
+            randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common);
+            GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+
             // Indicator 파괴해주기
             Destroy(indicator.indicator.gameObject);
             GM.bossSpawner.EliteKilled();
 
-            int randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common);
-            GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
         }
         else
         {
-            GM.bossSpawner.BossKilled();
+            if (GM.relicManager.isStolen)
+            {
+                GM.relicManager.isStolen = false;
+                DropCoin(dropGold, 2);
+                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
+                GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+                DropCoin(GM.relicManager.stolenGold * 2, 2);
+            }
 
-            int randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
+            DropCoin(dropGold, 2);
+            randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
             GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+
+
+            GM.bossSpawner.BossKilled();
         }
     }
 }

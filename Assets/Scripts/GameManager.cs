@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public PlayerSummon playerSummon;
 
     public EnemySpawner enemySpawner;
+    public EnemyDataManager enemyDataManager;
     public SpawnSeedManager spawnSeedManager;
     public BossSpawner bossSpawner;
     public PoolManager pool;
@@ -18,7 +19,7 @@ public class GameManager : MonoBehaviour
     public MaterialManager materialManager;
     public RelicManager relicManager;
     public RelicDropsSpawner relicDropsSpawner;
-    public ValueTester vTester;
+    public ValueTester valueTester;
 
     public ShopController shopController;
     public ShopManager shopManager;

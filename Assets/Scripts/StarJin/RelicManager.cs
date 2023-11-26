@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -11,20 +12,27 @@ public partial class RelicManager : MonoBehaviour
     bool CheckCombineFormula(Data.RelicIndex index)
     {
         List<int> formula = GM.data.relicDatas[(int)index].combines;
+        int formulaIndex = (int)index;
+
+        int zero = 0;
 
         // 조합식이 없으면 조합 불가능한 유물
         // 조합식이 1개면 해당 인덱스 유물에 조합식이 들어있다
         if (formula.Count == 0) return false;
         else if (formula.Count == 1)
         {
-            if (ownedRelic[formula[0]] <= 0) return false;
+            if (ownedRelic[formula[0]] <= zero) return false;
+            else formulaIndex = formula[0];
             formula = GM.data.relicDatas[formula[0]].combines;
         }
+
+        // 자기 자신은 2개 필요
+        if (formula[0] == formulaIndex) zero++;
 
         // 조합 재료가 전부 있는지 확인
         for (int i = 0; i < formula.Count - 1; i++)
         {
-            if (ownedRelic[formula[i]] <= 0) return false;
+            if (ownedRelic[formula[i]] <= zero) return false;
         }
 
         // 전부 있다면 재료를 모두 잃고 조합 유물을 얻는다
@@ -32,6 +40,9 @@ public partial class RelicManager : MonoBehaviour
         {
             GetRelic((Data.RelicIndex)formula[i], false);
         }
+        // 조합식 재료도 잃어준다
+        GetRelic((Data.RelicIndex)formulaIndex, false);
+
         GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
         return true;
     }
@@ -42,17 +53,14 @@ public partial class RelicManager : MonoBehaviour
         {
             // 먹었다면 드랍 풀에서 1개 제거
             GM.data.relicDatas[(int)index].dropNum--;
-
-            if (!CheckCombineFormula(index))
-                ownedRelic[(int)index] += 1;
-
-            // 만약 조합이 성공했다면 지금 유물도 얻지 않는다.
-            else return;
+            ownedRelic[(int)index] += 1;
         }
         else ownedRelic[(int)index] -= 1;
 
         if (get) print($"Get Relic {index}");
         else print($"Loss Relic {index}");
+
+        CheckCombineFormula(index);
 
         ApplyRelic(index, get);
 
@@ -299,47 +307,61 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.SilverMine:
                 if (get)
                 {
-                    silverMineCoroutine = SilverMine(15);
-                    StartCoroutine(silverMineCoroutine);
+                    if (!isSilverMining) StartCoroutine(SilverMine(15));
                 }
-                else StopCoroutine(silverMineCoroutine);
+                else isSilverMining = false;
                 break;
 
             case Data.RelicIndex.GoldenMine:
                 if (get)
                 {
-                    goldenMineCoroutine = GoldenMine(5);
-                    StartCoroutine(goldenMineCoroutine);
+                    if (!isGoldenMining) StartCoroutine(GoldenMine(5));
                 }
-                else StopCoroutine(goldenMineCoroutine);
+                else isGoldenMining = false;
                 break;
 
             case Data.RelicIndex.Larger:
-                // Logic for Larger
+                GM.enemyDataManager.moreHp += 0.15d * plus;
+                GM.enemyDataManager.moreGold += 0.15d * plus;
                 break;
 
             case Data.RelicIndex.More:
-                // Logic for More
+                GM.enemyDataManager.moreSpawn += 0.25d * plus;
                 break;
 
             case Data.RelicIndex.Strongly:
-                // Logic for Strongly
+                GM.enemyDataManager.moreDMGDEF += 0.5d * plus;
                 break;
 
             case Data.RelicIndex.EndlessTrials:
-                // Logic for EndlessTrials
+                GM.enemyDataManager.moreHp += 0.20d * plus;
+                GM.enemyDataManager.moreSpawn += 0.3d * plus;
+                GM.enemyDataManager.moreDMGDEF += 0.6d * plus;
+                GM.enemyDataManager.moreGold += 1d * plus;
                 break;
 
             case Data.RelicIndex.VampiresTeeth:
-                // Logic for VampiresTeeth
+                TypeSummons(Data.SummonType.melee, lifeStealA, 3, plus);
                 break;
 
             case Data.RelicIndex.BloodRage:
-                // Logic for BloodRage
+                if (get)
+                {
+                    canBloodRage = true;
+                    bloodRageDuration = 10;
+                    bloodRageAttackSpeed = 0.3f;
+                }
                 break;
 
             case Data.RelicIndex.EndlessAnger:
-                // Logic for EndlessAnger
+                TypeSummons(Data.SummonType.melee, lifeStealA, 3, plus);
+                if (get)
+                {
+                    canBloodRage = true;
+                    bloodRageDuration = 15;
+                    bloodRageAttackSpeed = 0.4f;
+                    bloodRageLifeSteal = 2;
+                }
                 break;
 
             case Data.RelicIndex.Legacy: // case 66
@@ -359,47 +381,78 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Hut:
-                // Logic for Hut
+                Data.LevelDataBonus.maxSummonA += 3 * (int)plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.House:
-                // Logic for House
+                Data.LevelDataBonus.maxSummonA += 7 * (int)plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.HighRiseBuilding:
-                // Logic for HighRiseBuilding
+                Data.LevelDataBonus.maxSummonA += 16 * (int)plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.Subsidy:
-                // Logic for Subsidy
+                if (get)
+                {
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.enemyDataManager.goldPerSec);
+                    GM.player.DropCoin(gold, 1);
+                }
                 break;
 
             case Data.RelicIndex.Breakthrough:
-                // Logic for Breakthrough
+                if (get) GM.playerData.maxLevel = 18;
                 break;
 
             case Data.RelicIndex.EfficientLearning:
-                // Logic for EfficientLearning
+                Data.LevelDataBonus.levelUpCostM -= 0.4f * plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.InfinitePotential:
-                // Logic for InfinitePotential
+                if (get) GM.playerData.maxLevel = 20;
+                Data.LevelDataBonus.levelUpCostM -= 0.5f * plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
+                if (get)
+                {
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.enemyDataManager.goldPerSec);
+                    GM.player.DropCoin(gold, 1);
+                }
                 break;
 
             case Data.RelicIndex.StolenTreasure:
-                // Logic for StolenTreasure
+                isStolen = true;
                 break;
 
             case Data.RelicIndex.GoldenGoblin:
-                // Logic for GoldenGoblin
+                GM.enemyDataManager.moreGold += 0.18d * plus;
+                if (get)
+                {
+                    GM.playerSummon.AddSummon(Data.SummonIndex.goblin, 2);
+                    GM.shopManager.Refresh();
+                }
                 break;
 
             case Data.RelicIndex.BountyHunter:
-                // Logic for BountyHunter
+                if (get) bountyHunterM = 2;
                 break;
 
             case Data.RelicIndex.RichTreasureHunter:
-                // Logic for RichTreasureHunter
+                GM.enemyDataManager.moreGold += 0.3d * plus;
+                if (get) bountyHunterM = 3;
                 break;
 
             case Data.RelicIndex.Payback: // case 81
@@ -428,13 +481,16 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.PiggyBank:
+                if (get) StartCoroutine(GM.playerData.RelicPiggyBank(0.02f));
+                else GM.data.relicDatas[(int)index].dropNum++;
                 break;
 
             case Data.RelicIndex.ThinkAboutItLater:
+                if (get) StartCoroutine(ThinkAboutItLater(20));
                 break;
 
             case Data.RelicIndex.Restart: // case 89
-                unitList.SellAllUnit();
+                if (get) unitList.SellAllUnit();
                 break;
         }
     }

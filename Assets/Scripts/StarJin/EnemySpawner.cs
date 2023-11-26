@@ -5,7 +5,6 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     public GameObject[] enemyPrefabs;
-    public EnemyDataManager dataManager;
     GameManager GM;
 
     public List<Data.EnemyIndex> enemyIndex = new List<Data.EnemyIndex>();

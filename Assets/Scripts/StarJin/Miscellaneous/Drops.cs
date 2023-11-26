@@ -39,6 +39,7 @@ public class Drops : MonoBehaviour
 
     void Awake()
     {
+        GM = GameManager.instance;
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
         Dictionaries.colliderDropsDict[circleCollider2D] = this;
         Dictionaries.gameobjectDropsDict[this.gameObject] = this;
@@ -132,26 +133,32 @@ public class Drops : MonoBehaviour
         targetMagnet = _transform;
     }
 
-    public void InitiateCoin(float _groundDistance, int gold, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.8f, float _maxY = 1.6f)
+    public void InitiateCoin(float _groundDistance, int gold, float radiusX, float radiusY)
     {
+        GM = GameManager.instance;
+        
         coinValue = gold;
         float coinScale = 0.5f + coinValue * 0.1f;
         transform.localScale = new Vector3(coinScale, coinScale, coinScale);
 
-        float randomX = UnityEngine.Random.Range(_minX, _maxX);
-        float randomY = UnityEngine.Random.Range(_minY, _maxY);
+        float theta = UnityEngine.Random.Range(0, 2 * Mathf.PI);
+        float randomX = radiusX * Mathf.Cos(theta) * UnityEngine.Random.Range(0, 1f);
+        float randomY = radiusY * (Mathf.Sin(theta) + GM.valueTester.test1) * UnityEngine.Random.Range(0, 1f);
         rb.velocity = new Vector2(randomX, randomY);
+
         groundPos = transform.position.y - _groundDistance;
         limitTime = Time.time + 10f;
     }
 
-    public void InitiateRelic(float _groundDistance, int index, float _minX = -0.6f, float _maxX = 0.6f, float _minY = 0.8f, float _maxY = 1.6f)
+    public void InitiateRelic(float _groundDistance, int index, float radiusX, float radiusY)
     {
         relicIndex = index;
 
-        float randomX = UnityEngine.Random.Range(_minX, _maxX);
-        float randomY = UnityEngine.Random.Range(_minY, _maxY);
+        float theta = UnityEngine.Random.Range(0, 2 * Mathf.PI);
+        float randomX = radiusX * Mathf.Cos(theta) * UnityEngine.Random.Range(0, 1f);
+        float randomY = radiusY * (Mathf.Sin(theta) + 1.5f) * UnityEngine.Random.Range(0, 1f);
         rb.velocity = new Vector2(randomX, randomY);
+
         groundPos = transform.position.y - _groundDistance;
         limitTime = Time.time + 10f;
     }

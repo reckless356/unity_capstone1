@@ -24,13 +24,13 @@ public class SpawnSeedManager : MonoBehaviour
     void Start()
     {
         GM = GameManager.instance;
-        enemyDataManager = GM.enemySpawner.dataManager;
+        enemyDataManager = GM.enemyDataManager;
         for (int i = 0; i < threadNum; i++) spawnSeed[i] = new List<SpawnBlock>();
     }
 
     public IEnumerator PlayGame()
     {
-        yield return new WaitForSeconds(4);
+        yield return new WaitForSeconds(0.1f);
         StartCoroutine(PlaySeed(spawnSeed));
     }
 

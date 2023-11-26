@@ -42,7 +42,15 @@ public class EnemyDataManager : MonoBehaviour
     public int hp;
     public double damage;
     public double dropGold;
-    public int defense;
+    public double defense;
+
+    public float scale;
+    public float moveSpeed;
+
+    public double moreHp = 1;
+    public double moreSpawn = 1;
+    public double moreGold = 1;
+    public double moreDMGDEF = 1;
 
     public int sec = 0;
 
@@ -74,31 +82,41 @@ public class EnemyDataManager : MonoBehaviour
         summonHptotal = summonHpPerOne * maxSummon * meleeRatio;
 
         goldToDPS = goldToDPS0m * Math.Pow(goldToDPS30m / goldToDPS0m, _sec / 1800d);
-        spDelay = spDelay0m * Math.Pow(spDelay30m / spDelay0m, _sec / 1800d);
         dpsTotal = goldTotal * goldToDPS;
         dpsPerOne = dpsTotal / maxSummon;
         expectDefense = min * expectDefenseCoe;
 
+        // 적 생성 간격
+        spDelay = spDelay0m * Math.Pow(spDelay30m / spDelay0m, _sec / 1800d);
         // 최종 적 공격력
-        damage = summonHptotal * spDelay * damage0m / 250.205d + expectDefense;
+        damage = (summonHptotal * spDelay * damage0m / 250.205d + expectDefense) * moreDMGDEF;
         // 최종 적 체력
-        hp = (int)(spDelay * dpsTotal * difficult);
+        hp = (int)(spDelay * dpsTotal * difficult * moreHp);
         // 최종 적 골드
-        dropGold = goldPerSec * spDelay;
+        dropGold = goldPerSec * spDelay * moreGold;
         // 최종 적 방어력
-        defense = (int)Math.Round(dpsPerOne * 0.1d / attackMult);
+        defense = dpsPerOne * 0.1d / attackMult * moreDMGDEF;
+        // 최종 적 이동속도
+        moveSpeed = (float)(_sec / 1800d + 1);
+        // 최종 적 크기
+        scale = (float)(moveSpeed * moreHp);
+
+        spDelay /= moreSpawn;
 
         // Enemy Data 연동 (일반 적만)
         for (int i = 0; i < 6; i++)
         {
-            data.enemyStats[i].hp = data.enemyStats[i].originHp * hp / 50;
-            data.enemyStats[i].damage = (int)Math.Round(damage);
+            data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM);
+            data.enemyStats[i].defense = (int)Math.Round(defense * data.enemyStats[i].defenseM);
+            data.enemyStats[i].damage = (int)Math.Round(damage * data.enemyStats[i].damageM);
             data.enemyStats[i].gold = (float)dropGold;
-            data.enemyStats[i].defense = (int)(data.enemyStats[i].defenseMult * defense);
 
-            data.enemyStats[i].damage = (int)(data.enemyStats[i].damage * data.enemyStats[i].damageMult);
-            data.enemyStats[i].hp = (int)(data.enemyStats[i].hp * data.enemyStats[i].hpMult);
-            data.enemyStats[i].defense = (int)(data.enemyStats[i].defense * data.enemyStats[i].defenseMult);
+            data.enemyStats[i].scale = scale;
+        }
+
+        for (int i = 0; i < Data.enemyIndexCount; i++)
+        {
+            data.enemyStats[i].moveSpeed = data.enemyStats[i].moveSpeedM * moveSpeed;
         }
     }
 
