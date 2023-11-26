@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.Search;
@@ -76,7 +77,7 @@ public class Entity : MonoBehaviour
         attackArea = GetComponentInChildren<AttackArea>();
         originColor = childSR.color;
 
-        randomLayer = Random.Range(0f, 1f);
+        randomLayer = UnityEngine.Random.Range(0f, 1f);
     }
 
     protected virtual void Start()
@@ -192,19 +193,33 @@ public class Entity : MonoBehaviour
         // 이동 방식
     }
 
+    protected float prevAttackSpeedM = 1;
+    protected float animTimeM = 1;
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
     protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0, int critDamage = 200)
     {
-        float attackFinish = attackEndTime;
+        if (!isEnemy)
+        {
+            // 아직 AnimSpeed에 반영이 안되었다면
+            if (stat.statBonus.attackSpeedM != prevAttackSpeedM)
+            {
+                anim.SetFloat("AttackAnimSpeed", stat.statBonus.attackSpeedM);
+                animShadow.SetFloat("AttackAnimSpeed", stat.statBonus.attackSpeedM);
+                prevAttackSpeedM = stat.statBonus.attackSpeedM;
+                animTimeM = 1 / stat.statBonus.attackSpeedM;
+            }
+        }
+        float attackFinish = attackEndTime * animTimeM;
+
+        isAttacking = true;
         anim.SetTrigger("Attack");
         animShadow.SetTrigger("Attack");
-        isAttacking = true;
 
         for (int ac = 0; ac < 3; ac++)
         {
             if (attackAnimTime[ac] == 0) break;
-            yield return new WaitForSeconds(attackAnimTime[ac]);
-            attackFinish -= attackAnimTime[ac];
+            yield return new WaitForSeconds(attackAnimTime[ac] * animTimeM);
+            attackFinish -= attackAnimTime[ac] * animTimeM;
 
             List<Entity> opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);
             if (opponents != null)
@@ -224,15 +239,43 @@ public class Entity : MonoBehaviour
     public virtual void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
     {
         int realDamage = Damaged(_damage, crit, critDamage);
-        if (isEnemy) GM.information.AddDamageToSummon((int)opponent.stat.index, realDamage);
+        if (isEnemy)
+        {
+            GM.information.AddDamageToSummon((int)opponent.stat.index, realDamage);
+            opponent.LifeStealing(realDamage);
+        }
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
+    }
+
+    public void LifeStealing(int realDamage)
+    {
+        int heal = (int)Mathf.Round(realDamage * stat.lifesteal * 0.01f);
+        if (heal <= 0) return;
+
+        Color color = GM.healedColor;
+        string effect = $"+{heal}";
+
+        float pY = transform.position.y + bodyCollider.radius * UnityEngine.Random.Range(0f, 1f);
+        float pX = transform.position.x + bodyCollider.radius * UnityEngine.Random.Range(-0.5f, 0.5f);
+        Vector3 textPos = new Vector3(pX, pY, transform.position.z);
+
+        var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
+        float size = GM.numberEffectSizing.GetDamageSize(heal * 5);
+        damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, size);
+
+        curHp += heal;
+        if (curHp > stat.hp) curHp = stat.hp;
     }
 
     // 일단은 적 전용
     public virtual void Shooted(Projectile projectile)
     {
         int realDamage = Damaged(projectile.damage, projectile.crit, projectile.critDamage);
-        if (isEnemy) GM.information.AddDamageToSummon((int)projectile.summonIndex, realDamage);
+        if (isEnemy)
+        {
+            GM.information.AddDamageToSummon((int)projectile.summonIndex, realDamage);
+            projectile.summon.LifeStealing(realDamage);
+        }
         Knockback(GM.playerPos, projectile.power);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
     }
@@ -248,7 +291,7 @@ public class Entity : MonoBehaviour
     public virtual int Damaged(int damage, int crit = 0, int critDamage = 200)
     {
         bool isSummon = false;
-        bool isCrit = Random.Range(0, 100) < crit;
+        bool isCrit = UnityEngine.Random.Range(0, 100) < crit;
 
         if (gameObject.CompareTag("Summon") || gameObject.CompareTag("FlightSummon"))
             isSummon = true;
@@ -268,13 +311,13 @@ public class Entity : MonoBehaviour
             float pX;
             if (isNamed)
             {
-                pY = transform.position.y + bodyCollider.radius * Random.Range(0f, 1.8f);
-                pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);
+                pY = transform.position.y + bodyCollider.radius * UnityEngine.Random.Range(0f, 1.8f);
+                pX = transform.position.x + bodyCollider.radius * UnityEngine.Random.Range(-1.2f, 1.2f);
             }
             else
             {
-                pY = transform.position.y + bodyCollider.radius * Random.Range(1.6f, 3.2f);
-                pX = transform.position.x + bodyCollider.radius * Random.Range(-0.8f, 0.8f);
+                pY = transform.position.y + bodyCollider.radius * UnityEngine.Random.Range(1.6f, 3.2f);
+                pX = transform.position.x + bodyCollider.radius * UnityEngine.Random.Range(-0.8f, 0.8f);
             }
 
             Vector3 textPos = new Vector3(pX, pY, transform.position.z);
@@ -384,17 +427,17 @@ public class Entity : MonoBehaviour
                 case 0:
                     maxValue = 2;
                     power = 0.3f;
-                    groundDistance = bodyCollider.radius + Random.Range(0, 0.15f);
+                    groundDistance = bodyCollider.radius + UnityEngine.Random.Range(0, 0.15f);
                     break;
                 case 1:
                     maxValue = 3;
                     power = 0.55f;
-                    groundDistance = bodyCollider.radius + Random.Range(0.05f, 0.45f);
+                    groundDistance = bodyCollider.radius + UnityEngine.Random.Range(0.05f, 0.45f);
                     break;
                 case 2:
                     maxValue = 5;
                     power = Mathf.Sqrt(goldTotal) * 0.05f;
-                    groundDistance = bodyCollider.radius * 0.5f + Random.Range(-power * 0.5f, power * 3f);
+                    groundDistance = bodyCollider.radius * 0.5f + UnityEngine.Random.Range(-power * 0.5f, power * 3f);
                     break;
             }
 

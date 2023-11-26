@@ -264,9 +264,11 @@ public class Data : MonoBehaviour
         public int originHp; // 0분 시점의 체력
         public int defense;
 
-        public float damageMult;
-        public float hpMult;
-        public float defenseMult; // 일반 적의 방어 배율
+        public float damageM;
+        public float hpM;
+        public float defenseM; // 일반 적의 방어 배율
+        public float moveSpeedM;
+        public float scale = 1;
 
         public int damage;
         public float attackSpeed;

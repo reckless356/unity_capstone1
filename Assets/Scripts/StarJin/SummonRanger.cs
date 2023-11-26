@@ -80,15 +80,26 @@ public class SummonRanger : Summon
     /// <summary> 투사체 생성 후 초기화 </summary>
     IEnumerator Shooting()
     {
-        float attackFinish = attackEndTime;
+        if (!isEnemy)
+        {
+            // 아직 AnimSpeed에 반영이 안되었다면
+            if (stat.statBonus.attackSpeedM != prevAttackSpeedM)
+            {
+                anim.SetFloat("AttackAnimSpeed", stat.statBonus.attackSpeedM);
+                animShadow.SetFloat("AttackAnimSpeed", stat.statBonus.attackSpeedM);
+                prevAttackSpeedM = stat.statBonus.attackSpeedM;
+                animTimeM = 1 / stat.statBonus.attackSpeedM;
+            }
+        }
+        float attackFinish = attackEndTime * animTimeM;
 
         isAttacking = true;
         anim.SetTrigger("Attack");
         animShadow.SetTrigger("Attack");
         if (bodyCollider.isTrigger) bodyCollider.isTrigger = false;
 
-        yield return new WaitForSeconds(attackAnimTime[0]);
-        attackFinish -= attackAnimTime[0];
+        yield return new WaitForSeconds(attackAnimTime[0] * animTimeM);
+        attackFinish -= attackAnimTime[0] * animTimeM;
 
         GameObject projectile;
         switch (shootType)
@@ -96,9 +107,9 @@ public class SummonRanger : Summon
             case ShootType.single:
                 projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
                 if (stat.projectileExplosion == 0)
-                    projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, stat.crit, stat.critDamage);
+                    projectile.GetComponent<Projectile>().InitiateNormal(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, this, stat.crit, stat.critDamage);
                 else
-                    projectile.GetComponent<Projectile>().InitiateExplosion(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, stat.crit, stat.critDamage);
+                    projectile.GetComponent<Projectile>().InitiateExplosion(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, this, stat.crit, stat.critDamage);
                 break;
             case ShootType.spread:
                 float angle = 360 / stat.projectileNum;
@@ -115,9 +126,9 @@ public class SummonRanger : Summon
                     }
                     projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
                     if (stat.projectileExplosion == 0)
-                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, stat.crit, stat.critDamage);
+                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, this, stat.crit, stat.critDamage);
                     else
-                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, stat.crit, stat.critDamage);
+                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, this, stat.crit, stat.critDamage);
                 }
                 break;
             case ShootType.sector:
@@ -132,9 +143,9 @@ public class SummonRanger : Summon
 
                     projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
                     if (stat.projectileExplosion == 0)
-                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, stat.crit, stat.critDamage);
+                        projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, this, stat.crit, stat.critDamage);
                     else
-                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, stat.crit, stat.critDamage);
+                        projectile.GetComponent<Projectile>().InitiateExplosion(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, this, stat.crit, stat.critDamage);
                 }
                 break;
         }

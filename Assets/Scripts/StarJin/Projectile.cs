@@ -9,10 +9,11 @@ public class Projectile : MonoBehaviour
         arrow, bubble, demonBall, fireBall, magic1, magic2, spore
     }
 
-    Transform childSprite;
     public AttackArea attackArea;
     public Animator anim;
+    Transform childSprite;
 
+    public Summon summon; // 이 투사체를 발사한 소환수
     public Data.SummonIndex summonIndex; // 이 투사체를 발사한 소환수 인덱스
     public int damage = 1;
     public float power = 1f;
@@ -94,7 +95,7 @@ public class Projectile : MonoBehaviour
     }
 
     // 일반 투사체
-    public void InitiateNormal(Vector3 _direction, float speed, int damage, float force, Data.SummonIndex _summonIndex, int crit = 0, int critDamage = 200)
+    public void InitiateNormal(Vector3 _direction, float speed, int damage, float force, Data.SummonIndex _summonIndex, Summon _summon, int crit = 0, int critDamage = 200)
     {
         float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
         childSprite.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
@@ -108,12 +109,13 @@ public class Projectile : MonoBehaviour
         initialTime = Time.time;
         projectileType = ProjectileType.normal;
         summonIndex = _summonIndex;
+        summon = _summon;
     }
 
     // 폭발 투사체
-    public void InitiateExplosion(Vector3 _direction, float speed, int damage, float force, float explosionRadius, int multi, Data.SummonIndex _summonIndex, int crit = 0, int critDamage = 200)
+    public void InitiateExplosion(Vector3 _direction, float speed, int damage, float force, float explosionRadius, int multi, Data.SummonIndex _summonIndex, Summon _summon, int crit = 0, int critDamage = 200)
     {
-        InitiateNormal(_direction, speed, damage, force, _summonIndex, crit, critDamage);
+        InitiateNormal(_direction, speed, damage, force, _summonIndex, _summon, crit, critDamage);
         this.explosionRadius = explosionRadius;
         this.multi = multi;
         projectileType = ProjectileType.explosion;

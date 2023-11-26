@@ -24,7 +24,7 @@ public class SpawnSeedManager : MonoBehaviour
     void Start()
     {
         GM = GameManager.instance;
-        enemyDataManager = GM.enemySpawner.dataManager;
+        enemyDataManager = GM.enemyDataManager;
         for (int i = 0; i < threadNum; i++) spawnSeed[i] = new List<SpawnBlock>();
     }
 

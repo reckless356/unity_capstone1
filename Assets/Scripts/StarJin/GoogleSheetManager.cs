@@ -136,7 +136,7 @@ public class GoogleSheetManager : MonoBehaviour
         var dataMappings = new Dictionary<string, Action<Data.EnemyStat, string>>
         {
             { "MULTI", (data, value) => data.multi = int.Parse(value) },
-            { "MOVSPD", (data, value) => data.moveSpeed = float.Parse(value) },
+            { "MOVMULT", (data, value) => data.moveSpeedM = float.Parse(value) },
             { "WEI", (data, value) => data.weight = float.Parse(value) },
             { "HP", (data, value) => data.originHp = int.Parse(value) } ,
             { "DEF", (data, value) => data.defense = int.Parse(value) },
@@ -144,9 +144,9 @@ public class GoogleSheetManager : MonoBehaviour
             { "ATKSPD", (data, value) => data.attackSpeed = float.Parse(value) },
             { "POWER", (data, value) => data.power = float.Parse(value) },
             { "GOLD", (data, value) => data.gold = float.Parse(value) },
-            { "ATKMULT", (data, value) => data.damageMult = float.Parse(value) },
-            { "HPMULT", (data, value) => data.hpMult = float.Parse(value) },
-            { "DEFMULT", (data, value) => data.defenseMult = float.Parse(value) }
+            { "ATKMULT", (data, value) => data.damageM = float.Parse(value) },
+            { "HPMULT", (data, value) => data.hpM = float.Parse(value) },
+            { "DEFMULT", (data, value) => data.defenseM = float.Parse(value) }
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
@@ -286,7 +286,7 @@ public class GoogleSheetManager : MonoBehaviour
                 }
             }
             // Count가 1인 리스트는 조합식의 정보 인덱스
-            else list.Add(index - (int)char.GetNumericValue(str[i]));
+            else list.Add(index + (int)char.GetNumericValue(str[i]));
         }
 
         return list;

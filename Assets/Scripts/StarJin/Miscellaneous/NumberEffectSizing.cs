@@ -6,14 +6,12 @@ using UnityEngine;
 public class NumberEffectSizing : MonoBehaviour
 {
     public int bestDamage = 0;
-    public float minSize = 0.4f;
+    public float minSize = 0.5f;
 
     public float GetDamageSize(int damage)
     {
         // 0 나누기 방지
-        if (damage == 0) return minSize;
-        // 제거 데미지 10000
-        if (damage > 9900) return minSize;
+        if (damage == 0) return minSize * GameManager.instance.camMultiplier;
 
         if (damage > bestDamage)
         {

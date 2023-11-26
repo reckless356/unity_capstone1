@@ -135177,6 +135177,17 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1307391966 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8169543027146350782, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+  m_PrefabInstance: {fileID: 1607836956833685162}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f72c10626b96a8241ba6141e705ef9bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1315823473
 GameObject:
   m_ObjectHideFlags: 0
@@ -203036,6 +203047,7 @@ MonoBehaviour:
   playerData: {fileID: 448327942}
   playerSummon: {fileID: 448327939}
   enemySpawner: {fileID: 775147398}
+  enemyDataManager: {fileID: 1307391966}
   spawnSeedManager: {fileID: 791014507}
   bossSpawner: {fileID: 1928855387}
   pool: {fileID: 1499634868}
@@ -203124,6 +203136,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ownedRelic: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  canBloodRage: 0
+  stolenGold: 0
+  isStolen: 0
+  bountyHunterM: 1
+  isThinkAboutItLater: 0
 --- !u!1 &1952497553
 GameObject:
   m_ObjectHideFlags: 0
@@ -268331,9 +268348,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268344,9 +268363,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268357,9 +268378,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268370,9 +268393,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268383,9 +268408,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268396,9 +268423,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268409,9 +268438,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268422,9 +268453,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268435,9 +268468,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268448,9 +268483,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268461,9 +268498,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268474,9 +268513,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268487,9 +268528,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268500,9 +268543,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268513,9 +268558,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268526,9 +268573,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268539,9 +268588,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268552,9 +268603,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268565,9 +268618,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -268578,9 +268633,11 @@ MonoBehaviour:
   - hp: 0
     originHp: 0
     defense: 0
-    damageMult: 0
-    hpMult: 0
-    defenseMult: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
     damage: 0
     attackSpeed: 0
     power: 0
@@ -269651,6 +269708,14 @@ PrefabInstance:
     - target: {fileID: 3780297755162846502, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: maxHp
       value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780297755162846502, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: isDied
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780297755162846502, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: defense
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4258179369168813764, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_PresetInfoIsWorld

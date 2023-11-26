@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public PlayerSummon playerSummon;
 
     public EnemySpawner enemySpawner;
+    public EnemyDataManager enemyDataManager;
     public SpawnSeedManager spawnSeedManager;
     public BossSpawner bossSpawner;
     public PoolManager pool;

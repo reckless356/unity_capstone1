@@ -71,6 +71,8 @@ public class Enemy : Entity
         rb.mass = enemyStat.weight;
         knockbackMult = 0.3f / rb.mass;
         gold = enemyStat.gold;
+        Vector3 scale = Vector3.one * enemyStat.scale;
+
         boostDuration = boostOrigin;
         isLeft = false;
 
@@ -108,9 +110,9 @@ public class Enemy : Entity
             damage = (int)Mathf.Round(damage * sqrt);
             power *= sqrt;
             rb.mass *= sqrt;
-            transform.localScale = Vector3.one * sqrt;
+            transform.localScale = scale * sqrt;
         }
-        else transform.localScale = Vector3.one;
+        else transform.localScale = scale;
 
         StartCoroutine(InitBoost());
     }
@@ -220,8 +222,11 @@ public class Enemy : Entity
         // 일반적 보상 드랍
         if (!isNamed)
         {
+            // Stolen Treasure
+            if(GM.relicManager.isStolen)
+                GM.relicManager.stolenGold += gold;
             // 일반 적
-            DropCoin(gold, 0);
+            else DropCoin(gold, 0);
         }
     }
 }

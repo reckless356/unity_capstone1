@@ -4,13 +4,13 @@ using UnityEngine;
 
 public partial class RelicManager : MonoBehaviour
 {
-    IEnumerator silverMineCoroutine;
+    bool isSilverMining = false;
     IEnumerator SilverMine(int delay)
     {
-        while (true)
+        isSilverMining = true;
+        yield return new WaitForSeconds(delay);
+        while (isSilverMining)
         {
-            yield return new WaitForSeconds(delay);
-
             foreach (var summon in GM.playerSummon.summons)
             {
                 if (summon.stat.star == 1)
@@ -18,24 +18,68 @@ public partial class RelicManager : MonoBehaviour
                     summon.DropCoin(1, 1);
                 }
             }
+            yield return new WaitForSeconds(delay);
         }
     }
 
-    IEnumerator goldenMineCoroutine;
+    bool isGoldenMining = false;
     IEnumerator GoldenMine(int delay)
     {
-        while (true)
+        isGoldenMining = true;
+        yield return new WaitForSeconds(delay);
+        while (isGoldenMining)
         {
-            yield return new WaitForSeconds(delay);
-
             foreach (var summon in GM.playerSummon.summons)
             {
                 if (summon.stat.star == 2)
                 {
                     summon.DropCoin(1, 1);
-                    print("goldmine");
                 }
             }
+            yield return new WaitForSeconds(delay);
         }
+    }
+
+    public bool canBloodRage = false;
+    float endBloodRageTime = 0;
+    float bloodRageDuration = 10;
+    float bloodRageAttackSpeed = 0.3f;
+    int bloodRageLifeSteal = 0;
+    bool isBloodRage = false;
+    public void BloodRage()
+    {
+        endBloodRageTime = Time.time + bloodRageDuration;
+        if (!isBloodRage) StartCoroutine(BloodRageCoroutine());
+    }
+
+    IEnumerator BloodRageCoroutine()
+    {
+        isBloodRage = true;
+        AllSummons(attackSpeedM, bloodRageAttackSpeed, 1);
+        AllSummons(lifeStealA, bloodRageLifeSteal, 1);
+
+        while (true)
+        {
+            yield return Util.wait01Sec;
+
+            if (Time.time > endBloodRageTime) break;
+        }
+
+        AllSummons(attackSpeedM, bloodRageAttackSpeed, -1);
+        AllSummons(lifeStealA, bloodRageLifeSteal, -1);
+        isBloodRage = false;
+    }
+
+    public float stolenGold = 0;
+    public bool isStolen = false;
+
+    public int bountyHunterM = 1;
+
+    public bool isThinkAboutItLater = false;
+    IEnumerator ThinkAboutItLater(int sec)
+    {
+        isThinkAboutItLater = true;
+        yield return new WaitForSeconds(sec);
+        isThinkAboutItLater = false;
     }
 }

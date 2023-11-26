@@ -47,7 +47,7 @@ public class SummonMelee : Summon
     {
         StartCoroutine(base.Attack(_damage, _power, multi, opponentLayer, crit, critDamage));
 
-        yield return new WaitForSeconds(attackEndTime);
+        yield return new WaitForSeconds(attackEndTime * animTimeM);
         if (!bodyCollider.isTrigger) bodyCollider.isTrigger = true;
         StartIdle();
     }

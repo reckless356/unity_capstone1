@@ -26,7 +26,7 @@ public class PlayerData : MonoBehaviour
         {
             yield return new WaitForSeconds(interestDelay);
 
-            maxInterest = (int)GM.enemySpawner.dataManager.goldPerSec * 2;
+            maxInterest = (int)GM.enemyDataManager.goldPerSec * 2;
             interest = gold / 100;
             if (interest > maxInterest) interest = maxInterest;
 
@@ -51,5 +51,32 @@ public class PlayerData : MonoBehaviour
 
         float _moveSpeed = moveSpeedOrigin * moveSpeedM;
         moveSpeed = _moveSpeed;
+    }
+
+    public int savingTotal = 0;
+    bool isPiggy = false;
+    // piggy bank	1초마다 보유 골드의 2%를 저축합니다. 사용시 이 유물을 파괴하고 저축한 골드를 2배로 돌려 받습니다.
+    public IEnumerator RelicPiggyBank(float _saving)
+    {
+        isPiggy = true;
+        while (isPiggy)
+        {
+            int saving = (int)(gold * _saving);
+            gold -= saving;
+            savingTotal += saving;
+            GM.shopManager.Refresh();
+
+            yield return Util.wait1sec;
+        }
+    }
+    
+    [ContextMenu("PiggyBankDestroy")]
+    public void RelicPiggyBankDestroy()
+    {
+        GM.player.DropCoin(savingTotal, 1);
+        isPiggy = false;
+        savingTotal = 0;
+
+        GM.relicManager.GetRelic(Data.RelicIndex.PiggyBank, false);
     }
 }
