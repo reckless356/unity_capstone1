@@ -17,7 +17,7 @@ public class SetAlphaMouseEvent : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        // 마우스가 이미지에서 내려갔을 때 root의 알파값을 0.5로 설정
+        
         rootCanvasGroup.alpha = myAlpha;
     }
 }
