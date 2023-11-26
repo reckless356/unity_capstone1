@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
+
 public class InfoManager : MonoBehaviour
 {
     public GameObject relicPortrait;
@@ -24,21 +25,17 @@ public class InfoManager : MonoBehaviour
                 Transform childTransform = newImage.transform.Find("Image");
                 Image portrait = childTransform.GetComponent<Image>();
                 portrait.sprite = gameManager.relicDropsSpawner.sprites[i];
+                portrait.maskable = true;
                 
                 if(gameManager.data.relicDatas[i].grade == Data.RelicGrade.common){
-            
                      portrait.material = gameManager.lvEvent.commonMaterial;
                 }else if(gameManager.data.relicDatas[i].grade == Data.RelicGrade.uncommon){
-            
                      portrait.material = gameManager.lvEvent.uncommonMaterial;
                 }else if(gameManager.data.relicDatas[i].grade == Data.RelicGrade.rare){
-            
                      portrait.material = gameManager.lvEvent.rareMaterial;
                 }else if(gameManager.data.relicDatas[i].grade == Data.RelicGrade.epic){
-            
                      portrait.material = gameManager.lvEvent.epicMaterial;
                 }else if(gameManager.data.relicDatas[i].grade == Data.RelicGrade.legendary){
-            
                      portrait.material = gameManager.lvEvent.legendaryMaterial;
                 }
             
