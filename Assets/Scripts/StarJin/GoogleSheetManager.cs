@@ -214,14 +214,14 @@ public class GoogleSheetManager : MonoBehaviour
         // 헤더 이름을 기반으로 해당 데이터 필드에 값을 할당하는 딕셔너리
         var dataMappings = new Dictionary<string, Action<Data.LevelData, string>>
         {
-            { "MAXSUMMON", (data, value) => data.maxSummon = int.Parse(value) },
-            { "LEVELUPCOST", (data, value) => data.levelUpCost = int.Parse(value) },
+            { "MAXSUMMON", (data, value) => data.maxSummonO = int.Parse(value) },
+            { "LEVELUPCOST", (data, value) => data.levelUpCostO = int.Parse(value) },
             { "PCOST10", (data, value) => data.pCost10 = int.Parse(value) },
             { "PCOST30", (data, value) => data.pCost30 = int.Parse(value) } ,
             { "PCOST100", (data, value) => data.pCost100 = int.Parse(value) },
             { "PCOST300", (data, value) => data.pCost300 = int.Parse(value) },
             { "SUMOFPERCENT", (data, value) => data.sumOfPercent = int.Parse(value) },
-            { "REROLLCOST", (data, value) => data.rerollCost = int.Parse(value) },
+            { "REROLLCOST", (data, value) => data.rerollCostO = int.Parse(value) },
         };
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
         for (int i = 1; i < rows.Length; i++)
@@ -243,6 +243,7 @@ public class GoogleSheetManager : MonoBehaviour
                     Debug.LogWarning($"Unrecognized field name '{fieldName}' in TSV data");
                 }
             }
+            rowData.RefreshBonus();
         }
     }
 
@@ -307,7 +308,8 @@ public class GoogleSheetManager : MonoBehaviour
             { "INFO", (data, value) => data.info = value },
             { "GRADE", (data, value) => data.grade = StringToGrade(value) },
             { "COMBINE", (data, value) => data.combines = StringToCombineFormula(value, data.index) },
-            { "DROPNUM", (data, value) => data.dropNum = int.Parse(value)}
+            { "DROPNUM", (data, value) => data.dropNum = int.Parse(value)},
+            { "N", (data, value) => data.n = int.Parse(value) },
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복

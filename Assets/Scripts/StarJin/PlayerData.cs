@@ -79,4 +79,10 @@ public class PlayerData : MonoBehaviour
 
         GM.relicManager.GetRelic(Data.RelicIndex.PiggyBank, false);
     }
+
+    // Subsidy n 골드를 획득합니다. n=2분후 누적골드 차
+    public void RelicSubsidy(int sec)
+    {
+        
+    }
 }

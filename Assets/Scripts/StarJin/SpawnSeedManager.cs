@@ -30,7 +30,7 @@ public class SpawnSeedManager : MonoBehaviour
 
     public IEnumerator PlayGame()
     {
-        yield return new WaitForSeconds(4);
+        yield return new WaitForSeconds(0.1f);
         StartCoroutine(PlaySeed(spawnSeed));
     }
 

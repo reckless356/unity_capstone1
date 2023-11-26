@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -380,31 +381,56 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Hut:
-                // Logic for Hut
+                Data.LevelDataBonus.maxSummonA += 3 * (int)plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.House:
-                // Logic for House
+                Data.LevelDataBonus.maxSummonA += 7 * (int)plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.HighRiseBuilding:
-                // Logic for HighRiseBuilding
+                Data.LevelDataBonus.maxSummonA += 16 * (int)plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.Subsidy:
-                // Logic for Subsidy
+                if (get)
+                {
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.enemyDataManager.goldPerSec);
+                    GM.player.DropCoin(gold, 1);
+                }
                 break;
 
             case Data.RelicIndex.Breakthrough:
-                // Logic for Breakthrough
+                if (get) GM.playerData.maxLevel = 18;
                 break;
 
             case Data.RelicIndex.EfficientLearning:
-                // Logic for EfficientLearning
+                Data.LevelDataBonus.levelUpCostM -= 0.4f * plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.InfinitePotential:
-                // Logic for InfinitePotential
+                if (get) GM.playerData.maxLevel = 20;
+                Data.LevelDataBonus.levelUpCostM -= 0.5f * plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
+                if (get)
+                {
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.enemyDataManager.goldPerSec);
+                    GM.player.DropCoin(gold, 1);
+                }
                 break;
 
             case Data.RelicIndex.StolenTreasure:

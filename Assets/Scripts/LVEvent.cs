@@ -88,7 +88,8 @@ public class LVEvent : MonoBehaviour
             relicGrade[buttonIndex].color = legendaryColor;
             portrait[buttonIndex].material = legendaryMaterial;
         }
-        
+
+        data.relicDatas[relicIndex[buttonIndex]].RefreshInfo();
         relicInfo[buttonIndex].text = data.relicDatas[relicIndex[buttonIndex]].info;
     }
 

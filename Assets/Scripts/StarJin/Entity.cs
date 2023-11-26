@@ -431,7 +431,7 @@ public class Entity : MonoBehaviour
                     break;
                 case 1:
                     maxValue = 3;
-                    power = 0.55f;
+                    power = 0.6f;
                     groundDistance = bodyCollider.radius + UnityEngine.Random.Range(0.05f, 0.45f);
                     break;
                 case 2:
@@ -474,7 +474,7 @@ public class Entity : MonoBehaviour
             Vector3 pos = transform.position;
             if (type != 2) pos.y += bodyCollider.radius;
             var coin = GM.pool.Get(PoolManager.PoolIndex.coin, pos);
-            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, -power, power, power * 4, power * 5);
+            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, power * 1.5f, power * 3);
         }
     }
 }

@@ -203055,7 +203055,7 @@ MonoBehaviour:
   materialManager: {fileID: 1657202710}
   relicManager: {fileID: 1950247189}
   relicDropsSpawner: {fileID: 1038968108}
-  vTester: {fileID: 2111482440}
+  valueTester: {fileID: 2111482440}
   shopController: {fileID: 1788209934}
   shopManager: {fileID: 1410520270}
   unitList: {fileID: 1210929813}
@@ -268648,172 +268648,235 @@ MonoBehaviour:
   levelDatas:
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   - maxSummon: 0
     levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
     pCost10: 0
     pCost30: 0
     pCost100: 0
     pCost300: 0
     sumOfPercent: 0
-    rerollCost: 0
   relicDatas:
   - index: 0
     name: 
@@ -268821,540 +268884,630 @@ MonoBehaviour:
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
   - index: 0
     name: 
     info: 
     grade: 0
     combines: 
     dropNum: 0
+    n: 0
 --- !u!4 &2110091160
 Transform:
   m_ObjectHideFlags: 0
@@ -269432,6 +269585,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   soulSpeed: 30
   startSoulSpeed: 0.2
+  test1: 1
 --- !u!1 &2126988656
 GameObject:
   m_ObjectHideFlags: 0

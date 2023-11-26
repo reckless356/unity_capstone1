@@ -61,7 +61,7 @@ public class RelicDropsSpawner : MonoBehaviour
 
         float groundDistance = 0.3f + Random.Range(0, 0.3f);
 
-        relic.GetComponent<Drops>().InitiateRelic(groundDistance, index, -1, 1, 2f, 4f);
+        relic.GetComponent<Drops>().InitiateRelic(groundDistance, index, 1, 2f);
     }
 
     // 유물 등장 순서를 정하는 함수

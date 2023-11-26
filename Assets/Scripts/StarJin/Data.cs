@@ -307,12 +307,33 @@ public class Data : MonoBehaviour
     {
         public int maxSummon; // 최대소환수
         public int levelUpCost; // 레벨업 비용
+        public int rerollCost; //리롤 비용
+
+        // Origin 값
+        public int maxSummonO;
+        public int levelUpCostO;
+        public int rerollCostO;
+
         public int pCost10; // 1코 확률
         public int pCost30; // 2코 확률
         public int pCost100; // 3코 확률
         public int pCost300; // 4코 확률
         public int sumOfPercent; //확률 합계
-        public int rerollCost; //리롤 비용
+
+        public void RefreshBonus()
+        {
+            maxSummon = maxSummonO + LevelDataBonus.maxSummonA;
+            levelUpCost = (int)Mathf.Round(levelUpCostO * LevelDataBonus.levelUpCostM);
+            rerollCost = (int)Mathf.Round(rerollCostO * LevelDataBonus.rerollCostM);
+        }
+    }
+
+    public class LevelDataBonus
+    {
+        // Bouns 값
+        public static int maxSummonA = 0;
+        public static float levelUpCostM = 1;
+        public static float rerollCostM = 1;
     }
 
     [System.Serializable]
@@ -324,5 +345,15 @@ public class Data : MonoBehaviour
         public RelicGrade grade;
         public List<int> combines = new List<int>();
         public int dropNum;
+        public int n;
+
+        // {n} 으로 된 정보를 실제 값으로 치환
+        public void RefreshInfo()
+        {
+            if (n == 0) return;
+            GameManager GM = GameManager.instance;
+            int gold = (int)Math.Round(n * GM.enemyDataManager.goldPerSec);
+            info = info.Replace("{n}", gold.ToString());
+        }
     }
 }
