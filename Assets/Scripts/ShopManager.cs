@@ -17,6 +17,7 @@ public class ShopManager : MonoBehaviour
     public TextMeshProUGUI currentGold, numberOfSummon, currentLevel;
     public TextMeshProUGUI rerollPrice, levelUpPrice;
     public TextMeshProUGUI[] percent = new TextMeshProUGUI[5];
+    public CanvasGroup[] buyButtonCanvas = new CanvasGroup[3];
 
     public int[] summonIndex = new int[3];
 
@@ -52,6 +53,7 @@ public class ShopManager : MonoBehaviour
     {
         freeReroll++;
         rerollPrice.text = "0";
+        Refresh();
     }
 
     public void Refresh()
@@ -64,8 +66,15 @@ public class ShopManager : MonoBehaviour
         numberOfSummon.text = summonCountStr + " / " + data.levelDatas[playerData.level].maxSummon.ToString();
 
         // 무료 리롤 체크
-        if (freeReroll > 0) rerollPrice.text = "0";
-        else rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
+        if (freeReroll > 0) 
+        {
+            rerollPrice.text = "0";
+            rerollButton.image.material = cost300Material;
+
+        }else {
+            rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
+            rerollButton.image.material = null;
+        }
         levelUpPrice.text = data.levelDatas[playerData.level].levelUpCost.ToString();
         percent[0].text = data.levelDatas[playerData.level].pCost10.ToString() + "%";
         percent[1].text = data.levelDatas[playerData.level].pCost30.ToString() + "%";
@@ -77,6 +86,11 @@ public class ShopManager : MonoBehaviour
         {
             portrait[i].sprite = summonSprite[summonIndex[i]];
             price[i].text = data.summonDatas[summonIndex[i]].star[0].price.ToString();
+            if(playerData.gold < data.summonDatas[summonIndex[i]].star[0].price){
+                portrait[i].color = Color.black;
+            }else{
+                portrait[i].color = Color.white;
+            }
             summonName[i].text = data.summonDatas[summonIndex[i]].star[0].name;
             switch (data.summonDatas[summonIndex[i]].star[0].price)
             {
@@ -103,8 +117,10 @@ public class ShopManager : MonoBehaviour
         {
             summonIndex[i] = GetRandomIndexByLevel();
             buyButton[i].interactable = true;
+            buyButtonCanvas[i].alpha = 1.0f;
         }
         buyFlag = 0;
+        
         Refresh();
     }
     private int GetRandomIndexByLevel()
@@ -146,7 +162,8 @@ public class ShopManager : MonoBehaviour
             // 보유 골드 검사 or 뒷 일은 나중에
             if (playerData.gold >= data.summonDatas[summonIndex[buttonIndex]].star[0].price
             || GM.relicManager.isThinkAboutItLater)
-            {
+            {   
+                buyButtonCanvas[buttonIndex].alpha = 0.0f;
                 playerData.gold -= data.summonDatas[summonIndex[buttonIndex]].star[0].price;
                 playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0);
                 buyButton[buttonIndex].interactable = false;
