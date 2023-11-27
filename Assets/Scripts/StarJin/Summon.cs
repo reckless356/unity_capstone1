@@ -126,6 +126,7 @@ public class Summon : Entity
     }
 
     public float summonedTime = 0;
+    public Data.SummonIndex curIndex;
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
     {
@@ -153,6 +154,7 @@ public class Summon : Entity
         childSR.color = originColor;
         totalDamage = 0;
         summonedTime = Time.time;
+        curIndex = index;
     }
 
     // 디버깅용
