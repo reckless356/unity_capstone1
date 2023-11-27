@@ -87,7 +87,7 @@ public class ShopManager : MonoBehaviour
             portrait[i].sprite = summonSprite[summonIndex[i]];
             price[i].text = data.summonDatas[summonIndex[i]].star[0].price.ToString();
             if(playerData.gold < data.summonDatas[summonIndex[i]].star[0].price){
-                portrait[i].color = Color.black;
+                portrait[i].color = Color.gray;
             }else{
                 portrait[i].color = Color.white;
             }
