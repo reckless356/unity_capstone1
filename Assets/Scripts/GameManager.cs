@@ -23,7 +23,9 @@ public class GameManager : MonoBehaviour
 
     public ShopController shopController;
     public ShopManager shopManager;
-    public UnitList unitList;
+    public ListControl listControl;
+    public ButtonOver buttonOver;
+    public ButtonClicked buttonClicked;
     public Timer timer;
     public TimerManager timerManager;
 

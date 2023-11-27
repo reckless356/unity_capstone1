@@ -1,0 +1,345 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using JetBrains.Annotations;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System;
+using UnityEditor.SceneManagement;
+using TMPro;
+
+public class ListControl : MonoBehaviour
+{
+    public bool[] unitFlag = new bool[21];
+    public List<Summon>[,] summonList = new List<Summon>[21, 3];
+    private GameObject scrollViewContent;
+    private GameObject listPanel;
+    private CanvasGroup canvasGroup;
+    
+    public GameObject ifPanel;
+
+    PlayerData playerData;
+    PlayerSummon playerSummon;
+    Data data;
+    Level level;
+    ShopController shopController;
+    ButtonOver buttonOver;
+
+    public float sellPercent = 0.5f;
+    public bool flagUpgrade = false;
+    public int flagReroll = 0;
+    public float attM = 0.0f;
+
+    private Vector2 anchoredPosition;
+    private RectTransform content;
+    private Vector2 scrollPos;
+    private int listNum;
+    private int buttonX = -1;
+    private int buttonY = -1;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        playerData = GameManager.instance.playerData;
+        playerSummon = GameManager.instance.playerSummon;
+        data = GameManager.instance.data;
+        shopController = GameManager.instance.shopController;
+        buttonOver = GameManager.instance.buttonOver;
+
+        int i, j;
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                summonList[i, j] = new List<Summon>();
+            }
+            unitFlag[i] = false;
+        }
+
+        scrollViewContent = GameObject.Find("scrollViewContent");
+        content = scrollViewContent.GetComponent<RectTransform>();
+
+        listPanel = GameObject.Find("listPanel");
+        canvasGroup = listPanel.GetComponent<CanvasGroup>();
+        canvasGroup.alpha = 0.3f;
+    }
+
+    public int ReturnThreeUnitNum()
+    {
+        int i, unitNum = 0;
+        for (i = 0; i < 21; i++)
+        {
+            unitNum += summonList[i, 2].Count;
+        }
+
+        return unitNum;
+    }
+
+    public void SellRandomUnit()
+    {
+        int i, j, k, randomValue;
+        Summon summon;
+        randomValue = UnityEngine.Random.Range(0, playerSummon.summons.Count - 1);
+        summon = playerSummon.summons[randomValue];
+
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = 0; k < summonList[i, j].Count; k++)
+                    {
+                        if (summonList[i, j][k] == summon)
+                        {
+                            summonList[i, j][k].Sell((int)(data.summonDatas[i].star[j].price * sellPercent));
+                            playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
+                            shopController.Refresh();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public void GetRandomUnit()
+    {
+        int randomValue;
+
+        randomValue = UnityEngine.Random.Range(18, 20);
+        playerSummon.AddSummon((Data.SummonIndex)randomValue, 0);
+    }
+
+    public void SellAllUnit()
+    {
+        int i, j, k;
+
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = summonList[i, j].Count - 1; k >= 0; k--)
+                    {
+                        summonList[i, j][k].Sell((int)(data.summonDatas[i].star[j].price * 2));
+                        playerData.gold += data.summonDatas[i].star[j].price * 2;
+                    }
+                }
+            }
+        }
+        shopController.Refresh();
+    }
+
+    public Data.SummonIndex MostHavingUnit()
+    {
+        int i, j;
+        int mostUnit = -1;
+        int mostNum = 0;
+        int tempNum = 0;
+
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                tempNum += summonList[i, j].Count;
+            }
+            if (mostNum < tempNum)
+            {
+                mostUnit = i;
+                mostNum = tempNum;
+            }
+            else if (mostNum == tempNum)
+            {
+                if (true)
+                {
+
+                }
+            }
+            tempNum = 0;
+        }
+
+        return (Data.SummonIndex)mostUnit;
+    }
+
+    private void UpgradeUnit(int i, int j)
+    {
+        var upgradeSummon = summonList[i, j][0];
+        summonList[i, j][2].Upgrade(upgradeSummon.transform);
+        summonList[i, j][1].Upgrade(upgradeSummon.transform);
+
+        StartCoroutine(playerSummon.UpgradeSummon(upgradeSummon, j));
+
+        if (flagUpgrade && j == 1)
+        {
+            playerData.gold += data.summonDatas[i].star[1].price;
+            if (flagReroll == 0)
+            {
+                shopController.Refresh();
+            }
+        }
+
+        if (flagReroll > 0)
+        {
+            shopController.freeReroll += flagReroll;
+            shopController.Refresh();
+        }
+
+        playerSummon.AddSummon((Data.SummonIndex)i, j + 1);
+    }
+
+    public void SellUnit(int i, int j)
+    {
+        summonList[i, j][0].Sell((int)(data.summonDatas[i].star[j].price * sellPercent));
+        shopController.Refresh();
+    }
+
+    public void AddUnit(Summon summon, int i, int j)
+    {
+        summonList[i, j].Add(summon);
+        if (summonList[i, j].Count == 3 && j < 2)
+        {
+            UpgradeUnit(i, j);
+        }
+        if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count != 0)
+        {
+            unitFlag[i] = true;
+        }
+
+        Refresh();
+    }
+
+    public void DeathUnit(Summon summon)
+    {
+        int i, j, k;
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = 0; k < summonList[i, j].Count; k++)
+                    {
+                        if (summonList[i, j][k] == summon)
+                        {
+                            if (summon.liststate == 1 & summonList[i,j].Count > k+1) {
+                                summonList[i,j][k+1].liststate = 1;
+                            }
+                            summonList[i, j].RemoveAt(k);
+                            if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count == 0)
+                            {
+                                unitFlag[i] = false;
+                            }
+                            if (buttonX == i && buttonY == j) {
+                                buttonX = -1;
+                                buttonY = -1;
+                                ifPanel = GameObject.Find("InfoPanel(Clone)");
+                                Destroy(ifPanel);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Refresh();
+    }
+
+    public void ButtonOver(int i, int j)
+    {
+        if (summonList[i,j].Count > 0) {
+            // 체력바 표시
+
+            summonList[i,j][0].liststate = 1;
+
+            buttonX = i;
+            buttonY = j;
+        }
+    }
+
+    public void ButtonOut(int i, int j) {
+        if (summonList[i,j].Count > 0) {
+            summonList[i,j][0].liststate = 0;
+
+            buttonX = -1;
+            buttonY = -1;
+        }
+    }
+
+    public void Refresh()
+    {
+        Vector2 previousPos = scrollPos;
+        foreach (Transform child in scrollViewContent.transform)
+        {
+            Destroy(child.gameObject);
+        }
+        int i, j;
+        string s;
+        GameObject buttonPrefab;
+        GameObject buttonObj;
+        Button button;
+        TextMeshProUGUI textInChild;
+        listNum = 0;
+
+        for (i = 0; i < 21; i++)
+        {
+            if (summonList[i, 0].Count + summonList[i, 1].Count + summonList[i, 2].Count != 0)
+            {
+                for (j = 0; j < 3; j++)
+                {
+                    listNum++;
+                    s = "ListButton/button" + (i * 3 + j + 1);
+                    buttonPrefab = Resources.Load<GameObject>(s);
+                    buttonObj = Instantiate(buttonPrefab, scrollViewContent.transform);
+                    button = buttonObj.GetComponent<Button>();
+                    textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
+                    textInChild.text = summonList[i, j].Count.ToString();
+                    //button.onClick.AddListener(() => OnButtonClicked());
+                }
+            }
+        }
+        content.anchoredPosition = previousPos;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Vector2 wheelInput = Input.mouseScrollDelta;
+        Vector3 mousePos = Input.mousePosition;
+        scrollPos = content.anchoredPosition;
+
+        if (mousePos.x <= Screen.width * 0.18)
+        {
+            canvasGroup.alpha = 1;
+            if (listNum < 36) {
+                content.anchoredPosition = scrollPos;
+            }
+            else if (wheelInput.y < 0) {
+                if (scrollPos.y < 45 * ((listNum/3) - 12)) {
+                    scrollPos.y += 15;
+                    content.anchoredPosition = scrollPos;
+                }
+            }
+            else if (wheelInput.y > 0) {
+                if (scrollPos.y > 0) {
+                    scrollPos.y -= 15;
+                    content.anchoredPosition = scrollPos;
+                }
+            }
+            else if (scrollPos.y > 45 * ((listNum/3) - 12)) {
+                scrollPos.y = 45 * ((listNum/3) - 12);
+                content.anchoredPosition = scrollPos;
+            }
+        }
+        else
+        {
+            canvasGroup.alpha = 0.3f;
+            ifPanel = GameObject.Find("InfoPanel(Clone)");
+            if (ifPanel != null) {
+                Destroy(ifPanel);
+            }  
+        }
+    }
+}

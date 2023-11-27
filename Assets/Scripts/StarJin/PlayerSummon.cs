@@ -21,7 +21,7 @@ public class PlayerSummon : MonoBehaviour
 
     /// <summary> 모든 소환수 인덱스별 소환수 보유 정보 리스트 </summary>
     public List<Summon>[] indexSummons = new List<Summon>[Data.summonIndexCount];
-    UnitList unitList;
+    ListControl listControl;
 
     public float rangerRadius;
     public float meleeRadius;
@@ -36,7 +36,7 @@ public class PlayerSummon : MonoBehaviour
 
     void Start()
     {
-        unitList = GameManager.instance.unitList;
+        listControl = GameManager.instance.listControl;
     }
 
     void Awake()
@@ -142,17 +142,7 @@ public class PlayerSummon : MonoBehaviour
         int listIndex;
         summons.Add(summon);
 
-        unitList.summonList[(int)index, star].Add(summon);
-        unitList.num[(int)index, star]++;
-        if (unitList.num[(int)index, 0] + unitList.num[(int)index, 1] + unitList.num[(int)index, 2] == 1)
-        {
-            unitList.totalnum++;
-        }
-        if (unitList.num[(int)index, 0] * unitList.num[(int)index, 1] * unitList.num[(int)index, 2] != 0)
-        {
-            unitList.unitFlag[(int)index] = true;
-        }
-        unitList.refresh();
+        listControl.AddUnit(summon, (int)index, star);
 
         switch (summon.stat.type)
         {
@@ -180,7 +170,7 @@ public class PlayerSummon : MonoBehaviour
     public void DeleteSummon(Summon summon)
     {
         summons.Remove(summon);
-        unitList.DeathUnit(summon);
+        listControl.DeathUnit(summon);
 
         switch (summon.stat.type)
         {
@@ -203,18 +193,8 @@ public class PlayerSummon : MonoBehaviour
         int nextStar = star + 1;
         var index = summon.stat.index;
 
-        unitList.DeathUnit(summon);
-        unitList.summonList[(int)index, nextStar].Add(summon);
-        unitList.num[(int)index, nextStar]++;
-        if (unitList.num[(int)index, 0] + unitList.num[(int)index, 1] + unitList.num[(int)index, 2] == 1)
-        {
-            unitList.totalnum++;
-        }
-        if (unitList.num[(int)index, 0] * unitList.num[(int)index, 1] * unitList.num[(int)index, 2] != 0)
-        {
-            unitList.unitFlag[(int)index] = true;
-        }
-        unitList.refresh();
+        listControl.DeathUnit(summon);
+        listControl.summonList[(int)index, nextStar].Add(summon);
 
         yield return new WaitForSeconds(0.5f);
 

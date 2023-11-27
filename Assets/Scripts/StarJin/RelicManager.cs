@@ -157,7 +157,7 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(critDamageA, 75, plus);
                 break;
             case Data.RelicIndex.GoldenCollector: // case 26
-                unitList.attM = 0.03f;
+                GM.listControl.attM = 0.03f;
                 break;
             case Data.RelicIndex.GoldenSword: // case 27
                 StarSummons(2, damageM, 0.20f, plus);
@@ -171,7 +171,7 @@ public partial class RelicManager : MonoBehaviour
                 StarSummons(2, critA, 40, plus);
                 StarSummons(2, hpM, 0.40f, plus);
                 StarSummons(2, defenseM, 0.40f, plus);
-                unitList.attM = 0.05f;
+                GM.listControl.attM = 0.05f;
                 break;
             case Data.RelicIndex.Vanguard: // case 30
                 TypeSummons(Data.SummonType.melee, hpM, 0.30f, plus);
@@ -255,7 +255,7 @@ public partial class RelicManager : MonoBehaviour
 
 
             case Data.RelicIndex.Thrifty: // case 49
-                unitList.sellPercent = 0.9f;
+                GM.listControl.sellPercent = 0.9f;
                 break;
 
             case Data.RelicIndex.LoanShark: // case 50
@@ -276,7 +276,7 @@ public partial class RelicManager : MonoBehaviour
                 {
                     GM.playerData.interestDelay = 3;
                 }
-                unitList.sellPercent = 0.99f;
+                GM.listControl.sellPercent = 0.99f;
                 break;
 
             case Data.RelicIndex.HermesGodOfCommerce: // case 53
@@ -284,7 +284,7 @@ public partial class RelicManager : MonoBehaviour
                 {
                     GM.playerData.interestDelay = 2;
                 }
-                unitList.sellPercent = 1.0f;
+                GM.listControl.sellPercent = 1.0f;
                 break;
 
             case Data.RelicIndex.Voracity:
@@ -456,16 +456,16 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Payback: // case 81
-                unitList.flagUpgrade = true;
+                GM.listControl.flagUpgrade = true;
                 break;
 
             case Data.RelicIndex.OnceMore: // case 82
-                unitList.flagReroll = 1;
+                GM.listControl.flagReroll = 1;
                 break;
 
             case Data.RelicIndex.InfinitePower: // case 83
-                unitList.flagUpgrade = true;
-                unitList.flagReroll = 2;
+                GM.listControl.flagUpgrade = true;
+                GM.listControl.flagReroll = 2;
                 break;
 
             case Data.RelicIndex.TeamUniform: // case 84
@@ -490,7 +490,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Restart: // case 89
-                if (get) unitList.SellAllUnit();
+                if (get) GM.listControl.SellAllUnit();
                 break;
         }
     }

@@ -48,7 +48,7 @@ public class Summon : Entity
     public enum State { idle, chasing, shooting, stop, comeback }
     public State state;
 
-    UnitList unitList;
+    ListControl listControl;
 
     // Start is called before the first frame update
     protected override void Awake()
@@ -58,7 +58,7 @@ public class Summon : Entity
         CircleCollider2D circleCollider2D = GetComponent<CircleCollider2D>();
         Dictionaries.colliderSummonDict[circleCollider2D] = this;
         enemyLayer = LayerMask.GetMask("Enemy");
-        unitList = GameManager.instance.unitList;
+        listControl = GameManager.instance.listControl;
         Vector2 originPos = sellParticle.transform.position;
         originPos.y += circleCollider2D.radius * 1.5f;
         sellParticle.transform.position = originPos;
@@ -92,12 +92,6 @@ public class Summon : Entity
         base.Update();
 
         if (liststate == 1)
-        {
-            float startColor = 0.5f, endColor = 0.9f;
-            float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.5f);
-            childSR.color = new Color(1, colorGB, colorGB);
-        }
-        else if (liststate == 2)
         {
             float startColor = 0.5f, endColor = 0.9f;
             float colorGB = Mathf.Lerp(startColor, endColor, curHp / stat.hp * 0.5f);

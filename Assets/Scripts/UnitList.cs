@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 public class UnitList : MonoBehaviour
-{
+{/*
     public int[,] num = new int[21, 3];
     public bool[] unitFlag = new bool[21];
     private int index = 0;
@@ -216,7 +216,7 @@ public class UnitList : MonoBehaviour
         num[i,j] -= 3;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {
             totalnum--;
-        }*/
+        }
 
         if (flagUpgrade && j == 1) {
             playerData.gold += data.summonDatas[i].star[1].price;
@@ -236,11 +236,11 @@ public class UnitList : MonoBehaviour
         int sellPrice = (int)(data.summonDatas[i].star[j].price * sellPercent);
         summonList[i, j][0].Sell(sellPrice);
         shopManager.Refresh();
-        /*summonList[i, j].RemoveAt(0);
+        summonList[i, j].RemoveAt(0);
         num[i,j]--;
         if (num[i,0]+num[i,1]+num[i,2] == 0) {
             totalnum--;
-        }*/
+        }
         refresh();
     }
 
@@ -407,7 +407,7 @@ public class UnitList : MonoBehaviour
             }
         }
 
-        /*
+        
         if (targetElement.name == "summonImage2" && num[0,1] > 0) {
             infoMsg = root.Q<VisualElement>("button2Info");
             infoMsg.style.display = DisplayStyle.Flex;
@@ -417,7 +417,7 @@ public class UnitList : MonoBehaviour
             infoMsg = root.Q<VisualElement>("button3Info");
             infoMsg.style.display = DisplayStyle.Flex;
             //Debug.Log("crab Lv3");
-        }*/
+        }
 
         root.RegisterCallback<MouseOutEvent>(OnMouseOut, TrickleDown.TrickleDown);
     }
@@ -539,10 +539,10 @@ public class UnitList : MonoBehaviour
             main.style.opacity = 0.3f;
         }
 
-        /*if(Input.GetKeyDown(KeyCode.M) && num > 0)
+        if(Input.GetKeyDown(KeyCode.M) && num > 0)
         {
             num--;
             Debug.Log(num);
-        }*/
-    }
+        }
+    }*/
 }
