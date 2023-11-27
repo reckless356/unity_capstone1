@@ -4695,6 +4695,7 @@ MonoBehaviour:
   relicName: {fileID: 1946039681}
   grade: {fileID: 2025159789}
   info: {fileID: 1028256491}
+  combine: {fileID: 1225582093}
 --- !u!1 &701689821
 GameObject:
   m_ObjectHideFlags: 0
@@ -135889,6 +135890,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -45
       objectReference: {fileID: 0}
+    - target: {fileID: 2563804023709498374, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2859665931864865671, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -136049,6 +136054,17 @@ PrefabInstance:
       insertIndex: 3
       addedObject: {fileID: 699828524}
   m_SourcePrefab: {fileID: 100100000, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+--- !u!114 &1225582093 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2563804023709498374, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+  m_PrefabInstance: {fileID: 1215372376}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1235030618
 GameObject:
   m_ObjectHideFlags: 0
