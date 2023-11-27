@@ -52,6 +52,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   childTF: {fileID: 0}
   textureOutline: {fileID: 4231229309248898522}
+  hpCanvas: {fileID: 7551148575719723862}
   GM: {fileID: 0}
   isStun: 0
   isImmune: 0
@@ -66,6 +67,7 @@ MonoBehaviour:
     cost: 0
     type: 0
     price: 0
+    star: 0
     name: 
     multi: 0
     moveSpeed: 0
@@ -84,19 +86,34 @@ MonoBehaviour:
     projectileNum: 0
     projectileSpeed: 0
     projectileExplosion: 0
+    statBonus:
+      moveSpeedM: 1
+      sightM: 1
+      rangeM: 1
+      weightM: 1
+      hpM: 1
+      regenM: 1
+      defenseM: 1
+      defenseA: 0
+      damageM: 1
+      damageA: 0
+      attackSpeedM: 1
+      powerM: 1
+      critA: 0
+      critDamageA: 0
+      lifestealA: 0
   attackAnimTime:
   - 0
   - 0
   - 0
   attackEndTime: 0
   isDummy: 0
-  isBoss: 0
+  isNamed: 0
   isEnemy: 0
   isPlayer: 0
   hitColor: {r: 1, g: 0.5411765, b: 0.5411765, a: 1}
   sellParticle: {fileID: 5562409299779724350}
   hpSlider: {fileID: 4801283442533687976}
-  hpCanvas: {fileID: 7551148575719723862}
   chasingEnemy: {fileID: 0}
   state: 0
 --- !u!58 &4391037438361429636
@@ -235,7 +252,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 753984839
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 689233296, guid: 25a4e991dbaa55048aabeea8168367ae, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

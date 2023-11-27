@@ -9,42 +9,52 @@ public partial class RelicManager : MonoBehaviour
 {
     public int[] ownedRelic = new int[Data.relicIndexCount];
 
+    // 조합이 지금 가능한지 체크하고, 가능하다면 조합
     bool CheckCombineFormula(Data.RelicIndex index)
     {
-        List<int> formula = GM.data.relicDatas[(int)index].combines;
-        int formulaIndex = (int)index;
+        List<int> formula = GetCombineFormula(index);
+        if (formula == null) return false;
 
-        int zero = 0;
-
-        // 조합식이 없으면 조합 불가능한 유물
-        // 조합식이 1개면 해당 인덱스 유물에 조합식이 들어있다
-        if (formula.Count == 0) return false;
-        else if (formula.Count == 1)
-        {
-            if (ownedRelic[formula[0]] <= zero) return false;
-            else formulaIndex = formula[0];
-            formula = GM.data.relicDatas[formula[0]].combines;
-        }
-
-        // 자기 자신은 2개 필요
-        if (formula[0] == formulaIndex) zero++;
-
-        // 조합 재료가 전부 있는지 확인
         for (int i = 0; i < formula.Count - 1; i++)
         {
-            if (ownedRelic[formula[i]] <= zero) return false;
+            // 이번 재료가 몇개 필요한지
+            List<int> cur = formula.FindAll(item => item == formula[i]);
+
+            // 재료가 충분하지 않으면 실패
+            if (ownedRelic[formula[i]] < cur.Count) return false;
         }
 
-        // 전부 있다면 재료를 모두 잃고 조합 유물을 얻는다
         for (int i = 0; i < formula.Count - 1; i++)
         {
+            // 재료를 모두 잃고
             GetRelic((Data.RelicIndex)formula[i], false);
         }
-        // 조합식 재료도 잃어준다
-        GetRelic((Data.RelicIndex)formulaIndex, false);
-
+        // 조합 유물을 얻는다
         GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
+
         return true;
+    }
+
+    List<int> combineRet = new List<int>();
+    /// <summary> 해당 유물의 조합식, 조합결과를 담은 리스트를 반환 </summary>
+    public List<int> GetCombineFormula(Data.RelicIndex index)
+    {
+        List<int> formula = GM.data.relicDatas[(int)index].combines;
+
+        if (formula.Count == 0) return null;
+        else if (formula.Count == 1) return GetCombineFormula((Data.RelicIndex)formula[0]);
+
+        combineRet.Clear();
+
+        // 자기 자신을 먼저 추가
+        combineRet.Add((int)index);
+        for (int i = 0; i < formula.Count; i++)
+        {
+            // 나머지 조합식과 마지막으로 조합결과 추가
+            combineRet.Add(formula[i]);
+        }
+
+        return combineRet;
     }
 
     public void GetRelic(Data.RelicIndex index, bool get = true)
@@ -202,11 +212,25 @@ public partial class RelicManager : MonoBehaviour
                 CostSummons(3, defenseA, 1, plus);
                 break;
             case Data.RelicIndex.SmallFood: // case 36
-                                            // Logic for Small Food
+                if (get)
+                {
+                    isSmallFood = true;
+                    SetSmallFood(0.5f, 0.75f, 0.9f, 1);
+                }
                 break;
 
             case Data.RelicIndex.DwarfCountry: // case 37
-                                               // Logic for Dwarf Country
+                if (get)
+                {
+                    isSmallFood = true;
+                    SetSmallFood(0.4f, 0.7f, 0.85f, 1);
+                }
+                CostSummons(1, hpM, 1.00f, plus);
+                CostSummons(2, hpM, 0.50f, plus);
+                CostSummons(3, hpM, 0.25f, plus);
+                CostSummons(1, defenseA, 6, plus);
+                CostSummons(2, defenseA, 4, plus);
+                CostSummons(3, defenseA, 2, plus);
                 break;
 
             case Data.RelicIndex.SummoningRitual: // case 38
@@ -222,19 +246,40 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.HalfPriceCoupon:
-                // Logic for HalfPriceCoupon
+                Data.LevelDataBonus.rerollCostM -= 0.5f * plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.FreeCoupon:
-                // Logic for FreeCoupon
+                if (get)
+                {
+                    isFreeCoupon = true;
+                    freeCouponPercent = 0.3f;
+                }
                 break;
 
             case Data.RelicIndex.Resection:
-                // Logic for Resection
+                if (get)
+                {
+                    GM.shopManager.isResection = true;
+                    GM.shopManager.resectionPercent = 0.5f;
+                }
                 break;
 
             case Data.RelicIndex.LargeShoppingMall:
-                // Logic for LargeShoppingMall
+                Data.LevelDataBonus.rerollCostM -= 0.5f * plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
+                if (get)
+                {
+                    isFreeCoupon = true;
+                    freeCouponPercent = 0.4f;
+                    GM.shopManager.isResection = true;
+                    GM.shopManager.resectionPercent = 0.52f;
+                }
                 break;
 
             case Data.RelicIndex.SummonDiscount:
@@ -280,11 +325,20 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.HermesGodOfCommerce: // case 53
+                Data.LevelDataBonus.rerollCostM -= 0.5f * plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
+                unitList.sellPercent = 1.0f;
                 if (get)
                 {
                     GM.playerData.interestDelay = 2;
+
+                    isFreeCoupon = true;
+                    freeCouponPercent = 0.45f;
+                    GM.shopManager.isResection = true;
+                    GM.shopManager.resectionPercent = 0.54f;
                 }
-                unitList.sellPercent = 1.0f;
                 break;
 
             case Data.RelicIndex.Voracity:

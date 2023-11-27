@@ -136,14 +136,16 @@ public class Drops : MonoBehaviour
     public void InitiateCoin(float _groundDistance, int gold, float radiusX, float radiusY)
     {
         GM = GameManager.instance;
-        
+
         coinValue = gold;
         float coinScale = 0.5f + coinValue * 0.1f;
         transform.localScale = new Vector3(coinScale, coinScale, coinScale);
 
         float theta = UnityEngine.Random.Range(0, 2 * Mathf.PI);
         float randomX = radiusX * Mathf.Cos(theta) * UnityEngine.Random.Range(0, 1f);
-        float randomY = radiusY * (Mathf.Sin(theta) + GM.valueTester.test1) * UnityEngine.Random.Range(0, 1f);
+        float sinTheta = Mathf.Sin(theta);
+        if (sinTheta < -0.5f) sinTheta *= -1;
+        float randomY = radiusY * (sinTheta + GM.valueTester.test1) * UnityEngine.Random.Range(0, 1f);
         rb.velocity = new Vector2(randomX, randomY);
 
         groundPos = transform.position.y - _groundDistance;

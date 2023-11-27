@@ -422,22 +422,29 @@ public class Entity : MonoBehaviour
 
         while (goldTotal > 0)
         {
+            Vector3 pos = transform.position;
+            float bodyRadius = bodyCollider.radius;
             switch (type)
             {
+                // 일반몹
                 case 0:
                     maxValue = 2;
                     power = 0.3f;
-                    groundDistance = bodyCollider.radius + UnityEngine.Random.Range(0, 0.15f);
+                    pos.y += bodyRadius * 1;
+                    groundDistance = bodyRadius * (2 + UnityEngine.Random.Range(-0.5f, 0.5f));
                     break;
+                // 유물능력
                 case 1:
                     maxValue = 3;
                     power = 0.6f;
-                    groundDistance = bodyCollider.radius + UnityEngine.Random.Range(0.05f, 0.45f);
+                    pos.y += bodyRadius * 2;
+                    groundDistance = bodyRadius * (3 + UnityEngine.Random.Range(-1f, 1f));
                     break;
+                // 네임드
                 case 2:
                     maxValue = 5;
                     power = Mathf.Sqrt(goldTotal) * 0.05f;
-                    groundDistance = bodyCollider.radius * 0.5f + UnityEngine.Random.Range(-power * 0.5f, power * 3f);
+                    groundDistance = bodyRadius * (0.6f + UnityEngine.Random.Range(-2f, 2f));
                     break;
             }
 
@@ -470,11 +477,8 @@ public class Entity : MonoBehaviour
 
                 }
             }
-
-            Vector3 pos = transform.position;
-            if (type != 2) pos.y += bodyCollider.radius * 2;
             var coin = GM.pool.Get(PoolManager.PoolIndex.coin, pos);
-            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, power * 1.5f, power * 3);
+            Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, power * 1.8f, power * 3);
         }
     }
 }

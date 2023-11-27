@@ -47,12 +47,25 @@ public class ShopManager : MonoBehaviour
         levelUpButton.onClick.AddListener(() => OnLevelUpButtonClick());
     }
 
+    // 무료 리롤을 하나 추가
+    public void GetFreeReroll()
+    {
+        freeReroll++;
+        rerollPrice.text = "0";
+    }
+
     public void Refresh()
     {
+        float summonCount = playerSummon.GetSummonCount();
+        string summonCountStr = summonCount.ToString(summonCount % 1 == 0 ? "F0" : "F1");
+
         currentGold.text = playerData.gold.ToString();
         currentLevel.text = "Lv. " + playerData.level.ToString();
-        numberOfSummon.text = playerSummon.GetSummonCount().ToString() + " / " + data.levelDatas[playerData.level].maxSummon.ToString();
-        rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
+        numberOfSummon.text = summonCountStr + " / " + data.levelDatas[playerData.level].maxSummon.ToString();
+
+        // 무료 리롤 체크
+        if (freeReroll > 0) rerollPrice.text = "0";
+        else rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
         levelUpPrice.text = data.levelDatas[playerData.level].levelUpCost.ToString();
         percent[0].text = data.levelDatas[playerData.level].pCost10.ToString() + "%";
         percent[1].text = data.levelDatas[playerData.level].pCost30.ToString() + "%";
@@ -117,8 +130,18 @@ public class ShopManager : MonoBehaviour
 
     public void OnBuyButtonClick(int buttonIndex)
     {
+        // 구매 후의 소환수 개수가 최대 개수를 넘지 않는지
+        float afterBuy;
+        if (GM.relicManager.isSmallFood)
+        {
+            int c = data.summonDatas[summonIndex[buttonIndex]].star[0].cost;
+            float smallSummon = GM.relicManager.smallFoods[c - 1];
+            afterBuy = playerSummon.GetSummonCount() + smallSummon;
+        }
+        else afterBuy = playerSummon.GetSummonCount() + 1;
+
         // 최대 소환수 검사
-        if (playerSummon.GetSummonCount() < data.levelDatas[playerData.level].maxSummon)
+        if (afterBuy <= data.levelDatas[playerData.level].maxSummon)
         {
             // 보유 골드 검사 or 뒷 일은 나중에
             if (playerData.gold >= data.summonDatas[summonIndex[buttonIndex]].star[0].price
@@ -138,12 +161,21 @@ public class ShopManager : MonoBehaviour
     }
     public void OnRerollButtonClick()
     {
-        // 보유 골드 검사 or 뒷 일은 나중에
+        // 보유 골드 검사 or 뒷 일은 나중에 or 무료 리롤
         if (playerData.gold >= data.levelDatas[playerData.level].rerollCost
-        || GM.relicManager.isThinkAboutItLater)
+        || GM.relicManager.isThinkAboutItLater || freeReroll > 0)
         {
-            playerData.gold -= data.levelDatas[playerData.level].rerollCost;
+            if (freeReroll > 0)
+                freeReroll--;
+            else
+                playerData.gold -= data.levelDatas[playerData.level].rerollCost;
             RandomizeShop();
+
+            // 절제력 검사
+            if (isResection) RelicResection();
+
+            // 무료 쿠폰 검사
+            if (GM.relicManager.isFreeCoupon) GM.relicManager.FreeCoupon();
         }
     }
     public void OnLevelUpButtonClick()
@@ -153,6 +185,28 @@ public class ShopManager : MonoBehaviour
             playerData.gold -= data.levelDatas[playerData.level].levelUpCost;
             level.LevelUP();
             Refresh();
+        }
+    }
+
+    public bool isResection = false;
+    public float resectionPercent = 0.5f;
+    float savingResection = 0;
+    // Resection    아무 품목도 사지 않고 리롤을 하면 리롤 비용의 50%를 돌려 받습니다.
+    void RelicResection()
+    {
+        if (buyFlag == 0)
+        {
+            float payback = data.levelDatas[playerData.level].rerollCost * 0.5f;
+            int paybackInt = (int)payback;
+            savingResection += payback - paybackInt;
+
+            if (savingResection >= 1)
+            {
+                paybackInt++;
+                savingResection--;
+            }
+
+            GM.player.DropCoin(paybackInt, 1);
         }
     }
 }

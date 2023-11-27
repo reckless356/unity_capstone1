@@ -85,6 +85,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: ebf7c12dc750ad641b54c89841d6ca34, type: 3}
     - target: {fileID: 8832036437856694632, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8832036437856694632, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 1cf7a24db47aa354ab90398a2ffda7de, type: 2}

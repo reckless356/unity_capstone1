@@ -82,4 +82,24 @@ public partial class RelicManager : MonoBehaviour
         yield return new WaitForSeconds(sec);
         isThinkAboutItLater = false;
     }
+
+    public bool isSmallFood = false;
+    public float[] smallFoods = new float[4];
+    void SetSmallFood(float a, float b, float c, float d)
+    {
+        smallFoods[0] = a;
+        smallFoods[1] = b;
+        smallFoods[2] = c;
+        smallFoods[3] = d;
+        GM.playerSummon.RefreshSummonPopulation();
+        GM.shopManager.Refresh();
+    }
+
+    public bool isFreeCoupon = false;
+    public float freeCouponPercent = 0.3f;
+    public void FreeCoupon()
+    {
+        float random = Random.Range(0, 1f);
+        if (random < freeCouponPercent) GM.shopManager.GetFreeReroll();
+    }
 }

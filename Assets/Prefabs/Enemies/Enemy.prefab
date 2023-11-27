@@ -130,7 +130,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 969d9a1ceed0d874fbee57bceb82ab38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  childTF: {fileID: 0}
   textureOutline: {fileID: 3538446510577887716}
+  hpCanvas: {fileID: 0}
   GM: {fileID: 0}
   isStun: 0
   isImmune: 0
@@ -145,6 +147,7 @@ MonoBehaviour:
     cost: 0
     type: 0
     price: 0
+    star: 0
     name: 
     multi: 0
     moveSpeed: 0
@@ -163,13 +166,29 @@ MonoBehaviour:
     projectileNum: 0
     projectileSpeed: 0
     projectileExplosion: 0
+    statBonus:
+      moveSpeedM: 1
+      sightM: 1
+      rangeM: 1
+      weightM: 1
+      hpM: 1
+      regenM: 1
+      defenseM: 1
+      defenseA: 0
+      damageM: 1
+      damageA: 0
+      attackSpeedM: 1
+      powerM: 1
+      critA: 0
+      critDamageA: 0
+      lifestealA: 0
   attackAnimTime:
   - 0.1833
   - 0
   - 0
   attackEndTime: 0
   isDummy: 0
-  isBoss: 0
+  isNamed: 0
   isEnemy: 0
   isPlayer: 0
   hitColor: {r: 0.6415094, g: 0.20879316, b: 0.20879316, a: 1}
@@ -318,7 +337,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 753984839
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 0b650ad7acb6b9d498543d7328fe98dd, type: 3}
   m_Color: {r: 0.745283, g: 0.745283, b: 0.745283, a: 1}

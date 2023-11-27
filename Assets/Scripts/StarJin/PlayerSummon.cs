@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Net;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 public class PlayerSummon : MonoBehaviour
 {
+    GameManager GM;
     public Camera cam;
 
     /// <summary> 모든 소환수 프리팹 리스트 </summary>
@@ -36,6 +38,7 @@ public class PlayerSummon : MonoBehaviour
 
     void Start()
     {
+        GM = GameManager.instance;
         unitList = GameManager.instance.unitList;
     }
 
@@ -66,10 +69,26 @@ public class PlayerSummon : MonoBehaviour
         }
     }
 
-    /// <summary> 보유 중인 소환수의 총 갯수 </summary>
-    public int GetSummonCount()
+    public float summonPopulation = 0;
+    /// <summary> 보유 중인 소환수의 총 인구 수 </summary>
+    public float GetSummonCount()
     {
-        return summons.Count;
+        if (!GM.relicManager.isSmallFood)
+            return summons.Count;
+        else
+            return summonPopulation;
+    }
+
+    // 소환수가 Add되거나 Delete될 때만 새로 계산하자
+    public void RefreshSummonPopulation()
+    {
+        float population = 0;
+        foreach (Summon summon in summons)
+        {
+            int c = summon.stat.cost;
+            population += GM.relicManager.smallFoods[c - 1];
+        }
+        summonPopulation = population;
     }
 
     //float summonRadiusPow = 0.5f;
@@ -170,7 +189,8 @@ public class PlayerSummon : MonoBehaviour
                 break;
         }
 
-        ReFreshInfos(summon);
+        RefreshInfos(summon);
+        if (GM.relicManager.isSmallFood) RefreshSummonPopulation();
     }
 
     /// <summary>
@@ -195,7 +215,8 @@ public class PlayerSummon : MonoBehaviour
                 break;
         }
 
-        ReFreshInfos(summon);
+        RefreshInfos(summon);
+        if (GM.relicManager.isSmallFood) RefreshSummonPopulation();
     }
 
     public IEnumerator UpgradeSummon(Summon summon, int star)
@@ -221,7 +242,7 @@ public class PlayerSummon : MonoBehaviour
         summon.InitiateStat(index, nextStar);
     }
 
-    void ReFreshInfos(Summon summon)
+    void RefreshInfos(Summon summon)
     {
         CalculateSummonRadius();
         CalculateSummonPositions();
