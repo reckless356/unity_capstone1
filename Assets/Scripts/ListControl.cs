@@ -24,7 +24,7 @@ public class ListControl : MonoBehaviour
     PlayerSummon playerSummon;
     Data data;
     Level level;
-    ShopController shopController;
+    ShopManager shopManager;
     ButtonOver buttonOver;
 
     public float sellPercent = 0.5f;
@@ -45,7 +45,7 @@ public class ListControl : MonoBehaviour
         playerData = GameManager.instance.playerData;
         playerSummon = GameManager.instance.playerSummon;
         data = GameManager.instance.data;
-        shopController = GameManager.instance.shopController;
+        shopManager = GameManager.instance.shopManager;
         buttonOver = GameManager.instance.buttonOver;
 
         int i, j;
@@ -96,7 +96,7 @@ public class ListControl : MonoBehaviour
                         {
                             summonList[i, j][k].Sell((int)(data.summonDatas[i].star[j].price * sellPercent));
                             playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
-                            shopController.Refresh();
+                            shopManager.Refresh();
                         }
                     }
                 }
@@ -130,7 +130,7 @@ public class ListControl : MonoBehaviour
                 }
             }
         }
-        shopController.Refresh();
+        shopManager.Refresh();
     }
 
     public Data.SummonIndex MostHavingUnit()
@@ -177,21 +177,21 @@ public class ListControl : MonoBehaviour
             playerData.gold += data.summonDatas[i].star[1].price;
             if (flagReroll == 0)
             {
-                shopController.Refresh();
+                shopManager.Refresh();
             }
         }
 
         if (flagReroll > 0)
         {
-            shopController.freeReroll += flagReroll;
-            shopController.Refresh();
+            shopManager.freeReroll += flagReroll;
+            shopManager.Refresh();
         }
     }
 
     public void SellUnit(int i, int j)
     {
         summonList[i, j][0].Sell((int)(data.summonDatas[i].star[j].price * sellPercent));
-        shopController.Refresh();
+        shopManager.Refresh();
     }
 
     public void AddUnit(Summon summon, int i, int j)
