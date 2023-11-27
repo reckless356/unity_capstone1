@@ -1504,6 +1504,97 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 157301194}
   m_CullTransparentMesh: 1
+--- !u!1001 &219563633
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1725978633}
+    m_Modifications:
+    - target: {fileID: 5207383435279181500, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_Name
+      value: SellParticle
+      objectReference: {fileID: 0}
+    - target: {fileID: 5207383435279181500, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5207383435279181500, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 219563637}
+  m_SourcePrefab: {fileID: 100100000, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+--- !u!198 &219563634 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 8726501697331834582, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+  m_PrefabInstance: {fileID: 219563633}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &219563635 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5207383435279181500, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+  m_PrefabInstance: {fileID: 219563633}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &219563636 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7415988559226167229, guid: 871a7cad782915e4f8ce657d84637cf2, type: 3}
+  m_PrefabInstance: {fileID: 219563633}
+  m_PrefabAsset: {fileID: 0}
+--- !u!210 &219563637
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219563635}
+  m_Enabled: 1
+  m_SortingLayerID: 681375291
+  m_SortingLayer: 7
+  m_SortingOrder: 1
+  m_SortAtRoot: 0
 --- !u!1 &237703299
 GameObject:
   m_ObjectHideFlags: 0
@@ -137413,6 +137504,7 @@ MonoBehaviour:
   - {fileID: 1640442954}
   - {fileID: 661082141}
   - {fileID: 876632824}
+  sellParticle: {fileID: 219563634}
   summonIndex: 000000000000000000000000
   cost10Material: {fileID: 0}
   cost30Material: {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}
@@ -203716,6 +203808,7 @@ RectTransform:
   - {fileID: 157301195}
   - {fileID: 1828901098}
   - {fileID: 1330911090}
+  - {fileID: 219563636}
   m_Father: {fileID: 2022109642}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
