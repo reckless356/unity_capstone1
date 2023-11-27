@@ -24,7 +24,7 @@ public class SummonMelee : Summon
     }
 
     // 충돌시 공격 (근거리 전용)
-    private void OnTriggerStay2D (Collider2D other)
+    private void OnTriggerStay2D(Collider2D other)
     {
         // 적과의 충돌만 감지
         if (!other.gameObject.CompareTag("Enemy")) return;
@@ -32,13 +32,20 @@ public class SummonMelee : Summon
         if (bodyCollider.isTrigger) bodyCollider.isTrigger = false;
     }
 
-    private void OnCollisionStay2D(Collision2D other) {
+    private void OnCollisionStay2D(Collision2D other)
+    {
         // 적과의 충돌만 감지
         if (!other.gameObject.CompareTag("Enemy")) return;
 
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
         {
+            // 적이 오른쪽에 있는데 왼쪽을 보고있으면 or
+            // 적이 왼쪽에 있는데 오른쪽을 보고있으면 Flip
+            float enemyX = other.gameObject.transform.position.x;
+            if (enemyX > transform.position.x && isLeft) FlipSprite(false);
+            else if (enemyX < transform.position.x && !isLeft) FlipSprite(true);
+
             StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer, stat.crit, stat.critDamage));
         }
     }

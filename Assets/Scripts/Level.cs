@@ -6,6 +6,7 @@ public class Level : MonoBehaviour
 {
     // Start is called before the first frame update
 
+    GameManager GM;
     ShopController shopController;
     PlayerData playerData;
     LevelUpEvent levelUpEvent;
@@ -15,6 +16,7 @@ public class Level : MonoBehaviour
     public int maxExp = 10, curExp = 0;
     void Start()
     {
+        GM = GameManager.instance;
         playerData = GameManager.instance.playerData;
         shopController = GameManager.instance.shopController;
         shopManager = GameManager.instance.shopManager;
@@ -35,6 +37,7 @@ public class Level : MonoBehaviour
         playerData.level++;
         //levelUpEvent.ActivateEventUI();
         lVEvent.ActiveLevelUpUI();
+        GM.playerData.LevelUpPlayerStat();
         shopManager.Refresh();
     }
 

@@ -2818,9 +2818,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1913782094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 62.5, y: -20}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 115, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &438804774
@@ -3674,9 +3674,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1859837471}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 62.5, y: -20}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 115, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &544749475
@@ -4458,6 +4458,7 @@ GameObject:
   - component: {fileID: 661082139}
   - component: {fileID: 661082138}
   - component: {fileID: 661082137}
+  - component: {fileID: 661082141}
   m_Layer: 5
   m_Name: Button (1)
   m_TagString: Untagged
@@ -4594,6 +4595,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 661082135}
   m_CullTransparentMesh: 1
+--- !u!225 &661082141
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661082135}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &696229010
 GameObject:
   m_ObjectHideFlags: 0
@@ -5788,6 +5801,7 @@ GameObject:
   - component: {fileID: 876632822}
   - component: {fileID: 876632821}
   - component: {fileID: 876632820}
+  - component: {fileID: 876632824}
   m_Layer: 5
   m_Name: Button (2)
   m_TagString: Untagged
@@ -5924,6 +5938,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 876632818}
   m_CullTransparentMesh: 1
+--- !u!225 &876632824
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 876632818}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &892627345
 GameObject:
   m_ObjectHideFlags: 0
@@ -136603,9 +136629,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1120046654}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 62.5, y: -20}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 115, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1317750873
@@ -137642,6 +137668,10 @@ MonoBehaviour:
   - {fileID: 28307305}
   - {fileID: 308118813}
   - {fileID: 2126988658}
+  buyButtonCanvas:
+  - {fileID: 1640442954}
+  - {fileID: 661082141}
+  - {fileID: 876632824}
   summonIndex: 000000000000000000000000
   cost10Material: {fileID: 0}
   cost30Material: {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}

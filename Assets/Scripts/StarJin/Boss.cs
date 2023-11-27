@@ -59,7 +59,7 @@ public class Boss : Enemy
         }
     }
 
-    protected override IEnumerator GetPlayerDirection()
+    protected override IEnumerator SetDirection()
     {
         if (!GM) GM = GameManager.instance;
 

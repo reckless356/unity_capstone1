@@ -460,10 +460,24 @@ public class Summon : Entity
     protected override void Die()
     {
         base.Die();
+        if (stat.index == Data.SummonIndex.slime) SlimeDie();
+
         if (GM.relicManager.canBloodRage) GM.relicManager.BloodRage();
         if (GM.relicManager.isLegacy) RelicLegacy();
         if (GM.relicManager.isRevenge) RelicRevenge();
         GM.playerSummon.DeleteSummon(this);
+    }
+
+    // 슬라임은 죽으면 낮은 성 2마리로 분열
+    void SlimeDie()
+    {
+        // 2성 이상만
+        if (stat.star > 0)
+        {
+            GM.playerSummon.AddSummon(stat.index, stat.star - 1, transform.position);
+            GM.playerSummon.AddSummon(stat.index, stat.star - 1, transform.position);
+            GM.shopManager.Refresh();
+        }
     }
 
     void RelicLegacy()
