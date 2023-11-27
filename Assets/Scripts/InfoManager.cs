@@ -127,7 +127,7 @@ public class InfoManager : MonoBehaviour
             sortedSummons[i].dps = dps;
             damageText.text = $"{dps.ToString("F2")} DPS\n{sortedSummons[i].totalDamage} dmg / {summonTime.ToString("F2")} s";
     
-            if (sortedSummons[0].totalDamage != 0){
+            if (sortedSummons[0].dps != 0){
                 damageBar.fillAmount = (float)sortedSummons[i].dps / (float)sortedSummons[0].dps;
             }
             else{
