@@ -113,7 +113,26 @@ public partial class RelicManager : MonoBehaviour
 
     public float attM = 0.0f;
     public float attM_three = 0.0f;
-    public void get_current_three() {
+    public void GetCurrentThree() {
         attM_three = attM * GM.listControl.ReturnThreeUnitNum();
+    }
+
+    public int mvUnit = -1;
+    public float mvR = 0.0f;
+    public void UpdateMVUnit(int unitIndex)
+    {
+        IndexSummons(mvUnit, damageM, mvR, -1);
+        IndexSummons(mvUnit, attackSpeedM, mvR, -1);
+        IndexSummons(mvUnit, hpM, mvR, -1);
+        IndexSummons(mvUnit, defenseM, mvR, -1);
+        IndexSummons(mvUnit, critA, mvR, -1);
+        IndexSummons(mvUnit, moveSpeedM, mvR, -1);
+        mvUnit = unitIndex;
+        IndexSummons(mvUnit, damageM, mvR, 1);
+        IndexSummons(mvUnit, attackSpeedM, mvR, 1);
+        IndexSummons(mvUnit, hpM, mvR, 1);
+        IndexSummons(mvUnit, defenseM, mvR, 1);
+        IndexSummons(mvUnit, critA, mvR, 1);
+        IndexSummons(mvUnit, moveSpeedM, mvR, 1);
     }
 }

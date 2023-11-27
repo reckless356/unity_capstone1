@@ -107,6 +107,16 @@ public partial class RelicManager : MonoBehaviour
         }
     }
 
+    // 특정 소환수
+    public void IndexSummons(int _index, StatBonusDelegate sbDelegate, float bonus, float plus)
+    {
+        var summonDatas = GM.data.summonDatas;
+        
+        var stat = summonDatas[_index/3].star[_index%3];
+        sbDelegate(stat, plus * bonus);
+        stat.ReFreshStat();
+    }
+
     public delegate void StatBonusDelegate(Data.SummonStat stat, float bonus);
 
     public void MoveSpeedMBonus(Data.SummonStat stat, float bonus)

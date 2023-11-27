@@ -170,7 +170,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenCollector: // case 26
                 GM.listControl.flagThree = true;
                 attM = 0.03f;
-                get_current_three();
+                GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
                 break;
             case Data.RelicIndex.GoldenSword: // case 27
@@ -187,7 +187,7 @@ public partial class RelicManager : MonoBehaviour
                 StarSummons(2, defenseM, 0.40f, plus);
                 GM.listControl.flagThree = true;
                 attM = 0.05f;
-                get_current_three();
+                GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
                 break;
             case Data.RelicIndex.Vanguard: // case 30
@@ -241,15 +241,30 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.SummoningRitual: // case 38
-                                                  // Logic for Summoning Ritual
+                GM.listControl.SellRandomUnit();
+                GM.listControl.GetRandomUnit();
                 break;
 
             case Data.RelicIndex.Guv: // case 39
-                                      // Logic for Guv
+                GM.listControl.flagMVU = true;
+                mvR = 0.12f;
+                mvUnit = GM.listControl.MostValuableUnit();
+                IndexSummons(mvUnit, damageM, mvR, plus);
+                IndexSummons(mvUnit, attackSpeedM, mvR, plus);
+                IndexSummons(mvUnit, hpM, mvR, plus);
+                IndexSummons(mvUnit, defenseM, mvR, plus);
+                IndexSummons(mvUnit, critA, mvR, plus);
+                IndexSummons(mvUnit, moveSpeedM, mvR, plus);
                 break;
 
             case Data.RelicIndex.LegendarySummon: // case 40
-                                                  // Logic for Legendary Summon
+                mvR = 0.15f;
+                IndexSummons(mvUnit, damageM, mvR, plus);
+                IndexSummons(mvUnit, attackSpeedM, mvR, plus);
+                IndexSummons(mvUnit, hpM, mvR, plus);
+                IndexSummons(mvUnit, defenseM, mvR, plus);
+                IndexSummons(mvUnit, critA, mvR, plus);
+                IndexSummons(mvUnit, moveSpeedM, mvR, plus);
                 break;
 
             case Data.RelicIndex.HalfPriceCoupon:

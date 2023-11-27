@@ -32,6 +32,10 @@ public class ListControl : MonoBehaviour
     public bool flagUpgrade = false;
     public int flagReroll = 0;
     public bool flagThree = false;
+    public bool flagMVU = false;
+    public int unitNum = -1;
+    public int mostUnit = -1;
+    public int mostPrice = -1;
 
     private Vector2 anchoredPosition;
     private RectTransform content;
@@ -68,9 +72,9 @@ public class ListControl : MonoBehaviour
         canvasGroup.alpha = 0.3f;
     }
 
-    public void Update_Three() {
+    public void UpdateThree() {
         relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, -1);
-        relicManager.get_current_three();
+        relicManager.GetCurrentThree();
         relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, 1);
     }
 
@@ -87,6 +91,9 @@ public class ListControl : MonoBehaviour
 
     public void SellRandomUnit()
     {
+        if (playerSummon.summons.Count == 0) {
+            return;
+        }
         int i, j, k, randomValue;
         Summon summon;
         randomValue = UnityEngine.Random.Range(0, playerSummon.summons.Count - 1);
@@ -172,6 +179,39 @@ public class ListControl : MonoBehaviour
         return (Data.SummonIndex)mostUnit;
     }
 
+    public int MostValuableUnit()
+    {
+        int i, j;
+        unitNum = -1;
+        mostUnit = -1;
+        mostPrice = -1;
+        for (i=0;i<21;i++) {
+            for (j=0;j<3;j++) {
+                if (summonList[i,j].Count > 0) {
+                    if (data.summonDatas[i].star[j].price > mostPrice) {
+                        unitNum = summonList[i,j].Count;
+                        mostUnit = i*3+j;
+                        mostPrice = data.summonDatas[i].star[j].price;
+                    }
+                    else if (data.summonDatas[i].star[j].price == mostPrice) {
+                        if (summonList[i,j].Count > unitNum) {
+                            unitNum = summonList[i,j].Count;
+                            mostUnit = i*3+j;
+                            mostPrice = data.summonDatas[i].star[j].price;
+                        }
+                        else if (summonList[i,j].Count == unitNum && j < mostUnit%3) {
+                            unitNum = summonList[i,j].Count;
+                            mostUnit = i*3+j;
+                            mostPrice = data.summonDatas[i].star[j].price;
+                        }
+                    }
+                }
+            }
+        }
+        
+        return mostUnit;
+    }
+
     public void UpgradeUnit(int i, int j)
     {
         var upgradeSummon = summonList[i, j][0];
@@ -196,7 +236,7 @@ public class ListControl : MonoBehaviour
         }
 
         if (flagThree && j == 1) {
-            Update_Three();
+            UpdateThree();
         }
     }
 
@@ -216,6 +256,20 @@ public class ListControl : MonoBehaviour
         if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count != 0)
         {
             unitFlag[i] = true;
+        }
+        if (flagMVU) {
+            int unitPrice = data.summonDatas[i].star[j].price;
+            if (unitPrice > mostPrice) {
+                relicManager.UpdateMVUnit(i*3+j);
+            }
+            else if (unitPrice == mostPrice) {
+                if (summonList[i,j].Count > unitNum) {
+                    relicManager.UpdateMVUnit(i*3+j);
+                }
+                else if (summonList[i,j].Count == unitNum && j < mostUnit%3) {
+                    relicManager.UpdateMVUnit(i*3+j);
+                }
+            }
         }
 
         Refresh();
@@ -250,7 +304,13 @@ public class ListControl : MonoBehaviour
                             }
                             if (flagThree && j == 2)
                             {
-                                Update_Three();
+                                UpdateThree();
+                            }
+                            if (flagMVU) {
+                                int mvUnit = MostValuableUnit();
+                                if (mvUnit != relicManager.mvUnit) {
+                                    relicManager.UpdateMVUnit(mvUnit);
+                                }
                             }
                         }
                     }
