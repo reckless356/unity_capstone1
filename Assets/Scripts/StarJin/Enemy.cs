@@ -50,7 +50,7 @@ public class Enemy : Entity
     {
         base.OnEnable();
         childSR.color = originColor;
-        StartCoroutine(GetPlayerDirection());
+        StartCoroutine(SetDirection());
     }
 
     Data.EnemyStat enemyStat;
@@ -69,7 +69,7 @@ public class Enemy : Entity
         moveSpeed = enemyStat.moveSpeed;
         multi = enemyStat.multi;
         rb.mass = enemyStat.weight;
-        knockbackMult = 0.3f / rb.mass;
+        knockbackMult = 0.3f / enemyStat.weight;
         gold = enemyStat.gold;
         Vector3 scale = Vector3.one * enemyStat.scale;
 
@@ -124,9 +124,20 @@ public class Enemy : Entity
         // 플레이어가 보스와 전투 중일때는 추격 중단
         else if (GM.playerSummon.combatBoss)
         {
-            if (isMoving)
-                SetIsMoving(false);
-            rb.velocity = Vector2.zero;
+            // 보스 전투중에는 카메라 밖으로 나가자
+            if (isCamAwayMove)
+            {
+                if (!isMoving)
+                    SetIsMoving(true);
+                Util.MoveToDirection(rb, direction, moveSpeed * speedMultiplier);
+            }
+
+            else
+            {
+                if (isMoving)
+                    SetIsMoving(false);
+                rb.velocity = Vector2.zero;
+            }
         }
         else
         {
@@ -136,13 +147,38 @@ public class Enemy : Entity
         }
     }
 
-    protected virtual IEnumerator GetPlayerDirection()
+    bool isCamAwayMove = false;
+    bool isAwayChecked = false;
+    protected virtual IEnumerator SetDirection()
     {
         if (!GM) GM = GameManager.instance;
 
         while (!isDied)
         {
-            direction = (GM.playerPos - transform.position).normalized;
+            if (GM.playerSummon.combatBoss)
+            {
+                // 나가야 하는지 검사는 한번만
+                if (!isAwayChecked)
+                {
+                    float playerSqrD = (transform.position - GM.playerPos).sqrMagnitude;
+                    float camAway = GM.enemySpawner.spawnRadius * GM.camMultiplier;
+                    if (playerSqrD < camAway * camAway)
+                    {
+                        direction = -(GM.playerPos - transform.position).normalized;
+                        isCamAwayMove = true;
+                    }
+                    else
+                    {
+                        isCamAwayMove = false;
+                        isAwayChecked = true;
+                    }
+                }
+            }
+            else
+            {
+                direction = (GM.playerPos - transform.position).normalized;
+                isAwayChecked = false;
+            }
             yield return Util.wait05Sec;
         }
     }

@@ -110,6 +110,7 @@ public class EnemyDataManager : MonoBehaviour
             data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM);
             data.enemyStats[i].defense = (int)Math.Round(defense * data.enemyStats[i].defenseM);
             data.enemyStats[i].damage = (int)Math.Round(damage * data.enemyStats[i].damageM);
+            if (data.enemyStats[i].damage < 1) data.enemyStats[i].damage = 1;
             data.enemyStats[i].gold = (float)dropGold;
 
             data.enemyStats[i].scale = scale;
