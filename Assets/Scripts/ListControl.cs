@@ -37,6 +37,7 @@ public class ListControl : MonoBehaviour
     public int unitNum = -1;
     public int mostUnit = -1;
     public int mostPrice = -1;
+    public bool flagMHU = false;
 
     private Vector2 anchoredPosition;
     private RectTransform content;
@@ -151,7 +152,7 @@ public class ListControl : MonoBehaviour
         shopManager.Refresh();
     }
 
-    public Data.SummonIndex MostHavingUnit()
+    public int MostHavingUnit()
     {
         int i, j;
         int mostUnit = -1;
@@ -171,15 +172,22 @@ public class ListControl : MonoBehaviour
             }
             else if (mostNum == tempNum)
             {
-                if (true)
+                if (i%6 > mostUnit%6)
                 {
-
+                    mostUnit = i;
+                }
+                else if (i%6 == mostUnit%6) {
+                    if (summonList[i,2].Count > summonList[mostUnit,2].Count) {
+                        mostUnit = i;
+                    }
+                    else if (summonList[i,2].Count == summonList[mostUnit,2].Count && summonList[i,1].Count > summonList[mostUnit,1].Count) {
+                        mostUnit = i;
+                    }
                 }
             }
             tempNum = 0;
         }
-
-        return (Data.SummonIndex)mostUnit;
+        return mostUnit;
     }
 
     public int MostValuableUnit()
@@ -200,12 +208,10 @@ public class ListControl : MonoBehaviour
                         if (summonList[i,j].Count > unitNum) {
                             unitNum = summonList[i,j].Count;
                             mostUnit = i*3+j;
-                            mostPrice = data.summonDatas[i].star[j].price;
                         }
                         else if (summonList[i,j].Count == unitNum && j < mostUnit%3) {
                             unitNum = summonList[i,j].Count;
                             mostUnit = i*3+j;
-                            mostPrice = data.summonDatas[i].star[j].price;
                         }
                     }
                 }
@@ -259,6 +265,7 @@ public class ListControl : MonoBehaviour
         if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count != 0)
         {
             unitFlag[i] = true;
+            relicManager.UpdateSpecificUnit(i, 1);
         }
         if (flagMVU) {
             int unitPrice = data.summonDatas[i].star[j].price;
@@ -272,6 +279,12 @@ public class ListControl : MonoBehaviour
                 else if (summonList[i,j].Count == unitNum && j < mostUnit%3) {
                     relicManager.UpdateMVUnit(i*3+j);
                 }
+            }
+        }
+        if (flagMHU) {
+            int unitNum = MostHavingUnit();
+            if (unitNum != relicManager.mhUnit) {
+                relicManager.UpdateMHUnit(unitNum);
             }
         }
 
@@ -298,6 +311,7 @@ public class ListControl : MonoBehaviour
                             if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count == 0)
                             {
                                 unitFlag[i] = false;
+                                relicManager.UpdateSpecificUnit(i, -1);
                             }
                             if (buttonX == i && buttonY == j) {
                                 buttonX = -1;
@@ -313,6 +327,12 @@ public class ListControl : MonoBehaviour
                                 int mvUnit = MostValuableUnit();
                                 if (mvUnit != relicManager.mvUnit) {
                                     relicManager.UpdateMVUnit(mvUnit);
+                                }
+                            }
+                            if (flagMHU) {
+                                int unitNum = MostHavingUnit();
+                                if (unitNum != relicManager.mhUnit) {
+                                    relicManager.UpdateMHUnit(unitNum);
                                 }
                             }
                         }

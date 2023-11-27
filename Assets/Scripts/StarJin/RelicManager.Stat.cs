@@ -107,7 +107,7 @@ public partial class RelicManager : MonoBehaviour
         }
     }
 
-    // 특정 소환수
+    // N코 N성 소환수
     public void IndexSummons(int _index, StatBonusDelegate sbDelegate, float bonus, float plus)
     {
         var summonDatas = GM.data.summonDatas;
@@ -115,6 +115,18 @@ public partial class RelicManager : MonoBehaviour
         var stat = summonDatas[_index/3].star[_index%3];
         sbDelegate(stat, plus * bonus);
         stat.ReFreshStat();
+    }
+
+    // N코 소환수
+    public void SpecificSummons(int _index, StatBonusDelegate sbDelegate, float bonus, float plus)
+    {
+        var summonDatas = GM.data.summonDatas;
+
+        for (int s = 0; s < 3; s++) {
+            var stat = summonDatas[_index].star[s];
+            sbDelegate(stat, plus * bonus);
+            stat.ReFreshStat();
+        }
     }
 
     public delegate void StatBonusDelegate(Data.SummonStat stat, float bonus);

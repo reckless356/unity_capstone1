@@ -135,4 +135,28 @@ public partial class RelicManager : MonoBehaviour
         IndexSummons(mvUnit, critA, mvR, 1);
         IndexSummons(mvUnit, moveSpeedM, mvR, 1);
     }
+
+    public int mhUnit = -1;
+    public float mhR = 0.0f;
+    public void UpdateMHUnit(int unitIndex)
+    {
+        SpecificSummons(mhUnit, damageM, mhR, -1);
+        SpecificSummons(mhUnit, hpM, mhR, -1);
+        mhUnit = unitIndex;
+        SpecificSummons(mhUnit, damageM, mhR, 1);
+        SpecificSummons(mhUnit, hpM, mhR, 1);
+    }
+
+    public float allR = 0.0f;
+    public void AllUnit(float plus) {
+        int i;
+        for (i = 0; i<21; i++) {
+            if (GM.listControl.unitFlag[i]) {
+                SpecificSummons(i, attackSpeedM, allR, plus);
+            }
+        }
+    }
+    public void UpdateSpecificUnit(int _index, float plus) {
+        SpecificSummons(_index, attackSpeedM, allR, plus);
+    }
 }

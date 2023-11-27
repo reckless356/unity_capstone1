@@ -578,15 +578,26 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.TeamUniform: // case 84
-                                              // Logic for Team Uniform
+                GM.listControl.flagMHU = true;
+                mhR = 1.0f;
+                mhUnit = GM.listControl.MostHavingUnit();
+                SpecificSummons(mhUnit, damageM, mhR, plus);
+                SpecificSummons(mhUnit, hpM, mhR, plus);
                 break;
 
             case Data.RelicIndex.LargeFamily: // case 85
-                                              // Logic for Large Family
+                allR = 0.4f;
+                AllUnit(plus);
                 break;
 
             case Data.RelicIndex.TribalSociety: // case 86
-                                                // Logic for Tribal Society
+                GM.listControl.flagMHU = true;
+                mhR = 1.2f;
+                SpecificSummons(mhUnit, damageM, mhR, plus);
+                SpecificSummons(mhUnit, hpM, mhR, plus);
+
+                allR = 0.5f;
+                AllUnit(plus);
                 break;
 
             case Data.RelicIndex.PiggyBank:
