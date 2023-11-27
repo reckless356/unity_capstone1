@@ -235,15 +235,29 @@ public class Entity : MonoBehaviour
         isAttacking = false;
     }
 
-
+    /// <summary> 소환수 개인이 자신의 딜량을 저장할 변수 </summary>
+    public int totalDamage = 0;
     public virtual void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
     {
         int realDamage = Damaged(_damage, crit, critDamage);
         if (isEnemy)
         {
-            GM.information.AddDamageToSummon((int)opponent.stat.index, realDamage);
             opponent.LifeStealing(realDamage);
+            opponent.totalDamage += realDamage;
         }
+        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
+    }
+
+    // 일단은 적 전용
+    public virtual void Shooted(Projectile projectile)
+    {
+        int realDamage = Damaged(projectile.damage, projectile.crit, projectile.critDamage);
+        if (isEnemy)
+        {
+            projectile.summon.LifeStealing(realDamage);
+            projectile.summon.totalDamage += realDamage;
+        }
+        Knockback(GM.playerPos, projectile.power);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
     }
 
@@ -267,18 +281,6 @@ public class Entity : MonoBehaviour
         if (curHp > stat.hp) curHp = stat.hp;
     }
 
-    // 일단은 적 전용
-    public virtual void Shooted(Projectile projectile)
-    {
-        int realDamage = Damaged(projectile.damage, projectile.crit, projectile.critDamage);
-        if (isEnemy)
-        {
-            GM.information.AddDamageToSummon((int)projectile.summonIndex, realDamage);
-            projectile.summon.LifeStealing(realDamage);
-        }
-        Knockback(GM.playerPos, projectile.power);
-        if (gameObject.activeSelf) StartCoroutine(HitColorChange());
-    }
 
     protected IEnumerator HitColorChange()
     {

@@ -125,7 +125,7 @@ public class Summon : Entity
         Debug.DrawRay(transform.position, chasingEnemy.transform.position - transform.position, color);
     }
 
-
+    public float summonedTime = 0;
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
     {
@@ -151,6 +151,8 @@ public class Summon : Entity
 
         childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, s));
         childSR.color = originColor;
+        totalDamage = 0;
+        summonedTime = Time.time;
     }
 
     // 디버깅용
