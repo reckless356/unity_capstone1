@@ -7,9 +7,7 @@ public class Level : MonoBehaviour
     // Start is called before the first frame update
 
     GameManager GM;
-    ShopController shopController;
     PlayerData playerData;
-    LevelUpEvent levelUpEvent;
     LVEvent lVEvent;
     ShopManager shopManager;
 
@@ -18,9 +16,7 @@ public class Level : MonoBehaviour
     {
         GM = GameManager.instance;
         playerData = GameManager.instance.playerData;
-        shopController = GameManager.instance.shopController;
         shopManager = GameManager.instance.shopManager;
-        levelUpEvent = GameManager.instance.levelUpEvent;
         lVEvent = GameManager.instance.lvEvent;
     }
 

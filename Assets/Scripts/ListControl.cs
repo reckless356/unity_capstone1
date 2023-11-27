@@ -45,7 +45,6 @@ public class ListControl : MonoBehaviour
         playerData = GameManager.instance.playerData;
         playerSummon = GameManager.instance.playerSummon;
         data = GameManager.instance.data;
-        shopController = GameManager.instance.shopController;
         buttonOver = GameManager.instance.buttonOver;
 
         int i, j;

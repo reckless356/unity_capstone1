@@ -20,7 +20,6 @@ public class Entity : MonoBehaviour
     protected GameObject hpCanvas;
 
     public GameManager GM;
-    Information information;
 
     /// <summary> 스턴이 끝나는 시간 </summary>
     float endStunTime = 0;
