@@ -151,9 +151,10 @@ public class PlayerSummon : MonoBehaviour
     /// <summary>
     /// 소환수를 한 마리 추가하는 함수
     /// </summary>
-    public void AddSummon(Data.SummonIndex index, int star)
+    public void AddSummon(Data.SummonIndex index, int star, Vector3? pos = null)
     {
-        GameObject newSummon = GameManager.instance.pool.Get(index, transform.position);
+        if (pos == null) pos = transform.position;
+        GameObject newSummon = GameManager.instance.pool.Get(index, (Vector3)pos);
 
         Summon summon = newSummon.GetComponent<Summon>();
         summon.InitiateStat(index, star);
