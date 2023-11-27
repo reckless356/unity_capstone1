@@ -21,10 +21,12 @@ public class ShopManager : MonoBehaviour
     public ParticleSystem sellParticle;
 
     public int[] summonIndex = new int[3];
+    public int[] summonPrice = new int[3];
 
     public Material cost10Material, cost30Material, cost100Material, cost300Material, rerlicMaterial;
     private int buyFlag = 0;
     public int freeReroll = 0;
+    public bool flagPurchase = false;
 
     GameManager GM;
     Data data;
@@ -83,11 +85,22 @@ public class ShopManager : MonoBehaviour
         percent[3].text = data.levelDatas[playerData.level].pCost300.ToString() + "%";
 
 
+        int currentPrice;
         for (int i = 0; i < 3; i++)
         {
             portrait[i].sprite = summonSprite[summonIndex[i]];
-            price[i].text = data.summonDatas[summonIndex[i]].star[0].price.ToString();
-            if(playerData.gold < data.summonDatas[summonIndex[i]].star[0].price){
+            currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
+            if (flagPurchase)
+            {
+                currentPrice = (int)(currentPrice * 0.8f);
+                if (buyFlag == 2)
+                {
+                    currentPrice = (int)(currentPrice * 0.7f);
+                }
+            }
+            summonPrice[i] = currentPrice;
+            price[i].text = currentPrice.ToString();
+            if(playerData.gold < currentPrice){
                 portrait[i].color = Color.gray;
             }else{
                 portrait[i].color = Color.white;
@@ -161,11 +174,11 @@ public class ShopManager : MonoBehaviour
         if (afterBuy <= data.levelDatas[playerData.level].maxSummon)
         {
             // 보유 골드 검사 or 뒷 일은 나중에
-            if (playerData.gold >= data.summonDatas[summonIndex[buttonIndex]].star[0].price
+            if (playerData.gold >= summonPrice[buttonIndex]
             || GM.relicManager.isThinkAboutItLater)
             {   
                 buyButtonCanvas[buttonIndex].alpha = 0.0f;
-                playerData.gold -= data.summonDatas[summonIndex[buttonIndex]].star[0].price;
+                playerData.gold -= summonPrice[buttonIndex];
                 playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0);
                 buyButton[buttonIndex].interactable = false;
                 buyFlag++;

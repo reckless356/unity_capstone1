@@ -350,8 +350,8 @@ public partial class RelicManager : MonoBehaviour
                 Data.LevelDataBonus.rerollCostM -= 0.5f * plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
+                GM.shopManager.flagPurchase = true;
                 GM.shopManager.Refresh();
-                GM.listControl.sellPercent = 1.0f;
                 if (get)
                 {
                     GM.playerData.interestDelay = 2;
