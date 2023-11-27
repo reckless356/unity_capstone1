@@ -13,11 +13,16 @@ public class InfoManager : MonoBehaviour
     public Transform scrollViewContent, scrollViewContentDps;
     public GameObject canvas;
     public Material star0, star1, star2;
+    public Button dpsButton;
+    public TextMeshProUGUI dpsOrTotal;
+    public int flag = 0;
     
     GameManager gameManager;
 
     void Start(){
         gameManager = GameManager.instance;
+
+        dpsButton.onClick.AddListener(() => OnDpsButtonClick());
     }
     
 
@@ -51,42 +56,84 @@ public class InfoManager : MonoBehaviour
         }
     }
 
-    public void SetDpsPanel(){
+    public void SetTotalDamagePanel(){
         List<Summon> sortedSummons = gameManager.playerSummon.summons.OrderByDescending(s => s.totalDamage).ToList();
-    float curTime = Time.time;
+        float curTime = Time.time;
+        dpsOrTotal.text = "TotalDMG";
+        for (int i = 0; i < sortedSummons.Count; i++){
+            GameObject newImage = Instantiate(dpsPanel, scrollViewContentDps);
+            Transform childTransform = newImage.transform.Find("Image").Find("portrait");
+            Image portrait = childTransform.GetComponent<Image>();
+            int index = (int)sortedSummons[i].curIndex;
+            portrait.sprite = gameManager.shopManager.summonSprite[index];
+            if(sortedSummons[i].stat.star == 0){
+                portrait.material = star0;
+            }else if(sortedSummons[i].stat.star == 1){
+                portrait.material = star1;
+            }else if(sortedSummons[i].stat.star == 2){
+                portrait.material = star2;
+            }
 
-    for (int i = 0; i < sortedSummons.Count; i++)
-    {
-        GameObject newImage = Instantiate(dpsPanel, scrollViewContentDps);
-        Transform childTransform = newImage.transform.Find("Image").Find("portrait");
-        Image portrait = childTransform.GetComponent<Image>();
-        int index = (int)sortedSummons[i].curIndex;
-        portrait.sprite = gameManager.shopManager.summonSprite[index];
-        if(sortedSummons[i].stat.star == 0){
-            portrait.material = star0;
-        }else if(sortedSummons[i].stat.star == 1){
-            portrait.material = star1;
-        }else if(sortedSummons[i].stat.star == 2){
-            portrait.material = star2;
-        }
-
-        Transform childTransform2 = newImage.transform.Find("damageBar");
-        Transform childTransform3 = childTransform2.transform.Find("damageText");
-        Image damageBar = childTransform2.GetComponent<Image>();
-        TextMeshProUGUI damageText = childTransform3.GetComponent<TextMeshProUGUI>();
-        
-        float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
-        float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
-  
-        damageText.text = $"{sortedSummons[i].totalDamage} dmg / {summonTime.ToString("F2")} s\n{dps.ToString("F2")} DPS";
- 
-        if (sortedSummons[0].totalDamage != 0){
-            damageBar.fillAmount = (float)sortedSummons[i].totalDamage / (float)sortedSummons[0].totalDamage;
-        }
-        else{
-            damageBar.fillAmount = 0.0f;
+            Transform childTransform2 = newImage.transform.Find("damageBar");
+            Transform childTransform3 = childTransform2.transform.Find("damageText");
+            Image damageBar = childTransform2.GetComponent<Image>();
+            TextMeshProUGUI damageText = childTransform3.GetComponent<TextMeshProUGUI>();
+            
+            float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
+            float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+            sortedSummons[i].dps = dps;
+            damageText.text = $"{sortedSummons[i].totalDamage} dmg / {summonTime.ToString("F2")} s\n{dps.ToString("F2")} DPS";
+    
+            if (sortedSummons[0].totalDamage != 0){
+                damageBar.fillAmount = (float)sortedSummons[i].totalDamage / (float)sortedSummons[0].totalDamage;
+            }
+            else{
+                damageBar.fillAmount = 0.0f;
+            }
         }
     }
+    void SetDpsPanel(){
+        List<Summon> sortedSummons = gameManager.playerSummon.summons;
+        float curTime = Time.time;
+        dpsOrTotal.text = "DPS";
+        for (int i = 0; i < sortedSummons.Count; i++){
+            float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
+            float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+        }
+
+        sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
+
+        for (int i = 0; i < sortedSummons.Count; i++){
+            GameObject newImage = Instantiate(dpsPanel, scrollViewContentDps);
+            Transform childTransform = newImage.transform.Find("Image").Find("portrait");
+            Image portrait = childTransform.GetComponent<Image>();
+            int index = (int)sortedSummons[i].curIndex;
+            portrait.sprite = gameManager.shopManager.summonSprite[index];
+            if(sortedSummons[i].stat.star == 0){
+                portrait.material = star0;
+            }else if(sortedSummons[i].stat.star == 1){
+                portrait.material = star1;
+            }else if(sortedSummons[i].stat.star == 2){
+                portrait.material = star2;
+            }
+
+            Transform childTransform2 = newImage.transform.Find("damageBar");
+            Transform childTransform3 = childTransform2.transform.Find("damageText");
+            Image damageBar = childTransform2.GetComponent<Image>();
+            TextMeshProUGUI damageText = childTransform3.GetComponent<TextMeshProUGUI>();
+            
+            float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
+            float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+            sortedSummons[i].dps = dps;
+            damageText.text = $"{dps.ToString("F2")} DPS\n{sortedSummons[i].totalDamage} dmg / {summonTime.ToString("F2")} s";
+    
+            if (sortedSummons[0].totalDamage != 0){
+                damageBar.fillAmount = (float)sortedSummons[i].dps / (float)sortedSummons[0].dps;
+            }
+            else{
+                damageBar.fillAmount = 0.0f;
+            }
+        }
     }
 
     void Update(){
@@ -98,12 +145,28 @@ public class InfoManager : MonoBehaviour
         canvas.SetActive(!canvas.activeSelf);
         if(canvas.activeSelf == true){
             SetImage();
-            SetDpsPanel();
+            if(flag == 0){
+                SetDpsPanel();
+            }else if(flag == 1){
+                SetTotalDamagePanel();
+            }
             Time.timeScale = 0.0f;
         }else{
             RemoveImage(scrollViewContent);
             RemoveImage(scrollViewContentDps);
             Time.timeScale = 1.0f;
+        }
+    }
+
+    public void OnDpsButtonClick(){
+        if(flag == 0){
+            flag = 1;
+            RemoveImage(scrollViewContentDps);
+            SetTotalDamagePanel();
+        }else{
+            flag = 0;
+            RemoveImage(scrollViewContentDps);
+            SetDpsPanel();
         }
     }
 }

@@ -126,6 +126,7 @@ public class Summon : Entity
     }
 
     public float summonedTime = 0;
+    public float dps;
     public Data.SummonIndex curIndex;
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
