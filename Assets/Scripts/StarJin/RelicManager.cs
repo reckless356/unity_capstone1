@@ -329,7 +329,7 @@ public partial class RelicManager : MonoBehaviour
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
-                unitList.sellPercent = 1.0f;
+                GM.listControl.sellPercent = 1.0f;
                 if (get)
                 {
                     GM.playerData.interestDelay = 2;
