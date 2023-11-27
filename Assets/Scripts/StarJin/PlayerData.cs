@@ -35,6 +35,18 @@ public class PlayerData : MonoBehaviour
         }
     }
 
+    public float hpM15 = 1.2f;
+    public float hpM20 = 1.1f;
+    public float moveSpeedM20 = 1.03f;
+    public void LevelUpPlayerStat()
+    {
+        if(level < 16) hpOrigin = (int)Mathf.Round(hpOrigin * hpM15);
+        else hpOrigin = (int)Mathf.Round(hpOrigin * hpM20);
+
+        moveSpeedOrigin = moveSpeedOrigin * moveSpeedM20;
+        RelicRefreshPlayerStat();
+    }
+
     // voracity	플레이어의 체력이 40% 증가합니다. 이동속도가 20% 감소합니다.
     // trot 플레이어의 이동속도가 20% 증가합니다.
     // Healthy body 플레이어의 체력이 50%, 이동속도가 20% 증가합니다.

@@ -9,22 +9,23 @@ public class EnemyDataManager : MonoBehaviour
     GameManager GM;
     Data data;
 
-    int initGold = 20;
-    const double gold0m = 2;
-    const double gold30m = 25;
-    const double goldToDPS0m = 0.7d;
-    const double goldToDPS30m = 3d;
-    const double spDelay0m = 1;
-    const double spDelay30m = 0.1d;
-    const double damage0m = 0.8d;
-    const double hpBouns0m = 1d;
-    const double hpBouns30m = 2d;
-    const double attackMult0m = 1;
-    const double attackMult30m = 6;
-    double difficult = 0.6f;
-    const double meleeRatio = 0.5d;
-    int earningSec = 10;
-    const double expectDefenseCoe = 0.2857142857d;
+    // 구글 시트 연동 데이터
+    public int initGold = 20;
+    public double gold0m = 2;
+    public double gold30m = 25;
+    public double goldToDPS0m = 0.7d;
+    public double goldToDPS30m = 3d;
+    public double spDelay0m = 1;
+    public double spDelay30m = 0.1d;
+    public double damage0m = 0.8d;
+    public double hpBouns0m = 0.8d;
+    public double hpBouns30m = 1.6d;
+    public double attackMult0m = 1;
+    public double attackMult30m = 6;
+    public double difficult = 0.6f;
+    public double meleeRatio = 0.4d;
+    public int earningSec = 10;
+    public double expectDefenseCoe = 0.25;
 
     public double goldPerSec;
     public double goldTotal;
@@ -97,9 +98,9 @@ public class EnemyDataManager : MonoBehaviour
         // 최종 적 방어력
         defense = dpsPerOne * 0.1d / attackMult * moreDMGDEF;
         // 최종 적 이동속도
-        moveSpeed = (float)(_sec / 1800d + 1);
+        moveSpeed = (float)(_sec / 1800d * 1.5d + 1);
         // 최종 적 크기
-        scale = (float)(moveSpeed * moreHp);
+        scale = (float)(_sec / 1800d * 1.0d + 1);
 
         spDelay /= moreSpawn;
 
@@ -122,6 +123,9 @@ public class EnemyDataManager : MonoBehaviour
 
     public IEnumerator DataCaluateTimer()
     {
+        GM.playerData.gold = initGold;
+        GM.shopManager.Refresh();
+
         while (sec < 1800)
         {
             CalculateValue(sec);
