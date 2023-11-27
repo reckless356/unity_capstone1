@@ -18,7 +18,6 @@ public class ShopManager : MonoBehaviour
     public TextMeshProUGUI rerollPrice, levelUpPrice;
     public TextMeshProUGUI[] percent = new TextMeshProUGUI[5];
     public CanvasGroup[] buyButtonCanvas = new CanvasGroup[3];
-    public ParticleSystem sellParticle;
 
     public int[] summonIndex = new int[3];
 
@@ -194,17 +193,7 @@ public class ShopManager : MonoBehaviour
 
             // 무료 쿠폰 검사
             if (GM.relicManager.isFreeCoupon) GM.relicManager.FreeCoupon();
-
-            sellParticle.Clear();
-            sellParticle.Play();
-            StartCoroutine(RerollEffect());
         }
-    }
-    protected virtual IEnumerator RerollEffect(){
-    
-        
-        yield return new WaitForSeconds(1.0f);
-        sellParticle.Stop();
     }
     public void OnLevelUpButtonClick()
     {
