@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4391037438361429636, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: m_Radius
-      value: 0.27
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: 4391037438361429636, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: m_Offset.x

@@ -255,8 +255,8 @@ public class Entity : MonoBehaviour
         Color color = GM.healedColor;
         string effect = $"+{heal}";
 
-        float pY = transform.position.y + bodyCollider.radius * UnityEngine.Random.Range(0f, 1f);
-        float pX = transform.position.x + bodyCollider.radius * UnityEngine.Random.Range(-0.5f, 0.5f);
+        float pY = transform.position.y + bodyCollider.radius * 2 * UnityEngine.Random.Range(0f, 1f);
+        float pX = transform.position.x + bodyCollider.radius * 2 * UnityEngine.Random.Range(-0.5f, 0.5f);
         Vector3 textPos = new Vector3(pX, pY, transform.position.z);
 
         var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
@@ -316,8 +316,8 @@ public class Entity : MonoBehaviour
             }
             else
             {
-                pY = transform.position.y + bodyCollider.radius * UnityEngine.Random.Range(1.6f, 3.2f);
-                pX = transform.position.x + bodyCollider.radius * UnityEngine.Random.Range(-0.8f, 0.8f);
+                pY = transform.position.y + bodyCollider.radius * 2 * UnityEngine.Random.Range(1.6f, 3.2f);
+                pX = transform.position.x + bodyCollider.radius * 2 * UnityEngine.Random.Range(-0.8f, 0.8f);
             }
 
             Vector3 textPos = new Vector3(pX, pY, transform.position.z);
@@ -472,7 +472,7 @@ public class Entity : MonoBehaviour
             }
 
             Vector3 pos = transform.position;
-            if (type != 2) pos.y += bodyCollider.radius;
+            if (type != 2) pos.y += bodyCollider.radius * 2;
             var coin = GM.pool.Get(PoolManager.PoolIndex.coin, pos);
             Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, power * 1.5f, power * 3);
         }
