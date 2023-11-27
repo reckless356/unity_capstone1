@@ -198,6 +198,10 @@ public class PlayerSummon : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
+        if (listControl.summonList[(int)index, nextStar].Count == 3 && nextStar == 1) {
+            listControl.UpgradeUnit((int)index, nextStar);
+        }
+
         summon.InitiateStat(index, nextStar);
     }
 

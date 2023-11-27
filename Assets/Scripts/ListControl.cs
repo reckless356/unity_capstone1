@@ -164,7 +164,7 @@ public class ListControl : MonoBehaviour
         return (Data.SummonIndex)mostUnit;
     }
 
-    private void UpgradeUnit(int i, int j)
+    public void UpgradeUnit(int i, int j)
     {
         var upgradeSummon = summonList[i, j][0];
         summonList[i, j][2].Upgrade(upgradeSummon.transform);
@@ -186,8 +186,6 @@ public class ListControl : MonoBehaviour
             shopController.freeReroll += flagReroll;
             shopController.Refresh();
         }
-
-        playerSummon.AddSummon((Data.SummonIndex)i, j + 1);
     }
 
     public void SellUnit(int i, int j)
@@ -199,7 +197,7 @@ public class ListControl : MonoBehaviour
     public void AddUnit(Summon summon, int i, int j)
     {
         summonList[i, j].Add(summon);
-        if (summonList[i, j].Count == 3 && j < 2)
+        if (summonList[i, j].Count == 3 && j == 0)
         {
             UpgradeUnit(i, j);
         }
