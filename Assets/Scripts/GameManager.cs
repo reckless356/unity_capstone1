@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
     public LVEvent lvEvent;
     public PopUp popUp;
 
-    public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor;
+    public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor, bloodyColor;
 
     public Camera cam;
     public float camOriginSize = 4f;

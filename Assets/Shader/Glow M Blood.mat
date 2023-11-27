@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Glow M 1Upgrade
+  m_Name: Glow M Blood
   m_Shader: {fileID: -6465566751694194690, guid: 0f2bdce7fb2ff0041a383c8521a5e3ee, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -64,5 +64,5 @@ Material:
     m_Colors:
     - _Color: {r: 1, g: 0.5329858, b: 0.1650943, a: 0}
     - _FixedOffset: {r: 0.833, g: 6.666, b: 0, a: 0}
-    - _GlowColor: {r: 5.1898975, g: 18.130365, b: 22.454248, a: 1}
+    - _GlowColor: {r: 3.2963881, g: 0, b: 0.030702759, a: 1}
   m_BuildTextureStacks: []

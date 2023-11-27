@@ -416,7 +416,7 @@ public class Entity : MonoBehaviour
     }
 
     /// <summary> type 0 = 일반몹, 1 = 유물능력, 2 = 네임드 </summary>
-    public void DropCoin(float goldTotal, int type)
+    public void DropCoin(float goldTotal, int type, bool bloody = false)
     {
         float power = 0, groundDistance = 0;
         int maxValue = 5;
@@ -430,7 +430,7 @@ public class Entity : MonoBehaviour
             {
                 // 일반몹
                 case 0:
-                    maxValue = 2;
+                    maxValue = bloody ? 4 : 2;
                     power = 0.3f;
                     pos.y += bodyRadius * 1;
                     groundDistance = bodyRadius * (2 + UnityEngine.Random.Range(-0.5f, 0.5f));
@@ -479,7 +479,8 @@ public class Entity : MonoBehaviour
 
                 }
             }
-            var coin = GM.pool.Get(PoolManager.PoolIndex.coin, pos);
+            var poolIndex = bloody ? PoolManager.PoolIndex.bloodyCoin : PoolManager.PoolIndex.coin;
+            var coin = GM.pool.Get(poolIndex, pos);
             Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, power * 1.8f, power * 3);
         }
     }

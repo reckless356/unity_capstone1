@@ -202531,6 +202531,7 @@ MonoBehaviour:
   prefabs:
   - {fileID: 845782588785072500, guid: e646070ce394df54fa5cb41c16f2e43c, type: 3}
   - {fileID: 514676265731401974, guid: 0325b12dfbc75be49a5b2adaa5a14eae, type: 3}
+  - {fileID: 5688690098774051426, guid: d4c90eb4a5cc4c947880b70eec661730, type: 3}
   - {fileID: 8808847266488290425, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
   projectilePrefabs:
   - {fileID: 8526995027417326747, guid: 047d5f10d09f60940b233cb72f81bdd6, type: 3}
@@ -204861,12 +204862,13 @@ MonoBehaviour:
   information: {fileID: 1118475889}
   lvEvent: {fileID: 1332837242}
   popUp: {fileID: 699828524}
-  normalColor: {r: 0.8962264, g: 0.8962264, b: 0.8962264, a: 0}
-  criticalColor: {r: 0.9339623, g: 0.3039826, b: 0, a: 0}
-  attackedColor: {r: 1, g: 0, b: 0, a: 0}
-  defensedColor: {r: 0.1273585, g: 0.3353159, b: 1, a: 0}
-  healedColor: {r: 0.18138742, g: 0.9339623, b: 0, a: 0}
-  goldColor: {r: 0.9622642, g: 0.85039896, b: 0, a: 0}
+  normalColor: {r: 0.8962264, g: 0.8962264, b: 0.8962264, a: 1}
+  criticalColor: {r: 0.9339623, g: 0.3039826, b: 0, a: 1}
+  attackedColor: {r: 1, g: 0, b: 0, a: 1}
+  defensedColor: {r: 0.1273585, g: 0.3353159, b: 1, a: 1}
+  healedColor: {r: 0.18138742, g: 0.9339623, b: 0, a: 1}
+  goldColor: {r: 0.9622642, g: 0.85039896, b: 0, a: 1}
+  bloodyColor: {r: 0.90588236, g: 0.043137256, b: 0.039215688, a: 1}
   cam: {fileID: 793124982}
   camOriginSize: 4
   camMultiplier: 1
@@ -204944,6 +204946,11 @@ MonoBehaviour:
   - 0
   isFreeCoupon: 0
   freeCouponPercent: 0.3
+  isLegacy: 0
+  legacyPercent: 0.5
+  isRevenge: 0
+  revengeCritA: 2
+  isBloodyCoin: 0
 --- !u!1 &1952497553
 GameObject:
   m_ObjectHideFlags: 0

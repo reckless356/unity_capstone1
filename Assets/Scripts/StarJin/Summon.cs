@@ -126,6 +126,7 @@ public class Summon : Entity
     }
 
     public float summonedTime = 0;
+    public int boughtPrice = 0; // 구매 했던 그 가격
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
     {
@@ -153,6 +154,7 @@ public class Summon : Entity
         childSR.color = originColor;
         totalDamage = 0;
         summonedTime = Time.time;
+        boughtPrice = stat.price;
     }
 
     // 디버깅용
@@ -462,7 +464,25 @@ public class Summon : Entity
     {
         base.Die();
         if (GM.relicManager.canBloodRage) GM.relicManager.BloodRage();
+        if (GM.relicManager.isLegacy) RelicLegacy();
+        if (GM.relicManager.isRevenge) RelicRevenge();
         GM.playerSummon.DeleteSummon(this);
+    }
+
+    void RelicLegacy()
+    {
+        DropCoin((int)(boughtPrice * GM.relicManager.legacyPercent), 1);
+    }
+
+    void RelicRevenge()
+    {
+        int myIndex = (int)stat.index;
+        for (int i = 0; i < 3; i++)
+        {
+            var _stat = GM.data.summonDatas[myIndex].star[i];
+            _stat.statBonus.critA += GM.relicManager.revengeCritA;
+            _stat.ReFreshStat();
+        }
     }
 
     public virtual void Sell(int sellPrice)

@@ -102,4 +102,12 @@ public partial class RelicManager : MonoBehaviour
         float random = Random.Range(0, 1f);
         if (random < freeCouponPercent) GM.shopManager.GetFreeReroll();
     }
+
+    public bool isLegacy = false;
+    public float legacyPercent = 0.5f;
+
+    public bool isRevenge = false;
+    public int revengeCritA = 2;
+
+    public bool isBloodyCoin = false;
 }

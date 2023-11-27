@@ -171,9 +171,9 @@ public class Player : Entity
     }
 
     // 골드 습득 후 텍스트 띄우기 (플레이어 버전)
-    public void GainGold(int gold, float textSize)
+    public void GainGold(int gold, float textSize, bool bloody = false)
     {
-        Color color = GM.goldColor;
+        Color color = bloody ? GM.bloodyColor : GM.goldColor;
         string effect = $"+{gold}G";
 
         float pY = transform.position.y + bodyCollider.radius * Random.Range(2f, 4.8f);

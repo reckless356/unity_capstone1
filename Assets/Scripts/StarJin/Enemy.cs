@@ -223,10 +223,14 @@ public class Enemy : Entity
         if (!isNamed)
         {
             // Stolen Treasure
-            if(GM.relicManager.isStolen)
+            if (GM.relicManager.isStolen)
                 GM.relicManager.stolenGold += gold;
             // 일반 적
-            else DropCoin(gold, 0);
+            else
+            {
+                DropCoin(gold, 0);
+                if (GM.relicManager.isBloodyCoin) DropCoin(gold * 1.5f, 0, true);
+            }
         }
     }
 }

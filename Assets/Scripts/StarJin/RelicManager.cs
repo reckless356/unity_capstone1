@@ -419,19 +419,51 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Legacy: // case 66
-                                         // Logic 
+                if (get)
+                {
+                    isLegacy = true;
+                    legacyPercent = 0.5f;
+                }
                 break;
 
             case Data.RelicIndex.RevengeOfTheSameRace: // case 67
-                                                       // Logic for Revenge of the Same Race
+                if (get)
+                {
+                    isRevenge = true;
+                    revengeCritA = 2;
+                }
                 break;
 
             case Data.RelicIndex.EndlessRevenge: // case 68
-                                                 // Logic for Endless Revenge
+                if (get)
+                {
+                    isLegacy = true;
+                    legacyPercent = 0.8f;
+                    isRevenge = true;
+                    revengeCritA = 3;
+                }
                 break;
 
             case Data.RelicIndex.NemesisGodOfRevenge: // case 69
-                                                      // Logic for Nemesis, God of Revenge
+                GM.enemyDataManager.moreHp += 0.25d * plus;
+                GM.enemyDataManager.moreSpawn += 0.5d * plus;
+                GM.enemyDataManager.moreDMGDEF += 0.8d * plus;
+                // GM.enemyDataManager.moreGold += 1d * plus; 대신 피묻은 동전
+                TypeSummons(Data.SummonType.melee, lifeStealA, 5, plus);
+                if (get)
+                {
+                    canBloodRage = true;
+                    bloodRageDuration = 20;
+                    bloodRageAttackSpeed = 0.7f;
+                    bloodRageLifeSteal = 3;
+
+                    isLegacy = true;
+                    legacyPercent = 1.0f;
+                    isRevenge = true;
+                    revengeCritA = 5;
+                    
+                    isBloodyCoin = true;
+                }
                 break;
 
             case Data.RelicIndex.Hut:

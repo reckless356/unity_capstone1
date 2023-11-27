@@ -22,9 +22,10 @@ public class Drops : MonoBehaviour
     Transform targetMagnet;
 
     public float pullSpeedStart = 2f;
-    float pullSpeed;
     public int coinValue;
     public int relicIndex;
+    public bool isBloody = false;
+    float pullSpeed;
 
     float groundPos;
     float bouncingPower;
@@ -74,8 +75,7 @@ public class Drops : MonoBehaviour
                 if (dropsType == DropsType.coin)
                 {
                     float textSize = 0.5f + coinValue * 0.1f;
-                    GM.player.GainGold(coinValue, textSize);
-                    //GM.shopController.Refresh();
+                    GM.player.GainGold(coinValue, textSize, isBloody);
                     GM.shopManager.Refresh();
                     gameObject.SetActive(false);
                 }
