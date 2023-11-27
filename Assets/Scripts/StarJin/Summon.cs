@@ -127,6 +127,7 @@ public class Summon : Entity
 
     public float summonedTime = 0;
     public int boughtPrice = 0; // 구매 했던 그 가격
+    public Data.SummonIndex curIndex;
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
     {
@@ -155,6 +156,7 @@ public class Summon : Entity
         totalDamage = 0;
         summonedTime = Time.time;
         boughtPrice = stat.price;
+        curIndex = index;
     }
 
     // 디버깅용
