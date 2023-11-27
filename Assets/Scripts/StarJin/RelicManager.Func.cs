@@ -110,4 +110,10 @@ public partial class RelicManager : MonoBehaviour
     public int revengeCritA = 2;
 
     public bool isBloodyCoin = false;
+
+    public float attM = 0.0f;
+    public float attM_three = 0.0f;
+    public void get_current_three() {
+        attM_three = attM * GM.listControl.ReturnThreeUnitNum();
+    }
 }

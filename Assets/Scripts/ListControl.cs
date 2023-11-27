@@ -26,11 +26,12 @@ public class ListControl : MonoBehaviour
     Level level;
     ShopManager shopManager;
     ButtonOver buttonOver;
+    RelicManager relicManager;
 
     public float sellPercent = 0.5f;
     public bool flagUpgrade = false;
     public int flagReroll = 0;
-    public float attM = 0.0f;
+    public bool flagThree = false;
 
     private Vector2 anchoredPosition;
     private RectTransform content;
@@ -47,6 +48,7 @@ public class ListControl : MonoBehaviour
         shopManager = GameManager.instance.shopManager;
         data = GameManager.instance.data;
         buttonOver = GameManager.instance.buttonOver;
+        relicManager = GameManager.instance.relicManager;
         shopManager = GameManager.instance.shopManager;
 
         int i, j;
@@ -65,6 +67,12 @@ public class ListControl : MonoBehaviour
         listPanel = GameObject.Find("listPanel");
         canvasGroup = listPanel.GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0.3f;
+    }
+
+    public void Update_Three() {
+        relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, -1);
+        relicManager.get_current_three();
+        relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, 1);
     }
 
     public int ReturnThreeUnitNum()
@@ -187,6 +195,10 @@ public class ListControl : MonoBehaviour
             shopManager.freeReroll += flagReroll;
             shopManager.Refresh();
         }
+
+        if (flagThree && j == 1) {
+            Update_Three();
+        }
     }
 
     public void SellUnit(int i, int j)
@@ -236,6 +248,10 @@ public class ListControl : MonoBehaviour
                                 buttonY = -1;
                                 ifPanel = GameObject.Find("InfoPanel(Clone)");
                                 Destroy(ifPanel);
+                            }
+                            if (flagThree && j == 2)
+                            {
+                                Update_Three();
                             }
                         }
                     }

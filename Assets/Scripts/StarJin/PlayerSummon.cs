@@ -222,6 +222,7 @@ public class PlayerSummon : MonoBehaviour
 
         if (listControl.summonList[(int)index, nextStar].Count == 3 && nextStar == 1) {
             listControl.UpgradeUnit((int)index, nextStar);
+            listControl.Refresh();
         }
 
         summon.InitiateStat(index, nextStar);
