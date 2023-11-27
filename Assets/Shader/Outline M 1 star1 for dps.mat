@@ -47,7 +47,7 @@ Material:
     - _StencilOp: 0
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
-    - _Thickness: 0.0008
+    - _Thickness: 0.0001
     m_Colors:
     - _Color: {r: 0.61153454, g: 0.8714564, b: 2.4461381, a: 0.39215687}
     - _FixedOffset: {r: 15.625, g: 15.625, b: 0, a: 0}
