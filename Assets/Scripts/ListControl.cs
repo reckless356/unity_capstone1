@@ -27,6 +27,7 @@ public class ListControl : MonoBehaviour
     ShopManager shopManager;
     ButtonOver buttonOver;
     RelicManager relicManager;
+    Player player;
 
     public float sellPercent = 0.5f;
     public bool flagUpgrade = false;
@@ -54,6 +55,7 @@ public class ListControl : MonoBehaviour
         buttonOver = GameManager.instance.buttonOver;
         relicManager = GameManager.instance.relicManager;
         shopManager = GameManager.instance.shopManager;
+        player = GameManager.instance.player;
 
         int i, j;
         for (i = 0; i < 21; i++)
@@ -223,7 +225,7 @@ public class ListControl : MonoBehaviour
 
         if (flagUpgrade && j == 1)
         {
-            playerData.gold += data.summonDatas[i].star[1].price;
+            player.PaybackCoin((int)data.summonDatas[i].star[1].price);
             if (flagReroll == 0)
             {
                 shopManager.Refresh();

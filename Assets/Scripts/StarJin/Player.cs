@@ -170,6 +170,11 @@ public class Player : Entity
         }
     }
 
+    public void PaybackCoin(int price)
+    {
+        DropCoin(price, 1);
+    }
+
     // 골드 습득 후 텍스트 띄우기 (플레이어 버전)
     public void GainGold(int gold, float textSize, bool bloody = false)
     {
