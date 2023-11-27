@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Microsoft.Win32.SafeHandles;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -167,7 +168,10 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(critDamageA, 75, plus);
                 break;
             case Data.RelicIndex.GoldenCollector: // case 26
-                GM.listControl.attM = 0.03f;
+                GM.listControl.flagThree = true;
+                attM = 0.03f;
+                get_current_three();
+                StarSummons(2, damageM, attM_three, plus);
                 break;
             case Data.RelicIndex.GoldenSword: // case 27
                 StarSummons(2, damageM, 0.20f, plus);
@@ -181,7 +185,10 @@ public partial class RelicManager : MonoBehaviour
                 StarSummons(2, critA, 40, plus);
                 StarSummons(2, hpM, 0.40f, plus);
                 StarSummons(2, defenseM, 0.40f, plus);
-                GM.listControl.attM = 0.05f;
+                GM.listControl.flagThree = true;
+                attM = 0.05f;
+                get_current_three();
+                StarSummons(2, damageM, attM_three, plus);
                 break;
             case Data.RelicIndex.Vanguard: // case 30
                 TypeSummons(Data.SummonType.melee, hpM, 0.30f, plus);
