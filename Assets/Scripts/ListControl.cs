@@ -221,6 +221,18 @@ public class ListControl : MonoBehaviour
         return mostUnit;
     }
 
+    public void SellTillPayback(int loanCoin)
+    {
+        while (playerData.gold < loanCoin) {
+            if (playerSummon.summons.Count == 0)
+            {
+                break;
+            }
+            SellRandomUnit();
+        }
+        playerData.gold -= loanCoin;
+    }
+
     public void UpgradeUnit(int i, int j)
     {
         var upgradeSummon = summonList[i, j][0];
@@ -231,7 +243,7 @@ public class ListControl : MonoBehaviour
 
         if (flagUpgrade && j == 1)
         {
-            player.PaybackCoin((int)data.summonDatas[i].star[1].price);
+            player.PaybackCoin(data.summonDatas[i].star[1].price);
             if (flagReroll == 0)
             {
                 shopManager.Refresh();

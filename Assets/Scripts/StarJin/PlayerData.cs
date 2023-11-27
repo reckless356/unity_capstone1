@@ -17,6 +17,25 @@ public class PlayerData : MonoBehaviour
         GM = GameManager.instance;
     }
 
+    // Loan Shark n 골드 획득 후 10분동안 1분마다 10퍼센트 씩 상환합니다. 상환이 불가능할 경우 소환수가 판매됩니다.
+    public IEnumerator RelicLoan(int loanCoin)
+    {
+        int loanTime = 0;
+        while (loanTime != 10)
+        {
+            yield return new WaitForSeconds(60);
+
+            if (gold >= loanCoin) {
+                gold -= loanCoin;
+            }
+            else {
+                GM.listControl.SellTillPayback(loanCoin);
+            }
+
+            loanTime++;
+        }
+    }
+
     // Savings bank	4초마다 보유한 100골드당 1골드를 이자로 받습니다. 이자는 최대 n골드까지만 받을 수 있습니다.
     public int interestDelay = 4;
     public IEnumerator RelicInterest()

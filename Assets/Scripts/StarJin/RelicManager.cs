@@ -326,7 +326,11 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.LoanShark: // case 50
-                                            // Logic for Loan Shark
+                int loanCoin = 100;
+                GM.player.PaybackCoin(loanCoin);
+                if (get) {
+                    StartCoroutine(GM.playerData.RelicLoan(loanCoin/10));
+                }
                 break;
 
             case Data.RelicIndex.SavingsBank:
