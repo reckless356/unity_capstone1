@@ -21,15 +21,19 @@ public class GameManager : MonoBehaviour
     public RelicDropsSpawner relicDropsSpawner;
     public ValueTester valueTester;
 
+    public ShopController shopController;
     public ShopManager shopManager;
     public ListControl listControl;
     public ButtonOver buttonOver;
     public ButtonClicked buttonClicked;
+    public Timer timer;
     public TimerManager timerManager;
 
     public Data data;
 
     public Level level;
+    public LevelUpEvent levelUpEvent;
+    public Information information;
     public LVEvent lvEvent;
     public PopUp popUp;
 
