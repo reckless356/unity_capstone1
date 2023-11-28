@@ -16,6 +16,7 @@ public class BossSpawner : MonoBehaviour
     int eliteIndex = 0;
 
     public Boss curBoss;
+    public Boss lastElite;
 
     void Start()
     {
@@ -91,10 +92,16 @@ public class BossSpawner : MonoBehaviour
 
     public void SpawnElite(int eliteIndex)
     {
-        // 플레이어 기준 위쪽 부채꼴 180도 20~40m 에 소환
-        float randomRadius = Random.Range(20, 40);
+        // 플레이어 기준 위쪽 부채꼴 180도 15~25m 에 소환
+        float randomRadius = Random.Range(15, 25);
         float randomDegree = Random.Range(0, 180f);
-        Vector3 spawnPos = Util.CalculateCirclePos(GM.playerPos, randomRadius, randomDegree);
+        Vector3 pos;
+
+        // 엘리트는 차곡차곡 위쪽으로 쌓인다
+        if(curElites == 0) pos = GM.playerPos;
+        else pos = lastElite.transform.position;
+
+        Vector3 spawnPos = Util.CalculateCirclePos(pos, randomRadius, randomDegree);
 
         SpawnBossElite(eliteIndex + Data.bossIndexCount, spawnPos);
         curElites++;
@@ -116,5 +123,6 @@ public class BossSpawner : MonoBehaviour
         bossScript.InitiateStat((Data.EnemyIndex)(6 + index), 0);
 
         if(!bossScript.isElite) curBoss = bossScript;
+        else lastElite = bossScript;
     }
 }

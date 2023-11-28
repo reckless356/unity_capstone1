@@ -29,7 +29,8 @@ public class SummonMelee : Summon
         // 적과의 충돌만 감지
         if (!other.gameObject.CompareTag("Enemy")) return;
 
-        if (bodyCollider.isTrigger) bodyCollider.isTrigger = false;
+        // 공격이 가능할 때 충돌로 전환
+        if (bodyCollider.isTrigger && Time.time > endAttackCooltime) bodyCollider.isTrigger = false;
     }
 
     private void OnCollisionStay2D(Collision2D other)

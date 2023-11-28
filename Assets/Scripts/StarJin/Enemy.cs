@@ -9,7 +9,6 @@ public class Enemy : Entity
 
     public List<Summon> targetList = new List<Summon>();
 
-    public int maxHp = 100;
     public int damage = 10;
     public float attackSpeed = 1f;
     public float power = 1f;

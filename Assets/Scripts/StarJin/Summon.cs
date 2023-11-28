@@ -311,10 +311,25 @@ public class Summon : Entity
             return;
         }
 
+        // 근거리는 공격 쿨타임 중에도 움직이지 않음
+        if (stat.type == Data.SummonType.melee && Time.time < endAttackCooltime)
+        {
+            if (isMoving)
+                SetIsMoving(false);
+            rb.velocity = Vector3.zero;
+            return;
+        }
+
         // 쫒던 적이 죽었다면 주변 탐색
         if (chasingEnemy && (!chasingEnemy.gameObject.activeSelf || chasingEnemy.isDied))
         {
             if (!FindEnemy()) StartComeback();
+        }
+
+        // 지금 적을 타겟할 수 없는 상황이라면 복귀
+        if(chasingEnemy && !chasingEnemy.isTargetable)
+        {
+            StartComeback();
         }
 
         switch (state)
@@ -326,6 +341,14 @@ public class Summon : Entity
                 break;
 
             case State.chasing:
+                // 원거리는 추격을 하지 않는다
+                // if(stat.type == Data.SummonType.ranger)
+                // {
+                //     if (isMoving)
+                //         SetIsMoving(false);
+                //     rb.velocity = Vector3.zero;
+                //     return;
+                // }
                 float enemyPlayerSqrD = (chasingEnemy.transform.position - GM.playerPos).sqrMagnitude;
                 float playerOriginSightDist = Vector3.Distance(myOriginPos, GM.playerPos) + stat.sight;
                 if (enemyPlayerSqrD > playerOriginSightDist * playerOriginSightDist)

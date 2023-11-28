@@ -12,7 +12,6 @@ public class Player : Entity
     [SerializeField]
     Slider hpSlider;
 
-    public int maxHp = 100;
     public float hpRegen = 1f;
 
     Vector3 targetPosition;

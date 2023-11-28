@@ -7,8 +7,8 @@ using UnityEngine;
 public class Entity : MonoBehaviour
 {
     public Transform childTF;
+    public CircleCollider2D bodyCollider;
     protected Rigidbody2D rb;
-    protected CircleCollider2D bodyCollider;
     protected SpriteRenderer childSR;
     protected Animator anim;
     protected Animator animShadow;
@@ -33,6 +33,7 @@ public class Entity : MonoBehaviour
     public bool isLeft = false;
     public bool isAttacking = false;
     public bool isDied = false;
+    public bool isTargetable = true;
 
     // 이하 능력치
     public int curHp;
@@ -263,8 +264,13 @@ public class Entity : MonoBehaviour
     public void LifeStealing(int realDamage)
     {
         int heal = (int)Mathf.Round(realDamage * stat.lifesteal * 0.01f);
-        if (heal <= 0) return;
+        if (heal > 0)
+            Heal(heal);
+    }
 
+    public int maxHp = 100; // 적 전용
+    public void Heal(int heal)
+    {
         Color color = GM.healedColor;
         string effect = $"+{heal}";
 
@@ -273,11 +279,12 @@ public class Entity : MonoBehaviour
         Vector3 textPos = new Vector3(pX, pY, transform.position.z);
 
         var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
-        float size = GM.numberEffectSizing.GetDamageSize(heal * 5);
+        float size = GM.numberEffectSizing.GetDamageSize(heal * 5, false);
         damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, size);
 
+        int _maxHp = isEnemy ? maxHp : stat.hp;
         curHp += heal;
-        if (curHp > stat.hp) curHp = stat.hp;
+        if (curHp > _maxHp) curHp = _maxHp;
     }
 
 

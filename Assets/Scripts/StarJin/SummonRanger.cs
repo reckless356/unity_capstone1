@@ -54,10 +54,11 @@ public class SummonRanger : Summon
     void CheckingDistanceAndShooting()
     {
         float distance = (chasingEnemy.transform.position - transform.position).sqrMagnitude;
+
+        if(state == State.chasing && distance > stat.range * stat.range * 0.8f) return;
+
         if (distance < stat.range * stat.range)
         {
-            if (state != State.shooting) StartShooting();
-
             // 공격 쿨타임이 끝났다면
             if (!Util.Cooldown(stat.attackSpeed, ref endAttackCooltime))
             {
@@ -73,8 +74,11 @@ public class SummonRanger : Summon
                 attackDir = (chasingEnemy.transform.position - muzzle.position).normalized;
                 StartCoroutine(Shooting());
             }
+            else if (state != State.shooting) StartShooting();
+            return;
         }
-        else if (state != State.comeback) StartChasing(chasingEnemy);
+
+        if (state != State.comeback) StartChasing(chasingEnemy);
     }
 
     /// <summary> 투사체 생성 후 초기화 </summary>
@@ -113,14 +117,15 @@ public class SummonRanger : Summon
                 break;
             case ShootType.spread:
                 float angle = 360 / stat.projectileNum;
-                
+
                 int a = 1;
                 for (int i = 0; i < stat.projectileNum; i++)
                 {
                     Quaternion rotation = Quaternion.Euler(0, 0, angle * i);
                     Vector3 rotatedAttackDir = rotation * attackDir;
 
-                    if(stat.name == "mage"){
+                    if (stat.name == "mage")
+                    {
                         projIndex += a;
                         a *= -1;
                     }
@@ -153,6 +158,7 @@ public class SummonRanger : Summon
         yield return new WaitForSeconds(attackFinish);
 
         if (!bodyCollider.isTrigger) bodyCollider.isTrigger = true;
+        //StartIdle();
         isAttacking = false;
     }
 
@@ -162,8 +168,8 @@ public class SummonRanger : Summon
         {
             yield return new WaitForSeconds(0.2f);
 
-            if (state == State.idle || state == State.shooting || GM.playerSummon.combatBoss)
-            FindEnemy();
+            if (state == State.idle)
+                FindEnemy();
         }
     }
 

@@ -32,9 +32,20 @@ public class Boss : Enemy
         base.Start();
     }
 
+    float endHealTime = 0;
+    float healDelay = 0.5f;
     protected override void Update()
     {
         base.Update();
+
+        // 전투 중이 아니고 피가 적으면
+        if (GM.playerSummon.combatBoss != this && curHp < maxHp && !isDied)
+        {
+            if (!Util.Cooldown(healDelay, ref endHealTime))
+            {
+                Heal(maxHp / 10);
+            }
+        }
     }
 
     public bool IsCombatWithMe()
@@ -42,6 +53,7 @@ public class Boss : Enemy
         return GM.playerSummon.combatBoss == this;
     }
 
+    float comebackM = 2;
     protected override void Move()
     {
         if (isAttacking) rb.velocity = Vector2.zero;
@@ -55,7 +67,11 @@ public class Boss : Enemy
         {
             if (!isMoving)
                 SetIsMoving(true);
-            Util.MoveToDirection(rb, direction, moveSpeed);
+
+            if (IsCombatWithMe())
+                Util.MoveToDirection(rb, direction, moveSpeed);
+            else
+                Util.MoveToDirection(rb, direction, moveSpeed * comebackM);
         }
     }
 
@@ -131,6 +147,7 @@ public class Boss : Enemy
 
 
             GM.bossSpawner.BossKilled();
+            GM.playerSummon.combatBoss = null;
         }
     }
 }

@@ -22,8 +22,21 @@ public class BossCircle : MonoBehaviour
     void Update()
     {
         float playerSqrD = (GM.playerPos - transform.position).sqrMagnitude;
-        if (playerSqrD < radius * radius * 0.25f && !isBossDied) GM.playerSummon.combatBoss = boss;
-        else if (GM.playerSummon.combatBoss == boss) GM.playerSummon.combatBoss = null;
+        if (playerSqrD < radius * radius * 0.25f && !isBossDied)
+        {
+            GM.playerSummon.combatBoss = boss;
+            if (!boss.bodyCollider.enabled)
+            {
+                boss.bodyCollider.enabled = true;
+                boss.isTargetable = true;
+            }
+        }
+        else if (GM.playerSummon.combatBoss == boss)
+        {
+            GM.playerSummon.combatBoss = null;
+            boss.bodyCollider.enabled = false;
+            boss.isTargetable = false;
+        }
     }
 
     float appearTime = 4f;

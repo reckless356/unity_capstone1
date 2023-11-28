@@ -59,7 +59,7 @@ public static class Util
     public static void MoveToDirection(Rigidbody2D rb, Vector2 normalDir, float speed)
     {
         Vector2 forceToAdd = normalDir * speed - rb.velocity;
-        rb.AddForce(forceToAdd, ForceMode2D.Impulse);
+        rb.AddForce(forceToAdd * rb.mass, ForceMode2D.Impulse);
     }
 
     static System.Random rng = new System.Random();
