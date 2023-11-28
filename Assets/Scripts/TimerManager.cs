@@ -22,14 +22,13 @@ public class TimerManager : MonoBehaviour
     void Start()
     {
         GM = GameManager.instance;
-        StartCoroutine(StartTimer());
     }
 
     public void RefreshBossHp(int curHp, int maxHp){
         bossHp.fillAmount = (float)curHp / maxHp;
     }
 
-    IEnumerator StartTimer()
+    public IEnumerator StartTimer()
     {
         while (curTime <= 1800)
         {

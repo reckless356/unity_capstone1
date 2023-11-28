@@ -7,7 +7,7 @@ public class RelicDropsSpawner : MonoBehaviour
 {
     GameManager GM;
 
-    
+
     public Sprite[] sprites; // index는 3부터 시작
     [SerializeField]
     Material[] gradeMaterials = new Material[5];
@@ -36,7 +36,7 @@ public class RelicDropsSpawner : MonoBehaviour
     // 미 보유중인 유물중에서 등급에 맞는 랜덤 유물 인덱스 반환
     public int GetRandomRelic(Data.RelicGrade grade)
     {
-        if (relicSeeds[(int)grade].Count == 0)
+        if (relicSeeds[(int)grade].Count <= 3)
             SetRandomSeed(grade);
 
         if (relicSeeds[(int)grade].Count == 0)
@@ -87,6 +87,12 @@ public class RelicDropsSpawner : MonoBehaviour
         {
             Util.Shuffle(all);
             shuffles++;
+
+            if (shuffles > 100)
+            {
+                print("100번 넘게 시드 섞임");
+                break;
+            }
         }
         relicSeeds[(int)grade] = all;
 
