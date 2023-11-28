@@ -22,7 +22,7 @@ public class ButtonOver : MonoBehaviour
         canvasContent = GameObject.Find("ListCanvas");
         infoPanel = Resources.Load<GameObject>("InfoPanel");
 
-        /*EventTrigger trigger = gameObject.AddComponent<EventTrigger>();
+        EventTrigger trigger = gameObject.AddComponent<EventTrigger>();
 
         // PointerEnter 이벤트에 반응할 Entry 생성
         EventTrigger.Entry entry = new EventTrigger.Entry();
@@ -36,7 +36,7 @@ public class ButtonOver : MonoBehaviour
 
         // Entry를 EventTrigger 컴포넌트에 추가
         trigger.triggers.Add(entry);
-        trigger.triggers.Add(exitEntry);*/
+        trigger.triggers.Add(exitEntry);
     }
 
     public void OnPointerEnterCallback(PointerEventData eventData)
@@ -59,7 +59,7 @@ public class ButtonOver : MonoBehaviour
 */
         if (listControl.summonList[i, j].Count > 0)
         {
-            ifPanel = Instantiate(infoPanel, canvasContent.transform);
+            /*ifPanel = Instantiate(infoPanel, canvasContent.transform);
             if (mousePos.y > Screen.height * 0.3)
             {
                 ifPanel.transform.position = new Vector3(buttonObj.transform.position.x + 70, buttonObj.transform.position.y - 60, 0);
@@ -67,7 +67,7 @@ public class ButtonOver : MonoBehaviour
             else
             {
                 ifPanel.transform.position = new Vector3(buttonObj.transform.position.x + 70, buttonObj.transform.position.y + 70, 0);
-            }
+            }*/
         }
     }
 

@@ -367,7 +367,9 @@ public class ListControl : MonoBehaviour
     public void ButtonOver(int i, int j)
     {
         if (summonList[i,j].Count > 0) {
-            // 체력바 표시
+            for (int k=summonList[i,j].Count-1;k>=0;k--) {
+                summonList[i,j][k].ShowHpSlider();
+            }
 
             summonList[i,j][0].liststate = 1;
 
@@ -378,6 +380,10 @@ public class ListControl : MonoBehaviour
 
     public void ButtonOut(int i, int j) {
         if (summonList[i,j].Count > 0) {
+            for (int k=summonList[i,j].Count-1;k>=0;k--) {
+                summonList[i,j][k].HideHpSlider();
+            }
+
             summonList[i,j][0].liststate = 0;
 
             buttonX = -1;
