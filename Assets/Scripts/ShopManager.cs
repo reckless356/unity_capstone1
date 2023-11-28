@@ -69,12 +69,14 @@ public class ShopManager : MonoBehaviour
         numberOfSummon.text = summonCountStr + " / " + data.levelDatas[playerData.level].maxSummon.ToString();
 
         // 무료 리롤 체크
-        if (freeReroll > 0) 
+        if (freeReroll > 0)
         {
             rerollPrice.text = "0";
             rerollButton.image.material = cost300Material;
 
-        }else {
+        }
+        else
+        {
             rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
             rerollButton.image.material = null;
         }
@@ -90,19 +92,26 @@ public class ShopManager : MonoBehaviour
         {
             portrait[i].sprite = summonSprite[summonIndex[i]];
             currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
-            if (flagPurchase)
+
+            var RM = GM.relicManager;
+            if (RM.isDiscount)
             {
-                currentPrice = (int)(currentPrice * 0.8f);
+                float temp = currentPrice * (1 - RM.summonDiscount);
+                currentPrice = Mathf.RoundToInt(temp);
+
                 if (buyFlag == 2)
                 {
-                    currentPrice = (int)(currentPrice * 0.7f);
+                    currentPrice = (int)(currentPrice * (1 - RM.lastDiscount));
                 }
             }
             summonPrice[i] = currentPrice;
             price[i].text = currentPrice.ToString();
-            if(playerData.gold < currentPrice){
+            if (playerData.gold < currentPrice)
+            {
                 portrait[i].color = Color.gray;
-            }else{
+            }
+            else
+            {
                 portrait[i].color = Color.white;
             }
             summonName[i].text = data.summonDatas[summonIndex[i]].star[0].name;
@@ -134,7 +143,7 @@ public class ShopManager : MonoBehaviour
             buyButtonCanvas[i].alpha = 1.0f;
         }
         buyFlag = 0;
-        
+
         Refresh();
     }
     private int GetRandomIndexByLevel()
@@ -176,7 +185,7 @@ public class ShopManager : MonoBehaviour
             // 보유 골드 검사 or 뒷 일은 나중에
             if (playerData.gold >= summonPrice[buttonIndex]
             || GM.relicManager.isThinkAboutItLater)
-            {   
+            {
                 buyButtonCanvas[buttonIndex].alpha = 0.0f;
                 playerData.gold -= summonPrice[buttonIndex];
                 Summon buySummon = playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrice[buttonIndex]);
@@ -213,9 +222,10 @@ public class ShopManager : MonoBehaviour
             StartCoroutine(RerollEffect());
         }
     }
-    protected virtual IEnumerator RerollEffect(){
-    
-        
+    protected virtual IEnumerator RerollEffect()
+    {
+
+
         yield return new WaitForSeconds(1.0f);
         sellParticle.Stop();
     }

@@ -72,7 +72,7 @@ public class Enemy : Entity
         gold = enemyStat.gold;
         Vector3 scale = Vector3.one * enemyStat.scale;
 
-        boostDuration = boostOrigin;
+        boostDuration = GM.enemyDataManager.boostOrigin;
         isLeft = false;
 
         if (!isNamed)
@@ -87,7 +87,7 @@ public class Enemy : Entity
                     break;
                 case SpawnSeedManager.Special.boots:
                     moveSpeed *= 2f;
-                    boostDuration = boostOrigin * 0.5f;
+                    boostDuration = GM.enemyDataManager.boostOrigin * 0.5f;
                     break;
                 case SpawnSeedManager.Special.anger:
                     damage = (int)(damage * 1.5f);
@@ -182,7 +182,6 @@ public class Enemy : Entity
         }
     }
 
-    float boostOrigin = 3f;
     float boostDuration = 3f;
     IEnumerator InitBoost()
     {

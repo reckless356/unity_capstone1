@@ -131,7 +131,7 @@ public class Summon : Entity
         stat = GM.data.summonDatas[(int)index].star[s];
         curHp = stat.hp;
         rb.mass = stat.weight;
-        knockbackMult = 0.3f / rb.mass;
+        knockbackMult = 0.2f / rb.mass;
         isLeft = false;
         switch (s)
         {
@@ -139,10 +139,10 @@ public class Summon : Entity
                 transform.localScale = Vector3.one;
                 break;
             case 1:
-                transform.localScale = Vector3.one * 1.15f;
+                transform.localScale = Vector3.one * 1.2f;
                 break;
             case 2:
-                transform.localScale = Vector3.one * 1.32f;
+                transform.localScale = Vector3.one * 1.45f;
                 break;
         }
 
