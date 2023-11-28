@@ -250,4 +250,21 @@ public class ShopManager : MonoBehaviour
             GM.player.DropCoin(paybackInt, 1);
         }
     }
+    void Update(){
+        if (Input.GetKeyDown(KeyCode.R)){
+            OnRerollButtonClick();
+        }
+        if (Input.GetKeyDown(KeyCode.F)){
+            OnLevelUpButtonClick();
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha1)){
+            OnBuyButtonClick(0);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha2)){
+            OnBuyButtonClick(1);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3)){
+            OnBuyButtonClick(2);
+        }
+    }
 }
