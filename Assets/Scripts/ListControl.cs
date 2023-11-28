@@ -403,6 +403,8 @@ public class ListControl : MonoBehaviour
         GameObject buttonPrefab;
         GameObject buttonObj;
         Button button;
+        Image buttonImage;
+        Color color;
         TextMeshProUGUI textInChild;
         listNum = 0;
 
@@ -419,6 +421,13 @@ public class ListControl : MonoBehaviour
                     button = buttonObj.GetComponent<Button>();
                     textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
                     textInChild.text = summonList[i, j].Count.ToString();
+                    if (summonList[i,j].Count == 0)
+                    {
+                        buttonImage = button.GetComponent<Image>();
+                        color = buttonImage.color;
+                        color.a = 0.3f;
+                        buttonImage.color = color;
+                    }
                     //button.onClick.AddListener(() => OnButtonClicked());
                 }
             }

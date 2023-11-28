@@ -25,6 +25,8 @@ public class GameManager : MonoBehaviour
     public ListControl listControl;
     public ButtonOver buttonOver;
     public ButtonClicked buttonClicked;
+    public OptionControl optionControl;
+    public OptionSoundControl optionSControl;
     public TimerManager timerManager;
 
     public Data data;
