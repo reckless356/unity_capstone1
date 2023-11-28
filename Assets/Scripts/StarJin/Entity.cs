@@ -444,14 +444,14 @@ public class Entity : MonoBehaviour
                 // 유물능력
                 case 1:
                     maxValue = 3;
-                    power = 0.6f;
+                    power = 0.8f;
                     pos.y += bodyRadius * 2;
                     groundDistance = bodyRadius * (3 + UnityEngine.Random.Range(-1f, 1f));
                     break;
                 // 네임드
                 case 2:
                     maxValue = 5;
-                    power = Mathf.Sqrt(goldTotal) * 0.05f;
+                    power = Mathf.Sqrt(goldTotal) * 0.06f;
                     groundDistance = bodyRadius * (0.6f + UnityEngine.Random.Range(-2f, 2f));
                     break;
             }

@@ -33,6 +33,33 @@ public class RelicDropsSpawner : MonoBehaviour
         print(SetRandomSeed(Data.RelicGrade.rare));
     }
 
+    const int min = 60;
+    int sec = 0;
+    public IEnumerator RelicCoditionTimer()
+    {
+
+        while (sec <= 1800)
+        {
+            DisableRelic(Data.RelicIndex.SummoningRitual, 5);
+            DisableRelic(Data.RelicIndex.LoanShark, 19);
+            DisableRelic(Data.RelicIndex.StolenTreasure, 19);
+            DisableRelic(Data.RelicIndex.BountyHunter, 19);
+
+            yield return Util.wait1sec;
+            sec++;
+        }
+    }
+
+    void DisableRelic(Data.RelicIndex relicIndex, int min)
+    {
+        if (sec == min * 60)
+        {
+            var relicData = GM.data.relicDatas[(int)relicIndex];
+            relicData.dropNum = 0;
+            SetRandomSeed(relicData.grade);
+        }
+    }
+
     // 미 보유중인 유물중에서 등급에 맞는 랜덤 유물 인덱스 반환
     public int GetRandomRelic(Data.RelicGrade grade)
     {

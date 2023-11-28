@@ -169,7 +169,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.GoldenCollector: // case 26
                 GM.listControl.flagThree = true;
-                attM = 0.05f;
+                attM = 0.04f;
                 GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
                 break;
@@ -247,7 +247,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Guv: // case 39
                 GM.listControl.flagMVU = true;
-                mvR = 0.12f;
+                mvR = 0.20f;
                 mvUnit = GM.listControl.MostValuableUnit();
                 IndexSummons(mvUnit, damageM, mvR, plus);
                 IndexSummons(mvUnit, attackSpeedM, mvR, plus);
@@ -258,7 +258,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.LegendarySummon: // case 40
-                mvR = 0.15f;
+                mvR = 0.30f;
                 IndexSummons(mvUnit, damageM, mvR, plus);
                 IndexSummons(mvUnit, attackSpeedM, mvR, plus);
                 IndexSummons(mvUnit, hpM, mvR, plus);
@@ -415,7 +415,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.SilverMine:
                 if (get)
                 {
-                    if (!isSilverMining) StartCoroutine(SilverMine(15));
+                    if (!isSilverMining) StartCoroutine(SilverMine(10));
                 }
                 else isSilverMining = false;
                 break;
@@ -423,7 +423,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenMine:
                 if (get)
                 {
-                    if (!isGoldenMining) StartCoroutine(GoldenMine(5));
+                    if (!isGoldenMining) StartCoroutine(GoldenMine(3));
                 }
                 else isGoldenMining = false;
                 break;
@@ -484,7 +484,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isRevenge = true;
-                    revengeCritA = 2;
+                    revengeCritA = 10;
                 }
                 break;
 
@@ -494,7 +494,7 @@ public partial class RelicManager : MonoBehaviour
                     isLegacy = true;
                     legacyPercent = 0.8f;
                     isRevenge = true;
-                    revengeCritA = 3;
+                    revengeCritA = 20;
                 }
                 break;
 
@@ -514,7 +514,7 @@ public partial class RelicManager : MonoBehaviour
                     isLegacy = true;
                     legacyPercent = 1.0f;
                     isRevenge = true;
-                    revengeCritA = 5;
+                    revengeCritA = 50;
 
                     isBloodyCoin = true;
                 }
@@ -614,6 +614,7 @@ public partial class RelicManager : MonoBehaviour
                 mhUnit = GM.listControl.MostHavingUnit();
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);
+                SpecificSummons(mhUnit, attackSpeedM, mhR * 0.5f, plus);
                 break;
 
             case Data.RelicIndex.LargeFamily: // case 85
@@ -623,9 +624,10 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.TribalSociety: // case 86
                 GM.listControl.flagMHU = true;
-                mhR = 1.2f;
+                mhR = 1.5f;
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);
+                SpecificSummons(mhUnit, attackSpeedM, mhR * 0.5f, plus);
 
                 allR = 0.5f;
                 AllUnit(plus);
