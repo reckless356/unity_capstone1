@@ -160,6 +160,7 @@ public class GoogleSheetManager : MonoBehaviour
         {
             string[] columns = rows[i].Split('\t');
             Data.EnemyStat rowData = data.enemyStats[i - 1]; // 현재 행에 대한 SummonData 참조
+            rowData.index = i - 1;
 
             // 첫 번째 열은 필드 이름이므로 데이터 매핑 시작은 두 번째 열(인덱스 1)부터
             for (int j = 0; j < columns.Length; j++)

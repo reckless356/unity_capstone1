@@ -52,7 +52,7 @@ public class Enemy : Entity
         StartCoroutine(SetDirection());
     }
 
-    Data.EnemyStat enemyStat;
+    public Data.EnemyStat enemyStat;
     // Stat 초기화
     public void InitiateStat(Data.EnemyIndex index, SpawnSeedManager.Special special, int isGiant = 0)
     {

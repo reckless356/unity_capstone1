@@ -30,6 +30,8 @@ public class Boss : Enemy
     protected override void Start()
     {
         base.Start();
+        bodyCollider.enabled = false;
+        isTargetable = false;
     }
 
     float endHealTime = 0;
@@ -122,7 +124,13 @@ public class Boss : Enemy
         if (isElite)
         {
             DropCoin(dropGold, 2);
-            randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common);
+
+            Data.RelicGrade relicGrade = Data.RelicGrade.common;
+            if (enemyStat.index >= 9 && enemyStat.index <= 13) relicGrade = Data.RelicGrade.common;
+            else if (enemyStat.index >= 14 && enemyStat.index <= 17) relicGrade = Data.RelicGrade.uncommon;
+            else if (enemyStat.index >= 18) relicGrade = Data.RelicGrade.rare;
+
+            randomRelic = GM.relicDropsSpawner.GetRandomRelic(relicGrade);
             GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
 
             // Indicator 파괴해주기

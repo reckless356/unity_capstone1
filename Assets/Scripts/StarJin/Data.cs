@@ -260,6 +260,9 @@ public class Data : MonoBehaviour
     [System.Serializable]
     public class EnemyStat
     {
+        /// <summary> 0 ~ 5는 일반, 6 ~ 8는 보스, 9 ~ 19는 엘리트 </summary>
+        public int index;
+
         public int hp; // 시간에 따라 달라지는 체력
         public int originHp; // 0분 시점의 체력
         public int defense;

@@ -127,7 +127,7 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(damageA, 18, plus);
                 break;
             case Data.RelicIndex.SpearOfLonginus: // case 15
-                AllSummons(damageA, 50, plus);
+                AllSummons(damageA, 60, plus);
                 break;
             case Data.RelicIndex.WoodenShield: // case 16
                 AllSummons(defenseA, 1, plus);
@@ -142,7 +142,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.AresGodOfWar: // case 19
                 AllSummons(damageM, 1.00f, plus);
-                AllSummons(damageA, 80, plus);
+                AllSummons(damageA, 10, plus);
                 AllSummons(defenseA, 6, plus);
                 TypeSummons(Data.SummonType.melee, defenseA, 4, plus);
                 break;
@@ -169,24 +169,24 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.GoldenCollector: // case 26
                 GM.listControl.flagThree = true;
-                attM = 0.03f;
+                attM = 0.05f;
                 GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
                 break;
             case Data.RelicIndex.GoldenSword: // case 27
-                StarSummons(2, damageM, 0.20f, plus);
-                StarSummons(2, critA, 20, plus);
+                StarSummons(2, damageM, 0.25f, plus);
+                StarSummons(2, critA, 25, plus);
                 break;
             case Data.RelicIndex.GoldenArmor: // case 28
-                StarSummons(2, hpM, 0.30f, plus);
-                StarSummons(2, defenseM, 0.30f, plus);
-                break;
-            case Data.RelicIndex.GoldenPalace: // case 29
-                StarSummons(2, critA, 40, plus);
                 StarSummons(2, hpM, 0.40f, plus);
                 StarSummons(2, defenseM, 0.40f, plus);
+                break;
+            case Data.RelicIndex.GoldenPalace: // case 29
+                StarSummons(2, critA, 50, plus);
+                StarSummons(2, hpM, 0.50f, plus);
+                StarSummons(2, defenseM, 0.50f, plus);
                 GM.listControl.flagThree = true;
-                attM = 0.05f;
+                attM = 0.08f;
                 GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
                 break;
@@ -195,11 +195,11 @@ public partial class RelicManager : MonoBehaviour
                 TypeSummons(Data.SummonType.melee, defenseM, 0.30f, plus);
                 break;
             case Data.RelicIndex.Latecomers: // case 31
-                TypeSummons(Data.SummonType.ranger, critA, 0.25f, plus);
+                TypeSummons(Data.SummonType.ranger, critA, 0.30f, plus);
                 break;
             case Data.RelicIndex.Scout: // case 32
-                TypeSummons(Data.SummonType.flight, moveSpeedM, 0.20f, plus);
-                TypeSummons(Data.SummonType.flight, attackSpeedM, 0.20f, plus);
+                TypeSummons(Data.SummonType.flight, moveSpeedM, 0.30f, plus);
+                TypeSummons(Data.SummonType.flight, attackSpeedM, 0.30f, plus);
                 break;
             case Data.RelicIndex.PerfectTeamWork: // case 33
                 AllSummons(hpM, 0.30f, plus);
@@ -347,7 +347,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.LoanShark: // case 50
-                int loanCoin = 100;
+                int loanCoin = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.enemyDataManager.goldPerSec);
                 GM.player.PaybackCoin(loanCoin);
                 if (get)
                 {

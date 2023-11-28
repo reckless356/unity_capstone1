@@ -28,10 +28,12 @@ public class SpawnSeedManager : MonoBehaviour
         for (int i = 0; i < threadNum; i++) spawnSeed[i] = new List<SpawnBlock>();
     }
 
+    /// <summary> 게임을 시작하는 함수 (각종 타이머가 시작되는 함수) </summary>
     public IEnumerator PlayGame()
     {
         yield return new WaitForSeconds(0.1f);
         StartCoroutine(PlaySeed(spawnSeed));
+        StartCoroutine(GM.timerManager.StartTimer());
     }
 
     void GenerateNewBlock(List<SpawnBlock> spawnThread, int sec, float spDelay)
