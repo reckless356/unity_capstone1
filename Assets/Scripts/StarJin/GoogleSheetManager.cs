@@ -195,10 +195,10 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].statOrigin.moveSpeed = rowData.star[nextStar - 1].statOrigin.moveSpeed * 1.1f;
             rowData.star[nextStar].statOrigin.sight = rowData.star[nextStar - 1].statOrigin.sight * 1.05f;
             rowData.star[nextStar].statOrigin.weight = rowData.star[nextStar - 1].statOrigin.weight * 2;
-            rowData.star[nextStar].statOrigin.hp = (int)(rowData.star[nextStar - 1].statOrigin.hp * 2.2f);
+            rowData.star[nextStar].statOrigin.hp = (int)(rowData.star[nextStar - 1].statOrigin.hp * 2.55f);
             rowData.star[nextStar].statOrigin.regen = rowData.star[nextStar - 1].statOrigin.regen;
             rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense + 1;
-            rowData.star[nextStar].statOrigin.damage = (int)(rowData.star[nextStar - 1].statOrigin.damage * 3.3f);
+            rowData.star[nextStar].statOrigin.damage = (int)(rowData.star[nextStar - 1].statOrigin.damage * 4f);
             rowData.star[nextStar].statOrigin.attackSpeed = rowData.star[nextStar - 1].statOrigin.attackSpeed;
             rowData.star[nextStar].statOrigin.power = rowData.star[nextStar - 1].statOrigin.power * 2;
             rowData.star[nextStar].statOrigin.crit = rowData.star[nextStar - 1].statOrigin.crit;

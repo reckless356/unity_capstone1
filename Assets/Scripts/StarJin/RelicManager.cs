@@ -305,21 +305,42 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.SummonDiscount:
-                // Logic for SummonDiscount
+                if (get)
+                {
+                    isDiscount = true;
+                    summonDiscount = 0.1f;
+                    GM.shopManager.Refresh();
+                }
                 break;
 
             case Data.RelicIndex.RelicDiscount:
-                // Logic for RelicDiscount
+                if (get)
+                {
+                    isDiscount = true;
+                    relicDiscount = 0.1f;
+                    GM.shopManager.Refresh();
+                }
                 break;
 
             case Data.RelicIndex.Clearance:
-                // Logic for Clearance
+                if (get)
+                {
+                    isDiscount = true;
+                    lastDiscount = 0.3f;
+                    GM.shopManager.Refresh();
+                }
                 break;
 
             case Data.RelicIndex.SpecialDiscountEvent:
-                // Logic for SpecialDiscountEvent
+                if (get)
+                {
+                    isDiscount = true;
+                    summonDiscount = 0.15f;
+                    relicDiscount = 0.15f;
+                    lastDiscount = 0.3f;
+                    GM.shopManager.Refresh();
+                }
                 break;
-
 
             case Data.RelicIndex.Thrifty: // case 49
                 GM.listControl.sellPercent = 0.9f;
@@ -328,8 +349,9 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.LoanShark: // case 50
                 int loanCoin = 100;
                 GM.player.PaybackCoin(loanCoin);
-                if (get) {
-                    StartCoroutine(GM.playerData.RelicLoan(loanCoin/10));
+                if (get)
+                {
+                    StartCoroutine(GM.playerData.RelicLoan(loanCoin / 10));
                 }
                 break;
 
@@ -354,10 +376,15 @@ public partial class RelicManager : MonoBehaviour
                 Data.LevelDataBonus.rerollCostM -= 0.5f * plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
-                GM.shopManager.flagPurchase = true;
-                GM.shopManager.Refresh();
+
                 if (get)
                 {
+                    isDiscount = true;
+                    summonDiscount = 0.2f;
+                    relicDiscount = 0.2f;
+                    lastDiscount = 0.3f;
+                    GM.shopManager.Refresh();
+
                     GM.playerData.interestDelay = 2;
 
                     isFreeCoupon = true;
@@ -488,7 +515,7 @@ public partial class RelicManager : MonoBehaviour
                     legacyPercent = 1.0f;
                     isRevenge = true;
                     revengeCritA = 5;
-                    
+
                     isBloodyCoin = true;
                 }
                 break;

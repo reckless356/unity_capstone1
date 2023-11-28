@@ -159,4 +159,9 @@ public partial class RelicManager : MonoBehaviour
     public void UpdateSpecificUnit(int _index, float plus) {
         SpecificSummons(_index, attackSpeedM, allR, plus);
     }
+
+    public float summonDiscount = 0;
+    public float relicDiscount = 0;
+    public float lastDiscount = 0;
+    public bool isDiscount = false;
 }

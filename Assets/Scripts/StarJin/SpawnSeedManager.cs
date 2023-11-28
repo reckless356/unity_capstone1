@@ -104,7 +104,7 @@ public class SpawnSeedManager : MonoBehaviour
         }
 
         // 적들에게 어떤 특수효과를?
-        float normal = -5 * sec / 1800f + specialPercent[0];
+        float normal = -6 * sec / 1800f + specialPercent[0];
         special = (Special)Util.RandomSelect4(normal, specialPercent[1], specialPercent[2], specialPercent[3]);
 
         SpawnBlock block = new SpawnBlock(spawnType, spawnHow, special, tick, enemyTypes);

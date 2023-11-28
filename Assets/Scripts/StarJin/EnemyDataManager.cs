@@ -47,6 +47,7 @@ public class EnemyDataManager : MonoBehaviour
 
     public float scale;
     public float moveSpeed;
+    public float boostOrigin;
 
     public double moreHp = 1;
     public double moreSpawn = 1;
@@ -98,9 +99,11 @@ public class EnemyDataManager : MonoBehaviour
         // 최종 적 방어력
         defense = dpsPerOne * 0.1d / attackMult * moreDMGDEF;
         // 최종 적 이동속도
-        moveSpeed = (float)(_sec / 1800d * 1.5d + 1);
+        moveSpeed = (float)(_sec / 1800d * 1.4d + 1);
         // 최종 적 크기
-        scale = (float)(_sec / 1800d * 1.0d + 1);
+        scale = (float)(_sec / 1800d * 0.8d + 1);
+        // 부스터는 3분까지만
+        boostOrigin = (float)Math.Max(0, 3 - _sec / 60);
 
         spDelay /= moreSpawn;
 
