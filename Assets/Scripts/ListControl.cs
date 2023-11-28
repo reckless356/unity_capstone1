@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 using System;
 using UnityEditor.SceneManagement;
 using TMPro;
+using System.Dynamic;
 
 public class ListControl : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public class ListControl : MonoBehaviour
     
     public GameObject ifPanel;
 
+    GameManager GM;
     PlayerData playerData;
     PlayerSummon playerSummon;
     Data data;
@@ -49,6 +51,7 @@ public class ListControl : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        GM = GameManager.instance;
         playerData = GameManager.instance.playerData;
         playerSummon = GameManager.instance.playerSummon;
         shopManager = GameManager.instance.shopManager;
@@ -113,8 +116,8 @@ public class ListControl : MonoBehaviour
                     {
                         if (summonList[i, j][k] == summon)
                         {
-                            summonList[i, j][k].Sell((int)(data.summonDatas[i].star[j].price * sellPercent));
-                            playerData.gold += (int)(data.summonDatas[i].star[j].price * sellPercent);
+                            Summon cur = summonList[i, j][k];
+                            cur.Sell((int)(cur.boughtPrice * sellPercent));
                             shopManager.Refresh();
                         }
                     }
@@ -123,15 +126,15 @@ public class ListControl : MonoBehaviour
         }
     }
 
-    public void GetRandomUnit()
+    public void GetRandom3StarUnit()
     {
         int randomValue;
 
         randomValue = UnityEngine.Random.Range(18, 20);
-        playerSummon.AddSummon((Data.SummonIndex)randomValue, 0);
+        playerSummon.AddSummon((Data.SummonIndex)randomValue, 0, GM.playerPos, data.summonDatas[randomValue].star[0].price);
     }
 
-    public void SellAllUnit()
+    public void SellAllUnit(float _sellPercent)
     {
         int i, j, k;
 
@@ -143,8 +146,8 @@ public class ListControl : MonoBehaviour
                 {
                     for (k = summonList[i, j].Count - 1; k >= 0; k--)
                     {
-                        summonList[i, j][k].Sell((int)(data.summonDatas[i].star[j].price * 2));
-                        playerData.gold += data.summonDatas[i].star[j].price * 2;
+                        Summon cur = summonList[i, j][k];
+                        cur.Sell((int)(cur.boughtPrice * _sellPercent));
                     }
                 }
             }
@@ -236,10 +239,14 @@ public class ListControl : MonoBehaviour
     public void UpgradeUnit(int i, int j)
     {
         var upgradeSummon = summonList[i, j][0];
+        // 샀던 가격을 다음 성에게 전달
+        upgradeSummon.boughtPrice += summonList[i, j][2].boughtPrice + summonList[i, j][1].boughtPrice;
+
         summonList[i, j][2].Upgrade(upgradeSummon.transform);
         summonList[i, j][1].Upgrade(upgradeSummon.transform);
 
         StartCoroutine(playerSummon.UpgradeSummon(upgradeSummon, j));
+
 
         if (flagUpgrade && j == 1)
         {
@@ -263,7 +270,8 @@ public class ListControl : MonoBehaviour
 
     public void SellUnit(int i, int j)
     {
-        summonList[i, j][0].Sell((int)(data.summonDatas[i].star[j].price * sellPercent));
+        Summon cur = summonList[i, j][0];
+        cur.Sell((int)(cur.boughtPrice * sellPercent));
         shopManager.Refresh();
     }
 

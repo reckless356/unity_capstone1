@@ -150,7 +150,6 @@ public class Summon : Entity
         childSR.color = originColor;
         totalDamage = 0;
         summonedTime = Time.time;
-        boughtPrice = stat.price;
         curIndex = index;
     }
 
@@ -497,8 +496,9 @@ public class Summon : Entity
         // 2성 이상만
         if (stat.star > 0)
         {
-            GM.playerSummon.AddSummon(stat.index, stat.star - 1, transform.position);
-            GM.playerSummon.AddSummon(stat.index, stat.star - 1, transform.position);
+            int childPrice = boughtPrice / 3;
+            GM.playerSummon.AddSummon(stat.index, stat.star - 1, transform.position, childPrice);
+            GM.playerSummon.AddSummon(stat.index, stat.star - 1, transform.position, childPrice);
             GM.shopManager.Refresh();
         }
     }

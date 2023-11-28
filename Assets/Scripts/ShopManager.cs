@@ -179,7 +179,7 @@ public class ShopManager : MonoBehaviour
             {   
                 buyButtonCanvas[buttonIndex].alpha = 0.0f;
                 playerData.gold -= summonPrice[buttonIndex];
-                playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0);
+                Summon buySummon = playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrice[buttonIndex]);
                 buyButton[buttonIndex].interactable = false;
                 buyFlag++;
                 if (buyFlag == 3)

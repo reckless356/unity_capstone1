@@ -242,7 +242,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.SummoningRitual: // case 38
                 GM.listControl.SellRandomUnit();
-                GM.listControl.GetRandomUnit();
+                GM.listControl.GetRandom3StarUnit();
                 break;
 
             case Data.RelicIndex.Guv: // case 39
@@ -614,7 +614,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Restart: // case 89
-                if (get) GM.listControl.SellAllUnit();
+                if (get) GM.listControl.SellAllUnit(2);
                 break;
         }
     }

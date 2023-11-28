@@ -151,17 +151,19 @@ public class PlayerSummon : MonoBehaviour
     /// <summary>
     /// 소환수를 한 마리 추가하는 함수
     /// </summary>
-    public void AddSummon(Data.SummonIndex index, int star, Vector3? pos = null)
+    public Summon AddSummon(Data.SummonIndex index, int star, Vector3? pos = null, int _boughtPrice = 0)
     {
         if (pos == null) pos = transform.position;
         GameObject newSummon = GameManager.instance.pool.Get(index, (Vector3)pos);
 
         Summon summon = newSummon.GetComponent<Summon>();
         summon.InitiateStat(index, star);
+        summon.boughtPrice = _boughtPrice;
 
         int listIndex;
         summons.Add(summon);
 
+        // 유닛을 추가하며 업그레이드 검사
         listControl.AddUnit(summon, (int)index, star);
 
         switch (summon.stat.type)
@@ -182,6 +184,8 @@ public class PlayerSummon : MonoBehaviour
 
         RefreshInfos(summon);
         if (GM.relicManager.isSmallFood) RefreshSummonPopulation();
+
+        return summon;
     }
 
     /// <summary>
