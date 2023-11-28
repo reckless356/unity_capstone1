@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     public OptionControl optionControl;
     public OptionSoundControl optionSControl;
     public TimerManager timerManager;
+    public EndingControl endingControl;
 
     public Data data;
 

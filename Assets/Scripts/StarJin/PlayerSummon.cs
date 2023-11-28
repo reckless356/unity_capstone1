@@ -163,6 +163,7 @@ public class PlayerSummon : MonoBehaviour
         int listIndex;
         summons.Add(summon);
 
+        GM.endingControl.summonNum++;
         // 유닛을 추가하며 업그레이드 검사
         listControl.AddUnit(summon, (int)index, star);
 
@@ -221,6 +222,7 @@ public class PlayerSummon : MonoBehaviour
 
         listControl.DeathUnit(summon);
         listControl.summonList[(int)index, nextStar].Add(summon);
+        GM.endingControl.upgradeNum += 3;
 
         yield return new WaitForSeconds(0.5f);
 

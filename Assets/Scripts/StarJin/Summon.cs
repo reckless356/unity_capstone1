@@ -487,6 +487,7 @@ public class Summon : Entity
         if (GM.relicManager.canBloodRage) GM.relicManager.BloodRage();
         if (GM.relicManager.isLegacy) RelicLegacy();
         if (GM.relicManager.isRevenge) RelicRevenge();
+        GM.endingControl.deadNum++;
         GM.playerSummon.DeleteSummon(this);
     }
 
@@ -528,6 +529,7 @@ public class Summon : Entity
         sellParticle.Clear();
         sellParticle.Play();
 
+        GM.endingControl.sellNum++;
         StartCoroutine(Selling());
         GM.playerSummon.DeleteSummon(this);
     }
