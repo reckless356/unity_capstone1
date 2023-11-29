@@ -422,10 +422,10 @@ public class Entity : MonoBehaviour
     }
 
     /// <summary> type 0 = 일반몹, 1 = 유물능력, 2 = 네임드 </summary>
-    public void DropCoin(float goldTotal, int type, bool bloody = false)
+    public void DropCoin(float goldTotal, int type, int coinValue = -1, bool bloody = false)
     {
         float power = 0, groundDistance = 0;
-        int maxValue = 5;
+        int maxValue = 0;
         int coinGold;
 
         while (goldTotal > 0)
@@ -436,21 +436,21 @@ public class Entity : MonoBehaviour
             {
                 // 일반몹
                 case 0:
-                    maxValue = bloody ? 4 : 2;
+                    maxValue = coinValue == -1 ? 2 : coinValue;
                     power = 0.3f;
                     pos.y += bodyRadius * 1;
                     groundDistance = bodyRadius * (2 + UnityEngine.Random.Range(-0.5f, 0.5f));
                     break;
                 // 유물능력
                 case 1:
-                    maxValue = 3;
+                    maxValue = coinValue == -1 ? 3 : coinValue;
                     power = 0.8f;
                     pos.y += bodyRadius * 2;
                     groundDistance = bodyRadius * (3 + UnityEngine.Random.Range(-1f, 1f));
                     break;
                 // 네임드
                 case 2:
-                    maxValue = 5;
+                    maxValue = coinValue == -1 ? 5 : coinValue;
                     power = Mathf.Sqrt(goldTotal) * 0.06f;
                     groundDistance = bodyRadius * (0.6f + UnityEngine.Random.Range(-2f, 2f));
                     break;

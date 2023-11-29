@@ -264,7 +264,7 @@ public class Enemy : Entity
             else
             {
                 DropCoin(gold, 0);
-                if (GM.relicManager.isBloodyCoin) DropCoin(gold * 1.5f, 0, true);
+                if (GM.relicManager.isBloodyCoin) DropCoin(gold * 1.5f, 0, 4, true);
             }
         }
     }
