@@ -74,6 +74,7 @@ public partial class RelicManager : MonoBehaviour
         CheckCombineFormula(index);
 
         ApplyRelic(index, get);
+        GM.shopManager.Refresh();
 
         // 일단은 정보 갱신을 위해 반복 호출되면서 여러개가 드랍될 아이템은 없음
         if (ownedRelic[(int)index] > 1) print("Owned Relic more than 1 !");
