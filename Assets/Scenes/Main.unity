@@ -277432,6 +277432,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277443,6 +277444,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277454,6 +277456,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277465,6 +277468,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277476,6 +277480,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277487,6 +277492,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277498,6 +277504,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277509,6 +277516,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277520,6 +277528,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277531,6 +277540,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277542,6 +277552,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277553,6 +277564,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277564,6 +277576,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277575,6 +277588,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277586,6 +277600,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277597,6 +277612,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277608,6 +277624,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277619,6 +277636,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277630,6 +277648,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277641,6 +277660,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   - maxSummon: 0
     levelUpCost: 0
@@ -277652,6 +277672,7 @@ MonoBehaviour:
     pCost30: 0
     pCost100: 0
     pCost300: 0
+    pRelic: 0
     sumOfPercent: 0
   relicDatas:
   - index: 0

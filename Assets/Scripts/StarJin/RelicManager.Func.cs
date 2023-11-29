@@ -5,7 +5,7 @@ using UnityEngine;
 public partial class RelicManager : MonoBehaviour
 {
     bool isSilverMining = false;
-    IEnumerator SilverMine(int delay)
+    IEnumerator SilverMine(int delay, int coinValue)
     {
         isSilverMining = true;
         yield return new WaitForSeconds(delay);
@@ -15,7 +15,7 @@ public partial class RelicManager : MonoBehaviour
             {
                 if (summon.stat.star == 1)
                 {
-                    summon.DropCoin(1, 1);
+                    summon.DropCoin(coinValue, 1, 1);
                 }
             }
             yield return new WaitForSeconds(delay);
@@ -23,7 +23,7 @@ public partial class RelicManager : MonoBehaviour
     }
 
     bool isGoldenMining = false;
-    IEnumerator GoldenMine(int delay)
+    IEnumerator GoldenMine(int delay, int coinValue)
     {
         isGoldenMining = true;
         yield return new WaitForSeconds(delay);
@@ -33,7 +33,7 @@ public partial class RelicManager : MonoBehaviour
             {
                 if (summon.stat.star == 2)
                 {
-                    summon.DropCoin(1, 1);
+                    summon.DropCoin(coinValue, 1, 1);
                 }
             }
             yield return new WaitForSeconds(delay);
