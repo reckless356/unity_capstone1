@@ -22,6 +22,7 @@ public class ShopManager : MonoBehaviour
 
     public int[] summonIndex = new int[3];
     public int[] summonPrice = new int[3];
+    public int currentRelicPrice = 0;
 
     public Material cost10Material, cost30Material, cost100Material, cost300Material, rerlicMaterial;
     private int buyFlag = 0;
@@ -97,7 +98,7 @@ public class ShopManager : MonoBehaviour
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
             }else{
                 portrait[i].sprite = GM.relicDropsSpawner.sprites[summonIndex[i] - 21];
-                currentPrice = GM.timeDataManager.relicPrice;
+                currentPrice = currentRelicPrice;
                 summonName[i].text = GM.data.relicDatas[summonIndex[i] - 21].name;
                 buyButton[i].image.material = null;
                 if(GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.common){
@@ -160,6 +161,7 @@ public class ShopManager : MonoBehaviour
         for (int i = 0; i < 3; i++)
         {
             summonIndex[i] = GetRandomIndexByLevel();
+            currentRelicPrice = GM.timeDataManager.relicPrice;
             buyButton[i].interactable = true;
             buyButtonCanvas[i].alpha = 1.0f;
         }
