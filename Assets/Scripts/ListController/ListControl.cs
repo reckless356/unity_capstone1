@@ -278,6 +278,7 @@ public class ListControl : MonoBehaviour
     public void AddUnit(Summon summon, int i, int j)
     {
         summonList[i, j].Add(summon);
+        GM.endingControl.summonList[i,j]++;
         if (summonList[i, j].Count == 3 && j == 0)
         {
             UpgradeUnit(i, j);

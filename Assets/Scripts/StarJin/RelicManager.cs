@@ -65,6 +65,7 @@ public partial class RelicManager : MonoBehaviour
             // 먹었다면 드랍 풀에서 1개 제거
             GM.data.relicDatas[(int)index].dropNum--;
             ownedRelic[(int)index] += 1;
+            GM.endingControl.relicNum++;
         }
         else ownedRelic[(int)index] -= 1;
 

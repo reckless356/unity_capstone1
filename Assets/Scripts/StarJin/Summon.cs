@@ -488,6 +488,7 @@ public class Summon : Entity
         if (GM.relicManager.isLegacy) RelicLegacy();
         if (GM.relicManager.isRevenge) RelicRevenge();
         GM.endingControl.deadNum++;
+        GM.endingControl.summonList[(int)stat.index, stat.star+3] += totalDamage;
         GM.playerSummon.DeleteSummon(this);
     }
 
@@ -530,6 +531,7 @@ public class Summon : Entity
         sellParticle.Play();
 
         GM.endingControl.sellNum++;
+        GM.endingControl.summonList[(int)stat.index, stat.star+3] += totalDamage;
         StartCoroutine(Selling());
         GM.playerSummon.DeleteSummon(this);
     }
@@ -558,6 +560,7 @@ public class Summon : Entity
 
         var soul = GM.pool.Get(PoolManager.PoolIndex.upgradeSoul, transform.position);
         soul.GetComponent<UpgradeSoul>().SetTarget(target);
+        GM.endingControl.summonList[(int)stat.index, stat.star+3] += totalDamage;
 
         StartCoroutine(Upgrading());
         GM.playerSummon.DeleteSummon(this);
@@ -590,5 +593,6 @@ public class Summon : Entity
         damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, textSize);
 
         GM.playerData.gold += gold;
+        GM.endingControl.goldNum += gold;
     }
 }
