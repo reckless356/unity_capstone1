@@ -284,8 +284,10 @@ public class ListControl : MonoBehaviour
         }
         if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count != 0)
         {
+            if (unitFlag[i] == false) {
+                relicManager.UpdateSpecificUnit(i, 1);
+            }
             unitFlag[i] = true;
-            relicManager.UpdateSpecificUnit(i, 1);
         }
         if (flagMVU) {
             int unitPrice = data.summonDatas[i].star[j].price;
