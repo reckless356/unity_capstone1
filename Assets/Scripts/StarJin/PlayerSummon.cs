@@ -222,7 +222,6 @@ public class PlayerSummon : MonoBehaviour
 
         listControl.DeathUnit(summon);
         listControl.summonList[(int)index, nextStar].Add(summon);
-        GM.endingControl.upgradeNum += 3;
 
         yield return new WaitForSeconds(0.5f);
 

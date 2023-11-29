@@ -265,7 +265,7 @@ public class ListControl : MonoBehaviour
         summonList[i, j][1].Upgrade(upgradeSummon.transform);
 
         StartCoroutine(playerSummon.UpgradeSummon(upgradeSummon, j));
-
+        GM.endingControl.upgradeNum++;
 
         if (flagUpgrade && j == 1)
         {

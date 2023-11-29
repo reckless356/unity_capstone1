@@ -17,8 +17,8 @@ public class TimerManager : MonoBehaviour
     public bool isBossOn = false;
     public float temp;
 
-    int minute;
-    int second;
+    public int minute;
+    public int second;
     void Start()
     {
         GM = GameManager.instance;
