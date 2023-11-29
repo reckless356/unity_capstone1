@@ -321,6 +321,7 @@ public class Data : MonoBehaviour
         public int pCost30; // 2코 확률
         public int pCost100; // 3코 확률
         public int pCost300; // 4코 확률
+        public int pRelic; // 유물 확률
         public int sumOfPercent; //확률 합계
 
         public void RefreshBonus()

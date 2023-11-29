@@ -227,7 +227,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "PCOST30", (data, value) => data.pCost30 = int.Parse(value) } ,
             { "PCOST100", (data, value) => data.pCost100 = int.Parse(value) },
             { "PCOST300", (data, value) => data.pCost300 = int.Parse(value) },
-            { "PRELIC", (data, value) => data.rerollCostO = int.Parse(value) },
+            { "PRELIC", (data, value) => data.pRelic = int.Parse(value) },
             { "SUMOFPERCENT", (data, value) => data.sumOfPercent = int.Parse(value) },
             { "REROLLCOST", (data, value) => data.rerollCostO = int.Parse(value) },
         };
