@@ -80,6 +80,20 @@ public class Player : Entity
         return ret;
     }
 
+    protected override IEnumerator Dying()
+    {
+        bodyCollider.enabled = false;
+        for (float f = 1.0f; f > 0; f -= 0.01f)
+        {
+            Color fadeColor = childSR.color;
+            fadeColor.a = f;
+            childSR.color = fadeColor;
+            yield return new WaitForSeconds(0.02f);
+        }
+        // 플레이어는 죽어도 끄지 말자 아직
+        // gameObject.SetActive(false);
+    }
+
     void MovePlayer()
     {
         KeyboradMove();

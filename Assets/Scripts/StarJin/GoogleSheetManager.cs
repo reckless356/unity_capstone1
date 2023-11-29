@@ -349,31 +349,31 @@ public class GoogleSheetManager : MonoBehaviour
 
     void SheetToTimeData(string tsv)
     {
-        TimeDataManager e = GM.timeDataManager;
+        TimeDataManager t = GM.timeDataManager;
         PlayerData p = GM.playerData;
         string[] rows = tsv.Split('\n');
 
         int i = 0;
-        e.initGold = (int)double.Parse(rows[i++].Split('\t')[1]);
-        e.gold0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.gold30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.goldToDPS0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.goldToDPS30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.spDelay0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.spDelay30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.damage0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.hpBouns0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.hpBouns30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.attackMult0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.attackMult30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.difficult = double.Parse(rows[i++].Split('\t')[1]);
-        e.meleeRatio = double.Parse(rows[i++].Split('\t')[1]);
-        e.earningSec = (int)double.Parse(rows[i++].Split('\t')[1]);
-        e.expectDefenseCoe = double.Parse(rows[i++].Split('\t')[1]);
+        t.initGold = (int)double.Parse(rows[i++].Split('\t')[1]);
+        t.gold0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.gold30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.goldToDPS0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.goldToDPS30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.spDelay0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.spDelay30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.damage0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.hpBouns0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.hpBouns30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.attackMult0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.attackMult30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.difficult = double.Parse(rows[i++].Split('\t')[1]);
+        t.meleeRatio = double.Parse(rows[i++].Split('\t')[1]);
+        t.earningSec = (int)double.Parse(rows[i++].Split('\t')[1]);
+        t.expectDefenseCoe = double.Parse(rows[i++].Split('\t')[1]);
         p.hpM15 = float.Parse(rows[i++].Split('\t')[1]);
         p.hpM20 = float.Parse(rows[i++].Split('\t')[1]);
         p.moveSpeedM20 = float.Parse(rows[i++].Split('\t')[1]);
-        e.relicDivide = double.Parse(rows[i++].Split('\t')[1]);
+        t.relicDivide = double.Parse(rows[i++].Split('\t')[1]);
     }
 }
 

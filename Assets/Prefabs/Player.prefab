@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 349206847518101255}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.067, y: 0.81, z: 0}
+  m_LocalPosition: {x: 0.067, y: 0.78, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -382,6 +382,13 @@ MonoBehaviour:
   gold: 20
   level: 1
   maxLevel: 15
+  interestDelay: 4
+  hpM15: 1.2
+  hpM20: 1.1
+  moveSpeedM20: 1.03
+  hpM: 1
+  moveSpeedM: 1
+  savingTotal: 0
 --- !u!114 &3780297755162846502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -395,13 +402,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   childTF: {fileID: 0}
+  bodyCollider: {fileID: 0}
   textureOutline: {fileID: 0}
+  hpCanvas: {fileID: 0}
   GM: {fileID: 0}
   isStun: 0
   isImmune: 0
   isLeft: 0
   isAttacking: 0
   isDied: 0
+  isTargetable: 1
   curHp: 0
   defense: 0
   liststate: 0
@@ -410,6 +420,7 @@ MonoBehaviour:
     cost: 0
     type: 0
     price: 0
+    star: 0
     name: 
     multi: 0
     moveSpeed: 0
@@ -428,21 +439,37 @@ MonoBehaviour:
     projectileNum: 0
     projectileSpeed: 0
     projectileExplosion: 0
+    statBonus:
+      moveSpeedM: 1
+      sightM: 1
+      rangeM: 1
+      weightM: 1
+      hpM: 1
+      regenM: 1
+      defenseM: 1
+      defenseA: 0
+      damageM: 1
+      damageA: 0
+      attackSpeedM: 1
+      powerM: 1
+      critA: 0
+      critDamageA: 0
+      lifestealA: 0
   attackAnimTime:
   - 0
   - 0
   - 0
   attackEndTime: 0
   isDummy: 0
-  isBoss: 0
+  isNamed: 0
   isEnemy: 0
   isPlayer: 1
   hitColor: {r: 1, g: 0.5411765, b: 0.5411765, a: 1}
+  totalDamage: 0
+  maxHp: 50
   spriteTF: {fileID: 5288971939374664688}
   cam: {fileID: 7233961822091108764}
   hpSlider: {fileID: 4420185712464464653}
-  hpFillImage: {fileID: 0}
-  maxHp: 100
   hpRegen: 1
   savedGold: 0
 --- !u!114 &3881182255918928510
@@ -471,6 +498,7 @@ MonoBehaviour:
   baseFlightRadius: 0.8
   spawnIndex: 0
   combatBoss: {fileID: 0}
+  summonPopulation: 0
   camVar: 2.5
   camMul: 1.5
   camPow: 0.3
@@ -508,7 +536,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.16
+  m_Radius: 0.25
 --- !u!50 &1596241823077226211
 Rigidbody2D:
   serializedVersion: 4
@@ -652,7 +680,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3722269451881502325}
   - component: {fileID: 9213031707726847686}
-  - component: {fileID: 8169543027146350782}
   m_Layer: 0
   m_Name: EnemySpawner
   m_TagString: Untagged
@@ -695,29 +722,9 @@ MonoBehaviour:
   - {fileID: 6998726158136816857, guid: 696ac3a9ee03c3948b2caee841aff415, type: 3}
   - {fileID: 6998726158136816857, guid: 4f0a0684d0690f44fa6822c633cb8c84, type: 3}
   - {fileID: 6998726158136816857, guid: 01bf18eda0e755c4f884e4aeb15e1fca, type: 3}
-  dataManager: {fileID: 8169543027146350782}
   enemyIndex: 00000000
   spawnRadius: 12
---- !u!114 &8169543027146350782
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4400854147494489382}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f72c10626b96a8241ba6141e705ef9bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  goldPerSec: 0
-  goldTotal: 0
-  spDelay: 1
-  hp: 0
-  damage: 0
-  dropGold: 0
-  defense: 0
-  sec: 0
+  isSpawnStop: 0
 --- !u!1 &5149116271927233177
 GameObject:
   m_ObjectHideFlags: 0
@@ -880,6 +887,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 601999759778693240}
     m_Modifications:
+    - target: {fileID: 1404807643844390141, guid: 5583771bdffaf4a4f88338d8853c53e6, type: 3}
+      propertyPath: m_FillAmount
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2740128624485220591, guid: 5583771bdffaf4a4f88338d8853c53e6, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -962,7 +973,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6381087853122710897, guid: 5583771bdffaf4a4f88338d8853c53e6, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -0.36
       objectReference: {fileID: 0}
     - target: {fileID: 6381087853122710897, guid: 5583771bdffaf4a4f88338d8853c53e6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
