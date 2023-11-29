@@ -11,7 +11,7 @@ public class SpawnSeedManager : MonoBehaviour
     public enum EnemyType { single, ran1, ran2, ran3, ran6 }
 
     GameManager GM;
-    EnemyDataManager enemyDataManager;
+    TimeDataManager enemyDataManager;
 
     public const int threadNum = 2;
 
@@ -24,7 +24,7 @@ public class SpawnSeedManager : MonoBehaviour
     void Start()
     {
         GM = GameManager.instance;
-        enemyDataManager = GM.enemyDataManager;
+        enemyDataManager = GM.timeDataManager;
         for (int i = 0; i < threadNum; i++) spawnSeed[i] = new List<SpawnBlock>();
     }
 

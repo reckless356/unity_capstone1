@@ -1526,6 +1526,83 @@ Transform:
   - {fileID: 1133743164}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &133188239
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 133188240}
+  - component: {fileID: 133188241}
+  m_Layer: 0
+  m_Name: TimeDataManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &133188240
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133188239}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1950247184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &133188241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133188239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f72c10626b96a8241ba6141e705ef9bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initGold: 20
+  gold0m: 2
+  gold30m: 25
+  goldToDPS0m: 0.7
+  goldToDPS30m: 3
+  spDelay0m: 1
+  spDelay30m: 0.1
+  damage0m: 0.8
+  hpBouns0m: 0.8
+  hpBouns30m: 1.6
+  attackMult0m: 1
+  attackMult30m: 6
+  difficult: 0.6000000238418579
+  meleeRatio: 0.4
+  earningSec: 10
+  expectDefenseCoe: 0.25
+  relicDivide: 30
+  goldPerSec: 0
+  goldTotal: 0
+  spDelay: 1
+  hp: 0
+  damage: 0
+  dropGold: 0
+  defense: 0
+  relicPrice: 0
+  scale: 0
+  moveSpeed: 0
+  boostOrigin: 0
+  moreHp: 1
+  moreSpawn: 1
+  moreGold: 1
+  moreDMGDEF: 1
+  sec: 0
 --- !u!1 &136765737
 GameObject:
   m_ObjectHideFlags: 0
@@ -4332,9 +4409,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1913782094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 62.5, y: -20}
   m_SizeDelta: {x: 115, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &438804774
@@ -6011,9 +6088,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1859837471}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 62.5, y: -20}
   m_SizeDelta: {x: 115, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &544749475
@@ -140450,17 +140527,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &1307391966 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8169543027146350782, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
-  m_PrefabInstance: {fileID: 1607836956833685162}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f72c10626b96a8241ba6141e705ef9bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1315823473
 GameObject:
   m_ObjectHideFlags: 0
@@ -140561,9 +140627,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1120046654}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 62.5, y: -20}
   m_SizeDelta: {x: 115, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1317750873
@@ -210892,7 +210958,7 @@ MonoBehaviour:
   playerData: {fileID: 448327942}
   playerSummon: {fileID: 448327939}
   enemySpawner: {fileID: 775147398}
-  enemyDataManager: {fileID: 1307391966}
+  timeDataManager: {fileID: 133188241}
   spawnSeedManager: {fileID: 791014507}
   bossSpawner: {fileID: 1928855387}
   pool: {fileID: 1499634868}
@@ -210942,6 +211008,7 @@ Transform:
   - {fileID: 1657202711}
   - {fileID: 1928855388}
   - {fileID: 1038968109}
+  - {fileID: 133188240}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1950247187
@@ -278912,38 +278979,6 @@ PrefabInstance:
     - target: {fileID: 2641719158922032893, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 3261417153435916608, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
-      propertyPath: m_FillAmount
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3780297755162846502, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
-      propertyPath: maxHp
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 3780297755162846502, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
-      propertyPath: isDied
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3780297755162846502, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
-      propertyPath: defense
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4258179369168813764, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
-      propertyPath: m_PresetInfoIsWorld
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5651546678423963196, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
-      propertyPath: m_Radius
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 7400026739998496972, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -0.36
-      objectReference: {fileID: 0}
-    - target: {fileID: 7742293652614349211, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.78
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -347,7 +347,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.LoanShark: // case 50
-                int loanCoin = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.enemyDataManager.goldPerSec);
+                int loanCoin = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
                 GM.player.PaybackCoin(loanCoin);
                 if (get)
                 {
@@ -429,23 +429,23 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Larger:
-                GM.enemyDataManager.moreHp += 0.15d * plus;
-                GM.enemyDataManager.moreGold += 0.15d * plus;
+                GM.timeDataManager.moreHp += 0.15d * plus;
+                GM.timeDataManager.moreGold += 0.15d * plus;
                 break;
 
             case Data.RelicIndex.More:
-                GM.enemyDataManager.moreSpawn += 0.25d * plus;
+                GM.timeDataManager.moreSpawn += 0.25d * plus;
                 break;
 
             case Data.RelicIndex.Strongly:
-                GM.enemyDataManager.moreDMGDEF += 0.5d * plus;
+                GM.timeDataManager.moreDMGDEF += 0.5d * plus;
                 break;
 
             case Data.RelicIndex.EndlessTrials:
-                GM.enemyDataManager.moreHp += 0.20d * plus;
-                GM.enemyDataManager.moreSpawn += 0.3d * plus;
-                GM.enemyDataManager.moreDMGDEF += 0.6d * plus;
-                GM.enemyDataManager.moreGold += 1d * plus;
+                GM.timeDataManager.moreHp += 0.20d * plus;
+                GM.timeDataManager.moreSpawn += 0.3d * plus;
+                GM.timeDataManager.moreDMGDEF += 0.6d * plus;
+                GM.timeDataManager.moreGold += 1d * plus;
                 break;
 
             case Data.RelicIndex.VampiresTeeth:
@@ -499,9 +499,9 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.NemesisGodOfRevenge: // case 69
-                GM.enemyDataManager.moreHp += 0.25d * plus;
-                GM.enemyDataManager.moreSpawn += 0.5d * plus;
-                GM.enemyDataManager.moreDMGDEF += 0.8d * plus;
+                GM.timeDataManager.moreHp += 0.25d * plus;
+                GM.timeDataManager.moreSpawn += 0.5d * plus;
+                GM.timeDataManager.moreDMGDEF += 0.8d * plus;
                 // GM.enemyDataManager.moreGold += 1d * plus; 대신 피묻은 동전
                 TypeSummons(Data.SummonType.melee, lifeStealA, 5, plus);
                 if (get)
@@ -544,7 +544,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.Subsidy:
                 if (get)
                 {
-                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.enemyDataManager.goldPerSec);
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
                     GM.player.DropCoin(gold, 1);
                 }
                 break;
@@ -568,7 +568,7 @@ public partial class RelicManager : MonoBehaviour
                 GM.shopManager.Refresh();
                 if (get)
                 {
-                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.enemyDataManager.goldPerSec);
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
                     GM.player.DropCoin(gold, 1);
                 }
                 break;
@@ -578,7 +578,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.GoldenGoblin:
-                GM.enemyDataManager.moreGold += 0.18d * plus;
+                GM.timeDataManager.moreGold += 0.18d * plus;
                 if (get)
                 {
                     GM.playerSummon.AddSummon(Data.SummonIndex.goblin, 2);
@@ -591,7 +591,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.RichTreasureHunter:
-                GM.enemyDataManager.moreGold += 0.3d * plus;
+                GM.timeDataManager.moreGold += 0.3d * plus;
                 if (get) bountyHunterM = 3;
                 break;
 

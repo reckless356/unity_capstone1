@@ -9,7 +9,7 @@ public class GoogleSheetManager : MonoBehaviour
 {
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
     const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:M21";
-    const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:I21";
+    const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
     const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=135322531&&range=B2:I89";
     const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=140524691&&range=A2:B31";
 
@@ -227,6 +227,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "PCOST30", (data, value) => data.pCost30 = int.Parse(value) } ,
             { "PCOST100", (data, value) => data.pCost100 = int.Parse(value) },
             { "PCOST300", (data, value) => data.pCost300 = int.Parse(value) },
+            { "PRELIC", (data, value) => data.pRelic = int.Parse(value) },
             { "SUMOFPERCENT", (data, value) => data.sumOfPercent = int.Parse(value) },
             { "REROLLCOST", (data, value) => data.rerollCostO = int.Parse(value) },
         };
@@ -348,30 +349,31 @@ public class GoogleSheetManager : MonoBehaviour
 
     void SheetToTimeData(string tsv)
     {
-        EnemyDataManager e = GM.enemyDataManager;
+        TimeDataManager t = GM.timeDataManager;
         PlayerData p = GM.playerData;
         string[] rows = tsv.Split('\n');
 
         int i = 0;
-        e.initGold = (int)double.Parse(rows[i++].Split('\t')[1]);
-        e.gold0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.gold30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.goldToDPS0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.goldToDPS30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.spDelay0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.spDelay30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.damage0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.hpBouns0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.hpBouns30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.attackMult0m = double.Parse(rows[i++].Split('\t')[1]);
-        e.attackMult30m = double.Parse(rows[i++].Split('\t')[1]);
-        e.difficult = double.Parse(rows[i++].Split('\t')[1]);
-        e.meleeRatio = double.Parse(rows[i++].Split('\t')[1]);
-        e.earningSec = (int)double.Parse(rows[i++].Split('\t')[1]);
-        e.expectDefenseCoe = double.Parse(rows[i++].Split('\t')[1]);
+        t.initGold = (int)double.Parse(rows[i++].Split('\t')[1]);
+        t.gold0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.gold30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.goldToDPS0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.goldToDPS30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.spDelay0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.spDelay30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.damage0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.hpBouns0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.hpBouns30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.attackMult0m = double.Parse(rows[i++].Split('\t')[1]);
+        t.attackMult30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.difficult = double.Parse(rows[i++].Split('\t')[1]);
+        t.meleeRatio = double.Parse(rows[i++].Split('\t')[1]);
+        t.earningSec = (int)double.Parse(rows[i++].Split('\t')[1]);
+        t.expectDefenseCoe = double.Parse(rows[i++].Split('\t')[1]);
         p.hpM15 = float.Parse(rows[i++].Split('\t')[1]);
         p.hpM20 = float.Parse(rows[i++].Split('\t')[1]);
         p.moveSpeedM20 = float.Parse(rows[i++].Split('\t')[1]);
+        t.relicDivide = double.Parse(rows[i++].Split('\t')[1]);
     }
 }
 

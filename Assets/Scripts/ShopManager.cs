@@ -134,6 +134,7 @@ public class ShopManager : MonoBehaviour
             }
         }
     }
+
     public void RandomizeShop()
     {
         for (int i = 0; i < 3; i++)
@@ -144,8 +145,20 @@ public class ShopManager : MonoBehaviour
         }
         buyFlag = 0;
 
+        // // 일반4, 고급3, 레어1의 비율로 등장
+        // int grade = Util.RandomSelect3(4, 3, 1);
+        // int randomRelic = GM.relicDropsSpawner.GetRandomRelic((Data.RelicGrade)grade);
+
+        // // 유물 가격은 일반1배, 고급2배, 레어4배 
+        // int relicPrice = GM.timeDataManager.relicPrice;
+        // if (grade == 1) relicPrice *= 2;
+        // else if (grade == 2) relicPrice *= 4;
+
+        // int p = data.levelDatas[playerData.level].pRelic;
+
         Refresh();
     }
+
     private int GetRandomIndexByLevel()
     {
         int tmp = Random.Range(0, 100);
@@ -260,20 +273,26 @@ public class ShopManager : MonoBehaviour
             GM.player.DropCoin(paybackInt, 1);
         }
     }
-    void Update(){
-        if (Input.GetKeyDown(KeyCode.R)){
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
             OnRerollButtonClick();
         }
-        if (Input.GetKeyDown(KeyCode.F)){
+        if (Input.GetKeyDown(KeyCode.F))
+        {
             OnLevelUpButtonClick();
         }
-        if (Input.GetKeyDown(KeyCode.Alpha1)){
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
             OnBuyButtonClick(0);
         }
-        if (Input.GetKeyDown(KeyCode.Alpha2)){
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
             OnBuyButtonClick(1);
         }
-        if (Input.GetKeyDown(KeyCode.Alpha3)){
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
             OnBuyButtonClick(2);
         }
     }
