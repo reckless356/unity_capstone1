@@ -7,18 +7,44 @@ using System.Text.RegularExpressions;
 using System;
 using UnityEditor.SceneManagement;
 using TMPro;
+using System.Dynamic;
 
 public class ButtonOver : MonoBehaviour
 {
     ListControl listControl;
+    Data data;
     private GameObject infoPanel;
     private GameObject canvasContent;
     public GameObject ifPanel;
     private int index, star;
+    private Sprite[] summonPortrait = new Sprite[21];
 
     void Start()
     {
         listControl = GameManager.instance.listControl;
+        data = GameManager.instance.data;
+
+        summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
+        summonPortrait[1] = Resources.Load<Sprite>("UI/summon/Skeleton");
+        summonPortrait[2] = Resources.Load<Sprite>("UI/summon/Slime");
+        summonPortrait[3] = Resources.Load<Sprite>("UI/summon/Crab");
+        summonPortrait[4] = Resources.Load<Sprite>("UI/summon/Mushroom");
+        summonPortrait[5] = Resources.Load<Sprite>("UI/summon/Bat");
+        summonPortrait[6] = Resources.Load<Sprite>("UI/summon/GhostWolf");
+        summonPortrait[7] = Resources.Load<Sprite>("UI/summon/GroundFrog");
+        summonPortrait[8] = Resources.Load<Sprite>("UI/summon/Golem");
+        summonPortrait[9] = Resources.Load<Sprite>("UI/summon/FireWorm");
+        summonPortrait[10] = Resources.Load<Sprite>("UI/summon/Huntress");
+        summonPortrait[11] = Resources.Load<Sprite>("UI/summon/Demon");
+        summonPortrait[12] = Resources.Load<Sprite>("UI/summon/Arachne");
+        summonPortrait[13] = Resources.Load<Sprite>("UI/summon/DarkKnight");
+        summonPortrait[14] = Resources.Load<Sprite>("UI/summon/Minotaur");
+        summonPortrait[15] = Resources.Load<Sprite>("UI/summon/FireDemon");
+        summonPortrait[16] = Resources.Load<Sprite>("UI/summon/DemonMage");
+        summonPortrait[17] = Resources.Load<Sprite>("UI/summon/BabyDragon");
+        summonPortrait[18] = Resources.Load<Sprite>("UI/summon/RhinoTroll");
+        summonPortrait[19] = Resources.Load<Sprite>("UI/summon/Mage");
+        summonPortrait[20] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
 
         canvasContent = GameObject.Find("ListCanvas");
         infoPanel = Resources.Load<GameObject>("InfoPanel");
@@ -49,6 +75,8 @@ public class ButtonOver : MonoBehaviour
         RectTransform buttonRect = buttonObj.GetComponent<RectTransform>();
         RectTransform rectTransform = canvasContent.GetComponent<RectTransform>();
         Vector3 buttonPosition = rectTransform.InverseTransformPoint(buttonObj.transform.position);
+        TextMeshProUGUI[] textInChild;
+        Image summonImage;
         if (s == "") return;
         n = int.Parse(s) - 1;
         index = n / 3;
@@ -61,18 +89,30 @@ public class ButtonOver : MonoBehaviour
         textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
         int num = int.Parse(textInChild.text);
 */
-        if (listControl.summonList[index, star].Count > 0)
-        {/*
+        ifPanel = GameObject.Find("InfoPanel(Clone)");
+        if (listControl.summonList[index, star].Count > 0 && ifPanel == null)
+        {
             ifPanel = Instantiate(infoPanel, canvasContent.transform);
-            Debug.Log(ifPanel.transform.position.x);
+            textInChild = ifPanel.GetComponentsInChildren<TextMeshProUGUI>();
+            summonImage = ifPanel.transform.Find("InfoImage").GetComponent<Image>();
+            textInChild[0].text = (star+1).ToString();
+            textInChild[1].text = data.summonDatas[index].star[star].name;
+            textInChild[2].text = data.summonDatas[index].star[star].hp.ToString();
+            textInChild[3].text = data.summonDatas[index].star[star].defense.ToString();
+            textInChild[4].text = data.summonDatas[index].star[star].damage.ToString();
+            textInChild[5].text = data.summonDatas[index].star[star].attackSpeed.ToString();
+            textInChild[6].text = data.summonDatas[index].star[star].range.ToString();
+            textInChild[7].text = data.summonDatas[index].star[star].crit.ToString();
+            summonImage.sprite = summonPortrait[index];
+
             if (mousePos.y > Screen.height * 0.3)
             {
-                ifPanel.transform.position = new Vector3(-300, 50, 0);
+                ifPanel.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y - buttonRect.rect.height*1.5f, 0);
             }
             else
             {
-                ifPanel.transform.position = new Vector3(buttonObj.transform.position.x + buttonRect.rect.width, buttonObj.transform.position.y, 0);
-            }*/
+                ifPanel.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y + buttonRect.rect.height*1.5f, 0);
+            }
         }
     }
 

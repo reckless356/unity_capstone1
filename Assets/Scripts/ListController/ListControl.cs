@@ -18,16 +18,14 @@ public class ListControl : MonoBehaviour
     private GameObject scrollViewContent;
     private GameObject listPanel;
     private CanvasGroup canvasGroup;
-    
+
     public GameObject ifPanel;
 
     GameManager GM;
     PlayerData playerData;
     PlayerSummon playerSummon;
     Data data;
-    Level level;
     ShopManager shopManager;
-    ButtonOver buttonOver;
     RelicManager relicManager;
     Player player;
 
@@ -56,7 +54,6 @@ public class ListControl : MonoBehaviour
         playerSummon = GameManager.instance.playerSummon;
         shopManager = GameManager.instance.shopManager;
         data = GameManager.instance.data;
-        buttonOver = GameManager.instance.buttonOver;
         relicManager = GameManager.instance.relicManager;
         shopManager = GameManager.instance.shopManager;
         player = GameManager.instance.player;
@@ -79,7 +76,8 @@ public class ListControl : MonoBehaviour
         canvasGroup.alpha = 0.3f;
     }
 
-    public void UpdateThree() {
+    public void UpdateThree()
+    {
         relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, -1);
         relicManager.GetCurrentThree();
         relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, 1);
@@ -98,7 +96,8 @@ public class ListControl : MonoBehaviour
 
     public void SellRandomUnit()
     {
-        if (playerSummon.summons.Count == 0) {
+        if (playerSummon.summons.Count == 0)
+        {
             return;
         }
         int i, j, k, randomValue;
@@ -175,15 +174,18 @@ public class ListControl : MonoBehaviour
             }
             else if (mostNum == tempNum)
             {
-                if (i%6 > mostUnit%6)
+                if (i % 6 > mostUnit % 6)
                 {
                     mostUnit = i;
                 }
-                else if (i%6 == mostUnit%6) {
-                    if (summonList[i,2].Count > summonList[mostUnit,2].Count) {
+                else if (i % 6 == mostUnit % 6)
+                {
+                    if (summonList[i, 2].Count > summonList[mostUnit, 2].Count)
+                    {
                         mostUnit = i;
                     }
-                    else if (summonList[i,2].Count == summonList[mostUnit,2].Count && summonList[i,1].Count > summonList[mostUnit,1].Count) {
+                    else if (summonList[i, 2].Count == summonList[mostUnit, 2].Count && summonList[i, 1].Count > summonList[mostUnit, 1].Count)
+                    {
                         mostUnit = i;
                     }
                 }
@@ -199,34 +201,42 @@ public class ListControl : MonoBehaviour
         unitNum = -1;
         mostUnit = -1;
         mostPrice = -1;
-        for (i=0;i<21;i++) {
-            for (j=0;j<3;j++) {
-                if (summonList[i,j].Count > 0) {
-                    if (data.summonDatas[i].star[j].price > mostPrice) {
-                        unitNum = summonList[i,j].Count;
-                        mostUnit = i*3+j;
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j].Count > 0)
+                {
+                    if (data.summonDatas[i].star[j].price > mostPrice)
+                    {
+                        unitNum = summonList[i, j].Count;
+                        mostUnit = i * 3 + j;
                         mostPrice = data.summonDatas[i].star[j].price;
                     }
-                    else if (data.summonDatas[i].star[j].price == mostPrice) {
-                        if (summonList[i,j].Count > unitNum) {
-                            unitNum = summonList[i,j].Count;
-                            mostUnit = i*3+j;
+                    else if (data.summonDatas[i].star[j].price == mostPrice)
+                    {
+                        if (summonList[i, j].Count > unitNum)
+                        {
+                            unitNum = summonList[i, j].Count;
+                            mostUnit = i * 3 + j;
                         }
-                        else if (summonList[i,j].Count == unitNum && j < mostUnit%3) {
-                            unitNum = summonList[i,j].Count;
-                            mostUnit = i*3+j;
+                        else if (summonList[i, j].Count == unitNum && j < mostUnit % 3)
+                        {
+                            unitNum = summonList[i, j].Count;
+                            mostUnit = i * 3 + j;
                         }
                     }
                 }
             }
         }
-        
+
         return mostUnit;
     }
 
     public void SellTillPayback(int loanCoin)
     {
-        while (playerData.gold < loanCoin) {
+        while (playerData.gold < loanCoin)
+        {
             if (playerSummon.summons.Count == 0)
             {
                 break;
@@ -238,6 +248,15 @@ public class ListControl : MonoBehaviour
 
     public void UpgradeUnit(int i, int j)
     {
+        if (buttonX == i && buttonY == j && summonList[i,j].Count == 3)
+        {
+            Debug.Log("1");
+            buttonX = -1;
+            buttonY = -1;
+            ifPanel = GameObject.Find("InfoPanel(Clone)");
+            Destroy(ifPanel);
+        }
+
         var upgradeSummon = summonList[i, j][0];
         // 샀던 가격을 다음 성에게 전달
         upgradeSummon.boughtPrice += summonList[i, j][2].boughtPrice + summonList[i, j][1].boughtPrice;
@@ -263,7 +282,8 @@ public class ListControl : MonoBehaviour
             shopManager.Refresh();
         }
 
-        if (flagThree && j == 1) {
+        if (flagThree && j == 1)
+        {
             UpdateThree();
         }
     }
@@ -278,7 +298,7 @@ public class ListControl : MonoBehaviour
     public void AddUnit(Summon summon, int i, int j)
     {
         summonList[i, j].Add(summon);
-        GM.endingControl.summonList[i,j]++;
+        GM.endingControl.summonList[i, j]++;
         if (summonList[i, j].Count == 3 && j == 0)
         {
             UpgradeUnit(i, j);
@@ -288,23 +308,30 @@ public class ListControl : MonoBehaviour
             unitFlag[i] = true;
             relicManager.UpdateSpecificUnit(i, 1);
         }
-        if (flagMVU) {
+        if (flagMVU)
+        {
             int unitPrice = data.summonDatas[i].star[j].price;
-            if (unitPrice > mostPrice) {
-                relicManager.UpdateMVUnit(i*3+j);
+            if (unitPrice > mostPrice)
+            {
+                relicManager.UpdateMVUnit(i * 3 + j);
             }
-            else if (unitPrice == mostPrice) {
-                if (summonList[i,j].Count > unitNum) {
-                    relicManager.UpdateMVUnit(i*3+j);
+            else if (unitPrice == mostPrice)
+            {
+                if (summonList[i, j].Count > unitNum)
+                {
+                    relicManager.UpdateMVUnit(i * 3 + j);
                 }
-                else if (summonList[i,j].Count == unitNum && j < mostUnit%3) {
-                    relicManager.UpdateMVUnit(i*3+j);
+                else if (summonList[i, j].Count == unitNum && j < mostUnit % 3)
+                {
+                    relicManager.UpdateMVUnit(i * 3 + j);
                 }
             }
         }
-        if (flagMHU) {
+        if (flagMHU)
+        {
             int unitNum = MostHavingUnit();
-            if (unitNum != relicManager.mhUnit) {
+            if (unitNum != relicManager.mhUnit)
+            {
                 relicManager.UpdateMHUnit(unitNum);
             }
         }
@@ -325,8 +352,9 @@ public class ListControl : MonoBehaviour
                     {
                         if (summonList[i, j][k] == summon)
                         {
-                            if (summon.liststate == 1 & summonList[i,j].Count > k+1) {
-                                summonList[i,j][k+1].liststate = 1;
+                            if (summon.liststate == 1 & summonList[i, j].Count > k + 1)
+                            {
+                                summonList[i, j][k + 1].liststate = 1;
                             }
                             summonList[i, j].RemoveAt(k);
                             if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count == 0 && unitFlag[i])
@@ -334,7 +362,8 @@ public class ListControl : MonoBehaviour
                                 unitFlag[i] = false;
                                 relicManager.UpdateSpecificUnit(i, -1);
                             }
-                            if (buttonX == i && buttonY == j) {
+                            if (buttonX == i && buttonY == j)
+                            {
                                 buttonX = -1;
                                 buttonY = -1;
                                 ifPanel = GameObject.Find("InfoPanel(Clone)");
@@ -344,15 +373,19 @@ public class ListControl : MonoBehaviour
                             {
                                 UpdateThree();
                             }
-                            if (flagMVU) {
+                            if (flagMVU)
+                            {
                                 int mvUnit = MostValuableUnit();
-                                if (mvUnit != relicManager.mvUnit) {
+                                if (mvUnit != relicManager.mvUnit)
+                                {
                                     relicManager.UpdateMVUnit(mvUnit);
                                 }
                             }
-                            if (flagMHU) {
+                            if (flagMHU)
+                            {
                                 int unitNum = MostHavingUnit();
-                                if (unitNum != relicManager.mhUnit) {
+                                if (unitNum != relicManager.mhUnit)
+                                {
                                     relicManager.UpdateMHUnit(unitNum);
                                 }
                             }
@@ -367,25 +400,30 @@ public class ListControl : MonoBehaviour
 
     public void ButtonOver(int i, int j)
     {
-        if (summonList[i,j].Count > 0) {
-            for (int k=summonList[i,j].Count-1;k>=0;k--) {
-                summonList[i,j][k].ShowHpSlider();
+        if (summonList[i, j].Count > 0)
+        {
+            for (int k = summonList[i, j].Count - 1; k >= 0; k--)
+            {
+                summonList[i, j][k].ShowHpSlider();
             }
 
-            summonList[i,j][0].liststate = 1;
+            summonList[i, j][0].liststate = 1;
 
             buttonX = i;
             buttonY = j;
         }
     }
 
-    public void ButtonOut(int i, int j) {
-        if (summonList[i,j].Count > 0) {
-            for (int k=summonList[i,j].Count-1;k>=0;k--) {
-                summonList[i,j][k].HideHpSlider();
+    public void ButtonOut(int i, int j)
+    {
+        if (summonList[i, j].Count > 0)
+        {
+            for (int k = summonList[i, j].Count - 1; k >= 0; k--)
+            {
+                summonList[i, j][k].HideHpSlider();
             }
 
-            summonList[i,j][0].liststate = 0;
+            summonList[i, j][0].liststate = 0;
 
             buttonX = -1;
             buttonY = -1;
@@ -422,7 +460,7 @@ public class ListControl : MonoBehaviour
                     button = buttonObj.GetComponent<Button>();
                     textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
                     textInChild.text = summonList[i, j].Count.ToString();
-                    if (summonList[i,j].Count == 0)
+                    if (summonList[i, j].Count == 0)
                     {
                         buttonImage = button.GetComponent<Image>();
                         color = buttonImage.color;
@@ -446,23 +484,29 @@ public class ListControl : MonoBehaviour
         if (mousePos.x <= Screen.width * 0.18)
         {
             canvasGroup.alpha = 1;
-            if (listNum < 36) {
+            if (listNum < 33)
+            {
                 content.anchoredPosition = scrollPos;
             }
-            else if (wheelInput.y < 0) {
-                if (scrollPos.y < 45 * ((listNum/3) - 12)) {
+            else if (wheelInput.y < 0)
+            {
+                if (scrollPos.y < 45 * ((listNum / 3) - 11) + 10)
+                {
                     scrollPos.y += 15;
                     content.anchoredPosition = scrollPos;
                 }
             }
-            else if (wheelInput.y > 0) {
-                if (scrollPos.y > 0) {
+            else if (wheelInput.y > 0)
+            {
+                if (scrollPos.y > 0)
+                {
                     scrollPos.y -= 15;
                     content.anchoredPosition = scrollPos;
                 }
             }
-            else if (scrollPos.y > 45 * ((listNum/3) - 12)) {
-                scrollPos.y = 45 * ((listNum/3) - 12);
+            else if (scrollPos.y > 45 * ((listNum / 3) - 11) + 10)
+            {
+                scrollPos.y = 45 * ((listNum / 3) - 11) + 10;
                 content.anchoredPosition = scrollPos;
             }
         }
@@ -470,9 +514,10 @@ public class ListControl : MonoBehaviour
         {
             canvasGroup.alpha = 0.3f;
             ifPanel = GameObject.Find("InfoPanel(Clone)");
-            if (ifPanel != null) {
+            if (ifPanel != null)
+            {
                 Destroy(ifPanel);
-            }  
+            }
         }
     }
 }
