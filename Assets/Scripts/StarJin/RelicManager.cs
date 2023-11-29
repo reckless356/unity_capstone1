@@ -65,6 +65,7 @@ public partial class RelicManager : MonoBehaviour
             // 먹었다면 드랍 풀에서 1개 제거
             GM.data.relicDatas[(int)index].dropNum--;
             ownedRelic[(int)index] += 1;
+            GM.endingControl.relicNum++;
         }
         else ownedRelic[(int)index] -= 1;
 
@@ -122,13 +123,13 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(damageM, 0.60f, plus);
                 break;
             case Data.RelicIndex.Needle: // case 13
-                AllSummons(damageA, 6, plus);
+                AllSummons(damageA, 10, plus);
                 break;
             case Data.RelicIndex.Spear: // case 14
-                AllSummons(damageA, 18, plus);
+                AllSummons(damageA, 30, plus);
                 break;
             case Data.RelicIndex.SpearOfLonginus: // case 15
-                AllSummons(damageA, 60, plus);
+                AllSummons(damageA, 100, plus);
                 break;
             case Data.RelicIndex.WoodenShield: // case 16
                 AllSummons(defenseA, 1, plus);
@@ -143,7 +144,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.AresGodOfWar: // case 19
                 AllSummons(damageM, 1.00f, plus);
-                AllSummons(damageA, 10, plus);
+                AllSummons(damageA, 200, plus);
                 AllSummons(defenseA, 6, plus);
                 TypeSummons(Data.SummonType.melee, defenseA, 4, plus);
                 break;
@@ -416,7 +417,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.SilverMine:
                 if (get)
                 {
-                    if (!isSilverMining) StartCoroutine(SilverMine(10));
+                    if (!isSilverMining) StartCoroutine(SilverMine(15, 4));
                 }
                 else isSilverMining = false;
                 break;
@@ -424,7 +425,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenMine:
                 if (get)
                 {
-                    if (!isGoldenMining) StartCoroutine(GoldenMine(3));
+                    if (!isGoldenMining) StartCoroutine(GoldenMine(15, 10));
                 }
                 else isGoldenMining = false;
                 break;

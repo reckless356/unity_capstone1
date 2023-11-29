@@ -14,6 +14,7 @@ public class ButtonOver : MonoBehaviour
     private GameObject infoPanel;
     private GameObject canvasContent;
     public GameObject ifPanel;
+    private int index, star;
 
     void Start()
     {
@@ -41,15 +42,18 @@ public class ButtonOver : MonoBehaviour
 
     public void OnPointerEnterCallback(PointerEventData eventData)
     {
-        int i, j, n;
+        int n;
         Vector3 mousePos = Input.mousePosition;
         string s = Regex.Replace(eventData.pointerEnter.name, @"\D", "");
         GameObject buttonObj = eventData.pointerEnter;
+        RectTransform buttonRect = buttonObj.GetComponent<RectTransform>();
+        RectTransform rectTransform = canvasContent.GetComponent<RectTransform>();
+        Vector3 buttonPosition = rectTransform.InverseTransformPoint(buttonObj.transform.position);
         if (s == "") return;
         n = int.Parse(s) - 1;
-        i = n / 3;
-        j = n % 3;
-        listControl.ButtonOver(i,j);
+        index = n / 3;
+        star = n % 3;
+        listControl.ButtonOver(index, star);
 /*
         Button button;
         TextMeshProUGUI textInChild;
@@ -57,30 +61,23 @@ public class ButtonOver : MonoBehaviour
         textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
         int num = int.Parse(textInChild.text);
 */
-        if (listControl.summonList[i, j].Count > 0)
-        {
-            /*ifPanel = Instantiate(infoPanel, canvasContent.transform);
+        if (listControl.summonList[index, star].Count > 0)
+        {/*
+            ifPanel = Instantiate(infoPanel, canvasContent.transform);
+            Debug.Log(ifPanel.transform.position.x);
             if (mousePos.y > Screen.height * 0.3)
             {
-                ifPanel.transform.position = new Vector3(buttonObj.transform.position.x + 70, buttonObj.transform.position.y - 60, 0);
+                ifPanel.transform.position = new Vector3(-300, 50, 0);
             }
             else
             {
-                ifPanel.transform.position = new Vector3(buttonObj.transform.position.x + 70, buttonObj.transform.position.y + 70, 0);
+                ifPanel.transform.position = new Vector3(buttonObj.transform.position.x + buttonRect.rect.width, buttonObj.transform.position.y, 0);
             }*/
         }
     }
 
     public void OnPointerExitCallback(PointerEventData eventData) {
-        int i, j, n;
-        Vector3 mousePos = Input.mousePosition;
-        string s = Regex.Replace(eventData.pointerEnter.name, @"\D", "");
-        GameObject buttonObj = eventData.pointerEnter;
-        if (s == "") return;
-        n = int.Parse(s) - 1;
-        i = n / 3;
-        j = n % 3;
-        listControl.ButtonOut(i,j);
+        listControl.ButtonOut(index,star);
 
         if (ifPanel != null) {
             Destroy(ifPanel);

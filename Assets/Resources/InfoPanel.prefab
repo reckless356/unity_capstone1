@@ -36,7 +36,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 75, y: -40}
   m_SizeDelta: {x: 150, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &382325111887803671
@@ -103,7 +103,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unitFlag: 000000000000000000000000000000000000000000
+  ifPanel: {fileID: 0}
   sellPercent: 0.5
   flagUpgrade: 0
   flagReroll: 0
-  attM: 0
+  flagThree: 0
+  flagMVU: 0
+  unitNum: -1
+  mostUnit: -1
+  mostPrice: -1
+  flagMHU: 0

@@ -256,6 +256,7 @@ public class Enemy : Entity
         // 일반적 보상 드랍
         if (!isNamed)
         {
+            GM.endingControl.enemyNum[enemyStat.index]++;
             // Stolen Treasure
             if (GM.relicManager.isStolen)
                 GM.relicManager.stolenGold += gold;
@@ -263,7 +264,7 @@ public class Enemy : Entity
             else
             {
                 DropCoin(gold, 0);
-                if (GM.relicManager.isBloodyCoin) DropCoin(gold * 1.5f, 0, true);
+                if (GM.relicManager.isBloodyCoin) DropCoin(gold * 1.5f, 0, 4, true);
             }
         }
     }

@@ -278,11 +278,12 @@ public class ListControl : MonoBehaviour
     public void AddUnit(Summon summon, int i, int j)
     {
         summonList[i, j].Add(summon);
+        GM.endingControl.summonList[i,j]++;
         if (summonList[i, j].Count == 3 && j == 0)
         {
             UpgradeUnit(i, j);
         }
-        if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count != 0)
+        if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count != 0 && unitFlag[i] == false)
         {
             unitFlag[i] = true;
             relicManager.UpdateSpecificUnit(i, 1);
@@ -328,7 +329,7 @@ public class ListControl : MonoBehaviour
                                 summonList[i,j][k+1].liststate = 1;
                             }
                             summonList[i, j].RemoveAt(k);
-                            if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count == 0)
+                            if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count == 0 && unitFlag[i])
                             {
                                 unitFlag[i] = false;
                                 relicManager.UpdateSpecificUnit(i, -1);

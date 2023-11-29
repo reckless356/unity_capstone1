@@ -208,7 +208,7 @@ public class ShopManager : MonoBehaviour
     {
         // 구매 후의 소환수 개수가 최대 개수를 넘지 않는지
         float afterBuy;
-        if (GM.relicManager.isSmallFood)
+        if (GM.relicManager.isSmallFood || summonIndex[buttonIndex] < 21)
         {
             int c = data.summonDatas[summonIndex[buttonIndex]].star[0].cost;
             float smallSummon = GM.relicManager.smallFoods[c - 1];

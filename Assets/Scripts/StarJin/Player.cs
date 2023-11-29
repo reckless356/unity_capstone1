@@ -202,5 +202,6 @@ public class Player : Entity
         damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, textSize);
 
         GM.playerData.gold += gold;
+        GM.endingControl.goldNum += gold;
     }
 }
