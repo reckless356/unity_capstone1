@@ -45,7 +45,7 @@ public class PlayerData : MonoBehaviour
         {
             yield return new WaitForSeconds(interestDelay);
 
-            maxInterest = (int)GM.enemyDataManager.goldPerSec * 2;
+            maxInterest = (int)GM.timeDataManager.goldPerSec * 2;
             interest = gold / 100;
             if (interest > maxInterest) interest = maxInterest;
 
