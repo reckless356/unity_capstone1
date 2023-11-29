@@ -99,6 +99,7 @@ public class ShopManager : MonoBehaviour
                 portrait[i].sprite = GM.relicDropsSpawner.sprites[summonIndex[i] - 21];
                 currentPrice = GM.timeDataManager.relicPrice;
                 summonName[i].text = GM.data.relicDatas[summonIndex[i] - 21].name;
+                buyButton[i].image.material = null;
                 if(GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.common){
                     portrait[i].material = GM.lvEvent.commonMaterial;
                 }else if(GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.uncommon){
