@@ -137,13 +137,13 @@ public class InfoManager : MonoBehaviour
     }
 
     void Update(){
-        if (Input.GetKeyDown(KeyCode.E)){
+        if (Input.GetKeyDown(KeyCode.E) ){
             ToggleUI();
         }
     }
     public void ToggleUI(){
-        canvas.SetActive(!canvas.activeSelf);
-        if(canvas.activeSelf == true){
+        if(canvas.activeSelf == false && Time.timeScale == 1.0f){
+            canvas.SetActive(true);
             SetImage();
             if(flag == 0){
                 SetDpsPanel();
@@ -151,8 +151,9 @@ public class InfoManager : MonoBehaviour
                 SetTotalDamagePanel();
             }
             Time.timeScale = 0.0f;
-        }else{
-            RemoveImage(scrollViewContent);
+        }else if(canvas.activeSelf == true){
+            canvas.SetActive(false);
+             RemoveImage(scrollViewContent);
             RemoveImage(scrollViewContentDps);
             Time.timeScale = 1.0f;
         }
