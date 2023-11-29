@@ -68,7 +68,7 @@ public class TimeDataManager : MonoBehaviour
     {
         if (_sec < 0) _sec = 0;
         int min = _sec / 60;
-        int relicSec = (_sec + 1800) / 2;
+        int relicSec = (_sec * 3 + 1800 * 2) / 5;
 
         // level은 0~119초에 1, 120~239초에 2, ...
         int level = _sec / 120 + 1;
