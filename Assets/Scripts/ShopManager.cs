@@ -134,6 +134,7 @@ public class ShopManager : MonoBehaviour
             }
         }
     }
+
     public void RandomizeShop()
     {
         for (int i = 0; i < 3; i++)
@@ -146,6 +147,7 @@ public class ShopManager : MonoBehaviour
 
         Refresh();
     }
+    
     private int GetRandomIndexByLevel()
     {
         int tmp = Random.Range(0, 100);

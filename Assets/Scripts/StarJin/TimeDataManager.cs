@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 
-public class EnemyDataManager : MonoBehaviour
+public class TimeDataManager : MonoBehaviour
 {
     GameManager GM;
     Data data;
@@ -26,6 +26,7 @@ public class EnemyDataManager : MonoBehaviour
     public double meleeRatio = 0.4d;
     public int earningSec = 10;
     public double expectDefenseCoe = 0.25;
+    public double relicDivide = 30;
 
     public double goldPerSec;
     public double goldTotal;
@@ -44,6 +45,7 @@ public class EnemyDataManager : MonoBehaviour
     public double damage;
     public double dropGold;
     public double defense;
+    public int relicPrice;
 
     public float scale;
     public float moveSpeed;
@@ -66,6 +68,7 @@ public class EnemyDataManager : MonoBehaviour
     {
         if (_sec < 0) _sec = 0;
         int min = _sec / 60;
+        int relicSec = (_sec + 1800) / 2;
 
         // level은 0~119초에 1, 120~239초에 2, ...
         int level = _sec / 120 + 1;
@@ -73,12 +76,17 @@ public class EnemyDataManager : MonoBehaviour
 
         double A = Math.Pow(gold30m / gold0m, _sec / 1800d);
         double A_ = Math.Pow(gold30m / gold0m, Math.Max(_sec - earningSec - _sec / 60, 0) / 1800d);
+        double Ar_ = Math.Pow(gold30m / gold0m, Math.Max(relicSec - earningSec - relicSec / 60, 0) / 1800d);
         double B = Math.Pow(hpBouns30m / hpBouns0m, _sec / 1800d);
         double C = Math.Pow(attackMult30m / attackMult0m, _sec / 1800d);
         attackMult = attackMult0m * C;
         hpBonus = hpBouns0m * B;
         goldPerSec = gold0m * A;
         goldTotal = gold0m * (A_ - 1) / Math.Log(Math.Pow(gold30m / gold0m, 1 / 1800d)) + initGold;
+
+        double relicGoldTotal = gold0m * (Ar_ - 1) / Math.Log(Math.Pow(gold30m / gold0m, 1 / 1800d)) + initGold;
+        relicPrice = (int)(relicGoldTotal / relicDivide);
+
         goldPerOne = goldTotal / maxSummon;
         summonHpPerOne = Math.Pow(goldPerOne, Mathf.Log(2) / Mathf.Log(3)) * hpBonus * 23.39225d;
         summonHptotal = summonHpPerOne * maxSummon * meleeRatio;

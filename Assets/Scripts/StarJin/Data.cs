@@ -355,7 +355,7 @@ public class Data : MonoBehaviour
         {
             if (n == 0) return;
             GameManager GM = GameManager.instance;
-            int gold = (int)Math.Round(n * GM.enemyDataManager.goldPerSec);
+            int gold = (int)Math.Round(n * GM.timeDataManager.goldPerSec);
             info = info.Replace("{n}", gold.ToString());
         }
     }
