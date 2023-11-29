@@ -85,13 +85,30 @@ public class ShopManager : MonoBehaviour
         percent[1].text = data.levelDatas[playerData.level].pCost30.ToString() + "%";
         percent[2].text = data.levelDatas[playerData.level].pCost100.ToString() + "%";
         percent[3].text = data.levelDatas[playerData.level].pCost300.ToString() + "%";
+        percent[4].text = data.levelDatas[playerData.level].pRelic.ToString() + "%";
 
 
         int currentPrice;
         for (int i = 0; i < 3; i++)
-        {
-            portrait[i].sprite = summonSprite[summonIndex[i]];
-            currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
+        {   
+            if(summonIndex[i] < 21){
+                portrait[i].sprite = summonSprite[summonIndex[i]];
+                portrait[i].material = null;
+                currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
+            }else{
+                portrait[i].sprite = GM.relicDropsSpawner.sprites[summonIndex[i] - 21];
+                currentPrice = GM.timeDataManager.relicPrice;
+                summonName[i].text = GM.data.relicDatas[summonIndex[i] - 21].name;
+                if(GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.common){
+                    portrait[i].material = GM.lvEvent.commonMaterial;
+                }else if(GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.uncommon){
+                    currentPrice *= 2;
+                    portrait[i].material = GM.lvEvent.uncommonMaterial;
+                }else if(GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.rare){
+                    currentPrice *= 4;
+                    portrait[i].material = GM.lvEvent.rareMaterial;
+                }
+            }
 
             var RM = GM.relicManager;
             if (RM.isDiscount)
@@ -114,23 +131,25 @@ public class ShopManager : MonoBehaviour
             {
                 portrait[i].color = Color.white;
             }
-            summonName[i].text = data.summonDatas[summonIndex[i]].star[0].name;
-            switch (data.summonDatas[summonIndex[i]].star[0].price)
-            {
-                case 10:
-                    buyButton[i].image.material = null;
-                    break;
-                case 30:
-                    buyButton[i].image.material = cost30Material;
-                    break;
-                case 100:
-                    buyButton[i].image.material = cost100Material;
-                    break;
-                case 300:
-                    buyButton[i].image.material = cost300Material;
-                    break;
-                default:
-                    break;
+            if(summonIndex[i] < 21){
+                summonName[i].text = data.summonDatas[summonIndex[i]].star[0].name;
+                switch (data.summonDatas[summonIndex[i]].star[0].price)
+                {
+                    case 10:
+                        buyButton[i].image.material = null;
+                        break;
+                    case 30:
+                        buyButton[i].image.material = cost30Material;
+                        break;
+                    case 100:
+                        buyButton[i].image.material = cost100Material;
+                        break;
+                    case 300:
+                        buyButton[i].image.material = cost300Material;
+                        break;
+                    default:
+                        break;
+                }
             }
         }
     }
@@ -174,9 +193,13 @@ public class ShopManager : MonoBehaviour
         {
             return Random.Range(12, 18);
         }
-        else
+        else if(tmp < data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30 + data.levelDatas[playerData.level].pCost100 + data.levelDatas[playerData.level].pCost300)
         {
             return Random.Range(18, 21);
+        }
+        else
+        {
+            return GM.relicDropsSpawner.GetRandomRelic((Data.RelicGrade)Util.RandomSelect3(4, 3, 1)) + 21;
         }
     }
 
@@ -192,8 +215,8 @@ public class ShopManager : MonoBehaviour
         }
         else afterBuy = playerSummon.GetSummonCount() + 1;
 
-        // 최대 소환수 검사
-        if (afterBuy <= data.levelDatas[playerData.level].maxSummon)
+        // 최대 소환수 검사 또는 유물 구매일 경우
+        if (afterBuy <= data.levelDatas[playerData.level].maxSummon || summonIndex[buttonIndex] >= 21)
         {
             // 보유 골드 검사 or 뒷 일은 나중에
             if (playerData.gold >= summonPrice[buttonIndex]
@@ -201,7 +224,11 @@ public class ShopManager : MonoBehaviour
             {
                 buyButtonCanvas[buttonIndex].alpha = 0.0f;
                 playerData.gold -= summonPrice[buttonIndex];
-                Summon buySummon = playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrice[buttonIndex]);
+                if(summonIndex[buttonIndex] < 21){
+                    Summon buySummon = playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrice[buttonIndex]);
+                }else{
+                    GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21));
+                }
                 buyButton[buttonIndex].interactable = false;
                 buyFlag++;
                 if (buyFlag == 3)
