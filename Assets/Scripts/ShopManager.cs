@@ -12,6 +12,7 @@ public class ShopManager : MonoBehaviour
     public Button rerollButton, levelUpButton;
     public Image[] portrait = new Image[3];
     public Image[] upgradeShaderImage = new Image[3];
+    public Image goldPanel, numOfSummonPanel;
     public Sprite[] summonSprite = new Sprite[21];
     public TextMeshProUGUI[] summonName = new TextMeshProUGUI[3];
     public TextMeshProUGUI[] price = new TextMeshProUGUI[3];
@@ -286,6 +287,14 @@ public class ShopManager : MonoBehaviour
                 {
                     RandomizeShop();
                 }
+            }else{
+                if(playerData.gold < summonPrice[buttonIndex]){
+                    StartCoroutine(FailClickButton(goldPanel, currentGold));
+                }
+            }
+        }else{
+            if(afterBuy > data.levelDatas[playerData.level].maxSummon){
+                StartCoroutine(FailClickButton(numOfSummonPanel, numberOfSummon));
             }
         }
         Refresh();
@@ -311,12 +320,15 @@ public class ShopManager : MonoBehaviour
             sellParticle.Clear();
             sellParticle.Play();
             StartCoroutine(RerollEffect());
+        }else{
+            if(playerData.gold < data.levelDatas[playerData.level].rerollCost)
+            {
+                StartCoroutine(FailClickButton(goldPanel, currentGold));
+            }
         }
     }
     protected virtual IEnumerator RerollEffect()
     {
-
-
         yield return new WaitForSeconds(1.0f);
         sellParticle.Stop();
     }
@@ -327,7 +339,35 @@ public class ShopManager : MonoBehaviour
             playerData.gold -= data.levelDatas[playerData.level].levelUpCost;
             level.LevelUP();
             Refresh();
+        }else{
+            if(playerData.gold < data.levelDatas[playerData.level].levelUpCost)
+            {
+                StartCoroutine(FailClickButton(goldPanel, currentGold));
+            }
         }
+    }
+
+    IEnumerator FailClickButton(Image curImage, TextMeshProUGUI curText){
+        int flag = 0;
+        float rotationSpeed = 30f;
+        curText.color = Color.red;
+        while(flag < 200){
+            yield return new WaitForSeconds(0.001f);
+            if(flag < 25){
+                curImage.rectTransform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
+            }else if(flag < 75){
+                curImage.rectTransform.Rotate(Vector3.back, rotationSpeed * Time.deltaTime);
+            }else if(flag < 125){
+                curImage.rectTransform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
+            }else if(flag < 175){
+                curImage.rectTransform.Rotate(Vector3.back, rotationSpeed * Time.deltaTime);
+            }else{
+                curImage.rectTransform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
+            }
+            flag++;
+        }
+        curImage.rectTransform.rotation = new Quaternion(0.0f, 0.0f, 0.0f, 0.0f);
+        curText.color = Color.white;
     }
 
     public bool isResection = false;
