@@ -315,15 +315,21 @@ public class ShopManager : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            OnBuyButtonClick(0);
+            if(buyButton[0].interactable == true ){
+                OnBuyButtonClick(0);
+            }
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            OnBuyButtonClick(1);
+            if(buyButton[1].interactable == true ){
+                OnBuyButtonClick(1);
+            }
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            OnBuyButtonClick(2);
+            if(buyButton[2].interactable == true ){
+                OnBuyButtonClick(2);
+            }
         }
     }
 }
