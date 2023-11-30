@@ -11,6 +11,7 @@ public class ShopManager : MonoBehaviour
     public Button[] buyButton = new Button[3];
     public Button rerollButton, levelUpButton;
     public Image[] portrait = new Image[3];
+    public Image[] upgradeShaderImage = new Image[3];
     public Sprite[] summonSprite = new Sprite[21];
     public TextMeshProUGUI[] summonName = new TextMeshProUGUI[3];
     public TextMeshProUGUI[] price = new TextMeshProUGUI[3];
@@ -96,6 +97,15 @@ public class ShopManager : MonoBehaviour
                 portrait[i].sprite = summonSprite[summonIndex[i]];
                 portrait[i].material = null;
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
+                if(GM.listControl.summonList[summonIndex[i], 0].Count == 2){
+                    if(GM.listControl.summonList[summonIndex[i], 1].Count == 2){
+                        upgradeShaderImage[i].material = cost300Material;
+                    }else{
+                        upgradeShaderImage[i].material = GM.lvEvent.commonMaterial;
+                    }   
+                }else{
+                    upgradeShaderImage[i].material = null;
+                }
             }else{
                 portrait[i].sprite = GM.relicDropsSpawner.sprites[summonIndex[i] - 21];
                 currentPrice = currentRelicPrice;
@@ -217,6 +227,8 @@ public class ShopManager : MonoBehaviour
             afterBuy = playerSummon.GetSummonCount() + smallSummon;
         }
         else afterBuy = playerSummon.GetSummonCount() + 1;
+        
+        
 
         // 최대 소환수 검사 또는 유물 구매일 경우
         if (afterBuy <= data.levelDatas[playerData.level].maxSummon || summonIndex[buttonIndex] >= 21)
@@ -315,15 +327,21 @@ public class ShopManager : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            OnBuyButtonClick(0);
+            if(buyButton[0].interactable == true ){
+                OnBuyButtonClick(0);
+            }
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            OnBuyButtonClick(1);
+            if(buyButton[1].interactable == true ){
+                OnBuyButtonClick(1);
+            }
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            OnBuyButtonClick(2);
+            if(buyButton[2].interactable == true ){
+                OnBuyButtonClick(2);
+            }
         }
     }
 }
