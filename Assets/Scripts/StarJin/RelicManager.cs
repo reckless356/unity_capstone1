@@ -319,7 +319,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isDiscount = true;
-                    relicDiscount = 0.1f;
+                    relicDiscount = 0.2f;
                     GM.shopManager.Refresh();
                 }
                 break;
@@ -328,7 +328,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isDiscount = true;
-                    lastDiscount = 0.3f;
+                    lastDiscount = 0.35f;
                     GM.shopManager.Refresh();
                 }
                 break;
@@ -337,9 +337,9 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isDiscount = true;
-                    summonDiscount = 0.15f;
-                    relicDiscount = 0.15f;
-                    lastDiscount = 0.3f;
+                    summonDiscount = 0.2f;
+                    relicDiscount = 0.2f;
+                    lastDiscount = 0.4f;
                     GM.shopManager.Refresh();
                 }
                 break;

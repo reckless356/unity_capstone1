@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class MainScreen : MonoBehaviour
 {
-    
+
     public CanvasGroup mainCanvas;
     public GameObject canvas;
     public CanvasGroup blackScreen;
@@ -15,32 +15,36 @@ public class MainScreen : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Time.timeScale = 0.0f; 
+        Time.timeScale = 0.0f;
         startButton.onClick.AddListener(() => OnStartButtonClick());
-
     }
 
-
-    IEnumerator FadeOut1(){
+    IEnumerator FadeOut1()
+    {
         float screenAlpha = 0.0f;
-        while (flag < 2){
+        while (flag < 2)
+        {
             yield return new WaitForSeconds(0.01f);
-            if(flag < 1){
+            if (flag < 1)
+            {
                 screenAlpha += 0.01f;
                 flag += 0.01f;
-            }else if(flag < 2){
+            }
+            else if (flag < 2)
+            {
                 mainCanvas.alpha = 0.0f;
                 screenAlpha -= 0.01f;
                 flag += 0.01f;
             }
             blackScreen.alpha = screenAlpha;
         }
-        
+
         canvas.SetActive(false);
     }
-    public void OnStartButtonClick(){
+    public void OnStartButtonClick()
+    {
         Time.timeScale = 1.0f;
         StartCoroutine(FadeOut1());
     }
-   
+
 }

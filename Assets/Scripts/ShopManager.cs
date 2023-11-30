@@ -91,22 +91,30 @@ public class ShopManager : MonoBehaviour
 
         int currentPrice;
         for (int i = 0; i < 3; i++)
-        {   
-            if(summonIndex[i] < 21){
+        {
+            if (summonIndex[i] < 21)
+            {
                 portrait[i].sprite = summonSprite[summonIndex[i]];
                 portrait[i].material = null;
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
-            }else{
+            }
+            else
+            {
                 portrait[i].sprite = GM.relicDropsSpawner.sprites[summonIndex[i] - 21];
                 currentPrice = currentRelicPrice;
                 summonName[i].text = GM.data.relicDatas[summonIndex[i] - 21].name;
                 buyButton[i].image.material = null;
-                if(GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.common){
+                if (GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.common)
+                {
                     portrait[i].material = GM.lvEvent.commonMaterial;
-                }else if(GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.uncommon){
+                }
+                else if (GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.uncommon)
+                {
                     currentPrice *= 2;
                     portrait[i].material = GM.lvEvent.uncommonMaterial;
-                }else if(GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.rare){
+                }
+                else if (GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.rare)
+                {
                     currentPrice *= 4;
                     portrait[i].material = GM.lvEvent.rareMaterial;
                 }
@@ -115,8 +123,17 @@ public class ShopManager : MonoBehaviour
             var RM = GM.relicManager;
             if (RM.isDiscount)
             {
-                float temp = currentPrice * (1 - RM.summonDiscount);
-                currentPrice = Mathf.RoundToInt(temp);
+                float temp;
+                if (summonIndex[i] < 21)
+                {
+                    temp = currentPrice * (1 - RM.summonDiscount);
+                    currentPrice = Mathf.RoundToInt(temp);
+                }
+                else
+                {
+                    temp = currentPrice * (1 - RM.relicDiscount);
+                    currentPrice = Mathf.RoundToInt(temp);
+                }
 
                 if (buyFlag == 2)
                 {
@@ -133,7 +150,8 @@ public class ShopManager : MonoBehaviour
             {
                 portrait[i].color = Color.white;
             }
-            if(summonIndex[i] < 21){
+            if (summonIndex[i] < 21)
+            {
                 summonName[i].text = data.summonDatas[summonIndex[i]].star[0].name;
                 switch (data.summonDatas[summonIndex[i]].star[0].price)
                 {
@@ -196,7 +214,7 @@ public class ShopManager : MonoBehaviour
         {
             return Random.Range(12, 18);
         }
-        else if(tmp < data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30 + data.levelDatas[playerData.level].pCost100 + data.levelDatas[playerData.level].pCost300)
+        else if (tmp < data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30 + data.levelDatas[playerData.level].pCost100 + data.levelDatas[playerData.level].pCost300)
         {
             return Random.Range(18, 21);
         }
@@ -210,7 +228,7 @@ public class ShopManager : MonoBehaviour
     {
         // 구매 후의 소환수 개수가 최대 개수를 넘지 않는지
         float afterBuy;
-        if (GM.relicManager.isSmallFood || summonIndex[buttonIndex] < 21)
+        if (GM.relicManager.isSmallFood && summonIndex[buttonIndex] < 21)
         {
             int c = data.summonDatas[summonIndex[buttonIndex]].star[0].cost;
             float smallSummon = GM.relicManager.smallFoods[c - 1];
@@ -227,9 +245,12 @@ public class ShopManager : MonoBehaviour
             {
                 buyButtonCanvas[buttonIndex].alpha = 0.0f;
                 playerData.gold -= summonPrice[buttonIndex];
-                if(summonIndex[buttonIndex] < 21){
+                if (summonIndex[buttonIndex] < 21)
+                {
                     Summon buySummon = playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrice[buttonIndex]);
-                }else{
+                }
+                else
+                {
                     GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21));
                 }
                 buyButton[buttonIndex].interactable = false;

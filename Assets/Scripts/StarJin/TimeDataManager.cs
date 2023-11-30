@@ -28,6 +28,9 @@ public class TimeDataManager : MonoBehaviour
     public double expectDefenseCoe = 0.25;
     public double relicDivide = 30;
 
+    // 구글 시트 미연동 변수
+    public double attackSpdelayPow = 0.8;
+
     public double goldPerSec;
     public double goldTotal;
     double goldToDPS;
@@ -99,7 +102,7 @@ public class TimeDataManager : MonoBehaviour
         // 적 생성 간격
         spDelay = spDelay0m * Math.Pow(spDelay30m / spDelay0m, _sec / 1800d);
         // 최종 적 공격력
-        damage = (summonHptotal * spDelay * damage0m / 250.205d + expectDefense) * moreDMGDEF;
+        damage = (summonHptotal * Math.Pow(spDelay, attackSpdelayPow) * damage0m / 250.205d + expectDefense) * moreDMGDEF;
         // 최종 적 체력
         hp = (int)(spDelay * dpsTotal * difficult * moreHp);
         // 최종 적 골드
