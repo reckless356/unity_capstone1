@@ -25,7 +25,7 @@ public class EndingControl : MonoBehaviour
     public List<int> epicRelic;
     public List<int> legendryRelic;
     public int[] relicList = new int[5];
-    private Sprite[] summonPortrait = new Sprite[21];
+    public Sprite[] summonPortrait = new Sprite[21];
     private Sprite[] enemyPortrait = new Sprite[20];
     public Material star1Material;
     public Material star2Material;
