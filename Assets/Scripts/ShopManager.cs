@@ -70,6 +70,11 @@ public class ShopManager : MonoBehaviour
         currentGold.text = playerData.gold.ToString();
         currentLevel.text = "Lv. " + playerData.level.ToString();
         numberOfSummon.text = summonCountStr + " / " + data.levelDatas[playerData.level].maxSummon.ToString();
+        if(data.levelDatas[playerData.level].maxSummon <= summonCount){
+            numberOfSummon.color = Color.red;
+        }else{
+            numberOfSummon.color = Color.white;
+        }
 
         // 무료 리롤 체크
         if (freeReroll > 0)
