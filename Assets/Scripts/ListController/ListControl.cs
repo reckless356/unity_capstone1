@@ -33,7 +33,7 @@ public class ListControl : MonoBehaviour
     public bool flagUpgrade = false;
     public int flagReroll = 0;
     public bool flagThree = false;
-    public bool flagMVU = false;
+    //public bool flagMVU = false;
     public int unitNum = -1;
     public int mostUnit = -1;
     public int mostPrice = -1;
@@ -233,6 +233,61 @@ public class ListControl : MonoBehaviour
         return mostUnit;
     }
 
+    public int FindDpsUnit()
+    {
+        List<Summon> sortedSummons = GM.playerSummon.summons;
+        float curTime = Time.time;
+        for (int i = 0; i < sortedSummons.Count; i++){
+            float summonTime = curTime - sortedSummons[i].summonedTime;
+            float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0;
+        }
+
+        sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
+
+        return (int)sortedSummons[0].stat.index;
+    }
+
+    public IEnumerator MostDpsUnit()
+    {
+        while (true) {
+            yield return new WaitForSeconds(10);
+            /*List<Summon> sortedSummons = GM.playerSummon.summons;
+            float curTime = Time.time;
+            for (int i = 0; i < sortedSummons.Count; i++){
+                float summonTime = curTime - sortedSummons[i].summonedTime;
+                float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0;
+            }
+
+            sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
+
+            if (GM.relicManager.mvUnit != (int)sortedSummons[0].stat.index)
+            {
+                GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
+            }
+            Debug.Log((int)sortedSummons[0].stat.index);*/
+            List<Summon> sortedSummons = GM.playerSummon.summons;
+            float curTime = Time.time;
+            for (int i = 0; i < sortedSummons.Count; i++){
+                float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
+                float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+            }
+
+            sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
+
+            for (int i = 0; i < sortedSummons.Count; i++){
+                float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
+                float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+                sortedSummons[i].dps = dps;
+            }
+
+            if (GM.relicManager.mvUnit != (int)sortedSummons[0].stat.index)
+            {
+                GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
+            }
+        }
+        
+    }
+
     public void SellTillPayback(int loanCoin)
     {
         while (playerData.gold < loanCoin)
@@ -308,7 +363,7 @@ public class ListControl : MonoBehaviour
             unitFlag[i] = true;
             relicManager.UpdateSpecificUnit(i, 1);
         }
-        if (flagMVU)
+        /*if (flagMVU)
         {
             int unitPrice = data.summonDatas[i].star[j].price;
             if (unitPrice > mostPrice)
@@ -326,7 +381,7 @@ public class ListControl : MonoBehaviour
                     relicManager.UpdateMVUnit(i * 3 + j);
                 }
             }
-        }
+        }*/
         if (flagMHU)
         {
             int unitNum = MostHavingUnit();
@@ -373,14 +428,14 @@ public class ListControl : MonoBehaviour
                             {
                                 UpdateThree();
                             }
-                            if (flagMVU)
+                            /*if (flagMVU)
                             {
                                 int mvUnit = MostValuableUnit();
                                 if (mvUnit != relicManager.mvUnit)
                                 {
                                     relicManager.UpdateMVUnit(mvUnit);
                                 }
-                            }
+                            }*/
                             if (flagMHU)
                             {
                                 int unitNum = MostHavingUnit();
