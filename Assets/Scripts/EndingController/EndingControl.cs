@@ -37,6 +37,11 @@ public class EndingControl : MonoBehaviour
     public Material rearMaterial;
     public Material epicMaterial;
     public Material legendryMaterial;
+    private GameObject enemyContent;
+    private GameObject eliteContent;
+    private GameObject bossContent;
+    private GameObject summonContent;
+    private GameObject relicContent;
 
     GameManager GM;
     public GameObject canvas;
@@ -193,16 +198,44 @@ public class EndingControl : MonoBehaviour
         {
             textInChild[10].text = deadNum.ToString();
         }
-        textInChild[15].text = relicNum.ToString();
+        textInChild[12].text = relicNum.ToString();
         if (goldNum > 999)
         {
-            textInChild[17].text = (goldNum/1000).ToString() + "," + (goldNum%1000).ToString();
+            textInChild[14].text = (goldNum/1000).ToString() + "," + (goldNum%1000).ToString();
         }
         else
         {
-            textInChild[17].text = goldNum.ToString();
+            textInChild[14].text = goldNum.ToString();
         }
+
         int i;
+
+        enemyContent = GameObject.Find("EnemyContent");
+        eliteContent = GameObject.Find("EliteContent");
+        bossContent = GameObject.Find("BossContent");
+        summonContent = GameObject.Find("SummonContent");
+        relicContent = GameObject.Find("RelicContent");
+        foreach (Transform child in enemyContent.transform)
+        {
+            Destroy(child.gameObject);
+        }
+
+        GameObject enemyPrefab;
+        GameObject enemyObj;
+        Image objImage;
+        TextMeshProUGUI txtInChild;
+        enemyPrefab = Resources.Load<GameObject>("enemyButton");
+
+        for(i=0;i<6;i++) {
+            if (enemyNum[i] > 0) {
+                enemyObj = Instantiate(enemyPrefab, enemyContent.transform);
+                objImage = enemyObj.GetComponent<Image>();
+                objImage.sprite = enemyPortrait[i];
+                objImage.material = enemyMaterial;
+                txtInChild = enemyObj.GetComponentInChildren<TextMeshProUGUI>();
+                txtInChild.text = enemyNum[i].ToString();
+            }
+        }
         for (i=0;i<commonRelic.Count;i++) {
             if (GM.relicManager.ownedRelic[commonRelic[i]] != 0) {
                 relicList[0]++;
@@ -228,11 +261,11 @@ public class EndingControl : MonoBehaviour
                 relicList[4]++;
             }
         }
-        textInChild[21].text = "일반 " + relicList[0].ToString();
-        textInChild[22].text = "고급 " + relicList[1].ToString();
-        textInChild[23].text = "레어 " + relicList[2].ToString();
-        textInChild[24].text = "영웅 " + relicList[3].ToString();
-        textInChild[25].text = "전설 " + relicList[4].ToString();
+        textInChild[16].text = "일반 " + relicList[0].ToString();
+        textInChild[17].text = "고급 " + relicList[1].ToString();
+        textInChild[18].text = "레어 " + relicList[2].ToString();
+        textInChild[19].text = "영웅 " + relicList[3].ToString();
+        textInChild[20].text = "전설 " + relicList[4].ToString();
         for(i=0;i<5;i++) {
             relicList[i] = 0;
         }

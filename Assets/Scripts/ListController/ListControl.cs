@@ -18,6 +18,7 @@ public class ListControl : MonoBehaviour
     private GameObject scrollViewContent;
     private GameObject listPanel;
     private CanvasGroup canvasGroup;
+    private GameObject [,] buttonPrefab = new GameObject [21,3];
 
     public GameObject ifPanel;
     public Material star1Material;
@@ -42,7 +43,6 @@ public class ListControl : MonoBehaviour
     public int mostPrice = -1;
     public bool flagMHU = false;
 
-    private Vector2 anchoredPosition;
     private RectTransform content;
     private Vector2 scrollPos;
     private int listNum;
@@ -62,11 +62,14 @@ public class ListControl : MonoBehaviour
         player = GameManager.instance.player;
 
         int i, j;
+        string s;
         for (i = 0; i < 21; i++)
         {
             for (j = 0; j < 3; j++)
             {
                 summonList[i, j] = new List<Summon>();
+                s = "ListButton/button" + (i * 3 + j + 1);
+                buttonPrefab[i,j] = Resources.Load<GameObject>(s);
             }
             unitFlag[i] = false;
         }
@@ -496,8 +499,6 @@ public class ListControl : MonoBehaviour
             Destroy(child.gameObject);
         }
         int i, j;
-        string s;
-        GameObject buttonPrefab;
         GameObject buttonObj;
         Button button;
         Image buttonImage;
@@ -512,9 +513,7 @@ public class ListControl : MonoBehaviour
                 for (j = 0; j < 3; j++)
                 {
                     listNum++;
-                    s = "ListButton/button" + (i * 3 + j + 1);
-                    buttonPrefab = Resources.Load<GameObject>(s);
-                    buttonObj = Instantiate(buttonPrefab, scrollViewContent.transform);
+                    buttonObj = Instantiate(buttonPrefab[i,j], scrollViewContent.transform);
                     button = buttonObj.GetComponent<Button>();
                     buttonImage = button.GetComponent<Image>();
                     textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
@@ -531,7 +530,7 @@ public class ListControl : MonoBehaviour
                     if (summonList[i, j].Count == 0)
                     {
                         color = buttonImage.color;
-                        color.a = 0.3f;
+                        color.a = 0.01f;
                         buttonImage.color = color;
                     }
                     //button.onClick.AddListener(() => OnButtonClicked());
@@ -550,7 +549,6 @@ public class ListControl : MonoBehaviour
 
         if (mousePos.x <= Screen.width * 0.18)
         {
-            canvasGroup.alpha = 1;
             if (listNum < 33)
             {
                 content.anchoredPosition = scrollPos;
@@ -579,7 +577,6 @@ public class ListControl : MonoBehaviour
         }
         else
         {
-            canvasGroup.alpha = 0.3f;
             ifPanel = GameObject.Find("InfoPanel(Clone)");
             if (ifPanel != null)
             {
