@@ -11,6 +11,7 @@ public class ShopManager : MonoBehaviour
     public Button[] buyButton = new Button[3];
     public Button rerollButton, levelUpButton;
     public Image[] portrait = new Image[3];
+    public Image[] upgradeShaderImage = new Image[3];
     public Sprite[] summonSprite = new Sprite[21];
     public TextMeshProUGUI[] summonName = new TextMeshProUGUI[3];
     public TextMeshProUGUI[] price = new TextMeshProUGUI[3];
@@ -97,9 +98,16 @@ public class ShopManager : MonoBehaviour
                 portrait[i].sprite = summonSprite[summonIndex[i]];
                 portrait[i].material = null;
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
-            }
-            else
-            {
+                if(GM.listControl.summonList[summonIndex[i], 0].Count == 2){
+                    if(GM.listControl.summonList[summonIndex[i], 1].Count == 2){
+                        upgradeShaderImage[i].material = cost300Material;
+                    }else{
+                        upgradeShaderImage[i].material = GM.lvEvent.commonMaterial;
+                    }   
+                }else{
+                    upgradeShaderImage[i].material = null;
+                }
+            }else{
                 portrait[i].sprite = GM.relicDropsSpawner.sprites[summonIndex[i] - 21];
                 currentPrice = currentRelicPrice;
                 summonName[i].text = GM.data.relicDatas[summonIndex[i] - 21].name;
@@ -228,16 +236,27 @@ public class ShopManager : MonoBehaviour
     {
         // 구매 후의 소환수 개수가 최대 개수를 넘지 않는지
         float afterBuy;
-        if (GM.relicManager.isSmallFood && summonIndex[buttonIndex] < 21)
+        bool upgradeFlag = false;
+        if (GM.relicManager.isSmallFood || summonIndex[buttonIndex] < 21)
         {
             int c = data.summonDatas[summonIndex[buttonIndex]].star[0].cost;
             float smallSummon = GM.relicManager.smallFoods[c - 1];
             afterBuy = playerSummon.GetSummonCount() + smallSummon;
         }
         else afterBuy = playerSummon.GetSummonCount() + 1;
+        
+        //구매했을 때 업그레이드 되는지 체크
+        if(summonIndex[buttonIndex] < 21)
+        {
+            if(GM.listControl.summonList[summonIndex[buttonIndex], 0].Count == 2)
+            {
+                upgradeFlag = true;
+            }
+        }
+        
 
-        // 최대 소환수 검사 또는 유물 구매일 경우
-        if (afterBuy <= data.levelDatas[playerData.level].maxSummon || summonIndex[buttonIndex] >= 21)
+        // 최대 소환수 검사 또는 유물 구매일 경우 또는 구매했을때 업그레이드 되는경우
+        if (afterBuy <= data.levelDatas[playerData.level].maxSummon || summonIndex[buttonIndex] >= 21 || upgradeFlag == true)
         {
             // 보유 골드 검사 or 뒷 일은 나중에
             if (playerData.gold >= summonPrice[buttonIndex]
@@ -336,15 +355,21 @@ public class ShopManager : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            OnBuyButtonClick(0);
+            if(buyButton[0].interactable == true ){
+                OnBuyButtonClick(0);
+            }
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            OnBuyButtonClick(1);
+            if(buyButton[1].interactable == true ){
+                OnBuyButtonClick(1);
+            }
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            OnBuyButtonClick(2);
+            if(buyButton[2].interactable == true ){
+                OnBuyButtonClick(2);
+            }
         }
     }
 }

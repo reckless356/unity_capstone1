@@ -18,8 +18,12 @@ public class ListControl : MonoBehaviour
     private GameObject scrollViewContent;
     private GameObject listPanel;
     private CanvasGroup canvasGroup;
+    private GameObject [,] buttonPrefab = new GameObject [21,3];
 
     public GameObject ifPanel;
+    public Material star1Material;
+    public Material star2Material;
+    public Material star3Material;
 
     GameManager GM;
     PlayerData playerData;
@@ -33,13 +37,12 @@ public class ListControl : MonoBehaviour
     public bool flagUpgrade = false;
     public int flagReroll = 0;
     public bool flagThree = false;
-    public bool flagMVU = false;
+    //public bool flagMVU = false;
     public int unitNum = -1;
     public int mostUnit = -1;
     public int mostPrice = -1;
     public bool flagMHU = false;
 
-    private Vector2 anchoredPosition;
     private RectTransform content;
     private Vector2 scrollPos;
     private int listNum;
@@ -59,11 +62,14 @@ public class ListControl : MonoBehaviour
         player = GameManager.instance.player;
 
         int i, j;
+        string s;
         for (i = 0; i < 21; i++)
         {
             for (j = 0; j < 3; j++)
             {
                 summonList[i, j] = new List<Summon>();
+                s = "ListButton/button" + (i * 3 + j + 1);
+                buttonPrefab[i,j] = Resources.Load<GameObject>(s);
             }
             unitFlag[i] = false;
         }
@@ -233,6 +239,61 @@ public class ListControl : MonoBehaviour
         return mostUnit;
     }
 
+    public int FindDpsUnit()
+    {
+        List<Summon> sortedSummons = GM.playerSummon.summons;
+        float curTime = Time.time;
+        for (int i = 0; i < sortedSummons.Count; i++){
+            float summonTime = curTime - sortedSummons[i].summonedTime;
+            float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0;
+        }
+
+        sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
+
+        return (int)sortedSummons[0].stat.index;
+    }
+
+    public IEnumerator MostDpsUnit()
+    {
+        while (true) {
+            yield return new WaitForSeconds(10);
+            /*List<Summon> sortedSummons = GM.playerSummon.summons;
+            float curTime = Time.time;
+            for (int i = 0; i < sortedSummons.Count; i++){
+                float summonTime = curTime - sortedSummons[i].summonedTime;
+                float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0;
+            }
+
+            sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
+
+            if (GM.relicManager.mvUnit != (int)sortedSummons[0].stat.index)
+            {
+                GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
+            }
+            Debug.Log((int)sortedSummons[0].stat.index);*/
+            List<Summon> sortedSummons = GM.playerSummon.summons;
+            float curTime = Time.time;
+            for (int i = 0; i < sortedSummons.Count; i++){
+                float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
+                float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+            }
+
+            sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
+
+            for (int i = 0; i < sortedSummons.Count; i++){
+                float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
+                float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+                sortedSummons[i].dps = dps;
+            }
+
+            if (GM.relicManager.mvUnit != (int)sortedSummons[0].stat.index)
+            {
+                GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
+            }
+        }
+        
+    }
+
     public void SellTillPayback(int loanCoin)
     {
         while (playerData.gold < loanCoin)
@@ -308,7 +369,7 @@ public class ListControl : MonoBehaviour
             unitFlag[i] = true;
             relicManager.UpdateSpecificUnit(i, 1);
         }
-        if (flagMVU)
+        /*if (flagMVU)
         {
             int unitPrice = data.summonDatas[i].star[j].price;
             if (unitPrice > mostPrice)
@@ -326,7 +387,7 @@ public class ListControl : MonoBehaviour
                     relicManager.UpdateMVUnit(i * 3 + j);
                 }
             }
-        }
+        }*/
         if (flagMHU)
         {
             int unitNum = MostHavingUnit();
@@ -373,14 +434,14 @@ public class ListControl : MonoBehaviour
                             {
                                 UpdateThree();
                             }
-                            if (flagMVU)
+                            /*if (flagMVU)
                             {
                                 int mvUnit = MostValuableUnit();
                                 if (mvUnit != relicManager.mvUnit)
                                 {
                                     relicManager.UpdateMVUnit(mvUnit);
                                 }
-                            }
+                            }*/
                             if (flagMHU)
                             {
                                 int unitNum = MostHavingUnit();
@@ -438,8 +499,6 @@ public class ListControl : MonoBehaviour
             Destroy(child.gameObject);
         }
         int i, j;
-        string s;
-        GameObject buttonPrefab;
         GameObject buttonObj;
         Button button;
         Image buttonImage;
@@ -454,17 +513,24 @@ public class ListControl : MonoBehaviour
                 for (j = 0; j < 3; j++)
                 {
                     listNum++;
-                    s = "ListButton/button" + (i * 3 + j + 1);
-                    buttonPrefab = Resources.Load<GameObject>(s);
-                    buttonObj = Instantiate(buttonPrefab, scrollViewContent.transform);
+                    buttonObj = Instantiate(buttonPrefab[i,j], scrollViewContent.transform);
                     button = buttonObj.GetComponent<Button>();
+                    buttonImage = button.GetComponent<Image>();
                     textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
                     textInChild.text = summonList[i, j].Count.ToString();
+                    if (j==0) {
+                        buttonImage.material = star1Material;
+                    }
+                    else if (j == 1) {
+                        buttonImage.material = star2Material;
+                    }
+                    else {
+                        buttonImage.material = star3Material;
+                    }
                     if (summonList[i, j].Count == 0)
                     {
-                        buttonImage = button.GetComponent<Image>();
                         color = buttonImage.color;
-                        color.a = 0.3f;
+                        color.a = 0.01f;
                         buttonImage.color = color;
                     }
                     //button.onClick.AddListener(() => OnButtonClicked());
@@ -483,7 +549,6 @@ public class ListControl : MonoBehaviour
 
         if (mousePos.x <= Screen.width * 0.18)
         {
-            canvasGroup.alpha = 1;
             if (listNum < 33)
             {
                 content.anchoredPosition = scrollPos;
@@ -512,7 +577,6 @@ public class ListControl : MonoBehaviour
         }
         else
         {
-            canvasGroup.alpha = 0.3f;
             ifPanel = GameObject.Find("InfoPanel(Clone)");
             if (ifPanel != null)
             {

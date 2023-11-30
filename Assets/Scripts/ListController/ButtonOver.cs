@@ -102,7 +102,12 @@ public class ButtonOver : MonoBehaviour
             textInChild[4].text = data.summonDatas[index].star[star].damage.ToString();
             textInChild[5].text = data.summonDatas[index].star[star].attackSpeed.ToString();
             textInChild[6].text = data.summonDatas[index].star[star].range.ToString();
-            textInChild[7].text = data.summonDatas[index].star[star].crit.ToString();
+            if (data.summonDatas[index].star[star].crit > 100) {
+                textInChild[7].text = 100.ToString();
+            }
+            else {
+                textInChild[7].text = data.summonDatas[index].star[star].crit.ToString();
+            }
             summonImage.sprite = summonPortrait[index];
 
             if (mousePos.y > Screen.height * 0.3)

@@ -43,9 +43,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 64
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -108,217 +108,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: DarkKnight_0
-      rect:
-        serializedVersion: 2
-        x: 66
-        y: 72
-        width: 90
-        height: 57
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2094002bdc5274a078d30242d432de8c
-      internalID: 15798193
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DarkKnight_1
-      rect:
-        serializedVersion: 2
-        x: 266
-        y: 72
-        width: 90
-        height: 57
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 67a9f546777264e7b830d3f9ea2d6542
-      internalID: -912130232
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DarkKnight_2
-      rect:
-        serializedVersion: 2
-        x: 466
-        y: 72
-        width: 90
-        height: 59
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e30d4d05a4de44ad381c1c7af9642a76
-      internalID: 1569177324
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DarkKnight_3
-      rect:
-        serializedVersion: 2
-        x: 666
-        y: 72
-        width: 90
-        height: 59
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a6a2b84a136264c1cbe3aec1093b401d
-      internalID: -137632609
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DarkKnight_4
-      rect:
-        serializedVersion: 2
-        x: 866
-        y: 73
-        width: 90
-        height: 59
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 30b2b52a61a444e328dabf40d3db5bfc
-      internalID: -1615404978
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DarkKnight_5
-      rect:
-        serializedVersion: 2
-        x: 1066
-        y: 73
-        width: 90
-        height: 59
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: acbd91a76ac7049d2ae16e2021c4aedf
-      internalID: -1301688660
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DarkKnight_6
-      rect:
-        serializedVersion: 2
-        x: 1266
-        y: 73
-        width: 90
-        height: 59
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c3fa1c1b047b243afba8c7caf9dbfd0c
-      internalID: -1587403240
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DarkKnight_7
-      rect:
-        serializedVersion: 2
-        x: 1466
-        y: 73
-        width: 90
-        height: 59
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b9a8d16b02fba46378cfc590080d225e
-      internalID: -12124060
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DarkKnight_8
-      rect:
-        serializedVersion: 2
-        x: 1666
-        y: 73
-        width: 90
-        height: 58
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5a12b8180dc874583a031d93afb903fd
-      internalID: -1235866820
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DarkKnight_9
-      rect:
-        serializedVersion: 2
-        x: 1866
-        y: 73
-        width: 90
-        height: 57
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d771b918129974899b509c452fff39f0
-      internalID: -476059425
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     physicsShape: []
     bones: []
@@ -329,17 +119,7 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable:
-      DarkKnight_0: 15798193
-      DarkKnight_1: -912130232
-      DarkKnight_2: 1569177324
-      DarkKnight_3: -137632609
-      DarkKnight_4: -1615404978
-      DarkKnight_5: -1301688660
-      DarkKnight_6: -1587403240
-      DarkKnight_7: -12124060
-      DarkKnight_8: -1235866820
-      DarkKnight_9: -476059425
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

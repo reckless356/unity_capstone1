@@ -248,15 +248,17 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Guv: // case 39
-                GM.listControl.flagMVU = true;
-                mvR = 0.20f;
-                mvUnit = GM.listControl.MostValuableUnit();
+                //GM.listControl.flagMVU = true;
+                mvUnit = GM.listControl.FindDpsUnit();
                 IndexSummons(mvUnit, damageM, mvR, plus);
                 IndexSummons(mvUnit, attackSpeedM, mvR, plus);
                 IndexSummons(mvUnit, hpM, mvR, plus);
                 IndexSummons(mvUnit, defenseM, mvR, plus);
                 IndexSummons(mvUnit, critA, mvR, plus);
                 IndexSummons(mvUnit, moveSpeedM, mvR, plus);
+                StartCoroutine(GM.listControl.MostDpsUnit());
+                mvR = 0.20f;
+                //mvUnit = GM.listControl.MostValuableUnit();
                 break;
 
             case Data.RelicIndex.LegendarySummon: // case 40

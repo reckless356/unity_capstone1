@@ -15,12 +15,26 @@ public class MainScreen : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Time.timeScale = 0.0f;
+        Time.timeScale = 0.0f; 
+        //StartCoroutine(FadeOut1());
         startButton.onClick.AddListener(() => OnStartButtonClick());
+        startButton.interactable = false;
     }
 
-    IEnumerator FadeOut1()
-    {
+    public IEnumerator FadeOut1(){
+        float screenAlpha = 1.0f;
+        while (flag < 1){
+            yield return new WaitForSecondsRealtime(0.01f);
+   
+            screenAlpha -= 0.01f;
+            flag += 0.01f;
+            
+            blackScreen.alpha = screenAlpha;
+        }
+        startButton.interactable = true;
+        flag = 0;
+    }
+    IEnumerator FadeOut2(){
         float screenAlpha = 0.0f;
         while (flag < 2)
         {
@@ -44,7 +58,8 @@ public class MainScreen : MonoBehaviour
     public void OnStartButtonClick()
     {
         Time.timeScale = 1.0f;
-        StartCoroutine(FadeOut1());
+        startButton.interactable = false;
+        StartCoroutine(FadeOut2());
     }
 
 }
