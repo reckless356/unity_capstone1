@@ -1378,7 +1378,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: -50}
+  m_AnchoredPosition: {x: -500, y: -49.999985}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &111047515
@@ -1959,7 +1959,7 @@ GameObject:
   - component: {fileID: 194706171}
   - component: {fileID: 194706170}
   m_Layer: 5
-  m_Name: RelicLegendText
+  m_Name: RelicLegendryText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1981,7 +1981,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 645, y: -170}
+  m_AnchoredPosition: {x: 645, y: -169.99998}
   m_SizeDelta: {x: -1290, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &194706170
@@ -2115,7 +2115,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: 190}
+  m_AnchoredPosition: {x: -500, y: 190}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &210522095
@@ -2581,7 +2581,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -424.99997, y: 190}
+  m_AnchoredPosition: {x: -425, y: 190}
   m_SizeDelta: {x: -1250, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &256732715
@@ -3210,7 +3210,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: 340}
+  m_AnchoredPosition: {x: -500, y: 340}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &313057923
@@ -3353,7 +3353,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -424.99997, y: 130}
+  m_AnchoredPosition: {x: -425, y: 130}
   m_SizeDelta: {x: -1250, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &315903598
@@ -4301,12 +4301,22 @@ MonoBehaviour:
   bossNum: 0
   relicNum: 0
   goldNum: 0
-  normalRelic: 
+  commonRelic: 
+  uncommonRelic: 
   rearRelic: 
-  advancedRelic: 
-  heroRelic: 
-  legendRelic: 
+  epicRelic: 
+  legendryRelic: 
   relicList: 0000000000000000000000000000000000000000
+  star1Material: {fileID: 2100000, guid: 18fc6f86b5e6f6843abacefb557acc70, type: 2}
+  star2Material: {fileID: 2100000, guid: 477327c894c179c40919586897da9474, type: 2}
+  star3Material: {fileID: 2100000, guid: 19f6331afa7951148a6518b64df91d0a, type: 2}
+  enemyMaterial: {fileID: 2100000, guid: ab3c436a2925be44081473fa434fc292, type: 2}
+  eliteMaterial: {fileID: 2100000, guid: 648aa6e59d87bd64aa6f725e1d62d112, type: 2}
+  commonMaterial: {fileID: 2100000, guid: f2bc654230f343749a95dbd98936b507, type: 2}
+  uncommonMaterial: {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}
+  rearMaterial: {fileID: 2100000, guid: 1cf7a24db47aa354ab90398a2ffda7de, type: 2}
+  epicMaterial: {fileID: 2100000, guid: cf6346424d6be0e4990a46a806861c5c, type: 2}
+  legendryMaterial: {fileID: 2100000, guid: 740b23159c8d9184ea5374a3bec9181f, type: 2}
   canvas: {fileID: 2116911530}
 --- !u!1 &437659935
 GameObject:
@@ -4552,7 +4562,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -225, y: -200.00003}
+  m_AnchoredPosition: {x: -225, y: -200.00005}
   m_SizeDelta: {x: -650, y: -400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &446748483
@@ -5416,7 +5426,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: -110}
+  m_AnchoredPosition: {x: -500, y: -109.999985}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &535357173
@@ -5684,7 +5694,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -225, y: -150}
+  m_AnchoredPosition: {x: -225, y: -149.99998}
   m_SizeDelta: {x: -650, y: -300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &541531005
@@ -6621,7 +6631,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: 70}
+  m_AnchoredPosition: {x: -500, y: 70}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &596904673
@@ -6935,7 +6945,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: -170}
+  m_AnchoredPosition: {x: -500, y: -169.99998}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &611384216
@@ -73690,7 +73700,7 @@ GameObject:
   - component: {fileID: 941984689}
   - component: {fileID: 941984688}
   m_Layer: 5
-  m_Name: RelicAdvancedText
+  m_Name: RelicUncommonText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73712,8 +73722,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 525, y: -170}
-  m_SizeDelta: {x: -1050, y: -820}
+  m_AnchoredPosition: {x: 465, y: -169.99998}
+  m_SizeDelta: {x: -930, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &941984688
 MonoBehaviour:
@@ -74402,8 +74412,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -299.99997, y: -110}
-  m_SizeDelta: {x: -1440, y: -830}
+  m_AnchoredPosition: {x: -300, y: -109.999985}
+  m_SizeDelta: {x: -1440, y: -840}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1021777588
 MonoBehaviour:
@@ -74518,7 +74528,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -424.99997, y: -230}
+  m_AnchoredPosition: {x: -425, y: -229.99998}
   m_SizeDelta: {x: -1250, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1035663177
@@ -74794,7 +74804,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: -289.99997}
+  m_AnchoredPosition: {x: -500, y: -290}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1113513557
@@ -139585,7 +139595,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: 10}
+  m_AnchoredPosition: {x: -500, y: 10}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1176770373
@@ -140508,7 +140518,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 150, y: -195.00003}
+  m_AnchoredPosition: {x: 150, y: -195.00005}
   m_SizeDelta: {x: -800, y: -630}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1277998905
@@ -141030,7 +141040,7 @@ GameObject:
   - component: {fileID: 1322649462}
   - component: {fileID: 1322649461}
   m_Layer: 5
-  m_Name: RelicNormalText
+  m_Name: RelicCommonlText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -141052,7 +141062,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 405, y: -170}
+  m_AnchoredPosition: {x: 405, y: -169.99998}
   m_SizeDelta: {x: -810, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1322649461
@@ -206903,7 +206913,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -424.99997, y: 70}
+  m_AnchoredPosition: {x: -425, y: 70}
   m_SizeDelta: {x: -1250, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1449508851
@@ -207688,10 +207698,10 @@ RectTransform:
   - {fileID: 1529291839}
   m_Father: {fileID: 1578752280}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 2, y: 0}
-  m_SizeDelta: {x: -4, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1, y: -1}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1523521148
 MonoBehaviour:
@@ -207753,6 +207763,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1529291839}
+  - component: {fileID: 1529291840}
   m_Layer: 5
   m_Name: EnemyContent
   m_TagString: Untagged
@@ -207779,6 +207790,30 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &1529291840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529291838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 1
+    m_Right: 1
+    m_Top: 1
+    m_Bottom: 1
+  m_ChildAlignment: 0
+  m_StartCorner: 0
+  m_StartAxis: 0
+  m_CellSize: {x: 58, y: 58}
+  m_Spacing: {x: 0, y: 0}
+  m_Constraint: 0
+  m_ConstraintCount: 2
 --- !u!1 &1543485745
 GameObject:
   m_ObjectHideFlags: 0
@@ -208161,8 +208196,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -299.99997, y: -50}
-  m_SizeDelta: {x: -1440, y: -830}
+  m_AnchoredPosition: {x: -300, y: -49.999985}
+  m_SizeDelta: {x: -1440, y: -840}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1578752281
 MonoBehaviour:
@@ -208567,8 +208602,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 465, y: -170}
-  m_SizeDelta: {x: -930, y: -820}
+  m_AnchoredPosition: {x: 525, y: -169.99998}
+  m_SizeDelta: {x: -1050, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1653071494
 MonoBehaviour:
@@ -208835,7 +208870,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: -230}
+  m_AnchoredPosition: {x: -500, y: -229.99998}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1655128004
@@ -209366,7 +209401,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -424.99997, y: 10}
+  m_AnchoredPosition: {x: -425, y: 10}
   m_SizeDelta: {x: -1250, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1694146914
@@ -210037,7 +210072,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -150, y: -195.00003}
+  m_AnchoredPosition: {x: -150, y: -195.00005}
   m_SizeDelta: {x: -800, y: -630}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1843568012
@@ -211231,6 +211266,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitFlag: 000000000000000000000000000000000000000000
   ifPanel: {fileID: 0}
+  star1Material: {fileID: 2100000, guid: 18fc6f86b5e6f6843abacefb557acc70, type: 2}
+  star2Material: {fileID: 2100000, guid: 477327c894c179c40919586897da9474, type: 2}
+  star3Material: {fileID: 2100000, guid: 19f6331afa7951148a6518b64df91d0a, type: 2}
   sellPercent: 0.5
   flagUpgrade: 0
   flagReroll: 0
@@ -211348,7 +211386,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -499.99997, y: 130}
+  m_AnchoredPosition: {x: -500, y: 130}
   m_SizeDelta: {x: -1400, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1957485948
@@ -211845,7 +211883,7 @@ GameObject:
   - component: {fileID: 1988636834}
   - component: {fileID: 1988636833}
   m_Layer: 5
-  m_Name: RelicHeroText
+  m_Name: RelicEpicText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -211867,7 +211905,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 585, y: -170}
+  m_AnchoredPosition: {x: 585, y: -169.99998}
   m_SizeDelta: {x: -1170, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1988636833
@@ -212325,7 +212363,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -424.99997, y: -289.99997}
+  m_AnchoredPosition: {x: -425, y: -290}
   m_SizeDelta: {x: -1250, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2056728173
@@ -276892,7 +276930,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 355, y: -170}
+  m_AnchoredPosition: {x: 355, y: -169.99998}
   m_SizeDelta: {x: -710, y: -820}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2071614300
@@ -278550,8 +278588,8 @@ RectTransform:
   - {fileID: 72076581}
   - {fileID: 2071614299}
   - {fileID: 1322649460}
-  - {fileID: 1653071493}
   - {fileID: 941984687}
+  - {fileID: 1653071493}
   - {fileID: 1988636832}
   - {fileID: 194706169}
   - {fileID: 457130624}
@@ -278980,8 +279018,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -299.99997, y: -170}
-  m_SizeDelta: {x: -1440, y: -830}
+  m_AnchoredPosition: {x: -300, y: -169.99998}
+  m_SizeDelta: {x: -1440, y: -840}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2146603655
 MonoBehaviour:

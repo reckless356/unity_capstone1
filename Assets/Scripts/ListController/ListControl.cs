@@ -20,6 +20,9 @@ public class ListControl : MonoBehaviour
     private CanvasGroup canvasGroup;
 
     public GameObject ifPanel;
+    public Material star1Material;
+    public Material star2Material;
+    public Material star3Material;
 
     GameManager GM;
     PlayerData playerData;
@@ -513,11 +516,20 @@ public class ListControl : MonoBehaviour
                     buttonPrefab = Resources.Load<GameObject>(s);
                     buttonObj = Instantiate(buttonPrefab, scrollViewContent.transform);
                     button = buttonObj.GetComponent<Button>();
+                    buttonImage = button.GetComponent<Image>();
                     textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
                     textInChild.text = summonList[i, j].Count.ToString();
+                    if (j==0) {
+                        buttonImage.material = star1Material;
+                    }
+                    else if (j == 1) {
+                        buttonImage.material = star2Material;
+                    }
+                    else {
+                        buttonImage.material = star3Material;
+                    }
                     if (summonList[i, j].Count == 0)
                     {
-                        buttonImage = button.GetComponent<Image>();
                         color = buttonImage.color;
                         color.a = 0.3f;
                         buttonImage.color = color;
