@@ -100,18 +100,22 @@ public class ShopManager : MonoBehaviour
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
                 if(GM.listControl.summonList[summonIndex[i], 0].Count == 2){
                     if(GM.listControl.summonList[summonIndex[i], 1].Count == 2){
-                        upgradeShaderImage[i].material = cost300Material;
+                        buyButton[i].image.material = cost300Material;
+                        //upgradeShaderImage[i].material = cost300Material;
                     }else{
-                        upgradeShaderImage[i].material = GM.lvEvent.commonMaterial;
+                        buyButton[i].image.material = GM.lvEvent.commonMaterial;
+                        //upgradeShaderImage[i].material = GM.lvEvent.commonMaterial;
                     }   
                 }else{
-                    upgradeShaderImage[i].material = null;
+                    buyButton[i].image.material = null;
+                    //upgradeShaderImage[i].material = null;
                 }
             }else{
+                upgradeShaderImage[i].material = null;
+                buyButton[i].image.material = null;
                 portrait[i].sprite = GM.relicDropsSpawner.sprites[summonIndex[i] - 21];
                 currentPrice = currentRelicPrice;
                 summonName[i].text = GM.data.relicDatas[summonIndex[i] - 21].name;
-                buyButton[i].image.material = null;
                 if (GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.common)
                 {
                     portrait[i].material = GM.lvEvent.commonMaterial;
@@ -164,16 +168,20 @@ public class ShopManager : MonoBehaviour
                 switch (data.summonDatas[summonIndex[i]].star[0].price)
                 {
                     case 10:
-                        buyButton[i].image.material = null;
+                        upgradeShaderImage[i].material = null;
+                        //buyButton[i].image.material = null;
                         break;
                     case 30:
-                        buyButton[i].image.material = cost30Material;
+                        upgradeShaderImage[i].material = cost30Material;
+                        //buyButton[i].image.material = cost30Material;
                         break;
                     case 100:
-                        buyButton[i].image.material = cost100Material;
+                        upgradeShaderImage[i].material = cost100Material;
+                        //buyButton[i].image.material = cost100Material;
                         break;
                     case 300:
-                        buyButton[i].image.material = cost300Material;
+                        upgradeShaderImage[i].material = cost300Material;
+                        //buyButton[i].image.material = cost300Material;
                         break;
                     default:
                         break;
