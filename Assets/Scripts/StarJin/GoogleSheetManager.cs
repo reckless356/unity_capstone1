@@ -53,6 +53,7 @@ public class GoogleSheetManager : MonoBehaviour
         GM.spawnSeedManager.StartCoroutine(GM.spawnSeedManager.PlayGame());
 
         shopManager.RandomizeShop();
+        StartCoroutine(GM.mainScreen.FadeOut1());
         //shopController.RandomizeShop();
         //shopController.Refresh();
     }
