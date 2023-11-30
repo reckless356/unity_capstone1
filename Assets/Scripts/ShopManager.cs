@@ -220,6 +220,7 @@ public class ShopManager : MonoBehaviour
     {
         // 구매 후의 소환수 개수가 최대 개수를 넘지 않는지
         float afterBuy;
+        bool upgradeFlag = false;
         if (GM.relicManager.isSmallFood || summonIndex[buttonIndex] < 21)
         {
             int c = data.summonDatas[summonIndex[buttonIndex]].star[0].cost;
@@ -228,10 +229,18 @@ public class ShopManager : MonoBehaviour
         }
         else afterBuy = playerSummon.GetSummonCount() + 1;
         
+        //구매했을 때 업그레이드 되는지 체크
+        if(summonIndex[buttonIndex] < 21)
+        {
+            if(GM.listControl.summonList[summonIndex[buttonIndex], 0].Count == 2)
+            {
+                upgradeFlag = true;
+            }
+        }
         
 
-        // 최대 소환수 검사 또는 유물 구매일 경우
-        if (afterBuy <= data.levelDatas[playerData.level].maxSummon || summonIndex[buttonIndex] >= 21)
+        // 최대 소환수 검사 또는 유물 구매일 경우 또는 구매했을때 업그레이드 되는경우
+        if (afterBuy <= data.levelDatas[playerData.level].maxSummon || summonIndex[buttonIndex] >= 21 || upgradeFlag == true)
         {
             // 보유 골드 검사 or 뒷 일은 나중에
             if (playerData.gold >= summonPrice[buttonIndex]
