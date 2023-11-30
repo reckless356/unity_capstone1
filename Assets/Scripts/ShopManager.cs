@@ -373,6 +373,7 @@ public class ShopManager : MonoBehaviour
         }
         curImage.rectTransform.rotation = new Quaternion(0.0f, 0.0f, 0.0f, 0.0f);
         curText.color = Color.white;
+        Refresh();
     }
 
     public bool isResection = false;
