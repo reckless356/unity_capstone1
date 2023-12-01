@@ -21,6 +21,11 @@ public class ListControl : MonoBehaviour
     public GameObject ifPanel;
     public GameObject panelObj;
     RectTransform panelRect;
+    public GameObject[] listPanel = new GameObject[21];
+    public TextMeshProUGUI[] listOneStarText = new TextMeshProUGUI[21];
+    public TextMeshProUGUI[] listTwoStarText = new TextMeshProUGUI[21];
+    public TextMeshProUGUI[] listThreeStarText = new TextMeshProUGUI[21];
+    public TextMeshProUGUI[,] listPanelText = new TextMeshProUGUI[3,21];
 
     GameManager GM;
     PlayerData playerData;
@@ -40,9 +45,6 @@ public class ListControl : MonoBehaviour
     public int mostPrice = -1;
     public bool flagMHU = false;
 
-    private RectTransform content;
-    private Vector2 scrollPos;
-    private int listNum;
     private int buttonX = -1;
     private int buttonY = -1;
 
@@ -69,21 +71,44 @@ public class ListControl : MonoBehaviour
             summonPortrait[i] = GM.endingControl.summonPortrait[i];
         }
 
-        scrollViewContent = GameObject.Find("scrollViewContent");
-        content = scrollViewContent.GetComponent<RectTransform>();
+        for(i=0;i<21;i++) {
+            listPanelText[0,i] = listOneStarText[i];
+            listPanelText[1,i] = listTwoStarText[i];
+            listPanelText[2,i] = listThreeStarText[i];
+        }
+        Color color;
 
-        panelObj = Resources.Load<GameObject>("listViewPanel");
-        panelRect = panelObj.GetComponent<RectTransform>();
+        for (i = 0; i < 21; i++)
+        {
+            if (summonList[i, 0].Count + summonList[i, 1].Count + summonList[i, 2].Count != 0)
+            {
+                for (j = 0; j < 3; j++)
+                {
+                    /*textInChild = button[j].GetComponentsInChildren<TextMeshProUGUI>();
+                    if (summonList[i, j].Count == 0)
+                    {
+                        color = buttonImage.color;
+                        color.a = 0.2f;
+                        buttonImage.color = color;
+                    }*/
+                }
+            }
+        }
     }
 
     public void UpdateThree()
     {
         relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, -1);
         relicManager.GetCurrentThree();
+        int num3star = relicManager.GetCurrentThree();
         relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, 1);
+        var relicEffect = relicManager.ownedEffect[(int)Data.RelicIndex.GoldenCollector].FirstOrDefault();
+        if (relicEffect) relicEffect.RefreshEffectPercent(relicManager.attM_three, num3star);
+        relicEffect = relicManager.ownedEffect[(int)Data.RelicIndex.GoldenPalace].FirstOrDefault();
+        if (relicEffect) relicEffect.RefreshEffectPercent(relicManager.attM_three, num3star);
     }
 
-    public int ReturnThreeUnitNum()
+    public int GetThreeStarNum()
     {
         int i, unitNum = 0;
         for (i = 0; i < 21; i++)
@@ -91,6 +116,16 @@ public class ListControl : MonoBehaviour
             unitNum += summonList[i, 2].Count;
         }
 
+        return unitNum;
+    }
+
+    public int GetTwoStarNum()
+    {
+        int i, unitNum = 0;
+        for (i = 0; i < 21; i++)
+        {
+            unitNum += summonList[i, 1].Count;
+        }
         return unitNum;
     }
 
@@ -298,14 +333,13 @@ public class ListControl : MonoBehaviour
             }
             SellRandomUnit();
         }
-        playerData.gold -= loanCoin;
+        GM.player.GainGold(-loanCoin, 1);
     }
 
     public void UpgradeUnit(int i, int j)
     {
         if (buttonX == i && buttonY == j && summonList[i,j].Count == 3)
         {
-            Debug.Log("1");
             buttonX = -1;
             buttonY = -1;
             ifPanel = GameObject.Find("InfoPanel(Clone)");
@@ -321,6 +355,7 @@ public class ListControl : MonoBehaviour
 
         StartCoroutine(playerSummon.UpgradeSummon(upgradeSummon, j));
         GM.endingControl.upgradeNum++;
+        GM.endingControl.summonList[i, j+1]++;
 
         if (flagUpgrade && j == 1)
         {
@@ -391,7 +426,7 @@ public class ListControl : MonoBehaviour
             }
         }
 
-        Refresh();
+        AddButton(i);
     }
 
     public void DeathUnit(Summon summon)
@@ -412,6 +447,7 @@ public class ListControl : MonoBehaviour
                                 summonList[i, j][k + 1].liststate = 1;
                             }
                             summonList[i, j].RemoveAt(k);
+                            RemoveButton(i, j);
                             if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count == 0 && unitFlag[i])
                             {
                                 unitFlag[i] = false;
@@ -449,8 +485,6 @@ public class ListControl : MonoBehaviour
                 }
             }
         }
-
-        Refresh();
     }
 
     public void ButtonOver(int i, int j)
@@ -485,83 +519,30 @@ public class ListControl : MonoBehaviour
         }
     }
 
-    public void Refresh()
-    {
-        Vector2 previousPos = scrollPos;
-        foreach (Transform child in scrollViewContent.transform)
-        {
-            Destroy(child.gameObject);
+    public void AddButton(int index) {
+        if (!listPanel[index].activeSelf) {
+            listPanel[index].SetActive(true);
         }
-        int i, j;
-        GameObject panelViewObj;
-        Button[] button;
-        Image buttonImage;
-        Color color;
-        TextMeshProUGUI[] textInChild;
-        listNum = 0;
+        for (int i=0;i<3;i++) {
+            listPanelText[i,index].text = summonList[index,i].Count.ToString();
+        }
+    }
 
-        for (i = 0; i < 21; i++)
-        {
-            if (summonList[i, 0].Count + summonList[i, 1].Count + summonList[i, 2].Count != 0)
-            {
-                panelViewObj = Instantiate(panelObj, scrollViewContent.transform);
-                button = panelViewObj.GetComponentsInChildren<Button>();
-                listNum++;
-                for (j = 0; j < 3; j++)
-                {
-                    buttonImage = button[j].GetComponent<Image>();
-                    buttonImage.sprite = summonPortrait[i];
-                    textInChild = button[j].GetComponentsInChildren<TextMeshProUGUI>();
-                    textInChild[0].text = (i*3+j).ToString();
-                    textInChild[1].text = summonList[i, j].Count.ToString();
-                    if (summonList[i, j].Count == 0)
-                    {
-                        color = buttonImage.color;
-                        color.a = 0.01f;
-                        buttonImage.color = color;
-                    }
-                }
-            }
+    public void RemoveButton(int index, int star) {
+        listPanelText[star,index].text = summonList[index,star].Count.ToString();
+        if (summonList[index,0].Count + summonList[index,1].Count + summonList[index,2].Count == 0) {
+            listPanel[index].SetActive(false);
         }
-        content.anchoredPosition = previousPos;
     }
 
     // Update is called once per frame
     void Update()
     {
-        Vector2 wheelInput = Input.mouseScrollDelta;
         Vector3 mousePos = Input.mousePosition;
-        scrollPos = content.anchoredPosition;
+        /*Vector2 wheelInput = Input.mouseScrollDelta;
+        scrollPos = content.anchoredPosition;*/
 
-        if (mousePos.x <= Screen.width * 0.18)
-        {
-            if (listNum < 9)
-            {
-                content.anchoredPosition = scrollPos;
-            }
-            else if (wheelInput.y < 0)
-            {
-                if (scrollPos.y + Screen.height < panelRect.rect.height * listNum)
-                {
-                    scrollPos.y += 15;
-                    content.anchoredPosition = scrollPos;
-                }
-            }
-            else if (wheelInput.y > 0)
-            {
-                if (scrollPos.y > 0)
-                {
-                    scrollPos.y -= 15;
-                    content.anchoredPosition = scrollPos;
-                }
-            }
-            else if (scrollPos.y + Screen.height > panelRect.rect.height * listNum)
-            {
-                scrollPos.y = panelRect.rect.height * listNum;
-                content.anchoredPosition = scrollPos;
-            }
-        }
-        else
+        if (mousePos.x > Screen.width * 0.18)
         {
             ifPanel = GameObject.Find("InfoPanel(Clone)");
             if (ifPanel != null)
