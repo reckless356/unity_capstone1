@@ -347,6 +347,7 @@ public class ListControl : MonoBehaviour
         }
 
         var upgradeSummon = summonList[i, j][0];
+        upgradeSummon.liststate = 0;
         // 샀던 가격을 다음 성에게 전달
         upgradeSummon.boughtPrice += summonList[i, j][2].boughtPrice + summonList[i, j][1].boughtPrice;
 
