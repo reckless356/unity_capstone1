@@ -17,13 +17,11 @@ public class ListControl : MonoBehaviour
     public List<Summon>[,] summonList = new List<Summon>[21, 3];
     private GameObject scrollViewContent;
     private GameObject listPanel;
-    private CanvasGroup canvasGroup;
-    private GameObject [,] buttonPrefab = new GameObject [21,3];
+    private Sprite [] summonPortrait = new Sprite [21];
 
     public GameObject ifPanel;
-    public Material star1Material;
-    public Material star2Material;
-    public Material star3Material;
+    public GameObject panelObj;
+    RectTransform panelRect;
 
     GameManager GM;
     PlayerData playerData;
@@ -62,24 +60,22 @@ public class ListControl : MonoBehaviour
         player = GameManager.instance.player;
 
         int i, j;
-        string s;
         for (i = 0; i < 21; i++)
         {
             for (j = 0; j < 3; j++)
             {
                 summonList[i, j] = new List<Summon>();
-                s = "ListButton/button" + (i * 3 + j + 1);
-                buttonPrefab[i,j] = Resources.Load<GameObject>(s);
             }
             unitFlag[i] = false;
+            summonPortrait[i] = GM.endingControl.summonPortrait[i];
         }
 
         scrollViewContent = GameObject.Find("scrollViewContent");
         content = scrollViewContent.GetComponent<RectTransform>();
 
         listPanel = GameObject.Find("listPanel");
-        canvasGroup = listPanel.GetComponent<CanvasGroup>();
-        canvasGroup.alpha = 0.3f;
+        panelObj = Resources.Load<GameObject>("listViewPanel");
+        panelRect = panelObj.GetComponent<RectTransform>();
     }
 
     public void UpdateThree()
@@ -499,41 +495,33 @@ public class ListControl : MonoBehaviour
             Destroy(child.gameObject);
         }
         int i, j;
-        GameObject buttonObj;
-        Button button;
+        GameObject panelViewObj;
+        Button[] button;
         Image buttonImage;
         Color color;
-        TextMeshProUGUI textInChild;
+        TextMeshProUGUI[] textInChild;
         listNum = 0;
 
         for (i = 0; i < 21; i++)
         {
             if (summonList[i, 0].Count + summonList[i, 1].Count + summonList[i, 2].Count != 0)
             {
+                panelViewObj = Instantiate(panelObj, scrollViewContent.transform);
+                button = panelViewObj.GetComponentsInChildren<Button>();
+                listNum++;
                 for (j = 0; j < 3; j++)
                 {
-                    listNum++;
-                    buttonObj = Instantiate(buttonPrefab[i,j], scrollViewContent.transform);
-                    button = buttonObj.GetComponent<Button>();
-                    buttonImage = button.GetComponent<Image>();
-                    textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
-                    textInChild.text = summonList[i, j].Count.ToString();
-                    if (j==0) {
-                        buttonImage.material = star1Material;
-                    }
-                    else if (j == 1) {
-                        buttonImage.material = star2Material;
-                    }
-                    else {
-                        buttonImage.material = star3Material;
-                    }
+                    buttonImage = button[j].GetComponent<Image>();
+                    buttonImage.sprite = summonPortrait[i];
+                    textInChild = button[j].GetComponentsInChildren<TextMeshProUGUI>();
+                    textInChild[0].text = (i*3+j).ToString();
+                    textInChild[1].text = summonList[i, j].Count.ToString();
                     if (summonList[i, j].Count == 0)
                     {
                         color = buttonImage.color;
                         color.a = 0.01f;
                         buttonImage.color = color;
                     }
-                    //button.onClick.AddListener(() => OnButtonClicked());
                 }
             }
         }
@@ -549,13 +537,13 @@ public class ListControl : MonoBehaviour
 
         if (mousePos.x <= Screen.width * 0.18)
         {
-            if (listNum < 33)
+            if (listNum < 9)
             {
                 content.anchoredPosition = scrollPos;
             }
             else if (wheelInput.y < 0)
             {
-                if (scrollPos.y < 45 * ((listNum / 3) - 11) + 10)
+                if (scrollPos.y + Screen.height < panelRect.rect.height * listNum)
                 {
                     scrollPos.y += 15;
                     content.anchoredPosition = scrollPos;
@@ -569,9 +557,9 @@ public class ListControl : MonoBehaviour
                     content.anchoredPosition = scrollPos;
                 }
             }
-            else if (scrollPos.y > 45 * ((listNum / 3) - 11) + 10)
+            else if (scrollPos.y + Screen.height > panelRect.rect.height * listNum)
             {
-                scrollPos.y = 45 * ((listNum / 3) - 11) + 10;
+                scrollPos.y = panelRect.rect.height * listNum;
                 content.anchoredPosition = scrollPos;
             }
         }

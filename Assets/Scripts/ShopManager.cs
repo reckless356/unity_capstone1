@@ -12,6 +12,7 @@ public class ShopManager : MonoBehaviour
     public Button rerollButton, levelUpButton;
     public Image[] portrait = new Image[3];
     public Image[] upgradeShaderImage = new Image[3];
+    public Image goldPanel, numOfSummonPanel;
     public Sprite[] summonSprite = new Sprite[21];
     public TextMeshProUGUI[] summonName = new TextMeshProUGUI[3];
     public TextMeshProUGUI[] price = new TextMeshProUGUI[3];
@@ -69,6 +70,11 @@ public class ShopManager : MonoBehaviour
         currentGold.text = playerData.gold.ToString();
         currentLevel.text = "Lv. " + playerData.level.ToString();
         numberOfSummon.text = summonCountStr + " / " + data.levelDatas[playerData.level].maxSummon.ToString();
+        if(data.levelDatas[playerData.level].maxSummon <= summonCount){
+            numberOfSummon.color = Color.red;
+        }else{
+            numberOfSummon.color = Color.white;
+        }
 
         // 무료 리롤 체크
         if (freeReroll > 0)
@@ -100,18 +106,22 @@ public class ShopManager : MonoBehaviour
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
                 if(GM.listControl.summonList[summonIndex[i], 0].Count == 2){
                     if(GM.listControl.summonList[summonIndex[i], 1].Count == 2){
-                        upgradeShaderImage[i].material = cost300Material;
+                        buyButton[i].image.material = cost300Material;
+                        //upgradeShaderImage[i].material = cost300Material;
                     }else{
-                        upgradeShaderImage[i].material = GM.lvEvent.commonMaterial;
+                        buyButton[i].image.material = GM.lvEvent.commonMaterial;
+                        //upgradeShaderImage[i].material = GM.lvEvent.commonMaterial;
                     }   
                 }else{
-                    upgradeShaderImage[i].material = null;
+                    buyButton[i].image.material = null;
+                    //upgradeShaderImage[i].material = null;
                 }
             }else{
+                upgradeShaderImage[i].material = null;
+                buyButton[i].image.material = null;
                 portrait[i].sprite = GM.relicDropsSpawner.sprites[summonIndex[i] - 21];
                 currentPrice = currentRelicPrice;
                 summonName[i].text = GM.data.relicDatas[summonIndex[i] - 21].name;
-                buyButton[i].image.material = null;
                 if (GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.common)
                 {
                     portrait[i].material = GM.lvEvent.commonMaterial;
@@ -164,16 +174,20 @@ public class ShopManager : MonoBehaviour
                 switch (data.summonDatas[summonIndex[i]].star[0].price)
                 {
                     case 10:
-                        buyButton[i].image.material = null;
+                        upgradeShaderImage[i].material = null;
+                        //buyButton[i].image.material = null;
                         break;
                     case 30:
-                        buyButton[i].image.material = cost30Material;
+                        upgradeShaderImage[i].material = cost30Material;
+                        //buyButton[i].image.material = cost30Material;
                         break;
                     case 100:
-                        buyButton[i].image.material = cost100Material;
+                        upgradeShaderImage[i].material = cost100Material;
+                        //buyButton[i].image.material = cost100Material;
                         break;
                     case 300:
-                        buyButton[i].image.material = cost300Material;
+                        upgradeShaderImage[i].material = cost300Material;
+                        //buyButton[i].image.material = cost300Material;
                         break;
                     default:
                         break;
@@ -237,7 +251,7 @@ public class ShopManager : MonoBehaviour
         // 구매 후의 소환수 개수가 최대 개수를 넘지 않는지
         float afterBuy;
         bool upgradeFlag = false;
-        if (GM.relicManager.isSmallFood || summonIndex[buttonIndex] < 21)
+        if (GM.relicManager.isSmallFood && summonIndex[buttonIndex] < 21)
         {
             int c = data.summonDatas[summonIndex[buttonIndex]].star[0].cost;
             float smallSummon = GM.relicManager.smallFoods[c - 1];
@@ -278,6 +292,14 @@ public class ShopManager : MonoBehaviour
                 {
                     RandomizeShop();
                 }
+            }else{
+                if(playerData.gold < summonPrice[buttonIndex]){
+                    StartCoroutine(FailClickButton(goldPanel, currentGold));
+                }
+            }
+        }else{
+            if(afterBuy > data.levelDatas[playerData.level].maxSummon){
+                StartCoroutine(FailClickButton(numOfSummonPanel, numberOfSummon));
             }
         }
         Refresh();
@@ -303,12 +325,15 @@ public class ShopManager : MonoBehaviour
             sellParticle.Clear();
             sellParticle.Play();
             StartCoroutine(RerollEffect());
+        }else{
+            if(playerData.gold < data.levelDatas[playerData.level].rerollCost)
+            {
+                StartCoroutine(FailClickButton(goldPanel, currentGold));
+            }
         }
     }
     protected virtual IEnumerator RerollEffect()
     {
-
-
         yield return new WaitForSeconds(1.0f);
         sellParticle.Stop();
     }
@@ -319,7 +344,36 @@ public class ShopManager : MonoBehaviour
             playerData.gold -= data.levelDatas[playerData.level].levelUpCost;
             level.LevelUP();
             Refresh();
+        }else{
+            if(playerData.gold < data.levelDatas[playerData.level].levelUpCost)
+            {
+                StartCoroutine(FailClickButton(goldPanel, currentGold));
+            }
         }
+    }
+
+    IEnumerator FailClickButton(Image curImage, TextMeshProUGUI curText){
+        int flag = 0;
+        float rotationSpeed = 30f;
+        curText.color = Color.red;
+        while(flag < 200){
+            yield return new WaitForSeconds(0.001f);
+            if(flag < 25){
+                curImage.rectTransform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
+            }else if(flag < 75){
+                curImage.rectTransform.Rotate(Vector3.back, rotationSpeed * Time.deltaTime);
+            }else if(flag < 125){
+                curImage.rectTransform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
+            }else if(flag < 175){
+                curImage.rectTransform.Rotate(Vector3.back, rotationSpeed * Time.deltaTime);
+            }else{
+                curImage.rectTransform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
+            }
+            flag++;
+        }
+        curImage.rectTransform.rotation = new Quaternion(0.0f, 0.0f, 0.0f, 0.0f);
+        curText.color = Color.white;
+        Refresh();
     }
 
     public bool isResection = false;

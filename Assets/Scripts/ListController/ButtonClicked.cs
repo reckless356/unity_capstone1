@@ -16,12 +16,13 @@ public class ButtonClicked : MonoBehaviour
     {
         listControl = GameManager.instance.listControl;
 
-        int n, i, j;
+        int i, j;
         GameObject clickedButton = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject;
         Button button = clickedButton.GetComponent<Button>();
-        n = int.Parse(Regex.Replace(button.name, @"\D", "")) - 1;
-        i = n / 3;
-        j = n % 3;
+        TextMeshProUGUI txtInChild = button.GetComponentInChildren<TextMeshProUGUI>();
+        int num = int.Parse(txtInChild.text);
+        i = num / 3;
+        j = num % 3;
 
         if (listControl.summonList[i, j].Count > 0)
         {

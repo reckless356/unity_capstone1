@@ -8,16 +8,16 @@ using TMPro;
 
 public class EndingControl : MonoBehaviour
 {
-    public bool isWin = true;
+    public bool isWin = false;
     public int summonNum = 0;
     public int upgradeNum = 0;
     public int sellNum = 0;
     public int deadNum = 0;
-    public int[] enemyNum = new int[6];
-    public int[] eliteNum = new int[11];
+    public int enemyNum = 0;
+    public int eliteNum = 0;
     public int bossNum = 0;
     public int relicNum = 0;
-    public int goldNum = 20;
+    public int goldNum = 0;
     public int[,] summonList = new int[21, 8];
     public List<int> commonRelic;
     public List<int> uncommonRelic;
@@ -25,41 +25,28 @@ public class EndingControl : MonoBehaviour
     public List<int> epicRelic;
     public List<int> legendryRelic;
     public int[] relicList = new int[5];
-    private Sprite[] summonPortrait = new Sprite[21];
-    private Sprite[] enemyPortrait = new Sprite[20];
-    public Material star1Material;
-    public Material star2Material;
-    public Material star3Material;
-    public Material enemyMaterial;
-    public Material eliteMaterial;
+    public Sprite[] summonPortrait = new Sprite[21];
+    private Sprite[] enemyPortrait = new Sprite[3];
     public Material commonMaterial;
     public Material uncommonMaterial;
     public Material rearMaterial;
     public Material epicMaterial;
     public Material legendryMaterial;
-    private GameObject enemyContent;
-    private GameObject eliteContent;
-    private GameObject bossContent;
     private GameObject summonContent;
     private GameObject relicContent;
+    public GameObject summonPrefab;
 
     GameManager GM;
     public GameObject canvas;
-    private GameObject canvasContent;
+    private GameObject centerContent;
+    private GameObject leftContent;
+    private GameObject rightContent;
 
     void Start()
     {
         GM = GameManager.instance;
 
         int i, j;
-        for (i = 0; i < 6; i++)
-        {
-            enemyNum[i] = 0;
-        }
-        for (i = 0; i < 11; i++)
-        {
-            eliteNum[i] = 0;
-        }
         for (i = 0; i < 21; i++)
         {
             for (j = 0; j < 7; j++)
@@ -71,6 +58,7 @@ public class EndingControl : MonoBehaviour
         for (i=0;i<5;i++) {
             relicList[0] = 0;
         }
+        summonPrefab = Resources.Load<GameObject>("SummonListPanel");
 
         summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
         summonPortrait[1] = Resources.Load<Sprite>("UI/summon/Skeleton");
@@ -94,26 +82,9 @@ public class EndingControl : MonoBehaviour
         summonPortrait[19] = Resources.Load<Sprite>("UI/summon/Mage");
         summonPortrait[20] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
 
-        enemyPortrait[0] = Resources.Load<Sprite>("UI/enemy/Adventurer");
-        enemyPortrait[1] = Resources.Load<Sprite>("UI/enemy/Hunter");
-        enemyPortrait[2] = Resources.Load<Sprite>("UI/enemy/Knight");
-        enemyPortrait[3] = Resources.Load<Sprite>("UI/enemy/Officer");
-        enemyPortrait[4] = Resources.Load<Sprite>("UI/enemy/Samurai");
-        enemyPortrait[5] = Resources.Load<Sprite>("UI/enemy/Soldier");
-        enemyPortrait[6] = Resources.Load<Sprite>("UI/enemy/Knight");
-        enemyPortrait[7] = Resources.Load<Sprite>("UI/summon/Skeleton");
-        enemyPortrait[8] = Resources.Load<Sprite>("UI/enemy/Hunter");
-        enemyPortrait[9] = Resources.Load<Sprite>("UI/summon/Golem");
-        enemyPortrait[10] = Resources.Load<Sprite>("UI/enemy/Samurai");
-        enemyPortrait[11] = Resources.Load<Sprite>("UI/summon/Arachne");
-        enemyPortrait[12] = Resources.Load<Sprite>("UI/enemy/Officer");
-        enemyPortrait[13] = Resources.Load<Sprite>("UI/summon/RhinoTroll");
-        enemyPortrait[14] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
-        enemyPortrait[15] = Resources.Load<Sprite>("UI/enemy/SwordWarrior");
-        enemyPortrait[16] = Resources.Load<Sprite>("UI/enemy/LampSkeleton");
-        enemyPortrait[17] = Resources.Load<Sprite>("UI/enemy/SwordWarrior");
-        enemyPortrait[18] = Resources.Load<Sprite>("UI/enemy/LampSkeleton");
-        enemyPortrait[19] = Resources.Load<Sprite>("UI/enemy/LightningGod");
+        enemyPortrait[0] = Resources.Load<Sprite>("UI/enemy/SwordWarrior");
+        enemyPortrait[1] = Resources.Load<Sprite>("UI/enemy/LampSkeleton");
+        enemyPortrait[2] = Resources.Load<Sprite>("UI/enemy/LightningGod");
 
         commonRelic.Add(3);commonRelic.Add(4);commonRelic.Add(6);commonRelic.Add(10);
         commonRelic.Add(13);commonRelic.Add(16);commonRelic.Add(20);commonRelic.Add(21);
@@ -161,81 +132,126 @@ public class EndingControl : MonoBehaviour
 
     public void SetEnding()
     {
-        canvasContent = GameObject.Find("WinningEnding");
-        TextMeshProUGUI[] textInChild;
-        textInChild = canvasContent.GetComponentsInChildren<TextMeshProUGUI>();
-        textInChild[1].text = "LV" + GM.playerData.level;
-        textInChild[2].text = GM.timerManager.minute.ToString("00") + ":" + GM.timerManager.second.ToString("00");
+        centerContent = GameObject.Find("CenterPanel");
+        leftContent = GameObject.Find("LeftPanel");
+        rightContent = GameObject.Find("RightPanel");
+        TextMeshProUGUI[] textInCenter;
+        TextMeshProUGUI[] textInLeft;
+        TextMeshProUGUI[] textInRight;
+        textInCenter = centerContent.GetComponentsInChildren<TextMeshProUGUI>();
+        textInLeft = leftContent.GetComponentsInChildren<TextMeshProUGUI>();
+        textInRight = rightContent.GetComponentsInChildren<TextMeshProUGUI>();
+        if (isWin) {
+            textInCenter[0].text = "승리";
+        }
+        else {
+            textInCenter[0].text = "패배";
+        }
+        textInCenter[1].text = "LV" + GM.playerData.level;
+        textInCenter[2].text = GM.timerManager.minute.ToString("00") + ":" + GM.timerManager.second.ToString("00");
         if (summonNum > 999)
         {
-            textInChild[4].text = (summonNum/1000).ToString() + "," + (summonNum%1000).ToString();
+            textInLeft[1].text = (summonNum/1000).ToString() + "," + (summonNum%1000).ToString();
         }
         else
         {
-            textInChild[4].text = summonNum.ToString();
+            textInLeft[1].text = summonNum.ToString();
         }
         if (upgradeNum > 999)
         {
-            textInChild[6].text = (upgradeNum/1000).ToString() + "," + (upgradeNum%1000).ToString();
+            textInLeft[3].text = (upgradeNum/1000).ToString() + "," + (upgradeNum%1000).ToString();
         }
         else
         {
-            textInChild[6].text = upgradeNum.ToString();
+            textInLeft[3].text = upgradeNum.ToString();
         }
         if (sellNum > 999)
         {
-            textInChild[8].text = (sellNum/1000).ToString() + "," + (sellNum%1000).ToString();
+            textInLeft[5].text = (sellNum/1000).ToString() + "," + (sellNum%1000).ToString();
         }
         else
         {
-            textInChild[8].text = sellNum.ToString();
+            textInLeft[5].text = sellNum.ToString();
         }
         if (deadNum > 999)
         {
-            textInChild[10].text = (deadNum/1000).ToString() + "," + (deadNum%1000).ToString();
+            textInLeft[7].text = (deadNum/1000).ToString() + "," + (deadNum%1000).ToString();
         }
         else
         {
-            textInChild[10].text = deadNum.ToString();
+            textInLeft[7].text = deadNum.ToString();
         }
-        textInChild[12].text = relicNum.ToString();
+        if (enemyNum > 999)
+        {
+            textInLeft[9].text = (enemyNum/1000).ToString() + "," + (deadNum%1000).ToString();
+        }
+        else
+        {
+            textInLeft[9].text = enemyNum.ToString();
+        }
+        textInLeft[11].text = eliteNum.ToString();
+        textInLeft[13].text = relicNum.ToString();
         if (goldNum > 999)
         {
-            textInChild[14].text = (goldNum/1000).ToString() + "," + (goldNum%1000).ToString();
+            textInLeft[15].text = (goldNum/1000).ToString() + "," + (goldNum%1000).ToString();
         }
         else
         {
-            textInChild[14].text = goldNum.ToString();
+            textInLeft[15].text = goldNum.ToString();
         }
 
-        int i;
-
-        enemyContent = GameObject.Find("EnemyContent");
-        eliteContent = GameObject.Find("EliteContent");
-        bossContent = GameObject.Find("BossContent");
+        int i,j; string s;
         summonContent = GameObject.Find("SummonContent");
         relicContent = GameObject.Find("RelicContent");
-        foreach (Transform child in enemyContent.transform)
-        {
-            Destroy(child.gameObject);
-        }
 
-        GameObject enemyPrefab;
-        GameObject enemyObj;
+        GameObject bossImage;
         Image objImage;
-        TextMeshProUGUI txtInChild;
-        enemyPrefab = Resources.Load<GameObject>("enemyButton");
+        Color color = new Color(1,1,1,1);
+        Color origin = new Color(17f/255f, 14f/255f, 14f/255f);
 
-        for(i=0;i<6;i++) {
-            if (enemyNum[i] > 0) {
-                enemyObj = Instantiate(enemyPrefab, enemyContent.transform);
-                objImage = enemyObj.GetComponent<Image>();
-                objImage.sprite = enemyPortrait[i];
-                objImage.material = enemyMaterial;
-                txtInChild = enemyObj.GetComponentInChildren<TextMeshProUGUI>();
-                txtInChild.text = enemyNum[i].ToString();
+        for(i=0;i<3;i++) {
+            s = "bossListImage" + i;
+            bossImage = GameObject.Find(s);
+            objImage = bossImage.GetComponent<Image>();
+            if (bossNum > i) {
+                objImage.color = color;
+            }
+            else {
+                objImage.color = origin;
             }
         }
+
+        GameObject summonObj;
+        Image[] summonImage;
+        TextMeshProUGUI[] textInChild;
+        Color existColor = new Color(1,1,1,0.2f);
+
+        for (i=0;i<21;i++) {
+            if (summonList[i,0] + summonList[i,1] + summonList[i,2] != 0) {
+                summonObj = Instantiate(summonPrefab, summonContent.transform);
+                summonImage = summonObj.GetComponentsInChildren<Image>();
+                textInChild = summonObj.GetComponentsInChildren<TextMeshProUGUI>();
+                textInChild[0].text = GM.data.summonDatas[i].star[0].name;
+                for (j=0;j<3;j++) {
+                    summonImage[i].sprite = summonPortrait[i];
+                    if (summonList[i,j] > 0) {
+                        summonImage[i].color = existColor;
+                        textInChild[j+1].text = summonList[i,j].ToString();
+                    }
+                }
+                if (summonList[i,6] > 1000000) {
+
+                }
+                else if (summonList[i,6] > 1000) {
+
+                }
+                else {
+                    textInChild[4].text = summonList[i,6].ToString();
+                }
+
+            }
+        }
+
         for (i=0;i<commonRelic.Count;i++) {
             if (GM.relicManager.ownedRelic[commonRelic[i]] != 0) {
                 relicList[0]++;
@@ -261,11 +277,11 @@ public class EndingControl : MonoBehaviour
                 relicList[4]++;
             }
         }
-        textInChild[16].text = "일반 " + relicList[0].ToString();
-        textInChild[17].text = "고급 " + relicList[1].ToString();
-        textInChild[18].text = "레어 " + relicList[2].ToString();
-        textInChild[19].text = "영웅 " + relicList[3].ToString();
-        textInChild[20].text = "전설 " + relicList[4].ToString();
+        textInRight[1].text = "일반 " + relicList[0].ToString();
+        textInRight[2].text = "고급 " + relicList[1].ToString();
+        textInRight[3].text = "레어 " + relicList[2].ToString();
+        textInRight[4].text = "영웅 " + relicList[3].ToString();
+        textInRight[5].text = "전설 " + relicList[4].ToString();
         for(i=0;i<5;i++) {
             relicList[i] = 0;
         }

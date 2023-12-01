@@ -68,25 +68,23 @@ public class ButtonOver : MonoBehaviour
 
     public void OnPointerEnterCallback(PointerEventData eventData)
     {
-        int n;
         Vector3 mousePos = Input.mousePosition;
-        string s = Regex.Replace(eventData.pointerEnter.name, @"\D", "");
         GameObject buttonObj = eventData.pointerEnter;
         RectTransform buttonRect = buttonObj.GetComponent<RectTransform>();
         RectTransform rectTransform = canvasContent.GetComponent<RectTransform>();
         Vector3 buttonPosition = rectTransform.InverseTransformPoint(buttonObj.transform.position);
         TextMeshProUGUI[] textInChild;
         Image summonImage;
-        if (s == "") return;
-        n = int.Parse(s) - 1;
-        index = n / 3;
-        star = n % 3;
+
+        Button button = buttonObj.GetComponent<Button>();
+        if (button == null) return;
+        TextMeshProUGUI txtInChild = button.GetComponentInChildren<TextMeshProUGUI>();
+        int num = int.Parse(txtInChild.text);
+        index = num/3;
+        star = num%3;
         listControl.ButtonOver(index, star);
 /*
-        Button button;
-        TextMeshProUGUI textInChild;
-        button = buttonObj.GetComponent<Button>();
-        textInChild = button.GetComponentInChildren<TextMeshProUGUI>();
+       
         int num = int.Parse(textInChild.text);
 */
         ifPanel = GameObject.Find("InfoPanel(Clone)");
