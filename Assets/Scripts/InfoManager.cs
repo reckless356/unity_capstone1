@@ -99,6 +99,7 @@ public class InfoManager : MonoBehaviour
         for (int i = 0; i < sortedSummons.Count; i++){
             float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
             float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+            sortedSummons[i].dps = dps;
         }
 
         sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
@@ -122,10 +123,10 @@ public class InfoManager : MonoBehaviour
             Image damageBar = childTransform2.GetComponent<Image>();
             TextMeshProUGUI damageText = childTransform3.GetComponent<TextMeshProUGUI>();
             
-            float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
-            float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
-            sortedSummons[i].dps = dps;
-            damageText.text = $"{dps.ToString("F2")} DPS\n{sortedSummons[i].totalDamage} dmg / {summonTime.ToString("F2")} s";
+            //float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
+            //float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+            //sortedSummons[i].dps = dps;
+            damageText.text = $"{sortedSummons[i].dps.ToString("F2")} DPS\n{sortedSummons[i].totalDamage} dmg / {(curTime - sortedSummons[i].summonedTime).ToString("F2")} s";
     
             if (sortedSummons[0].dps != 0){
                 damageBar.fillAmount = (float)sortedSummons[i].dps / (float)sortedSummons[0].dps;
@@ -146,14 +147,16 @@ public class InfoManager : MonoBehaviour
             canvas.SetActive(true);
             SetImage();
             if(flag == 0){
+                RemoveImage(scrollViewContentDps);
                 SetDpsPanel();
             }else if(flag == 1){
+                RemoveImage(scrollViewContent);
                 SetTotalDamagePanel();
             }
             Time.timeScale = 0.0f;
         }else if(canvas.activeSelf == true){
             canvas.SetActive(false);
-             RemoveImage(scrollViewContent);
+            RemoveImage(scrollViewContent);
             RemoveImage(scrollViewContentDps);
             Time.timeScale = 1.0f;
         }
