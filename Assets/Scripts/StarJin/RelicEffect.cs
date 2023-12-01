@@ -2,23 +2,32 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class RelicEffect : MonoBehaviour
+public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField]
     Animator anim;
     [SerializeField]
     TextMeshProUGUI timeText;
+    [SerializeField]
+    GameObject infoPanel;
+    [SerializeField]
+    TextMeshProUGUI infoText;
 
     void Start()
     {
 
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnPointerEnter(PointerEventData eventData)
     {
+        infoPanel.SetActive(true);
+    }
 
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        infoPanel.SetActive(false);
     }
 
     [ContextMenu("PlayAnim")]
