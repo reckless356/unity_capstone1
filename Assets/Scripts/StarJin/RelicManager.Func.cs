@@ -49,34 +49,36 @@ public partial class RelicManager : MonoBehaviour
     }
 
     public bool canBloodRage = false;
-    float endBloodRageTime = 0;
-    float bloodRageDuration = 10;
+    public Data.RelicIndex bloodRageIndex;
+    int bloodRageDuration = 10;
     float bloodRageAttackSpeed = 0.3f;
     int bloodRageLifeSteal = 0;
-    bool isBloodRage = false;
+    public bool isBloodRage = false;
     public void BloodRage()
     {
-        endBloodRageTime = Time.time + bloodRageDuration;
-        if (!isBloodRage) StartCoroutine(BloodRageCoroutine());
-    }
-
-    IEnumerator BloodRageCoroutine()
-    {
-        isBloodRage = true;
-        AllSummons(attackSpeedM, bloodRageAttackSpeed, 1);
-        AllSummons(lifeStealA, bloodRageLifeSteal, 1);
-
-        while (true)
+        if (!isBloodRage)
         {
-            yield return Util.wait01Sec;
-
-            if (Time.time > endBloodRageTime) break;
+            isBloodRage = true;
+            AllSummons(attackSpeedM, bloodRageAttackSpeed, 1);
+            AllSummons(lifeStealA, bloodRageLifeSteal, 1);
+            GM.relicEffectManager.ActivateRelicEffect(bloodRageIndex, bloodRageDuration);
         }
-
-        AllSummons(attackSpeedM, bloodRageAttackSpeed, -1);
-        AllSummons(lifeStealA, bloodRageLifeSteal, -1);
-        isBloodRage = false;
+        else
+        {
+            GM.relicEffectManager.ReActivateRelicEffect(bloodRageIndex, bloodRageDuration);
+        }
     }
+
+    public void FinishBloodRage()
+    {
+        if (isBloodRage)
+        {
+            isBloodRage = false;
+            AllSummons(attackSpeedM, bloodRageAttackSpeed, -1);
+            AllSummons(lifeStealA, bloodRageLifeSteal, -1);
+        }
+    }
+
 
     public float stolenGold = 0;
     public bool isStolen = false;

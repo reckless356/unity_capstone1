@@ -100,34 +100,31 @@ public class PlayerData : MonoBehaviour
 
     public int savingTotal = 0;
     bool isPiggy = false;
-    // piggy bank	1초마다 보유 골드의 2%를 저축합니다. 사용시 이 유물을 파괴하고 저축한 골드를 2배로 돌려 받습니다.
-    public IEnumerator RelicPiggyBank(float _saving)
+    // piggy bank	3초마다 보유 골드의 5%를 저축합니다. 사용시 이 유물을 파괴하고 저축한 골드를 2배로 돌려 받습니다.
+    public IEnumerator RelicPiggyBank(int delay, float _saving)
     {
         isPiggy = true;
         while (isPiggy)
         {
+            for (int i = 0; i < delay; i++)
+                yield return Util.wait1sec;
+
             int saving = (int)(gold * _saving);
             gold -= saving;
             savingTotal += saving;
             GM.shopManager.Refresh();
-
-            yield return Util.wait1sec;
+            var relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.PiggyBank].FirstOrDefault();
+            if(relicEffect) relicEffect.RefreshEffectGold(savingTotal);
         }
     }
 
     [ContextMenu("PiggyBankDestroy")]
     public void RelicPiggyBankDestroy()
     {
-        GM.player.DropCoin(savingTotal, 1);
+        GM.player.DropCoin(savingTotal * 2, 1);
         isPiggy = false;
         savingTotal = 0;
 
         GM.relicManager.GetRelic(Data.RelicIndex.PiggyBank, false);
-    }
-
-    // Subsidy n 골드를 획득합니다. n=2분후 누적골드 차
-    public void RelicSubsidy(int sec)
-    {
-
     }
 }

@@ -85,7 +85,7 @@ public class Data : MonoBehaviour
         GoldenMine,
         Larger,
         More,
-        Strongly,
+        Stronger,
         EndlessTrials,
         VampiresTeeth,
         BloodRage,
