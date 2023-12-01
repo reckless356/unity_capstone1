@@ -6,8 +6,9 @@ using TMPro;
 public class ShopPopUp : MonoBehaviour
 {
     public GameObject relicNamePanel, combinePanel, relicInfoPanel;
+    public GameObject summonNamePanel, summonInfoPanel;
     public TextMeshProUGUI relicName, relicGrade, info, combineText;
-
+    public TextMeshProUGUI summonName, summonType, hp, defense, atk, atkSpeed, range, crit;
     GameManager GM;
 
 
@@ -18,6 +19,9 @@ public class ShopPopUp : MonoBehaviour
             relicNamePanel.SetActive(true);
             relicInfoPanel.SetActive(true);
             combinePanel.SetActive(true);
+            summonNamePanel.SetActive(false);
+            summonInfoPanel.SetActive(false);
+           
 
             relicName.text = GM.data.relicDatas[index].name;
             if(GM.data.relicDatas[index].grade == Data.RelicGrade.common){
@@ -48,10 +52,27 @@ public class ShopPopUp : MonoBehaviour
                 combineText.text = "";
             }
         }else{
+            summonNamePanel.SetActive(true);
+            summonInfoPanel.SetActive(true);
             relicNamePanel.SetActive(false);
             relicInfoPanel.SetActive(false);
             combinePanel.SetActive(false);
 
+            summonName.text = GM.data.summonDatas[index].star[0].name;
+            if(GM.data.summonDatas[index].star[0].type == Data.SummonType.melee){
+                summonType.text = "근접";
+            }else if(GM.data.summonDatas[index].star[0].type == Data.SummonType.ranger){
+                summonType.text = "원거리";
+            }else{
+                summonType.text = "비행";
+            }
+
+            hp.text = GM.data.summonDatas[index].star[0].hp.ToString();
+            defense.text = GM.data.summonDatas[index].star[0].defense.ToString();
+            atk.text = GM.data.summonDatas[index].star[0].damage.ToString();
+            atkSpeed.text = GM.data.summonDatas[index].star[0].attackSpeed.ToString();
+            range.text = GM.data.summonDatas[index].star[0].range.ToString();
+            crit.text = GM.data.summonDatas[index].star[0].crit.ToString();
         }
     }
 }
