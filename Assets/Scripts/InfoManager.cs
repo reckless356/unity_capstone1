@@ -13,6 +13,9 @@ public class InfoManager : MonoBehaviour
     public Transform scrollViewContent, scrollViewContentDps;
     public GameObject canvas;
     public Material star0, star1, star2;
+    public Material[] materialStar0 = new Material[21];
+    public Material[] materialStar1 = new Material[21];
+    public Material[] materialStar2 = new Material[21];
     public Button dpsButton;
     public TextMeshProUGUI dpsOrTotal;
     public int flag = 0;
@@ -67,11 +70,14 @@ public class InfoManager : MonoBehaviour
             int index = (int)sortedSummons[i].curIndex;
             portrait.sprite = gameManager.shopManager.summonSprite[index];
             if(sortedSummons[i].stat.star == 0){
-                portrait.material = star0;
+                //portrait.material = star0;
+                portrait.material = materialStar0[index];
             }else if(sortedSummons[i].stat.star == 1){
-                portrait.material = star1;
+                //portrait.material = star1;
+                portrait.material = materialStar1[index];
             }else if(sortedSummons[i].stat.star == 2){
-                portrait.material = star2;
+                //portrait.material = star2;
+                portrait.material = materialStar2[index];
             }
 
             Transform childTransform2 = newImage.transform.Find("damageBar");
@@ -111,11 +117,14 @@ public class InfoManager : MonoBehaviour
             int index = (int)sortedSummons[i].curIndex;
             portrait.sprite = gameManager.shopManager.summonSprite[index];
             if(sortedSummons[i].stat.star == 0){
-                portrait.material = star0;
+                //portrait.material = star0;
+                portrait.material = materialStar0[index];
             }else if(sortedSummons[i].stat.star == 1){
-                portrait.material = star1;
+                //portrait.material = star1;
+                portrait.material = materialStar1[index];
             }else if(sortedSummons[i].stat.star == 2){
-                portrait.material = star2;
+                //portrait.material = star2;
+                portrait.material = materialStar2[index];
             }
 
             Transform childTransform2 = newImage.transform.Find("damageBar");
