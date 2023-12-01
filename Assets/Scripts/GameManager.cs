@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
     public Level level;
     public LVEvent lvEvent;
     public PopUp popUp;
+    public ShopPopUp shopPopUp;
 
     public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor, bloodyColor;
 
