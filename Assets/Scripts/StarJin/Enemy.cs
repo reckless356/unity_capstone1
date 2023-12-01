@@ -256,7 +256,7 @@ public class Enemy : Entity
         // 일반적 보상 드랍
         if (!isNamed)
         {
-            GM.endingControl.enemyNum[enemyStat.index]++;
+            GM.endingControl.enemyNum++;
             // Stolen Treasure
             if (GM.relicManager.isStolen)
                 GM.relicManager.stolenGold += gold;

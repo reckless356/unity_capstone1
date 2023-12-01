@@ -130,7 +130,7 @@ public class Boss : Enemy
             else if (enemyStat.index >= 14 && enemyStat.index <= 17) relicGrade = Data.RelicGrade.uncommon;
             else if (enemyStat.index >= 18) relicGrade = Data.RelicGrade.rare;
             
-            GM.endingControl.eliteNum[enemyStat.index - 9]++;
+            GM.endingControl.eliteNum++;
 
             randomRelic = GM.relicDropsSpawner.GetRandomRelic(relicGrade);
             GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
@@ -155,8 +155,10 @@ public class Boss : Enemy
             randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
             GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
 
-            GM.endingControl.bossNum++;
-
+            if (GM.endingControl.bossNum++ == 3)
+            {
+                GM.endingControl.isWin = true;
+            }
 
             GM.bossSpawner.BossKilled();
             GM.playerSummon.combatBoss = null;
