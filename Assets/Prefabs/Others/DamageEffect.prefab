@@ -186,6 +186,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tmp: {fileID: 458844368074096796}
+  anim: {fileID: 5103873455381978043}
 --- !u!95 &5103873455381978043
 Animator:
   serializedVersion: 5

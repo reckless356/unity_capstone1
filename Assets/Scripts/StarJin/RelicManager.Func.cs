@@ -17,7 +17,7 @@ public partial class RelicManager : MonoBehaviour
             {
                 if (summon.stat.star == 1)
                 {
-                    summon.DropCoin(coinValue, 1, 1);
+                    summon.StartCoroutine(summon.DropCoin(coinValue, 1, 1));
                 }
             }
 
@@ -39,7 +39,7 @@ public partial class RelicManager : MonoBehaviour
             {
                 if (summon.stat.star == 2)
                 {
-                    summon.DropCoin(coinValue, 1, 1);
+                    summon.StartCoroutine(summon.DropCoin(coinValue, 1, 1));
                 }
             }
 

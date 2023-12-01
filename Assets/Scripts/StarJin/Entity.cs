@@ -427,11 +427,30 @@ public class Entity : MonoBehaviour
     }
 
     /// <summary> type 0 = 일반몹, 1 = 유물능력, 2 = 네임드 </summary>
-    public void DropCoin(float goldTotal, int type, int coinValue = -1, bool bloody = false)
+    public IEnumerator DropCoin(float goldTotal, int type, int coinValue = -1, bool bloody = false)
     {
         float power = 0, groundDistance = 0;
         int maxValue = 0;
         int coinGold;
+
+        switch (type)
+        {
+            // 일반몹
+            case 0:
+                maxValue = coinValue == -1 ? 2 : coinValue;
+                power = 0.3f;
+                break;
+            // 유물능력
+            case 1:
+                maxValue = coinValue == -1 ? 3 : coinValue;
+                power = 0.8f;
+                break;
+            // 네임드
+            case 2:
+                maxValue = coinValue == -1 ? 5 : coinValue;
+                power = Mathf.Sqrt(goldTotal) * 0.06f;
+                break;
+        }
 
         while (goldTotal > 0)
         {
@@ -441,25 +460,22 @@ public class Entity : MonoBehaviour
             {
                 // 일반몹
                 case 0:
-                    maxValue = coinValue == -1 ? 2 : coinValue;
-                    power = 0.3f;
                     pos.y += bodyRadius * 1;
                     groundDistance = bodyRadius * (2 + UnityEngine.Random.Range(-0.5f, 0.5f));
                     break;
                 // 유물능력
                 case 1:
-                    maxValue = coinValue == -1 ? 3 : coinValue;
-                    power = 0.8f;
                     pos.y += bodyRadius * 2;
                     groundDistance = bodyRadius * (3 + UnityEngine.Random.Range(-1f, 1f));
                     break;
                 // 네임드
                 case 2:
-                    maxValue = coinValue == -1 ? 5 : coinValue;
-                    power = Mathf.Sqrt(goldTotal) * 0.06f;
                     groundDistance = bodyRadius * (0.6f + UnityEngine.Random.Range(-2f, 2f));
                     break;
             }
+
+            // 600개가 넘는 코인을 생성하려 한다면 코인 1개의 가치를 늘리자
+            if (goldTotal / maxValue > 600) maxValue *= 2;
 
             // 남은 골드가 코인 1개보다 많으면 코인 1개 생성
             if (goldTotal > maxValue)
@@ -493,6 +509,7 @@ public class Entity : MonoBehaviour
             var poolIndex = bloody ? PoolManager.PoolIndex.bloodyCoin : PoolManager.PoolIndex.coin;
             var coin = GM.pool.Get(poolIndex, pos);
             Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, power * 1.8f, power * 3);
+            yield return null;
         }
     }
 }

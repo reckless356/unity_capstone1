@@ -267,8 +267,8 @@ public class Enemy : Entity
             // 일반 적
             else
             {
-                DropCoin(gold, 0);
-                if (GM.relicManager.isBloodyCoin) DropCoin(gold * 1.5f, 0, 4, true);
+                StartCoroutine(DropCoin(gold, 0));
+                if (GM.relicManager.isBloodyCoin) StartCoroutine(DropCoin(gold * 1.5f, 0, 4, true));
             }
         }
     }

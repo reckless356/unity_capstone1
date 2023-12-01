@@ -64,7 +64,7 @@ public class PlayerData : MonoBehaviour
             if (interest > maxInterest) interest = maxInterest;
 
             // 유물 능력
-            GM.player.DropCoin(interest, 1);
+            GM.player.StartCoroutine(GM.player.DropCoin(interest, 1));
         }
     }
 
@@ -114,14 +114,14 @@ public class PlayerData : MonoBehaviour
             savingTotal += saving;
             GM.shopManager.Refresh();
             var relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.PiggyBank].FirstOrDefault();
-            if(relicEffect) relicEffect.RefreshEffectGold(savingTotal);
+            if (relicEffect) relicEffect.RefreshEffectGold(savingTotal);
         }
     }
 
     [ContextMenu("PiggyBankDestroy")]
     public void RelicPiggyBankDestroy()
     {
-        GM.player.DropCoin(savingTotal * 2, 1);
+        GM.player.StartCoroutine(GM.player.DropCoin(savingTotal * 2, 1));
         isPiggy = false;
         savingTotal = 0;
 

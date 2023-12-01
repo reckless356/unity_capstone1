@@ -507,7 +507,7 @@ public class Summon : Entity
 
     void RelicLegacy()
     {
-        DropCoin((int)(boughtPrice * GM.relicManager.legacyPercent), 1);
+        StartCoroutine(DropCoin((int)(boughtPrice * GM.relicManager.legacyPercent), 1));
     }
 
     void RelicRevenge()

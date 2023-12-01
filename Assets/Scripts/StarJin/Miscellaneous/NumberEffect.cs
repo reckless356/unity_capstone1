@@ -7,6 +7,8 @@ public class NumberEffect : MonoBehaviour
 {
     [SerializeField]
     TextMeshPro tmp;
+    [SerializeField]
+    Animator anim;
 
     int defaultSize = 30;
 
@@ -30,6 +32,11 @@ public class NumberEffect : MonoBehaviour
     void EndAnimation()
     {
         gameObject.SetActive(false);
+    }
+
+    public void RestartAnim()
+    {
+        anim.Play("TextEffect", -1, 0);
     }
 
     [ContextMenu("Sorting")]

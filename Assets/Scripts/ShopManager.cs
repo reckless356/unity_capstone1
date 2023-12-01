@@ -394,7 +394,7 @@ public class ShopManager : MonoBehaviour
                 savingResection--;
             }
 
-            GM.player.DropCoin(paybackInt, 1);
+            GM.player.StartCoroutine(GM.player.DropCoin(paybackInt, 1));
         }
     }
     void Update()

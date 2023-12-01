@@ -473,14 +473,14 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.SilverMine:
                 if (get)
                 {
-                    if (!isSilverMining) StartCoroutine(SilverMine(15, 4));
+                    if (!isSilverMining) StartCoroutine(SilverMine(20, 3));
                 }
                 else isSilverMining = false;
 
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic(15));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(20));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
@@ -488,14 +488,14 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenMine:
                 if (get)
                 {
-                    if (!isGoldenMining) StartCoroutine(GoldenMine(15, 10));
+                    if (!isGoldenMining) StartCoroutine(GoldenMine(20, 6));
                 }
                 else isGoldenMining = false;
 
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic(15));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(20));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
@@ -654,7 +654,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
-                    GM.player.DropCoin(gold, 1);
+                    GM.player.StartCoroutine(GM.player.DropCoin(gold, 1));
                 }
                 break;
 
@@ -678,7 +678,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
-                    GM.player.DropCoin(gold, 1);
+                    GM.player.StartCoroutine(GM.player.DropCoin(gold, 1));
                 }
                 break;
 

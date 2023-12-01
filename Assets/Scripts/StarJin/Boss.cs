@@ -124,7 +124,7 @@ public class Boss : Enemy
         float dropGold = gold * GM.relicManager.bountyHunterM;
         if (isElite)
         {
-            DropCoin(dropGold, 2);
+            StartCoroutine(DropCoin(dropGold, 2));
 
             Data.RelicGrade relicGrade = Data.RelicGrade.common;
             if (enemyStat.index >= 9 && enemyStat.index <= 13) relicGrade = Data.RelicGrade.common;
@@ -146,14 +146,14 @@ public class Boss : Enemy
             if (GM.relicManager.isStolen)
             {
                 GM.relicManager.isStolen = false;
-                DropCoin(dropGold, 2);
+                StartCoroutine(DropCoin(dropGold, 2));
                 randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
                 GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
-                DropCoin(GM.relicManager.stolenGold * 2, 2);
+                StartCoroutine(DropCoin(GM.relicManager.stolenGold * 2, 2));
                 GM.relicEffectManager.RemoveRelicEffect(GM.relicManager.ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault());
             }
 
-            DropCoin(dropGold, 2);
+            StartCoroutine(DropCoin(dropGold, 2));
             randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
             GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
 

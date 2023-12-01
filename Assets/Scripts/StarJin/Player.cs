@@ -28,10 +28,18 @@ public class Player : Entity
         StartCoroutine(RegenerateHP());
     }
 
+    float nextTick = 0;
     protected override void Update()
     {
         base.Update();
         MovePlayer();
+
+        // 1틱 (0.1초) 안에 너무많은 코인을 습득하면 텍스트를 합치자
+        if (Time.time > nextTick)
+        {
+            nextTick = Time.time + tick;
+            coinNumPerTick = 0;
+        }
     }
 
     // 소수점 gold만큼을 더하고 1원을 넘는다면 true
@@ -185,21 +193,57 @@ public class Player : Entity
 
     public void PaybackCoin(int price)
     {
-        DropCoin(price, 1);
+        StartCoroutine(DropCoin(price, 1));
     }
 
+    NumberEffect prevEffect;
+    int prevGold;
+    int delayedGold = 0;
+    bool isDelayed = false;
+    float prevTextSize;
+
+    int coinNumPerTick = 0;
+    const int maxCoinPerTick = 3;
+    const float tick = 0.6f;
     // 골드 습득 후 텍스트 띄우기 (플레이어 버전)
     public void GainGold(int gold, float textSize, bool bloody = false)
     {
+        string effect;
+
+        coinNumPerTick++;
+        if (coinNumPerTick > maxCoinPerTick)
+        {
+            delayedGold += gold;
+            effect = prevGold + delayedGold > 0 ? $"+{prevGold + delayedGold}G" : $"{prevGold + delayedGold}G";
+            prevTextSize += 0.01f;
+            if (prevTextSize > 2) prevTextSize = 2;
+            prevEffect.Initiate(effect, GM.goldColor, prevTextSize);
+            prevEffect.RestartAnim();
+            isDelayed = true;
+            return;
+        }
+        else if (isDelayed)
+        {
+            GM.playerData.gold += delayedGold;
+            GM.endingControl.goldNum += delayedGold;
+            GM.shopManager.Refresh();
+            isDelayed = false;
+
+            delayedGold = 0;
+        }
+
         Color color = bloody ? GM.bloodyColor : GM.goldColor;
-        string effect = gold > 0 ? $"+{gold}G" : $"{gold}G";
+        effect = gold > 0 ? $"+{gold}G" : $"{gold}G";
 
         float pY = transform.position.y + bodyCollider.radius * Random.Range(2f, 4.8f);
         float pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);
         Vector3 textPos = new Vector3(pX, pY, transform.position.z);
 
         var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
-        damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, textSize);
+        prevEffect = damageEffect.GetComponent<NumberEffect>();
+        prevEffect.Initiate(effect, color, textSize);
+        prevGold = gold;
+        prevTextSize = textSize;
 
         GM.playerData.gold += gold;
         GM.endingControl.goldNum += gold;
