@@ -6,7 +6,7 @@ using UnityEngine;
 public partial class RelicManager : MonoBehaviour
 {
     GameManager GM;
-    public StatBonusDelegate moveSpeedM, hpM, regenM, defenseM, defenseA, 
+    public StatBonusDelegate moveSpeedM, hpM, regenM, defenseM, defenseA,
         damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA;
 
     void Start()
@@ -25,6 +25,11 @@ public partial class RelicManager : MonoBehaviour
         critA = new StatBonusDelegate(CritABonus);
         critDamageA = new StatBonusDelegate(CritDamageABonus);
         lifeStealA = new StatBonusDelegate(LifeStealABonus);
+
+        for (int i = 0; i < Data.relicIndexCount; i++)
+        {
+            ownedEffect[i] = new List<RelicEffect>();
+        }
     }
 
     // [조건들]
@@ -111,8 +116,8 @@ public partial class RelicManager : MonoBehaviour
     public void IndexSummons(int _index, StatBonusDelegate sbDelegate, float bonus, float plus)
     {
         var summonDatas = GM.data.summonDatas;
-        
-        var stat = summonDatas[_index/3].star[_index%3];
+
+        var stat = summonDatas[_index / 3].star[_index % 3];
         sbDelegate(stat, plus * bonus);
         stat.ReFreshStat();
     }
@@ -122,7 +127,8 @@ public partial class RelicManager : MonoBehaviour
     {
         var summonDatas = GM.data.summonDatas;
 
-        for (int s = 0; s < 3; s++) {
+        for (int s = 0; s < 3; s++)
+        {
             var stat = summonDatas[_index].star[s];
             sbDelegate(stat, plus * bonus);
             stat.ReFreshStat();

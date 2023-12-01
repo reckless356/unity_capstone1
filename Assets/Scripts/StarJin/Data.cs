@@ -346,6 +346,7 @@ public class Data : MonoBehaviour
         public int index;
         public string name;
         public string info;
+        public string effectInfo;
         public RelicGrade grade;
         public List<int> combines = new List<int>();
         public int dropNum;
@@ -358,6 +359,12 @@ public class Data : MonoBehaviour
             GameManager GM = GameManager.instance;
             int gold = (int)Math.Round(n * GM.timeDataManager.goldPerSec);
             info = info.Replace("{n}", gold.ToString());
+        }
+
+        // {m} 으로 된 이펙트 정보를 매개변수로 치환한 정보를 반환
+        public string GetEffectInfo(int m)
+        {
+            return effectInfo.Replace("{m}", m.ToString());
         }
     }
 }

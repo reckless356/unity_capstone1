@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     public MaterialManager materialManager;
     public RelicManager relicManager;
     public RelicDropsSpawner relicDropsSpawner;
+    public RelicEffectManager relicEffectManager;
     public ValueTester valueTester;
 
     public ShopManager shopManager;
@@ -36,6 +37,7 @@ public class GameManager : MonoBehaviour
     public Level level;
     public LVEvent lvEvent;
     public PopUp popUp;
+    public ShopPopUp shopPopUp;
 
     public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor, bloodyColor;
 
@@ -75,6 +77,18 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.DownArrow))
         {
             Time.timeScale -= 0.1f;
+            print(Time.timeScale);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha9))
+        {
+            Time.timeScale *= 2;
+            print(Time.timeScale);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha0))
+        {
+            Time.timeScale = 1f;
             print(Time.timeScale);
         }
 

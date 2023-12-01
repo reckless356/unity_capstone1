@@ -8,7 +8,9 @@ public partial class RelicManager : MonoBehaviour
     IEnumerator SilverMine(int delay, int coinValue)
     {
         isSilverMining = true;
-        yield return new WaitForSeconds(delay);
+        for (int i = 0; i < delay; i++)
+            yield return Util.wait1sec;
+
         while (isSilverMining)
         {
             foreach (var summon in GM.playerSummon.summons)
@@ -18,7 +20,9 @@ public partial class RelicManager : MonoBehaviour
                     summon.DropCoin(coinValue, 1, 1);
                 }
             }
-            yield return new WaitForSeconds(delay);
+
+            for (int i = 0; i < delay; i++)
+                yield return Util.wait1sec;
         }
     }
 
@@ -26,7 +30,9 @@ public partial class RelicManager : MonoBehaviour
     IEnumerator GoldenMine(int delay, int coinValue)
     {
         isGoldenMining = true;
-        yield return new WaitForSeconds(delay);
+        for (int i = 0; i < delay; i++)
+            yield return Util.wait1sec;
+
         while (isGoldenMining)
         {
             foreach (var summon in GM.playerSummon.summons)
@@ -36,7 +42,9 @@ public partial class RelicManager : MonoBehaviour
                     summon.DropCoin(coinValue, 1, 1);
                 }
             }
-            yield return new WaitForSeconds(delay);
+
+            for (int i = 0; i < delay; i++)
+                yield return Util.wait1sec;
         }
     }
 
@@ -113,8 +121,11 @@ public partial class RelicManager : MonoBehaviour
 
     public float attM = 0.0f;
     public float attM_three = 0.0f;
-    public void GetCurrentThree() {
-        attM_three = attM * GM.listControl.ReturnThreeUnitNum();
+    public int GetCurrentThree()
+    {
+        int num = GM.listControl.GetThreeStarNum();
+        attM_three = attM * num;
+        return num;
     }
 
     public int mvUnit = -1;
@@ -148,15 +159,19 @@ public partial class RelicManager : MonoBehaviour
     }
 
     public float allR = 0.0f;
-    public void AllUnit(float plus) {
+    public void AllUnit(float plus)
+    {
         int i;
-        for (i = 0; i<21; i++) {
-            if (GM.listControl.unitFlag[i]) {
+        for (i = 0; i < 21; i++)
+        {
+            if (GM.listControl.unitFlag[i])
+            {
                 SpecificSummons(i, attackSpeedM, allR, plus);
             }
         }
     }
-    public void UpdateSpecificUnit(int _index, float plus) {
+    public void UpdateSpecificUnit(int _index, float plus)
+    {
         SpecificSummons(_index, attackSpeedM, allR, plus);
     }
 

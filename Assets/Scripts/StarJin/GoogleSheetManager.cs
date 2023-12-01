@@ -10,7 +10,7 @@ public class GoogleSheetManager : MonoBehaviour
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:T22";
     const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:M21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
-    const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=135322531&&range=B2:I89";
+    const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=135322531&&range=B2:J89";
     const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=140524691&&range=A2:B31";
 
     GameManager GM;
@@ -315,6 +315,7 @@ public class GoogleSheetManager : MonoBehaviour
         {
             { "NAME", (data, value) => data.name = value },
             { "INFO", (data, value) => data.info = value },
+            { "EFFINFO", (data, value) => data.effectInfo = value },
             { "GRADE", (data, value) => data.grade = StringToGrade(value) },
             { "COMBINE", (data, value) => data.combines = StringToCombineFormula(value, data.index) },
             { "DROPNUM", (data, value) => data.dropNum = int.Parse(value)},

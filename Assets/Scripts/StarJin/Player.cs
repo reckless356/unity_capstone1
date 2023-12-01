@@ -192,7 +192,7 @@ public class Player : Entity
     public void GainGold(int gold, float textSize, bool bloody = false)
     {
         Color color = bloody ? GM.bloodyColor : GM.goldColor;
-        string effect = $"+{gold}G";
+        string effect = gold > 0 ? $"+{gold}G" : $"{gold}G";
 
         float pY = transform.position.y + bodyCollider.radius * Random.Range(2f, 4.8f);
         float pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);
@@ -203,5 +203,6 @@ public class Player : Entity
 
         GM.playerData.gold += gold;
         GM.endingControl.goldNum += gold;
+        GM.shopManager.Refresh();
     }
 }

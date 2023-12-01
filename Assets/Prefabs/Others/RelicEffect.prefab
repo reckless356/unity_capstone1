@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7343407802162152055}
   - component: {fileID: 916889496926254564}
   m_Layer: 5
-  m_Name: RelicImage
+  m_Name: RelicEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -85,6 +85,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   anim: {fileID: 7343407802162152055}
   timeText: {fileID: 7027840447097469044}
+  infoPanel: {fileID: 2982850431605895876}
+  infoText: {fileID: 4516262721048272604}
+  myIndex: 0
+  relicImage: {fileID: 7025736423137129325}
+  shadowImage: {fileID: 8987752623821856067}
 --- !u!1 &1721595676889597972
 GameObject:
   m_ObjectHideFlags: 0
@@ -370,7 +375,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4269811542287115604
 RectTransform:
   m_ObjectHideFlags: 0

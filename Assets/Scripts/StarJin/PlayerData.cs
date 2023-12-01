@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Dynamic;
+using System.Linq;
 using UnityEngine;
 
 public class PlayerData : MonoBehaviour
@@ -23,12 +24,15 @@ public class PlayerData : MonoBehaviour
         int loanTime = 0;
         while (loanTime != 10)
         {
-            yield return new WaitForSeconds(60);
+            for (int i = 0; i < 60; i++)
+                yield return Util.wait1sec;
 
-            if (gold >= loanCoin) {
-                gold -= loanCoin;
+            if (gold >= loanCoin)
+            {
+                GM.player.GainGold(-loanCoin, 1);
             }
-            else {
+            else
+            {
                 GM.listControl.SellTillPayback(loanCoin);
             }
 
@@ -37,15 +41,25 @@ public class PlayerData : MonoBehaviour
     }
 
     // Savings bank	4초마다 보유한 100골드당 1골드를 이자로 받습니다. 이자는 최대 n골드까지만 받을 수 있습니다.
-    public int interestDelay = 4;
-    public IEnumerator RelicInterest()
+    // type 0 = 저축은행, 1 = 투자의귀재, 2 = 상업의신
+    public IEnumerator RelicInterest(int interestDelay, int type)
     {
         int maxInterest, interest;
         while (true)
         {
-            yield return new WaitForSeconds(interestDelay);
+            for (int i = 0; i < interestDelay; i++)
+                yield return Util.wait1sec;
 
             maxInterest = (int)GM.timeDataManager.goldPerSec * 2;
+
+            RelicEffect relicEffect;
+            if (type == 0) relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.SavingsBank].FirstOrDefault();
+            else if (type == 1) relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.InvestmentGenius].FirstOrDefault();
+            else relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.HermesGodOfCommerce].FirstOrDefault();
+
+            if (relicEffect) relicEffect.RefreshEffectInfo(maxInterest);
+            else break;
+
             interest = gold / 100;
             if (interest > maxInterest) interest = maxInterest;
 
@@ -59,7 +73,7 @@ public class PlayerData : MonoBehaviour
     public float moveSpeedM20 = 1.03f;
     public void LevelUpPlayerStat()
     {
-        if(level < 16) hpOrigin = (int)Mathf.Round(hpOrigin * hpM15);
+        if (level < 16) hpOrigin = (int)Mathf.Round(hpOrigin * hpM15);
         else hpOrigin = (int)Mathf.Round(hpOrigin * hpM20);
 
         moveSpeedOrigin = moveSpeedOrigin * moveSpeedM20;
@@ -100,7 +114,7 @@ public class PlayerData : MonoBehaviour
             yield return Util.wait1sec;
         }
     }
-    
+
     [ContextMenu("PiggyBankDestroy")]
     public void RelicPiggyBankDestroy()
     {
@@ -114,6 +128,6 @@ public class PlayerData : MonoBehaviour
     // Subsidy n 골드를 획득합니다. n=2분후 누적골드 차
     public void RelicSubsidy(int sec)
     {
-        
+
     }
 }
