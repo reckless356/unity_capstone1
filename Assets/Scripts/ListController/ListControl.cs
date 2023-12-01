@@ -16,7 +16,6 @@ public class ListControl : MonoBehaviour
     public bool[] unitFlag = new bool[21];
     public List<Summon>[,] summonList = new List<Summon>[21, 3];
     private GameObject scrollViewContent;
-    private GameObject listPanel;
     private Sprite [] summonPortrait = new Sprite [21];
 
     public GameObject ifPanel;
@@ -73,7 +72,6 @@ public class ListControl : MonoBehaviour
         scrollViewContent = GameObject.Find("scrollViewContent");
         content = scrollViewContent.GetComponent<RectTransform>();
 
-        listPanel = GameObject.Find("listPanel");
         panelObj = Resources.Load<GameObject>("listViewPanel");
         panelRect = panelObj.GetComponent<RectTransform>();
     }
