@@ -76,7 +76,6 @@ public class Drops : MonoBehaviour
                 {
                     float textSize = 0.5f + coinValue * 0.1f;
                     GM.player.GainGold(coinValue, textSize, isBloody);
-                    GM.shopManager.Refresh();
                     gameObject.SetActive(false);
                 }
 

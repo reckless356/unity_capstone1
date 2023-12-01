@@ -322,10 +322,15 @@ public class Entity : MonoBehaviour
                 pY = transform.position.y + bodyCollider.radius * UnityEngine.Random.Range(0f, 1.8f);
                 pX = transform.position.x + bodyCollider.radius * UnityEngine.Random.Range(-1.2f, 1.2f);
             }
-            else
+            else if (isSummon)
             {
                 pY = transform.position.y + bodyCollider.radius * 2 * UnityEngine.Random.Range(1.6f, 3.2f);
                 pX = transform.position.x + bodyCollider.radius * 2 * UnityEngine.Random.Range(-0.8f, 0.8f);
+            }
+            else
+            {
+                pY = transform.position.y + bodyCollider.radius * 2 * UnityEngine.Random.Range(0f, 1f);
+                pX = transform.position.x + bodyCollider.radius * 1 * UnityEngine.Random.Range(-1f, 1f);
             }
 
             Vector3 textPos = new Vector3(pX, pY, transform.position.z);

@@ -361,10 +361,10 @@ public class Data : MonoBehaviour
             info = info.Replace("{n}", gold.ToString());
         }
 
-        // {m} 으로 된 이펙트 정보를 매개변수로 치환
-        public void RefreshEffectInfo(int m)
+        // {m} 으로 된 이펙트 정보를 매개변수로 치환한 정보를 반환
+        public string GetEffectInfo(int m)
         {
-            effectInfo = info.Replace("{m}", m.ToString());
+            return effectInfo.Replace("{m}", m.ToString());
         }
     }
 }

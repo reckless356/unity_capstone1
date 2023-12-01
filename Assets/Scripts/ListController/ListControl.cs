@@ -17,7 +17,7 @@ public class ListControl : MonoBehaviour
     public List<Summon>[,] summonList = new List<Summon>[21, 3];
     private GameObject scrollViewContent;
     private GameObject listPanel;
-    private Sprite [] summonPortrait = new Sprite [21];
+    private Sprite[] summonPortrait = new Sprite[21];
 
     public GameObject ifPanel;
     public GameObject panelObj;
@@ -81,16 +81,32 @@ public class ListControl : MonoBehaviour
     public void UpdateThree()
     {
         relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, -1);
-        relicManager.GetCurrentThree();
+        int num3star = relicManager.GetCurrentThree();
         relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, 1);
+
+        var relicEffect = relicManager.ownedEffect[(int)Data.RelicIndex.GoldenCollector].FirstOrDefault();
+        if (relicEffect) relicEffect.RefreshEffectPercent(relicManager.attM_three, num3star);
+        relicEffect = relicManager.ownedEffect[(int)Data.RelicIndex.GoldenPalace].FirstOrDefault();
+        if (relicEffect) relicEffect.RefreshEffectPercent(relicManager.attM_three, num3star);
     }
 
-    public int ReturnThreeUnitNum()
+    public int GetThreeStarNum()
     {
         int i, unitNum = 0;
         for (i = 0; i < 21; i++)
         {
             unitNum += summonList[i, 2].Count;
+        }
+
+        return unitNum;
+    }
+
+    public int GetTwoStarNum()
+    {
+        int i, unitNum = 0;
+        for (i = 0; i < 21; i++)
+        {
+            unitNum += summonList[i, 1].Count;
         }
 
         return unitNum;
@@ -239,7 +255,8 @@ public class ListControl : MonoBehaviour
     {
         List<Summon> sortedSummons = GM.playerSummon.summons;
         float curTime = Time.time;
-        for (int i = 0; i < sortedSummons.Count; i++){
+        for (int i = 0; i < sortedSummons.Count; i++)
+        {
             float summonTime = curTime - sortedSummons[i].summonedTime;
             float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0;
         }
@@ -251,7 +268,8 @@ public class ListControl : MonoBehaviour
 
     public IEnumerator MostDpsUnit()
     {
-        while (true) {
+        while (true)
+        {
             yield return new WaitForSeconds(10);
             /*List<Summon> sortedSummons = GM.playerSummon.summons;
             float curTime = Time.time;
@@ -269,14 +287,16 @@ public class ListControl : MonoBehaviour
             Debug.Log((int)sortedSummons[0].stat.index);*/
             List<Summon> sortedSummons = GM.playerSummon.summons;
             float curTime = Time.time;
-            for (int i = 0; i < sortedSummons.Count; i++){
+            for (int i = 0; i < sortedSummons.Count; i++)
+            {
                 float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
                 float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
             }
 
             sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
 
-            for (int i = 0; i < sortedSummons.Count; i++){
+            for (int i = 0; i < sortedSummons.Count; i++)
+            {
                 float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
                 float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
                 sortedSummons[i].dps = dps;
@@ -287,7 +307,7 @@ public class ListControl : MonoBehaviour
                 GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
             }
         }
-        
+
     }
 
     public void SellTillPayback(int loanCoin)
@@ -300,12 +320,12 @@ public class ListControl : MonoBehaviour
             }
             SellRandomUnit();
         }
-        playerData.gold -= loanCoin;
+        GM.player.GainGold(-loanCoin, 1);
     }
 
     public void UpgradeUnit(int i, int j)
     {
-        if (buttonX == i && buttonY == j && summonList[i,j].Count == 3)
+        if (buttonX == i && buttonY == j && summonList[i, j].Count == 3)
         {
             Debug.Log("1");
             buttonX = -1;
@@ -514,7 +534,7 @@ public class ListControl : MonoBehaviour
                     buttonImage = button[j].GetComponent<Image>();
                     buttonImage.sprite = summonPortrait[i];
                     textInChild = button[j].GetComponentsInChildren<TextMeshProUGUI>();
-                    textInChild[0].text = (i*3+j).ToString();
+                    textInChild[0].text = (i * 3 + j).ToString();
                     textInChild[1].text = summonList[i, j].Count.ToString();
                     if (summonList[i, j].Count == 0)
                     {

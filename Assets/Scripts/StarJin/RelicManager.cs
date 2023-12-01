@@ -9,12 +9,13 @@ using UnityEngine.Rendering;
 public partial class RelicManager : MonoBehaviour
 {
     public int[] ownedRelic = new int[Data.relicIndexCount];
+    public List<RelicEffect>[] ownedEffect = new List<RelicEffect>[Data.relicIndexCount];
 
     // 조합이 지금 가능한지 체크하고, 가능하다면 조합
-    bool CheckCombineFormula(Data.RelicIndex index)
+    IEnumerator CheckCombineFormula(Data.RelicIndex index)
     {
         List<int> formula = GetCombineFormula(index);
-        if (formula == null) return false;
+        if (formula == null) yield break;
 
         for (int i = 0; i < formula.Count - 1; i++)
         {
@@ -22,8 +23,10 @@ public partial class RelicManager : MonoBehaviour
             List<int> cur = formula.FindAll(item => item == formula[i]);
 
             // 재료가 충분하지 않으면 실패
-            if (ownedRelic[formula[i]] < cur.Count) return false;
+            if (ownedRelic[formula[i]] < cur.Count) yield break;
         }
+
+        yield return Util.wait1sec;
 
         for (int i = 0; i < formula.Count - 1; i++)
         {
@@ -32,8 +35,6 @@ public partial class RelicManager : MonoBehaviour
         }
         // 조합 유물을 얻는다
         GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
-
-        return true;
     }
 
     List<int> combineRet = new List<int>();
@@ -72,7 +73,7 @@ public partial class RelicManager : MonoBehaviour
         if (get) print($"Get Relic {index}");
         else print($"Loss Relic {index}");
 
-        CheckCombineFormula(index);
+        StartCoroutine(CheckCombineFormula(index));
 
         ApplyRelic(index, get);
         GM.shopManager.Refresh();
@@ -172,8 +173,15 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenCollector: // case 26
                 GM.listControl.flagThree = true;
                 attM = 0.04f;
-                GetCurrentThree();
+                int num3star = GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.RefreshEffectPercent(attM_three, num3star);
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
             case Data.RelicIndex.GoldenSword: // case 27
                 StarSummons(2, damageM, 0.25f, plus);
@@ -189,8 +197,15 @@ public partial class RelicManager : MonoBehaviour
                 StarSummons(2, defenseM, 0.50f, plus);
                 GM.listControl.flagThree = true;
                 attM = 0.08f;
-                GetCurrentThree();
+                num3star = GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.RefreshEffectPercent(attM_three, num3star);
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
             case Data.RelicIndex.Vanguard: // case 30
                 TypeSummons(Data.SummonType.melee, hpM, 0.30f, plus);
@@ -352,34 +367,75 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.LoanShark: // case 50
                 int loanCoin = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
-                GM.player.PaybackCoin(loanCoin);
                 if (get)
                 {
+                    GM.player.PaybackCoin(loanCoin);
                     StartCoroutine(GM.playerData.RelicLoan(loanCoin / 10));
                 }
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(60, 10));
+                    relicEffect.RefreshEffectInfo(loanCoin / 10);
+                }
+                // else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index]); 사채 업자의 상환은 이어짐
                 break;
 
             case Data.RelicIndex.SavingsBank:
+                int interestDelay = 4;
                 if (get)
                 {
                     // 이자 코루틴 시작
-                    StartCoroutine(GM.playerData.RelicInterest());
-                    GM.playerData.interestDelay = 4;
+                    StartCoroutine(GM.playerData.RelicInterest(interestDelay, 0));
                 }
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(interestDelay));
+                    relicEffect.RefreshEffectInfo((int)GM.timeDataManager.goldPerSec * 2);
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
 
             case Data.RelicIndex.InvestmentGenius: // case 52
+                interestDelay = 3;
                 if (get)
                 {
-                    GM.playerData.interestDelay = 3;
+                    // 이자 코루틴 시작
+                    StartCoroutine(GM.playerData.RelicInterest(interestDelay, 1));
                 }
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(interestDelay));
+                    relicEffect.RefreshEffectInfo((int)GM.timeDataManager.goldPerSec * 2);
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 GM.listControl.sellPercent = 0.99f;
                 break;
 
             case Data.RelicIndex.HermesGodOfCommerce: // case 53
+                interestDelay = 2;
                 Data.LevelDataBonus.rerollCostM -= 0.5f * plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
+
+                if (get)
+                {
+                    // 이자 코루틴 시작
+                    StartCoroutine(GM.playerData.RelicInterest(interestDelay, 2));
+                }
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(interestDelay));
+                    relicEffect.RefreshEffectInfo((int)GM.timeDataManager.goldPerSec * 2);
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
 
                 if (get)
                 {
@@ -388,8 +444,6 @@ public partial class RelicManager : MonoBehaviour
                     relicDiscount = 0.2f;
                     lastDiscount = 0.3f;
                     GM.shopManager.Refresh();
-
-                    GM.playerData.interestDelay = 2;
 
                     isFreeCoupon = true;
                     freeCouponPercent = 0.45f;
@@ -422,6 +476,13 @@ public partial class RelicManager : MonoBehaviour
                     if (!isSilverMining) StartCoroutine(SilverMine(15, 4));
                 }
                 else isSilverMining = false;
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(15));
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
 
             case Data.RelicIndex.GoldenMine:
@@ -430,6 +491,13 @@ public partial class RelicManager : MonoBehaviour
                     if (!isGoldenMining) StartCoroutine(GoldenMine(15, 10));
                 }
                 else isGoldenMining = false;
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(15));
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
 
             case Data.RelicIndex.Larger:
@@ -443,13 +511,14 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Strongly:
                 GM.timeDataManager.moreDMGDEF += 0.5d * plus;
+                GM.timeDataManager.moreGold += 0.5d * plus;
                 break;
 
             case Data.RelicIndex.EndlessTrials:
                 GM.timeDataManager.moreHp += 0.20d * plus;
                 GM.timeDataManager.moreSpawn += 0.3d * plus;
                 GM.timeDataManager.moreDMGDEF += 0.6d * plus;
-                GM.timeDataManager.moreGold += 1d * plus;
+                GM.timeDataManager.moreGold += 1.0d * plus;
                 break;
 
             case Data.RelicIndex.VampiresTeeth:
