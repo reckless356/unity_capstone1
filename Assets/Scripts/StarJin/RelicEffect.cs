@@ -17,6 +17,8 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     GameObject infoPanel;
     [SerializeField]
     TextMeshProUGUI infoText;
+    [SerializeField]
+    Button button;
 
     public Data.RelicIndex myIndex;
     public Image relicImage, shadowImage;
@@ -24,6 +26,7 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     void Awake()
     {
         GM = GameManager.instance;
+        button.onClick.AddListener(() => ClickPiggyBank());
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -39,6 +42,11 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         infoPanel.SetActive(false);
     }
 
+    public void ClickPiggyBank()
+    {
+        GM.playerData.RelicPiggyBankDestroy();
+    }
+
     // [ContextMenu("PlayAnim")]
     // void PlayAnim()
     // {
@@ -48,6 +56,9 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public void InitiateRelicEffect(Data.RelicIndex relicIndex)
     {
         myIndex = relicIndex;
+        if (myIndex == Data.RelicIndex.PiggyBank) button.interactable = true;
+        else button.interactable = false;
+
         relicImage.sprite = GM.relicDropsSpawner.sprites[(int)relicIndex];
         shadowImage.sprite = GM.relicDropsSpawner.sprites[(int)relicIndex];
 
@@ -57,6 +68,11 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         shadowImage.material = GM.relicDropsSpawner.gradeMaterials[(int)grade];
 
         infoText.text = relicData.effectInfo;
+    }
+
+    public void RefreshEffectGold(int value)
+    {
+        timeText.text = $"{value}G";
     }
 
     public void RefreshEffectPercent(float f, int m = 0)
@@ -94,6 +110,23 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         GM.relicEffectManager.RemoveRelicEffect(this);
     }
 
+    public IEnumerator LoopPiggyBank(int delay)
+    {
+        int sec = delay;
+
+        while (true)
+        {
+            if (sec == 0)
+            {
+                anim.SetTrigger("Activate");
+            }
+            else if (sec < 0) sec = delay - 1;
+
+            yield return Util.wait1sec;
+            sec--;
+        }
+    }
+
     public IEnumerator TimeLimitRelic(int limit)
     {
         int sec = limit;
@@ -101,12 +134,14 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
         while (gameObject.activeSelf)
         {
-            if (sec < 0) break;
-
             timeText.text = sec.ToString();
+            if (sec == 0) break;
 
             yield return Util.wait1sec;
             sec--;
         }
+
+        if (myIndex == GM.relicManager.bloodRageIndex) GM.relicManager.FinishBloodRage();
+        gameObject.SetActive(false);
     }
 }

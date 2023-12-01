@@ -75,6 +75,7 @@ public class Drops : MonoBehaviour
                 if (dropsType == DropsType.coin)
                 {
                     float textSize = 0.5f + coinValue * 0.1f;
+                    if (textSize > 1) textSize = 1;
                     GM.player.GainGold(coinValue, textSize, isBloody);
                     gameObject.SetActive(false);
                 }
@@ -138,6 +139,7 @@ public class Drops : MonoBehaviour
 
         coinValue = gold;
         float coinScale = 0.5f + coinValue * 0.1f;
+        if (coinScale > 1) coinScale = 1;
         transform.localScale = new Vector3(coinScale, coinScale, coinScale);
 
         float theta = UnityEngine.Random.Range(0, 2 * Mathf.PI);

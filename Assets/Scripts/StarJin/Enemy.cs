@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Enemy : Entity
@@ -259,12 +260,15 @@ public class Enemy : Entity
             GM.endingControl.enemyNum++;
             // Stolen Treasure
             if (GM.relicManager.isStolen)
+            {
                 GM.relicManager.stolenGold += gold;
+                GM.relicManager.ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault().RefreshEffectGold((int)GM.relicManager.stolenGold);
+            }
             // 일반 적
             else
             {
-                DropCoin(gold, 0);
-                if (GM.relicManager.isBloodyCoin) DropCoin(gold * 1.5f, 0, 4, true);
+                StartCoroutine(DropCoin(gold, 0));
+                if (GM.relicManager.isBloodyCoin) StartCoroutine(DropCoin(gold * 1.5f, 0, 4, true));
             }
         }
     }

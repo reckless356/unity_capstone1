@@ -473,14 +473,14 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.SilverMine:
                 if (get)
                 {
-                    if (!isSilverMining) StartCoroutine(SilverMine(15, 4));
+                    if (!isSilverMining) StartCoroutine(SilverMine(20, 3));
                 }
                 else isSilverMining = false;
 
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic(15));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(20));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
@@ -488,14 +488,14 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenMine:
                 if (get)
                 {
-                    if (!isGoldenMining) StartCoroutine(GoldenMine(15, 10));
+                    if (!isGoldenMining) StartCoroutine(GoldenMine(20, 6));
                 }
                 else isGoldenMining = false;
 
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic(15));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(20));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
@@ -509,7 +509,7 @@ public partial class RelicManager : MonoBehaviour
                 GM.timeDataManager.moreSpawn += 0.25d * plus;
                 break;
 
-            case Data.RelicIndex.Strongly:
+            case Data.RelicIndex.Stronger:
                 GM.timeDataManager.moreDMGDEF += 0.5d * plus;
                 GM.timeDataManager.moreGold += 0.5d * plus;
                 break;
@@ -529,8 +529,20 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     canBloodRage = true;
+                    bloodRageIndex = index;
                     bloodRageDuration = 10;
                     bloodRageAttackSpeed = 0.3f;
+                }
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.gameObject.SetActive(false);
+                }
+                else
+                {
+                    GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
+                    FinishBloodRage();
                 }
                 break;
 
@@ -539,9 +551,21 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     canBloodRage = true;
+                    bloodRageIndex = index;
                     bloodRageDuration = 15;
                     bloodRageAttackSpeed = 0.4f;
                     bloodRageLifeSteal = 2;
+                }
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.gameObject.SetActive(false);
+                }
+                else
+                {
+                    GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
+                    FinishBloodRage();
                 }
                 break;
 
@@ -580,6 +604,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     canBloodRage = true;
+                    bloodRageIndex = index;
                     bloodRageDuration = 20;
                     bloodRageAttackSpeed = 0.7f;
                     bloodRageLifeSteal = 3;
@@ -590,6 +615,17 @@ public partial class RelicManager : MonoBehaviour
                     revengeCritA = 50;
 
                     isBloodyCoin = true;
+                }
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.gameObject.SetActive(false);
+                }
+                else
+                {
+                    GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
+                    FinishBloodRage();
                 }
                 break;
 
@@ -618,7 +654,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
-                    GM.player.DropCoin(gold, 1);
+                    GM.player.StartCoroutine(GM.player.DropCoin(gold, 1));
                 }
                 break;
 
@@ -642,12 +678,17 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
-                    GM.player.DropCoin(gold, 1);
+                    GM.player.StartCoroutine(GM.player.DropCoin(gold, 1));
                 }
                 break;
 
             case Data.RelicIndex.StolenTreasure:
                 isStolen = true;
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.RefreshEffectGold(0);
+                }
                 break;
 
             case Data.RelicIndex.GoldenGoblin:
@@ -707,8 +748,16 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.PiggyBank:
-                if (get) StartCoroutine(GM.playerData.RelicPiggyBank(0.02f));
+                if (get) StartCoroutine(GM.playerData.RelicPiggyBank(3, 0.05f));
                 else GM.data.relicDatas[(int)index].dropNum++;
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopPiggyBank(3));
+                    relicEffect.RefreshEffectGold(0);
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
 
             case Data.RelicIndex.ThinkAboutItLater:

@@ -9,6 +9,7 @@ public class ShopPopUp : MonoBehaviour
     public GameObject summonNamePanel, summonInfoPanel;
     public TextMeshProUGUI relicName, relicGrade, info, combineText;
     public TextMeshProUGUI summonName, summonType, hp, defense, atk, atkSpeed, range, crit;
+    public Color green, purple, yellow;
     GameManager GM;
 
 
@@ -59,6 +60,15 @@ public class ShopPopUp : MonoBehaviour
             combinePanel.SetActive(false);
 
             summonName.text = GM.data.summonDatas[index].star[0].name;
+            if(GM.data.summonDatas[index].star[0].cost == 1){
+                summonName.color = Color.white;
+            }else if(GM.data.summonDatas[index].star[0].cost == 2){
+                summonName.color = green;
+            }else if(GM.data.summonDatas[index].star[0].cost == 3){
+                summonName.color = purple;
+            }else{
+                summonName.color = yellow;
+            }
             if(GM.data.summonDatas[index].star[0].type == Data.SummonType.melee){
                 summonType.text = "근접";
             }else if(GM.data.summonDatas[index].star[0].type == Data.SummonType.ranger){
