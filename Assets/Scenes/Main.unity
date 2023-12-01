@@ -213312,7 +213312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1e1b93982b3c3846b4fb467951a2705, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: 787880352910187279, guid: 56c7cc270c567be41866bc73c772dbcf, type: 3}
   relicEffects: []
 --- !u!1 &1458743173
 GameObject:
@@ -213917,7 +213917,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6645617081751306385, guid: 3a1800ada206adc4f8f03ab10f49d17d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.00024414062
+      value: -0.0008544922
       objectReference: {fileID: 0}
     - target: {fileID: 8403553395778974189, guid: 3a1800ada206adc4f8f03ab10f49d17d, type: 3}
       propertyPath: m_Elasticity
