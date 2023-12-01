@@ -99,7 +99,6 @@ public class InfoManager : MonoBehaviour
         for (int i = 0; i < sortedSummons.Count; i++){
             float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
             float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
-            sortedSummons[i].summonedTime = summonTime;
             sortedSummons[i].dps = dps;
         }
 
@@ -127,7 +126,7 @@ public class InfoManager : MonoBehaviour
             //float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
             //float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
             //sortedSummons[i].dps = dps;
-            damageText.text = $"{sortedSummons[i].dps.ToString("F2")} DPS\n{sortedSummons[i].totalDamage} dmg / {sortedSummons[i].summonedTime.ToString("F2")} s";
+            damageText.text = $"{sortedSummons[i].dps.ToString("F2")} DPS\n{sortedSummons[i].totalDamage} dmg / {(curTime - sortedSummons[i].summonedTime).ToString("F2")} s";
     
             if (sortedSummons[0].dps != 0){
                 damageBar.fillAmount = (float)sortedSummons[i].dps / (float)sortedSummons[0].dps;
