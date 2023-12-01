@@ -210368,7 +210368,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1e1b93982b3c3846b4fb467951a2705, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: 787880352910187279, guid: 56c7cc270c567be41866bc73c772dbcf, type: 3}
   relicEffects: []
 --- !u!1 &1458743173
 GameObject:
@@ -215251,7 +215251,7 @@ MonoBehaviour:
   materialManager: {fileID: 1657202710}
   relicManager: {fileID: 1950247189}
   relicDropsSpawner: {fileID: 1038968108}
-  relicEffectManager: {fileID: 0}
+  relicEffectManager: {fileID: 1455907876}
   valueTester: {fileID: 2111482440}
   shopManager: {fileID: 1410520270}
   listControl: {fileID: 1950247192}
