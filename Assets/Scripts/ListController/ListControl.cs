@@ -15,17 +15,22 @@ public class ListControl : MonoBehaviour
 {
     public bool[] unitFlag = new bool[21];
     public List<Summon>[,] summonList = new List<Summon>[21, 3];
-    private GameObject scrollViewContent;
-    private Sprite [] summonPortrait = new Sprite [21];
+    private Sprite[] summonPortrait = new Sprite[21];
 
-    public GameObject ifPanel;
-    public GameObject panelObj;
-    RectTransform panelRect;
     public GameObject[] listPanel = new GameObject[21];
     public TextMeshProUGUI[] listOneStarText = new TextMeshProUGUI[21];
     public TextMeshProUGUI[] listTwoStarText = new TextMeshProUGUI[21];
     public TextMeshProUGUI[] listThreeStarText = new TextMeshProUGUI[21];
-    public TextMeshProUGUI[,] listPanelText = new TextMeshProUGUI[3,21];
+    public TextMeshProUGUI[,] listPanelText = new TextMeshProUGUI[3, 21];
+    public Image[] listOneStarImage = new Image[21];
+    public Image[] listTwoStarImage = new Image[21];
+    public Image[] listThreeStarImage = new Image[21];
+    public Image[,] listImage = new Image[3, 21];
+
+    public GameObject ifPanel;
+    public CanvasGroup canvasPanel;
+    public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[8];
+    public Image summonImage;
 
     GameManager GM;
     PlayerData playerData;
@@ -71,28 +76,14 @@ public class ListControl : MonoBehaviour
             summonPortrait[i] = GM.endingControl.summonPortrait[i];
         }
 
-        for(i=0;i<21;i++) {
-            listPanelText[0,i] = listOneStarText[i];
-            listPanelText[1,i] = listTwoStarText[i];
-            listPanelText[2,i] = listThreeStarText[i];
-        }
-        Color color;
-
         for (i = 0; i < 21; i++)
         {
-            if (summonList[i, 0].Count + summonList[i, 1].Count + summonList[i, 2].Count != 0)
-            {
-                for (j = 0; j < 3; j++)
-                {
-                    /*textInChild = button[j].GetComponentsInChildren<TextMeshProUGUI>();
-                    if (summonList[i, j].Count == 0)
-                    {
-                        color = buttonImage.color;
-                        color.a = 0.2f;
-                        buttonImage.color = color;
-                    }*/
-                }
-            }
+            listPanelText[0, i] = listOneStarText[i];
+            listPanelText[1, i] = listTwoStarText[i];
+            listPanelText[2, i] = listThreeStarText[i];
+            listImage[0, i] = listOneStarImage[i];
+            listImage[1, i] = listTwoStarImage[i];
+            listImage[2, i] = listThreeStarImage[i];
         }
     }
 
@@ -272,7 +263,8 @@ public class ListControl : MonoBehaviour
     {
         List<Summon> sortedSummons = GM.playerSummon.summons;
         float curTime = Time.time;
-        for (int i = 0; i < sortedSummons.Count; i++){
+        for (int i = 0; i < sortedSummons.Count; i++)
+        {
             float summonTime = curTime - sortedSummons[i].summonedTime;
             float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0;
         }
@@ -284,7 +276,8 @@ public class ListControl : MonoBehaviour
 
     public IEnumerator MostDpsUnit()
     {
-        while (true) {
+        while (true)
+        {
             yield return new WaitForSeconds(10);
             /*List<Summon> sortedSummons = GM.playerSummon.summons;
             float curTime = Time.time;
@@ -302,14 +295,16 @@ public class ListControl : MonoBehaviour
             Debug.Log((int)sortedSummons[0].stat.index);*/
             List<Summon> sortedSummons = GM.playerSummon.summons;
             float curTime = Time.time;
-            for (int i = 0; i < sortedSummons.Count; i++){
+            for (int i = 0; i < sortedSummons.Count; i++)
+            {
                 float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
                 float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
             }
 
             sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
 
-            for (int i = 0; i < sortedSummons.Count; i++){
+            for (int i = 0; i < sortedSummons.Count; i++)
+            {
                 float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
                 float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
                 sortedSummons[i].dps = dps;
@@ -320,7 +315,7 @@ public class ListControl : MonoBehaviour
                 GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
             }
         }
-        
+
     }
 
     public void SellTillPayback(int loanCoin)
@@ -338,16 +333,16 @@ public class ListControl : MonoBehaviour
 
     public void UpgradeUnit(int i, int j)
     {
-        if (buttonX == i && buttonY == j && summonList[i,j].Count == 3)
+        if (buttonX == i && buttonY == j && summonList[i, j].Count == 3)
         {
             buttonX = -1;
             buttonY = -1;
-            ifPanel = GameObject.Find("InfoPanel(Clone)");
-            Destroy(ifPanel);
+            canvasPanel.alpha = 0.0f;
         }
 
         var upgradeSummon = summonList[i, j][0];
         upgradeSummon.liststate = 0;
+        upgradeSummon.HideHpSlider();
         // 샀던 가격을 다음 성에게 전달
         upgradeSummon.boughtPrice += summonList[i, j][2].boughtPrice + summonList[i, j][1].boughtPrice;
 
@@ -356,7 +351,7 @@ public class ListControl : MonoBehaviour
 
         StartCoroutine(playerSummon.UpgradeSummon(upgradeSummon, j));
         GM.endingControl.upgradeNum++;
-        GM.endingControl.summonList[i, j+1]++;
+        GM.endingControl.summonList[i, j + 1]++;
 
         if (flagUpgrade && j == 1)
         {
@@ -458,8 +453,7 @@ public class ListControl : MonoBehaviour
                             {
                                 buttonX = -1;
                                 buttonY = -1;
-                                ifPanel = GameObject.Find("InfoPanel(Clone)");
-                                Destroy(ifPanel);
+                                canvasPanel.alpha = 0.0f;
                             }
                             if (flagThree && j == 2)
                             {
@@ -520,36 +514,44 @@ public class ListControl : MonoBehaviour
         }
     }
 
-    public void AddButton(int index) {
-        if (!listPanel[index].activeSelf) {
+    public void AddButton(int index)
+    {
+        if (!listPanel[index].activeSelf)
+        {
             listPanel[index].SetActive(true);
         }
-        for (int i=0;i<3;i++) {
-            listPanelText[i,index].text = summonList[index,i].Count.ToString();
-        }
-    }
-
-    public void RemoveButton(int index, int star) {
-        listPanelText[star,index].text = summonList[index,star].Count.ToString();
-        if (summonList[index,0].Count + summonList[index,1].Count + summonList[index,2].Count == 0) {
-            listPanel[index].SetActive(false);
-        }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        Vector3 mousePos = Input.mousePosition;
-        /*Vector2 wheelInput = Input.mouseScrollDelta;
-        scrollPos = content.anchoredPosition;*/
-
-        if (mousePos.x > Screen.width * 0.18)
+        Color color;
+        for (int i = 0; i < 3; i++)
         {
-            ifPanel = GameObject.Find("InfoPanel(Clone)");
-            if (ifPanel != null)
+            listPanelText[i, index].text = summonList[index, i].Count.ToString();
+            if (summonList[index, i].Count == 0)
             {
-                Destroy(ifPanel);
+                color = listImage[i, index].color;
+                color.a = 0.2f;
+                listImage[i, index].color = color;
             }
+            else
+            {
+                color = listImage[i, index].color;
+                color.a = 1;
+                listImage[i, index].color = color;
+            }
+        }
+    }
+
+    public void RemoveButton(int index, int star)
+    {
+        Color color;
+        listPanelText[star, index].text = summonList[index, star].Count.ToString();
+        if (summonList[index, star].Count == 0)
+        {
+            color = listImage[star, index].color;
+            color.a = 0.2f;
+            listImage[star, index].color = color;
+        }
+        if (summonList[index, 0].Count + summonList[index, 1].Count + summonList[index, 2].Count == 0)
+        {
+            listPanel[index].SetActive(false);
         }
     }
 }

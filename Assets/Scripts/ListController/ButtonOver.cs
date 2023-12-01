@@ -13,11 +13,14 @@ public class ButtonOver : MonoBehaviour
 {
     ListControl listControl;
     Data data;
-    private GameObject infoPanel;
     private GameObject canvasContent;
     public GameObject ifPanel;
+    public CanvasGroup canvasPanel;
+    public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[8];
+    public Image summonImage;
     private int index, star;
     private Sprite[] summonPortrait = new Sprite[21];
+    public RectTransform panelRect;
 
     void Start()
     {
@@ -47,7 +50,9 @@ public class ButtonOver : MonoBehaviour
         summonPortrait[20] = Resources.Load<Sprite>("UI/summon/AncientWeapon");
 
         canvasContent = GameObject.Find("ListCanvas");
-        infoPanel = Resources.Load<GameObject>("InfoPanel");
+        ifPanel = listControl.ifPanel;
+        canvasPanel = listControl.canvasPanel;
+        panelRect = ifPanel.GetComponent<RectTransform>();
 
         EventTrigger trigger = gameObject.AddComponent<EventTrigger>();
 
@@ -73,8 +78,6 @@ public class ButtonOver : MonoBehaviour
         RectTransform buttonRect = buttonObj.GetComponent<RectTransform>();
         RectTransform rectTransform = canvasContent.GetComponent<RectTransform>();
         Vector3 buttonPosition = rectTransform.InverseTransformPoint(buttonObj.transform.position);
-        TextMeshProUGUI[] textInChild;
-        Image summonImage;
 
         Button button = buttonObj.GetComponent<Button>();
         if (button == null) return;
@@ -83,47 +86,38 @@ public class ButtonOver : MonoBehaviour
         index = num/3;
         star = num%3;
         listControl.ButtonOver(index, star);
-/*
-       
-        int num = int.Parse(textInChild.text);
-*/
-        ifPanel = GameObject.Find("InfoPanel(Clone)");
-        if (listControl.summonList[index, star].Count > 0 && ifPanel == null)
+        
+        if (listControl.summonList[index, star].Count > 0)
         {
-            ifPanel = Instantiate(infoPanel, canvasContent.transform);
-            textInChild = ifPanel.GetComponentsInChildren<TextMeshProUGUI>();
-            summonImage = ifPanel.transform.Find("InfoImage").GetComponent<Image>();
-            textInChild[0].text = (star+1).ToString();
-            textInChild[1].text = data.summonDatas[index].star[star].name;
-            textInChild[2].text = data.summonDatas[index].star[star].hp.ToString();
-            textInChild[3].text = data.summonDatas[index].star[star].defense.ToString();
-            textInChild[4].text = data.summonDatas[index].star[star].damage.ToString();
-            textInChild[5].text = data.summonDatas[index].star[star].attackSpeed.ToString();
-            textInChild[6].text = data.summonDatas[index].star[star].range.ToString();
+            listControl.textInChild[0].text = (star+1).ToString();
+            listControl.textInChild[1].text = data.summonDatas[index].star[star].name;
+            listControl.textInChild[2].text = data.summonDatas[index].star[star].hp.ToString();
+            listControl.textInChild[3].text = data.summonDatas[index].star[star].defense.ToString();
+            listControl.textInChild[4].text = data.summonDatas[index].star[star].damage.ToString();
+            listControl.textInChild[5].text = data.summonDatas[index].star[star].attackSpeed.ToString();
+            listControl.textInChild[6].text = data.summonDatas[index].star[star].range.ToString();
             if (data.summonDatas[index].star[star].crit > 100) {
-                textInChild[7].text = 100.ToString();
+                listControl.textInChild[7].text = 100.ToString();
             }
             else {
-                textInChild[7].text = data.summonDatas[index].star[star].crit.ToString();
+                listControl.textInChild[7].text = data.summonDatas[index].star[star].crit.ToString();
             }
-            summonImage.sprite = summonPortrait[index];
+            listControl.summonImage.sprite = summonPortrait[index];
 
             if (mousePos.y > Screen.height * 0.3)
             {
-                ifPanel.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y - buttonRect.rect.height*1.5f, 0);
+                panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y - buttonRect.rect.height*1.5f, 0);
             }
             else
             {
-                ifPanel.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y + buttonRect.rect.height*1.5f, 0);
+                panelRect.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y + buttonRect.rect.height*1.5f, 0);
             }
+            canvasPanel.alpha = 1.0f;
         }
     }
 
     public void OnPointerExitCallback(PointerEventData eventData) {
         listControl.ButtonOut(index,star);
-
-        if (ifPanel != null) {
-            Destroy(ifPanel);
-        }
+        canvasPanel.alpha = 0.0f;
     }
 }
