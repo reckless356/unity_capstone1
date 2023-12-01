@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System;
+using System.Linq;
 using TMPro;
 
 public class EndingControl : MonoBehaviour
@@ -35,6 +36,7 @@ public class EndingControl : MonoBehaviour
     private GameObject summonContent;
     private GameObject relicContent;
     public GameObject summonPrefab;
+    public GameObject relicPrefab;
 
     GameManager GM;
     public GameObject canvas;
@@ -59,6 +61,7 @@ public class EndingControl : MonoBehaviour
             relicList[0] = 0;
         }
         summonPrefab = Resources.Load<GameObject>("SummonListPanel");
+        relicPrefab = Resources.Load<GameObject>("RelicPanel");
 
         summonPortrait[0] = Resources.Load<Sprite>("UI/summon/Goblin");
         summonPortrait[1] = Resources.Load<Sprite>("UI/summon/Skeleton");
@@ -225,6 +228,15 @@ public class EndingControl : MonoBehaviour
         Image[] summonImage;
         TextMeshProUGUI[] textInChild;
         Color existColor = new Color(1,1,1,0.2f);
+        for (i=0;i<21;i++) {
+            summonList[i,6] = summonList[i,3] + summonList[i,4] + summonList[i,5];
+        }
+        int max = summonList[0,6];
+        for (i=1;i<21;i++) {
+            if (summonList[i,6] > max) {
+                max = summonList[i,6];
+            }
+        }
 
         for (i=0;i<21;i++) {
             if (summonList[i,0] + summonList[i,1] + summonList[i,2] != 0) {
@@ -233,22 +245,38 @@ public class EndingControl : MonoBehaviour
                 textInChild = summonObj.GetComponentsInChildren<TextMeshProUGUI>();
                 textInChild[0].text = GM.data.summonDatas[i].star[0].name;
                 for (j=0;j<3;j++) {
-                    summonImage[i].sprite = summonPortrait[i];
+                    summonImage[j*2+2].sprite = summonPortrait[i];
                     if (summonList[i,j] > 0) {
-                        summonImage[i].color = existColor;
+                        summonImage[j*2+2].color = existColor;
                         textInChild[j+1].text = summonList[i,j].ToString();
                     }
                 }
+                if (max != 0) {
+                    summonImage[7].fillAmount = (float)summonList[i,6] / (float) max;
+                    summonImage[8].fillAmount = (float)(summonList[i,6] - summonList[i,5]) / (float)max;
+                    summonImage[9].fillAmount = (float)summonList[i,3] / (float)max;
+                }
                 if (summonList[i,6] > 1000000) {
-
+                    textInChild[4].text = (summonList[i,6]/1000000).ToString() + "." + (summonList[i,6]%1000000).ToString() + "M";
                 }
                 else if (summonList[i,6] > 1000) {
-
+                    textInChild[4].text = (summonList[i,6]/1000).ToString() + "." + (summonList[i,6]%1000).ToString() + "K";
                 }
                 else {
                     textInChild[4].text = summonList[i,6].ToString();
                 }
 
+            }
+        }
+
+        GameObject relicObj;
+        Image[] relicImage;
+
+        for (i=3;i<90;i++) {
+            if (GM.relicManager.ownedRelic[i] != 0) {
+                relicObj = Instantiate(relicPrefab, relicContent.transform);
+                relicImage = relicObj.GetComponentsInChildren<Image>();
+                relicImage[1].sprite = GM.relicDropsSpawner.sprites[i];
             }
         }
 
