@@ -118,7 +118,7 @@ public class GoogleSheetManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning($"Unrecognized field name '{fieldName}' in TSV data");
+                    //Debug.LogWarning($"Unrecognized field name '{fieldName}' in TSV data");
                 }
             }
 

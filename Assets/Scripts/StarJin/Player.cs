@@ -248,5 +248,6 @@ public class Player : Entity
         GM.playerData.gold += gold;
         GM.endingControl.goldNum += gold;
         GM.shopManager.Refresh();
+        GM.audioManager.PlaySfx(AudioManager.Sfx.coinCollect);
     }
 }

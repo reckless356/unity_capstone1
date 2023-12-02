@@ -199,9 +199,10 @@ GameObject:
   - component: {fileID: 7233961822091108764}
   - component: {fileID: 2454631871717361799}
   - component: {fileID: 7331471924057306485}
+  - component: {fileID: 9103985115134242797}
   m_Layer: 0
   m_Name: Camera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -324,6 +325,16 @@ MonoBehaviour:
     mipBias: 0
     varianceClampScale: 0.9
     contrastAdaptiveSharpening: 0
+--- !u!165 &9103985115134242797
+AudioHighPassFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2625429698680298225}
+  m_Enabled: 0
+  m_CutoffFrequency: 5000
+  m_HighpassResonanceQ: 1
 --- !u!1 &2641719158922032893
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,7 +393,6 @@ MonoBehaviour:
   gold: 20
   level: 1
   maxLevel: 15
-  interestDelay: 4
   hpM15: 1.2
   hpM20: 1.1
   moveSpeedM20: 1.03
