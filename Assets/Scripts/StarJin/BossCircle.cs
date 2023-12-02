@@ -24,11 +24,15 @@ public class BossCircle : MonoBehaviour
         float playerSqrD = (GM.playerPos - transform.position).sqrMagnitude;
         if (playerSqrD < radius * radius * 0.25f && !isBossDied)
         {
-            GM.playerSummon.combatBoss = boss;
-            if (!boss.bodyCollider.enabled)
+            // 이미 전투중인 적이 있다면 그 전투가 우선
+            if (!GM.playerSummon.combatBoss)
             {
-                boss.bodyCollider.enabled = true;
-                boss.isTargetable = true;
+                GM.playerSummon.combatBoss = boss;
+                if (!boss.bodyCollider.enabled)
+                {
+                    boss.bodyCollider.enabled = true;
+                    boss.isTargetable = true;
+                }
             }
         }
         else if (GM.playerSummon.combatBoss == boss)

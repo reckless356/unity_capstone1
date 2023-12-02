@@ -16,8 +16,9 @@ public class MainScreen : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Time.timeScale = 0.0f; 
+        //Time.timeScale = 0.0f; 
         GM = GameManager.instance;
+        GM.gameStopManager.AddStopUI();
         startButton.onClick.AddListener(() => OnStartButtonClick());
         optionButton.onClick.AddListener(() => OnOptionButtonClick());
         exitButton.onClick.AddListener(() => OnExitButtonClick());
@@ -45,7 +46,7 @@ public class MainScreen : MonoBehaviour
         float screenAlpha = 0.0f;
         while (flag < 2)
         {
-            yield return new WaitForSeconds(0.01f);
+            yield return new WaitForSecondsRealtime(0.01f);
             if (flag < 1)
             {
                 screenAlpha += 0.01f;
@@ -64,7 +65,6 @@ public class MainScreen : MonoBehaviour
     }
     public void OnStartButtonClick()
     {
-        Time.timeScale = 1.0f;
         startButton.interactable = false;
         optionButton.interactable = false;
         exitButton.interactable = false;
