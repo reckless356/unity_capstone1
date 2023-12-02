@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using System.Dynamic;
 
 
 public class LVEvent : MonoBehaviour
@@ -21,10 +22,12 @@ public class LVEvent : MonoBehaviour
     public RelicDropsSpawner relicDropsSpawner;
     public RelicManager relicManager;
     public Data data;
+    public GameManager GM;
     
 
     void Start()
     {
+        GM = GameManager.instance;
         playerData = GameManager.instance.playerData;
         relicDropsSpawner = GameManager.instance.relicDropsSpawner;
         data = GameManager.instance.data;
@@ -39,7 +42,8 @@ public class LVEvent : MonoBehaviour
     public void ActiveLevelUpUI(){
         canvas.SetActive(!canvas.activeSelf);
         RandomizeEvent();
-        Time.timeScale = 0.0f;
+        GM.gameStopManager.AddStopUI();
+        //Time.timeScale = 0.0f;
     }
 
     public void RandomizeEvent(){
@@ -96,6 +100,7 @@ public class LVEvent : MonoBehaviour
     public void OnButtonClick(int buttonIndex){
         relicManager.GetRelic((Data.RelicIndex)relicIndex[buttonIndex]);
         canvas.SetActive(!canvas.activeSelf);
-        Time.timeScale = 1.0f;
+        GM.gameStopManager.MinusStopUI();
+        //Time.timeScale = 1.0f;
     }
 }

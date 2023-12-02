@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     public EndingControl endingControl;
     public MainScreen mainScreen;
     public EndingScreen endingScreen;
+    public GameStopManager gameStopManager;
 
     public Data data;
 

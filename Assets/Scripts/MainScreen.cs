@@ -9,16 +9,21 @@ public class MainScreen : MonoBehaviour
     public CanvasGroup mainCanvas;
     public GameObject canvas;
     public CanvasGroup blackScreen;
-    public Button startButton;
+    public Button startButton, optionButton, exitButton;
+    GameManager GM;
     public float flag = 0;
 
     // Start is called before the first frame update
     void Start()
     {
         Time.timeScale = 0.0f; 
-        //StartCoroutine(FadeOut1());
+        GM = GameManager.instance;
         startButton.onClick.AddListener(() => OnStartButtonClick());
+        optionButton.onClick.AddListener(() => OnOptionButtonClick());
+        exitButton.onClick.AddListener(() => OnExitButtonClick());
         startButton.interactable = false;
+        optionButton.interactable = false;
+        exitButton.interactable = false;
     }
 
     public IEnumerator FadeOut1(){
@@ -32,6 +37,8 @@ public class MainScreen : MonoBehaviour
             blackScreen.alpha = screenAlpha;
         }
         startButton.interactable = true;
+        optionButton.interactable = true;
+        exitButton.interactable = true;
         flag = 0;
     }
     IEnumerator FadeOut2(){
@@ -52,14 +59,23 @@ public class MainScreen : MonoBehaviour
             }
             blackScreen.alpha = screenAlpha;
         }
-
+        GM.gameStopManager.MinusStopUI();
         canvas.SetActive(false);
     }
     public void OnStartButtonClick()
     {
         Time.timeScale = 1.0f;
         startButton.interactable = false;
+        optionButton.interactable = false;
+        exitButton.interactable = false;
         StartCoroutine(FadeOut2());
+    }
+    public void OnOptionButtonClick(){
+        GM.optionControl.ControlOption();
+    }
+
+    public void OnExitButtonClick(){
+
     }
 
 }
