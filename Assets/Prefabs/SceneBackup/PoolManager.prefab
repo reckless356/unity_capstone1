@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8100852051611956645
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6768433150241596454}
+  - component: {fileID: 8560409190403228588}
+  m_Layer: 0
+  m_Name: PoolManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6768433150241596454
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100852051611956645}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8560409190403228588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100852051611956645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 852801a1c489f3349b1d69f37a6e482c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  summonStart: 0
+  enemyStart: 0
+  projectileStart: 0
+  prefabs:
+  - {fileID: 845782588785072500, guid: e646070ce394df54fa5cb41c16f2e43c, type: 3}
+  - {fileID: 514676265731401974, guid: 0325b12dfbc75be49a5b2adaa5a14eae, type: 3}
+  - {fileID: 5688690098774051426, guid: d4c90eb4a5cc4c947880b70eec661730, type: 3}
+  - {fileID: 8808847266488290425, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
+  projectilePrefabs:
+  - {fileID: 8526995027417326747, guid: 047d5f10d09f60940b233cb72f81bdd6, type: 3}
+  - {fileID: 8526995027417326747, guid: ed59638f2b424a44f8ed6f96f8854323, type: 3}
+  - {fileID: 8526995027417326747, guid: 943e28e6b8eabe24c9d5c5578455566a, type: 3}
+  - {fileID: 8526995027417326747, guid: c41e61af938b41c4c9bd91f0faf13c7d, type: 3}
+  - {fileID: 8526995027417326747, guid: 1f11ce740a8fa1a4995e186163121ee0, type: 3}
+  - {fileID: 8526995027417326747, guid: a051253c4b7a54a40a1339aa3ac248a5, type: 3}
+  - {fileID: 8526995027417326747, guid: fea49e1ec26cc27479365e956fd4dc90, type: 3}

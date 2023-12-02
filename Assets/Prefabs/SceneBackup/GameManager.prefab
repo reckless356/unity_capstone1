@@ -1,0 +1,2316 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1476592927350342055
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8219901529193019377}
+  - component: {fileID: 3166095297714444614}
+  m_Layer: 0
+  m_Name: MaterialManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8219901529193019377
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476592927350342055}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4948975868713669234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3166095297714444614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476592927350342055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fe1aa4d705997f4cbac9db3aff9d5c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  starColor:
+  - {r: 0.027028197, g: 1.1486983, b: 0, a: 0.39215687}
+  - {r: 1.2167858, g: 1.2167858, b: 1.2167858, a: 1}
+  - {r: 1.7207954, g: 1.3019639, b: 0.108112805, a: 1}
+  specialColor:
+  - {r: 0.99999994, g: 0.99999994, b: 0.99999994, a: 0}
+  - {r: 0.11887969, g: 0.5469433, b: 4.5412054, a: 1}
+  - {r: 0.12918158, g: 0.95061666, b: 1.3041189, a: 1}
+  - {r: 2.9960787, g: 0, b: 0, a: 1}
+--- !u!1 &3095211033827236062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3407178222478434744}
+  - component: {fileID: 2020947690175303872}
+  m_Layer: 0
+  m_Name: Data
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3407178222478434744
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3095211033827236062}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4948975868713669234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2020947690175303872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3095211033827236062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89571a038f368f14b8235b14de4a8572, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  summonPrefabs:
+  - {fileID: 6931141272288178799, guid: d0d209ea82ed51240be0dd6381fc682f, type: 3}
+  - {fileID: 6931141272288178799, guid: e2095d1a6bb31b444ae1dd86b3d98cff, type: 3}
+  - {fileID: 6931141272288178799, guid: 62e2d180d0c70d64dabac978c7ae4719, type: 3}
+  - {fileID: 1741020065625346177, guid: 550091e88ea873c49a62a75e043401e2, type: 3}
+  - {fileID: 1741020065625346177, guid: fc3a49c1ca57e4548a97bac5b90f6924, type: 3}
+  - {fileID: 2839145980391698662, guid: 103929e00b23773448b37ac716a464f7, type: 3}
+  - {fileID: 6931141272288178799, guid: a85d730cbd1561541bc126540665924f, type: 3}
+  - {fileID: 6931141272288178799, guid: 785a72a95c5016340b6c400cb6498e95, type: 3}
+  - {fileID: 6931141272288178799, guid: dd6d9c479cb933645ac0fe9df9a790df, type: 3}
+  - {fileID: 1741020065625346177, guid: b4982534e41aded43922d7172af2bf17, type: 3}
+  - {fileID: 1741020065625346177, guid: 2ebb4aa36aaeb484f8708e56837dbfda, type: 3}
+  - {fileID: 2839145980391698662, guid: 51af33f91387ffc4e9a3b579b1eb9f3d, type: 3}
+  - {fileID: 6931141272288178799, guid: 7179a8ab44e1d9e43adc545839857caa, type: 3}
+  - {fileID: 6931141272288178799, guid: e36664bfa8dffec4292aac71931602c3, type: 3}
+  - {fileID: 6931141272288178799, guid: 130b754a065b9c04397672d6a7b7a458, type: 3}
+  - {fileID: 1741020065625346177, guid: 553778309fd4b9848b6ffcd37826d26d, type: 3}
+  - {fileID: 2839145980391698662, guid: 249b65d31a050c846810370679fe1236, type: 3}
+  - {fileID: 2839145980391698662, guid: 94541470bf487c84f9e52ce39de12cc9, type: 3}
+  - {fileID: 6931141272288178799, guid: 2cb051739605deb48b25f74a4995ca7d, type: 3}
+  - {fileID: 1741020065625346177, guid: 8d73ce86f8bda0b46a9c0683db61c681, type: 3}
+  - {fileID: 2839145980391698662, guid: bfaf7d7178c5be845ac30d278ffd31ec, type: 3}
+  summonDatas:
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  - index: 0
+    prefab: {fileID: 0}
+    star: []
+  enemyStats:
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  - index: 0
+    hp: 0
+    originHp: 0
+    defense: 0
+    damageM: 0
+    hpM: 0
+    defenseM: 0
+    moveSpeedM: 0
+    scale: 0
+    damage: 0
+    attackSpeed: 0
+    power: 0
+    multi: 0
+    moveSpeed: 0
+    weight: 0
+    gold: 0
+  levelDatas:
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  - maxSummon: 0
+    levelUpCost: 0
+    rerollCost: 0
+    maxSummonO: 0
+    levelUpCostO: 0
+    rerollCostO: 0
+    pCost10: 0
+    pCost30: 0
+    pCost100: 0
+    pCost300: 0
+    pRelic: 0
+    sumOfPercent: 0
+  relicDatas:
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+  - index: 0
+    name: 
+    info: 
+    effectInfo: 
+    grade: 0
+    combines: 
+    dropNum: 0
+    n: 0
+    isInfoFixed: 0
+--- !u!1 &4655184493611940328
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4847600325556429499}
+  - component: {fileID: 7861221854325827026}
+  m_Layer: 0
+  m_Name: TimeDataManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4847600325556429499
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4655184493611940328}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4948975868713669234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7861221854325827026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4655184493611940328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f72c10626b96a8241ba6141e705ef9bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initGold: 20
+  gold0m: 2
+  gold30m: 25
+  goldToDPS0m: 0.7
+  goldToDPS30m: 3
+  spDelay0m: 1
+  spDelay30m: 0.1
+  damage0m: 0.8
+  hpBouns0m: 0.8
+  hpBouns30m: 1.6
+  attackMult0m: 1
+  attackMult30m: 6
+  difficult: 0.6000000238418579
+  meleeRatio: 0.4
+  earningSec: 10
+  expectDefenseCoe: 0.25
+  relicDivide: 30
+  attackSpdelayPow: 0.8
+  goldPerSec: 0
+  goldTotal: 0
+  spDelay: 1
+  hp: 0
+  damage: 0
+  dropGold: 0
+  defense: 0
+  relicPrice: 0
+  scale: 0
+  moveSpeed: 0
+  boostOrigin: 0
+  moreHp: 1
+  moreSpawn: 1
+  moreGold: 1
+  moreDMGDEF: 1
+  sec: 0
+--- !u!1 &5585282345191740802
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4830100586566321443}
+  - component: {fileID: 2390493954619570740}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4830100586566321443
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5585282345191740802}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.24367943, y: 0.21511227, z: -380.15567}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4948975868713669234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2390493954619570740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5585282345191740802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20eaaf504d0dc2c49b0960f5889d8f17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bgmClip: []
+  bgmVolume: 0.1
+  sfxClip:
+  - {fileID: 8300000, guid: 0bddcb411d826e14bb26d40ae45d8e22, type: 3}
+  - {fileID: 8300000, guid: 8b18798e0f6e89543885beb2aad15e1a, type: 3}
+  sfxVolume: 0.2
+  channels: 16
+--- !u!1 &6424806200684629286
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7577889301639417524}
+  - component: {fileID: 3544734290654296051}
+  m_Layer: 0
+  m_Name: RelicDropsSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7577889301639417524
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6424806200684629286}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4948975868713669234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3544734290654296051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6424806200684629286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab1264812d3b0842a340fe1da1c7b91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sprites:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: b430d6005ecdb224e9813d2b1edc3d68, type: 3}
+  - {fileID: 21300000, guid: 45ba9720207636b4fa15389c2689cad2, type: 3}
+  - {fileID: 21300000, guid: 6d0f93820763fe542860939f276f75f1, type: 3}
+  - {fileID: 21300000, guid: 6cea00ded4385324fa48148b28ca61d0, type: 3}
+  - {fileID: 21300000, guid: 780b0b1035e612b47906e3aa52051069, type: 3}
+  - {fileID: 21300000, guid: 3c09bc1ead010fd4e800777f65c60c05, type: 3}
+  - {fileID: 21300000, guid: 3604018aa3c255c4b95e5112891c5484, type: 3}
+  - {fileID: 21300000, guid: 108eda3742b13434eaf953ca00f7eba1, type: 3}
+  - {fileID: 21300000, guid: d19efc85f4bbea74cb16e832a3e0789d, type: 3}
+  - {fileID: 21300000, guid: d717a2a27f6fafc49a6d1b6a3d2111cf, type: 3}
+  - {fileID: 21300000, guid: 794c598a90d2f3140b801a12fd45154f, type: 3}
+  - {fileID: 21300000, guid: 582b6fb91ab957347b48c908c08f815e, type: 3}
+  - {fileID: 21300000, guid: f5d25b7bf038ceb4c8a78e7dabff3ce2, type: 3}
+  - {fileID: 21300000, guid: cdb107d03a6bc0343bb49f8802711795, type: 3}
+  - {fileID: 21300000, guid: 892f2e7acff4f4a468105b88334fea55, type: 3}
+  - {fileID: 21300000, guid: e61be3288fdbddd44807fa3a42ae0d43, type: 3}
+  - {fileID: 21300000, guid: 88e5090be053847488c99ab4ef759744, type: 3}
+  - {fileID: 21300000, guid: e03394c53e3278c47bf0c5b1d5a4f126, type: 3}
+  - {fileID: 21300000, guid: 8cf2a5830693e6c45b102f72f0b754a3, type: 3}
+  - {fileID: 21300000, guid: 2f116402bce5f744ca463df78df9fe30, type: 3}
+  - {fileID: 21300000, guid: 0e2e96e5b63b09746a901ca1519b39f8, type: 3}
+  - {fileID: 21300000, guid: eea0e39062b05bf4782419f39762c5d4, type: 3}
+  - {fileID: 21300000, guid: cba8b23ebf0fcd048963bb831996641a, type: 3}
+  - {fileID: 21300000, guid: a73af3eef8fe12f47933192633b8614c, type: 3}
+  - {fileID: 21300000, guid: d34e42f9afae1564ba4b32e0f5be17b4, type: 3}
+  - {fileID: 21300000, guid: 56eba4f83b7fc6d4b8918da7129b8287, type: 3}
+  - {fileID: 21300000, guid: fdce336c980530a4fa88bda801c9ec3c, type: 3}
+  - {fileID: 21300000, guid: c7c25017160f29b4499dc61874acf0b0, type: 3}
+  - {fileID: 21300000, guid: 8f96fb3b53094224d951ccb749c540cb, type: 3}
+  - {fileID: 21300000, guid: 26aac7ed30013ce43834c116a6b4436c, type: 3}
+  - {fileID: 21300000, guid: 610c861fe6372c74e987b29b003712be, type: 3}
+  - {fileID: 21300000, guid: 1131d749eb07bfa47859667fc846b546, type: 3}
+  - {fileID: 21300000, guid: 68ae236b5ad1d0a4ea5cfbfeb29c24de, type: 3}
+  - {fileID: 21300000, guid: 6cfb9ebf8a77924479a077448aeec16f, type: 3}
+  - {fileID: 21300000, guid: 9ce72583834841f4fbc97d73f4070ce7, type: 3}
+  - {fileID: 21300000, guid: 22208963c9a33aa4c98c85a3e5ced731, type: 3}
+  - {fileID: 21300000, guid: 4eaa6b5918b31e541bf61b336941ed55, type: 3}
+  - {fileID: 21300000, guid: 417c1b8dd2535094fb910a4c3f881b08, type: 3}
+  - {fileID: 21300000, guid: 2043818e4a397594a89ecfa5c971bc71, type: 3}
+  - {fileID: 21300000, guid: 47d0cc92f131d2a41939f385c14d3175, type: 3}
+  - {fileID: 21300000, guid: b06deadbb3b05134686d5dd7451c570d, type: 3}
+  - {fileID: 21300000, guid: 4c106f647e9499347bb734e9a91ef819, type: 3}
+  - {fileID: 21300000, guid: 517ba9bb4136b224eacb79eb6d52f50d, type: 3}
+  - {fileID: 21300000, guid: ec5f5381e1921244980c18bac1ba1d61, type: 3}
+  - {fileID: 21300000, guid: 0131141ffeb6a7847be16c182f113feb, type: 3}
+  - {fileID: 21300000, guid: 728fb7e0a8f95f140bd9ffc1ef770605, type: 3}
+  - {fileID: 21300000, guid: c4782412f7f43e3438283077345bdb9e, type: 3}
+  - {fileID: 21300000, guid: f7322899512b3af47a3db33e09544f06, type: 3}
+  - {fileID: 21300000, guid: c33cf5359ceffc545bc3876530b4cd04, type: 3}
+  - {fileID: 21300000, guid: 09808d35d1f4aea44afa9183658a153f, type: 3}
+  - {fileID: 21300000, guid: 574790de6bae1274292c77ce9055bc04, type: 3}
+  - {fileID: 21300000, guid: 34b508618dd131c4eaf8d77eb09983f8, type: 3}
+  - {fileID: 21300000, guid: a9e7457aac2cd8c44af1e0a9b51a3687, type: 3}
+  - {fileID: 21300000, guid: 28903ada7b232bf4d9f70c8d601e976f, type: 3}
+  - {fileID: 21300000, guid: 5903a6287b4f182409c0e8599031e3dc, type: 3}
+  - {fileID: 21300000, guid: 777a8b4693df3a540a7caa2e32e1d271, type: 3}
+  - {fileID: 21300000, guid: f681f61a825b5014c95310534b95cb28, type: 3}
+  - {fileID: 21300000, guid: 3a4590e63ab6bbe41b8ae3e01d5970d2, type: 3}
+  - {fileID: 21300000, guid: 4e1628a3e14ec344396538da3d23a91c, type: 3}
+  - {fileID: 21300000, guid: ff21a1d12ed3d5f40a421ae7f4df63c9, type: 3}
+  - {fileID: 21300000, guid: 66f34787fbb5f8b41891d384bba308b5, type: 3}
+  - {fileID: 21300000, guid: 77cb7f20cc5e43b41b462cf496a71ab7, type: 3}
+  - {fileID: 21300000, guid: 74b2996473c418c499cb0678c2f7c113, type: 3}
+  - {fileID: 21300000, guid: 02fcd26e98dad3a43a342c123e1792d8, type: 3}
+  - {fileID: 21300000, guid: 17aba7c03ba9af04aa8565c7f75e7618, type: 3}
+  - {fileID: 21300000, guid: 89ee309e326bc8442a4715568ef88c4f, type: 3}
+  - {fileID: 21300000, guid: 30edb878a601e61459f97a0ef033ef1b, type: 3}
+  - {fileID: 21300000, guid: c422bae01b84263478da1f6f736d3fcb, type: 3}
+  - {fileID: 21300000, guid: 61805a1e3cf11b845a80d8a4499be2b2, type: 3}
+  - {fileID: 21300000, guid: 87434fe1ea2d4ee4f8973383a30eafec, type: 3}
+  - {fileID: 21300000, guid: e31c926a3fdcd3e4bb449b7986f26bea, type: 3}
+  - {fileID: 21300000, guid: 98e660ecc02d68249b21f00a9894b5a4, type: 3}
+  - {fileID: 21300000, guid: 6bfb13535c916ef45a0254e5cd6ad009, type: 3}
+  - {fileID: 21300000, guid: b6c8881a29c65844d9eeb40ab220e772, type: 3}
+  - {fileID: 21300000, guid: 946392ef823801f41ab98bb23e7bd370, type: 3}
+  - {fileID: 21300000, guid: 93792cb69a1bca548855ef3dc3b84d27, type: 3}
+  - {fileID: 21300000, guid: ee0ca3e9003e14241916cfd39f510467, type: 3}
+  - {fileID: 21300000, guid: dd24b560a93769446b5ae185ae5a2369, type: 3}
+  - {fileID: 21300000, guid: 5465eb9bde235624aab24607b7622c7d, type: 3}
+  - {fileID: 21300000, guid: 36ba4e97766a2744c80017f1fa0ed2b2, type: 3}
+  - {fileID: 21300000, guid: 73a00df823c3f6541ab3f09570e51866, type: 3}
+  - {fileID: 21300000, guid: 445a074ffcf89794d815b22d170632e3, type: 3}
+  - {fileID: 21300000, guid: b25196875a68c8f4081100534e8bd4c7, type: 3}
+  - {fileID: 21300000, guid: 7c412e3b7bd4b8b4c8d7c756588753fc, type: 3}
+  - {fileID: 21300000, guid: 71c5ce198de81d64783b877a0e001ecd, type: 3}
+  - {fileID: 21300000, guid: 1343054feebedbe4da3d832ac3ab369f, type: 3}
+  - {fileID: 21300000, guid: 419d3ba5ec2bcc14882ddd9a72c2543c, type: 3}
+  gradeMaterials:
+  - {fileID: 2100000, guid: f2bc654230f343749a95dbd98936b507, type: 2}
+  - {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}
+  - {fileID: 2100000, guid: 1cf7a24db47aa354ab90398a2ffda7de, type: 2}
+  - {fileID: 2100000, guid: cf6346424d6be0e4990a46a806861c5c, type: 2}
+  - {fileID: 2100000, guid: 740b23159c8d9184ea5374a3bec9181f, type: 2}
+  relicDropsPrefab: {fileID: 513495143448210903, guid: 8260ecd7c38bd2542a5f0a7d9d413424, type: 3}
+--- !u!1 &6917952606301211313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4948975868713669234}
+  - component: {fileID: 2075303080887247810}
+  - component: {fileID: 3444408517371614149}
+  - component: {fileID: 6979735206037258010}
+  - component: {fileID: 5106456412280973800}
+  - component: {fileID: 5463355874927952119}
+  - component: {fileID: 8562065846748609565}
+  - component: {fileID: 6632177202940264712}
+  - component: {fileID: 2165705552076972785}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4948975868713669234
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.63945735, y: -0.3326986, z: -19.89201}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3407178222478434744}
+  - {fileID: 8219901529193019377}
+  - {fileID: 9055004876148942831}
+  - {fileID: 7577889301639417524}
+  - {fileID: 4847600325556429499}
+  - {fileID: 4830100586566321443}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2075303080887247810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3f2c8127ee4645408d94c1b231f2579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  playerData: {fileID: 0}
+  playerSummon: {fileID: 0}
+  enemySpawner: {fileID: 0}
+  timeDataManager: {fileID: 7861221854325827026}
+  spawnSeedManager: {fileID: 0}
+  bossSpawner: {fileID: 1900417094898684648}
+  pool: {fileID: 0}
+  numberEffectSizing: {fileID: 5106456412280973800}
+  materialManager: {fileID: 3166095297714444614}
+  relicManager: {fileID: 6979735206037258010}
+  relicDropsSpawner: {fileID: 3544734290654296051}
+  relicEffectManager: {fileID: 0}
+  valueTester: {fileID: 0}
+  shopManager: {fileID: 0}
+  listControl: {fileID: 5463355874927952119}
+  buttonOver: {fileID: 2165705552076972785}
+  buttonClicked: {fileID: 8562065846748609565}
+  optionControl: {fileID: 0}
+  optionSControl: {fileID: 0}
+  timerManager: {fileID: 0}
+  endingControl: {fileID: 0}
+  mainScreen: {fileID: 0}
+  gameStopManager: {fileID: 6632177202940264712}
+  audioManager: {fileID: 2390493954619570740}
+  data: {fileID: 2020947690175303872}
+  level: {fileID: 0}
+  lvEvent: {fileID: 0}
+  popUp: {fileID: 0}
+  shopPopUp: {fileID: 0}
+  normalColor: {r: 0.8962264, g: 0.8962264, b: 0.8962264, a: 1}
+  criticalColor: {r: 0.9339623, g: 0.3039826, b: 0, a: 1}
+  attackedColor: {r: 1, g: 0, b: 0, a: 1}
+  defensedColor: {r: 0.1273585, g: 0.3353159, b: 1, a: 1}
+  healedColor: {r: 0.18138742, g: 0.9339623, b: 0, a: 1}
+  goldColor: {r: 0.9622642, g: 0.85039896, b: 0, a: 1}
+  bloodyColor: {r: 0.7169812, g: 0.10484158, b: 0.10484158, a: 1}
+  cam: {fileID: 0}
+  camOriginSize: 4
+  camMultiplier: 1
+  playerPos: {x: 0, y: 0, z: 0}
+  isDisplayDamage: 1
+--- !u!114 &3444408517371614149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3109a261e4cfc3a4cb45fc4c53c10752, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 2020947690175303872}
+--- !u!114 &6979735206037258010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eaaa132d596c7345a7c3af59b6d5159, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ownedRelic: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  canBloodRage: 0
+  bloodRageIndex: 0
+  isBloodRage: 0
+  stolenGold: 0
+  isStolen: 0
+  bountyHunterM: 1
+  isThinkAboutItLater: 0
+  isSmallFood: 0
+  smallFoods:
+  - 0
+  - 0
+  - 0
+  - 0
+  isFreeCoupon: 0
+  freeCouponPercent: 0.3
+  isLegacy: 0
+  legacyPercent: 0.5
+  isRevenge: 0
+  revengeCritA: 2
+  revengeTotal: 0
+  revengeNum: 0
+  isBloodyCoin: 0
+  attM: 0
+  attM_three: 0
+  mvUnit: -1
+  mvR: 0
+  mhUnit: -1
+  mhUnitNum: 0
+  mhR: 0
+  allR: 0
+  summonDiscount: 0
+  relicDiscount: 0
+  lastDiscount: 0
+  isDiscount: 0
+--- !u!114 &5106456412280973800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed498433860469f478ae239b4530ce44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bestDamage: 0
+  minSize: 0.5
+--- !u!114 &5463355874927952119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c6c52e655c0e8140ba2394a25126149, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  unitFlag: 000000000000000000000000000000000000000000
+  listPanel:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  listOneStarText:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  listTwoStarText:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  listThreeStarText:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  listOneStarImage:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  listTwoStarImage:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  listThreeStarImage:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  ifPanel: {fileID: 0}
+  canvasPanel: {fileID: 0}
+  textInChild:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  summonImage: {fileID: 0}
+  sellPercent: 0.5
+  flagUpgrade: 0
+  flagReroll: 0
+  flagThree: 0
+  unitNum: -1
+  mostUnit: -1
+  mostPrice: -1
+  flagMHU: 0
+--- !u!114 &8562065846748609565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b396f2a02f04e1342a7b6492aff80d9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6632177202940264712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da56a381a813e742a16a0cc986e2a81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiStack: 0
+--- !u!114 &2165705552076972785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d04f3efd40ab4042950de9d1a784be9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ifPanel: {fileID: 0}
+  canvasPanel: {fileID: 0}
+  textInChild:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  summonImage: {fileID: 0}
+  panelRect: {fileID: 0}
+--- !u!1 &7826553978218672637
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9055004876148942831}
+  - component: {fileID: 1900417094898684648}
+  m_Layer: 0
+  m_Name: BossSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9055004876148942831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7826553978218672637}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4948975868713669234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900417094898684648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7826553978218672637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73a18c2f5ad550e42b3ab0838129b8bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bossElitePrefabs:
+  - {fileID: 712906232276256475, guid: bb4323d390462cf459fc8512c2cd1fda, type: 3}
+  - {fileID: 712906232276256475, guid: 6bb6e60796744044da300217476b004e, type: 3}
+  - {fileID: 712906232276256475, guid: 0c9e67fa1f252104f83f671c11210a6f, type: 3}
+  - {fileID: 8926056469854822560, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+  - {fileID: 4204608461452385351, guid: 8ed200a3d9d6eae4a9331d00d16277a4, type: 3}
+  - {fileID: 4204608461452385351, guid: c6a79602241416b47b1010eec1efec84, type: 3}
+  - {fileID: 4204608461452385351, guid: f08ed5190307f274b97a7a0ca1c41d2c, type: 3}
+  - {fileID: 4204608461452385351, guid: 9c51ae30c759f1b4bb70ab17de1b77b9, type: 3}
+  - {fileID: 4204608461452385351, guid: 123962fa55c15c042945fa8460dbf758, type: 3}
+  - {fileID: 4204608461452385351, guid: 2a8a5f6df9ea06448ae3e23710b220c2, type: 3}
+  - {fileID: 4204608461452385351, guid: 7251cf28f08136f4f92bd3c711b2f651, type: 3}
+  - {fileID: 4204608461452385351, guid: ae337d371022dea44a9edab5cfe3c154, type: 3}
+  - {fileID: 4204608461452385351, guid: e98435647cd23a840af77877438c299c, type: 3}
+  - {fileID: 4204608461452385351, guid: 51b5b160a8ebe984a914cdcaf6d4de48, type: 3}
+  bossCirclePrefab: {fileID: 6435717460213779294, guid: a210f97049275e849bc6a7ed3e690ce0, type: 3}
+  spawnIndex: 0
+  curElites: 0
+  curBoss: {fileID: 0}
+  lastElite: {fileID: 0}
+  leftTime: 60
