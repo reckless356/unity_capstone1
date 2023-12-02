@@ -40,6 +40,7 @@ public class LVEvent : MonoBehaviour
     }
 
     public void ActiveLevelUpUI(){
+        GM = GameManager.instance;
         canvas.SetActive(!canvas.activeSelf);
         RandomizeEvent();
         GM.gameStopManager.AddStopUI();
