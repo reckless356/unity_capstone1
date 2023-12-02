@@ -26,11 +26,13 @@ public class OptionControl : MonoBehaviour
             canvas.SetActive(!canvas.activeSelf);
         }
         if (canvas.activeSelf == true) {
-            Time.timeScale = 0.0f;
+            //Time.timeScale = 0.0f;
+            GM.gameStopManager.AddStopUI();
             GM.optionSControl.SetSlider();
         }
         else {
-            Time.timeScale = 1.0f;
+             GM.gameStopManager.MinusStopUI();
+            //Time.timeScale = 1.0f;
         }
     }
 }

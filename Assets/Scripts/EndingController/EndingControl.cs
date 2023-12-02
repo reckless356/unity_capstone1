@@ -137,7 +137,8 @@ public class EndingControl : MonoBehaviour
         }
         if (blackPanel.activeSelf == true)
         {
-            Time.timeScale = 0.0f;
+            //Time.timeScale = 0.0f;
+            GM.gameStopManager.AddStopUI();
             if (isWin) {
                 endingScreenImage.sprite = endingPortrait[0];
             }
@@ -150,7 +151,8 @@ public class EndingControl : MonoBehaviour
         }
         else
         {
-            Time.timeScale = 1.0f;
+            GM.gameStopManager.MinusStopUI();
+            //Time.timeScale = 1.0f;
         }
     }
 
