@@ -98,8 +98,8 @@ public class Player : Entity
             childSR.color = fadeColor;
             yield return new WaitForSeconds(0.02f);
         }
-        // 플레이어는 죽어도 끄지 말자 아직
-        // gameObject.SetActive(false);
+        //gameObject.SetActive(false);
+        GM.endingControl.PrintEnding();
     }
 
     void MovePlayer()

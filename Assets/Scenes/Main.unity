@@ -220523,7 +220523,7 @@ MonoBehaviour:
   materialManager: {fileID: 1657202710}
   relicManager: {fileID: 1950247189}
   relicDropsSpawner: {fileID: 1038968108}
-  relicEffectManager: {fileID: 0}
+  relicEffectManager: {fileID: 1455907876}
   valueTester: {fileID: 2111482440}
   shopManager: {fileID: 1410520270}
   listControl: {fileID: 1950247192}
@@ -220534,7 +220534,6 @@ MonoBehaviour:
   timerManager: {fileID: 981634698}
   endingControl: {fileID: 419308065}
   mainScreen: {fileID: 283748196}
-  endingScreen: {fileID: 0}
   data: {fileID: 2110091159}
   level: {fileID: 1410520271}
   lvEvent: {fileID: 1332837242}

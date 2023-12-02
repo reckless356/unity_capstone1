@@ -157,13 +157,14 @@ public class Boss : Enemy
             randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
             GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
 
+            GM.bossSpawner.BossKilled();
+            GM.playerSummon.combatBoss = null;
+
             if (GM.endingControl.bossNum++ == 3)
             {
                 GM.endingControl.isWin = true;
+                GM.endingControl.PrintEnding();
             }
-
-            GM.bossSpawner.BossKilled();
-            GM.playerSummon.combatBoss = null;
         }
     }
 }
