@@ -42,7 +42,7 @@ public class ShopPopUp : MonoBehaviour
                 relicGrade.text = "Legendary";
                 relicGrade.color = GM.lvEvent.legendaryColor;
             }
-            info.text = GM.data.relicDatas[index].info;
+            info.text = GM.data.relicDatas[index].GetInfo();
             var combineList = GM.relicManager.GetCombineFormula((Data.RelicIndex)index);
             if(combineList != null){
                 combineText.text = GM.data.relicDatas[combineList[0]].name;

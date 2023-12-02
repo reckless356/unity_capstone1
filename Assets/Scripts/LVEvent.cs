@@ -94,8 +94,7 @@ public class LVEvent : MonoBehaviour
             portrait[buttonIndex].material = legendaryMaterial;
         }
 
-        data.relicDatas[relicIndex[buttonIndex]].RefreshInfo();
-        relicInfo[buttonIndex].text = data.relicDatas[relicIndex[buttonIndex]].info;
+        relicInfo[buttonIndex].text = data.relicDatas[relicIndex[buttonIndex]].GetInfo();
     }
 
     public void OnButtonClick(int buttonIndex){
