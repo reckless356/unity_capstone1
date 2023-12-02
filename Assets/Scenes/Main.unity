@@ -78239,7 +78239,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 175, y: -47.504997}
+  m_AnchoredPosition: {x: 175, y: -47.505005}
   m_SizeDelta: {x: 300, y: 55.01}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &964011553
@@ -78934,6 +78934,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1032613713
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1032613714}
+  - component: {fileID: 1032613715}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1032613714
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032613713}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.24367943, y: 0.21511227, z: -380.15567}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1950247184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1032613715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032613713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20eaaf504d0dc2c49b0960f5889d8f17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bgmClip: []
+  bgmVolume: 0.1
+  sfxClip:
+  - {fileID: 8300000, guid: 0bddcb411d826e14bb26d40ae45d8e22, type: 3}
+  - {fileID: 8300000, guid: 8b18798e0f6e89543885beb2aad15e1a, type: 3}
+  sfxVolume: 0.2
+  channels: 16
 --- !u!114 &1034951735 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8358658140621314612, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
@@ -220733,6 +220784,7 @@ MonoBehaviour:
   endingControl: {fileID: 419308065}
   mainScreen: {fileID: 1543554095}
   gameStopManager: {fileID: 1950247194}
+  audioManager: {fileID: 1032613715}
   data: {fileID: 2110091159}
   level: {fileID: 1410520271}
   lvEvent: {fileID: 1332837242}
@@ -220768,6 +220820,7 @@ Transform:
   - {fileID: 1928855388}
   - {fileID: 1038968109}
   - {fileID: 133188240}
+  - {fileID: 1032613714}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1950247187
@@ -288221,6 +288274,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288229,6 +288283,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288237,6 +288292,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288245,6 +288301,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288253,6 +288310,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288261,6 +288319,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288269,6 +288328,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288277,6 +288337,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288285,6 +288346,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288293,6 +288355,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288301,6 +288364,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288309,6 +288373,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288317,6 +288382,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288325,6 +288391,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288333,6 +288400,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288341,6 +288409,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288349,6 +288418,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288357,6 +288427,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288365,6 +288436,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288373,6 +288445,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288381,6 +288454,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288389,6 +288463,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288397,6 +288472,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288405,6 +288481,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288413,6 +288490,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288421,6 +288499,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288429,6 +288508,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288437,6 +288517,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288445,6 +288526,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288453,6 +288535,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288461,6 +288544,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288469,6 +288553,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288477,6 +288562,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288485,6 +288571,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288493,6 +288580,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288501,6 +288589,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288509,6 +288598,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288517,6 +288607,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288525,6 +288616,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288533,6 +288625,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288541,6 +288634,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288549,6 +288643,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288557,6 +288652,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288565,6 +288661,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288573,6 +288670,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288581,6 +288679,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288589,6 +288688,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288597,6 +288697,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288605,6 +288706,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288613,6 +288715,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288621,6 +288724,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288629,6 +288733,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288637,6 +288742,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288645,6 +288751,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288653,6 +288760,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288661,6 +288769,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288669,6 +288778,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288677,6 +288787,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288685,6 +288796,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288693,6 +288805,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288701,6 +288814,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288709,6 +288823,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288717,6 +288832,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288725,6 +288841,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288733,6 +288850,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288741,6 +288859,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288749,6 +288868,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288757,6 +288877,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288765,6 +288886,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288773,6 +288895,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288781,6 +288904,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288789,6 +288913,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288797,6 +288922,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288805,6 +288931,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288813,6 +288940,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288821,6 +288949,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288829,6 +288958,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288837,6 +288967,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288845,6 +288976,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288853,6 +288985,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288861,6 +288994,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288869,6 +289003,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288877,6 +289012,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288885,6 +289021,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288893,6 +289030,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288901,6 +289039,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288909,6 +289048,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288917,6 +289057,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288925,6 +289066,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
   - index: 0
     name: 
     info: 
@@ -288933,6 +289075,7 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    isInfoFixed: 0
 --- !u!4 &2110091160
 Transform:
   m_ObjectHideFlags: 0

@@ -361,10 +361,12 @@ public class Entity : MonoBehaviour
             damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, size);
         }
 
+        // 일반몹
         if (!isSummon && !isNamed)
         {
             anim.SetTrigger("TakeHit");
             animShadow.SetTrigger("TakeHit");
+            GM.audioManager.PlaySfx(AudioManager.Sfx.enemyHit);
         }
 
         if (curHp <= 0)
