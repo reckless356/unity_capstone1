@@ -16,14 +16,15 @@ public class ShopPopUp : MonoBehaviour
     public void ShopPopUpRefresh(bool isRerlic, int index){
         GM = GameManager.instance;
         if(isRerlic == true){
-            
+            if(relicNamePanel.activeSelf == false)
+            {
             relicNamePanel.SetActive(true);
             relicInfoPanel.SetActive(true);
             combinePanel.SetActive(true);
             summonNamePanel.SetActive(false);
             summonInfoPanel.SetActive(false);
+            }
            
-
             relicName.text = GM.data.relicDatas[index].name;
             if(GM.data.relicDatas[index].grade == Data.RelicGrade.common){
                 relicGrade.text = "Common";
@@ -53,11 +54,14 @@ public class ShopPopUp : MonoBehaviour
                 combineText.text = "";
             }
         }else{
-            summonNamePanel.SetActive(true);
-            summonInfoPanel.SetActive(true);
-            relicNamePanel.SetActive(false);
-            relicInfoPanel.SetActive(false);
-            combinePanel.SetActive(false);
+            if(summonNamePanel.activeSelf == false)
+            {
+                summonNamePanel.SetActive(true);
+                summonInfoPanel.SetActive(true);
+                relicNamePanel.SetActive(false);
+                relicInfoPanel.SetActive(false);
+                combinePanel.SetActive(false);
+            }
 
             summonName.text = GM.data.summonDatas[index].star[0].name;
             if(GM.data.summonDatas[index].star[0].cost == 1){
