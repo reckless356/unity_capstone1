@@ -144343,6 +144343,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -45
       objectReference: {fileID: 0}
+    - target: {fileID: 4705815554167215112, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5198532852844253572, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -144363,6 +144367,14 @@ PrefabInstance:
       propertyPath: m_text
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5347025509845871059, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5347025509845871059, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5730496021088971066, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
       propertyPath: m_Name
       value: listViewPanel0
@@ -144375,6 +144387,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 147cf6288005b4a7a909aadbffc0f701, type: 3}
+    - target: {fileID: 6204609377908454198, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204609377908454198, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7200312353871947258, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7408607083466862622, guid: 9d7f02cba8d81ba459df15b2d1ba275a, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -214692,6 +214716,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1354077307}
     m_Modifications:
     - target: {fileID: 2222550795886611765, guid: 3a1800ada206adc4f8f03ab10f49d17d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2222550795886611765, guid: 3a1800ada206adc4f8f03ab10f49d17d, type: 3}
       propertyPath: m_ChildAlignment
       value: 1
       objectReference: {fileID: 0}
@@ -215473,6 +215501,10 @@ PrefabInstance:
     - target: {fileID: 1325976259547982783, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: m_Name
       value: MainCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 1325976259547982783, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1422224087998356888, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: exitButton

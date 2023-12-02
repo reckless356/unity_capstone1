@@ -79,9 +79,14 @@ public class ButtonOver : MonoBehaviour
         RectTransform rectTransform = canvasContent.GetComponent<RectTransform>();
         Vector3 buttonPosition = rectTransform.InverseTransformPoint(buttonObj.transform.position);
 
+        TextMeshProUGUI txtInChild;
         Button button = buttonObj.GetComponent<Button>();
-        if (button == null) return;
-        TextMeshProUGUI txtInChild = button.GetComponentInChildren<TextMeshProUGUI>();
+        if (button == null) {
+            txtInChild = buttonObj.transform.parent.GetComponentInChildren<TextMeshProUGUI>();
+        }
+        else {
+            txtInChild = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
+        }
         int num = int.Parse(txtInChild.text);
         index = num/3;
         star = num%3;
@@ -106,11 +111,13 @@ public class ButtonOver : MonoBehaviour
 
             if (mousePos.y > Screen.height * 0.3)
             {
-                panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y - buttonRect.rect.height*1.5f, 0);
+                if (button) panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y - buttonRect.rect.height*1.5f, 0);
+                else panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*4.0f, buttonPosition.y - buttonRect.rect.height*2.5f, 0);
             }
             else
             {
-                panelRect.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y + buttonRect.rect.height*1.5f, 0);
+                if (button) panelRect.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y + buttonRect.rect.height*1.5f, 0);
+                else panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*4.2f, buttonPosition.y + buttonRect.rect.height*4.8f, 0);
             }
             canvasPanel.alpha = 1.0f;
         }
