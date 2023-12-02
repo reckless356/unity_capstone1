@@ -151,12 +151,42 @@ public class ListControl : MonoBehaviour
         }
     }
 
-    public void GetRandom3StarUnit()
+    public void KillRandomUnit()
+    {
+        if (playerSummon.summons.Count == 0)
+        {
+            return;
+        }
+        int i, j, k, randomValue;
+        Summon summon;
+        randomValue = UnityEngine.Random.Range(0, playerSummon.summons.Count - 1);
+        summon = playerSummon.summons[randomValue];
+
+        for (i = 0; i < 21; i++)
+        {
+            for (j = 0; j < 3; j++)
+            {
+                if (summonList[i, j] != null)
+                {
+                    for (k = 0; k < summonList[i, j].Count; k++)
+                    {
+                        if (summonList[i, j][k] == summon)
+                        {
+                            Summon cur = summonList[i, j][k];
+                            cur.Kill();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public void GetRandom3StarUnit(int _star)
     {
         int randomValue;
 
         randomValue = UnityEngine.Random.Range(18, 20);
-        playerSummon.AddSummon((Data.SummonIndex)randomValue, 0, GM.playerPos, data.summonDatas[randomValue].star[0].price);
+        playerSummon.AddSummon((Data.SummonIndex)randomValue, _star, GM.playerPos, data.summonDatas[randomValue].star[_star].price);
     }
 
     public void SellAllUnit(float _sellPercent)
@@ -272,7 +302,8 @@ public class ListControl : MonoBehaviour
 
         sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
 
-        return (int)sortedSummons[0].stat.index;
+        int mvIndex = (int)sortedSummons[0].stat.index * 3 + sortedSummons[0].stat.star;
+        return mvIndex;
     }
 
     public IEnumerator MostDpsUnit()
@@ -311,9 +342,10 @@ public class ListControl : MonoBehaviour
                 sortedSummons[i].dps = dps;
             }
 
-            if (GM.relicManager.mvUnit != (int)sortedSummons[0].stat.index)
+            int mvIndex = (int)sortedSummons[0].stat.index * 3 + sortedSummons[0].stat.star;
+            if (GM.relicManager.mvUnit != mvIndex)
             {
-                GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
+                GM.relicManager.UpdateMVUnit(mvIndex);
             }
         }
 

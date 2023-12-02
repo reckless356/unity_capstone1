@@ -125,7 +125,7 @@ public partial class RelicManager : MonoBehaviour
     {
         revengeTotal += revengeCritA;
         revengeNum++;
-        if(revengeTotal > 100) revengeTotal = 100;
+        if (revengeTotal > 100) revengeTotal = 100;
         AllSummons(critA, revengeCritA, 1);
         var relicEffect = ownedEffect[(int)Data.RelicIndex.RevengeOfTheSameRace].FirstOrDefault();
         relicEffect.RefreshEffectPercent(revengeTotal * 0.01f, revengeNum);
@@ -151,15 +151,23 @@ public partial class RelicManager : MonoBehaviour
         IndexSummons(mvUnit, attackSpeedM, mvR, -1);
         IndexSummons(mvUnit, hpM, mvR, -1);
         IndexSummons(mvUnit, defenseM, mvR, -1);
-        IndexSummons(mvUnit, critA, mvR, -1);
+        IndexSummons(mvUnit, critA, mvR * 100, -1);
         IndexSummons(mvUnit, moveSpeedM, mvR, -1);
         mvUnit = unitIndex;
         IndexSummons(mvUnit, damageM, mvR, 1);
         IndexSummons(mvUnit, attackSpeedM, mvR, 1);
         IndexSummons(mvUnit, hpM, mvR, 1);
         IndexSummons(mvUnit, defenseM, mvR, 1);
-        IndexSummons(mvUnit, critA, mvR, 1);
+        IndexSummons(mvUnit, critA, mvR * 100, 1);
         IndexSummons(mvUnit, moveSpeedM, mvR, 1);
+
+        var relicEffect = ownedEffect[(int)Data.RelicIndex.Guv].FirstOrDefault();
+        if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.LegendarySummon].FirstOrDefault();
+        string mvStr = GM.data.summonDatas[mvUnit / 3].star[0].name;
+        int star = mvUnit % 3 + 1;
+        mvStr += $" {star}성";
+        relicEffect.RefreshEffectString(mvStr.Replace("\r", ""));
+        relicEffect.Activate();
     }
 
     public int mhUnit = -1;

@@ -326,7 +326,7 @@ public class Summon : Entity
         }
 
         // 지금 적을 타겟할 수 없는 상황이라면 복귀
-        if(chasingEnemy && !chasingEnemy.isTargetable)
+        if (chasingEnemy && !chasingEnemy.isTargetable)
         {
             StartComeback();
         }
@@ -480,7 +480,7 @@ public class Summon : Entity
         if (GM.relicManager.isLegacy) RelicLegacy();
         if (GM.relicManager.isRevenge) GM.relicManager.Revenge();
         GM.endingControl.deadNum++;
-        GM.endingControl.summonList[(int)stat.index, stat.star+3] += totalDamage;
+        GM.endingControl.summonList[(int)stat.index, stat.star + 3] += totalDamage;
         GM.playerSummon.DeleteSummon(this);
     }
 
@@ -502,6 +502,11 @@ public class Summon : Entity
         StartCoroutine(DropCoin((int)(boughtPrice * GM.relicManager.legacyPercent), 1));
     }
 
+    public void Kill()
+    {
+        Die();
+    }
+
     public virtual void Sell(int sellPrice)
     {
         liststate = 0;
@@ -512,7 +517,7 @@ public class Summon : Entity
         sellParticle.Play();
 
         GM.endingControl.sellNum++;
-        GM.endingControl.summonList[(int)stat.index, stat.star+3] += totalDamage;
+        GM.endingControl.summonList[(int)stat.index, stat.star + 3] += totalDamage;
         StartCoroutine(Selling());
         GM.playerSummon.DeleteSummon(this);
     }
@@ -541,7 +546,7 @@ public class Summon : Entity
 
         var soul = GM.pool.Get(PoolManager.PoolIndex.upgradeSoul, transform.position);
         soul.GetComponent<UpgradeSoul>().SetTarget(target);
-        GM.endingControl.summonList[(int)stat.index, stat.star+3] += totalDamage;
+        GM.endingControl.summonList[(int)stat.index, stat.star + 3] += totalDamage;
 
         StartCoroutine(Upgrading());
         GM.playerSummon.DeleteSummon(this);

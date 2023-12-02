@@ -264,22 +264,36 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.SummoningRitual: // case 38
-                GM.listControl.SellRandomUnit();
-                GM.listControl.GetRandom3StarUnit();
+                if (get)
+                {
+                    GM.listControl.KillRandomUnit();
+                    GM.listControl.KillRandomUnit();
+                    GM.listControl.GetRandom3StarUnit(1);
+                }
                 break;
 
             case Data.RelicIndex.Guv: // case 39
                 //GM.listControl.flagMVU = true;
+                mvR = 0.20f;
                 mvUnit = GM.listControl.FindDpsUnit();
                 IndexSummons(mvUnit, damageM, mvR, plus);
                 IndexSummons(mvUnit, attackSpeedM, mvR, plus);
                 IndexSummons(mvUnit, hpM, mvR, plus);
                 IndexSummons(mvUnit, defenseM, mvR, plus);
-                IndexSummons(mvUnit, critA, mvR, plus);
+                IndexSummons(mvUnit, critA, mvR * 100, plus);
                 IndexSummons(mvUnit, moveSpeedM, mvR, plus);
                 StartCoroutine(GM.listControl.MostDpsUnit());
-                mvR = 0.20f;
                 //mvUnit = GM.listControl.MostValuableUnit();
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    string mvStr = GM.data.summonDatas[mvUnit / 3].star[0].name;
+                    int star = mvUnit % 3 + 1;
+                    mvStr += $" {star}성";
+                    relicEffect.RefreshEffectString(mvStr.Replace("\r", ""));
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
 
             case Data.RelicIndex.LegendarySummon: // case 40
@@ -288,8 +302,18 @@ public partial class RelicManager : MonoBehaviour
                 IndexSummons(mvUnit, attackSpeedM, mvR, plus);
                 IndexSummons(mvUnit, hpM, mvR, plus);
                 IndexSummons(mvUnit, defenseM, mvR, plus);
-                IndexSummons(mvUnit, critA, mvR, plus);
+                IndexSummons(mvUnit, critA, mvR * 100, plus);
                 IndexSummons(mvUnit, moveSpeedM, mvR, plus);
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    string mvStr = GM.data.summonDatas[mvUnit / 3].star[0].name;
+                    int star = mvUnit % 3 + 1;
+                    mvStr += $" {star}성";
+                    relicEffect.RefreshEffectString(mvStr.Replace("\r", ""));
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
 
             case Data.RelicIndex.HalfPriceCoupon:
