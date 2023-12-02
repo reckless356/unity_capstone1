@@ -76,11 +76,10 @@ public class SummonRanger : Summon
                 attackDir = (chasingEnemy.transform.position - muzzle.position).normalized;
                 StartCoroutine(Shooting());
             }
-            else if (state != State.shooting)
+            else if (state != State.shooting && state != State.comeback)
             {
                 State temp = state;
                 StartShooting();
-                print($"last={temp}, new={state}");
             }
             return;
         }
