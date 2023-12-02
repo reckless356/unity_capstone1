@@ -12,10 +12,10 @@ public partial class RelicManager : MonoBehaviour
     public List<RelicEffect>[] ownedEffect = new List<RelicEffect>[Data.relicIndexCount];
 
     // 조합이 지금 가능한지 체크하고, 가능하다면 조합
-    IEnumerator CheckCombineFormula(Data.RelicIndex index)
+    void CheckCombineFormula(Data.RelicIndex index)
     {
         List<int> formula = GetCombineFormula(index);
-        if (formula == null) yield break;
+        if (formula == null) return;
 
         for (int i = 0; i < formula.Count - 1; i++)
         {
@@ -23,18 +23,17 @@ public partial class RelicManager : MonoBehaviour
             List<int> cur = formula.FindAll(item => item == formula[i]);
 
             // 재료가 충분하지 않으면 실패
-            if (ownedRelic[formula[i]] < cur.Count) yield break;
+            if (ownedRelic[formula[i]] < cur.Count) return;
         }
 
-        yield return Util.wait1sec;
-
+        // 조합 성공
         for (int i = 0; i < formula.Count - 1; i++)
         {
             // 재료를 모두 잃고
             GetRelic((Data.RelicIndex)formula[i], false);
         }
-        // 조합 유물을 얻는다
-        GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
+
+        GM.relicCombiner.CombineRelics(formula);
     }
 
     List<int> combineRet = new List<int>();
@@ -73,7 +72,7 @@ public partial class RelicManager : MonoBehaviour
         if (get) print($"Get Relic {index}");
         else print($"Loss Relic {index}");
 
-        StartCoroutine(CheckCombineFormula(index));
+        CheckCombineFormula(index);
 
         ApplyRelic(index, get);
         if (get)
@@ -571,6 +570,7 @@ public partial class RelicManager : MonoBehaviour
                 }
                 else
                 {
+                    ownedEffect[(int)index][0].gameObject.SetActive(true);
                     GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                     FinishBloodRage();
                 }
