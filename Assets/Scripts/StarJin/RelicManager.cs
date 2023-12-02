@@ -76,6 +76,12 @@ public partial class RelicManager : MonoBehaviour
         StartCoroutine(CheckCombineFormula(index));
 
         ApplyRelic(index, get);
+        if (get)
+        {
+            var relicData = GM.data.relicDatas[(int)index];
+            relicData.RefreshInfo();
+        }
+
         GM.shopManager.Refresh();
 
         // 일단은 정보 갱신을 위해 반복 호출되면서 여러개가 드랍될 아이템은 없음
@@ -172,7 +178,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.GoldenCollector: // case 26
                 GM.listControl.flagThree = true;
-                attM = 0.04f;
+                attM = 0.03f;
                 int num3star = GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
 
@@ -184,19 +190,19 @@ public partial class RelicManager : MonoBehaviour
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
             case Data.RelicIndex.GoldenSword: // case 27
-                StarSummons(2, damageM, 0.25f, plus);
-                StarSummons(2, critA, 25, plus);
+                StarSummons(2, damageM, 0.20f, plus);
+                StarSummons(2, critA, 20, plus);
                 break;
             case Data.RelicIndex.GoldenArmor: // case 28
-                StarSummons(2, hpM, 0.40f, plus);
-                StarSummons(2, defenseM, 0.40f, plus);
+                StarSummons(2, hpM, 0.30f, plus);
+                StarSummons(2, defenseM, 0.30f, plus);
                 break;
             case Data.RelicIndex.GoldenPalace: // case 29
-                StarSummons(2, critA, 50, plus);
-                StarSummons(2, hpM, 0.50f, plus);
-                StarSummons(2, defenseM, 0.50f, plus);
+                StarSummons(2, critA, 40, plus);
+                StarSummons(2, hpM, 0.40f, plus);
+                StarSummons(2, defenseM, 0.40f, plus);
                 GM.listControl.flagThree = true;
-                attM = 0.08f;
+                attM = 0.05f;
                 num3star = GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
 
@@ -455,7 +461,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Voracity:
                 GM.playerData.hpM += 0.4f * plus;
-                GM.playerData.moveSpeedM += -0.2f * plus;
+                GM.playerData.moveSpeedM += -0.1f * plus;
                 GM.playerData.RelicRefreshPlayerStat();
                 break;
 
@@ -473,14 +479,14 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.SilverMine:
                 if (get)
                 {
-                    if (!isSilverMining) StartCoroutine(SilverMine(20, 3));
+                    if (!isSilverMining) StartCoroutine(SilverMine(30, 4));
                 }
                 else isSilverMining = false;
 
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic(20));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(30));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
@@ -488,14 +494,14 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenMine:
                 if (get)
                 {
-                    if (!isGoldenMining) StartCoroutine(GoldenMine(20, 6));
+                    if (!isGoldenMining) StartCoroutine(GoldenMine(30, 7));
                 }
                 else isGoldenMining = false;
 
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic(20));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(30));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;

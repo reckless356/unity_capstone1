@@ -352,16 +352,26 @@ public class Data : MonoBehaviour
         public int dropNum;
         public int n;
 
-        // {n} 으로 된 정보를 실제 값으로 치환
+        public bool isInfoFixed = false;
+
+        /// <summary> {n} 으로 된 정보를 실제 값으로 치환해서 결정지음, 유물을 획득했을 때 </summary>
         public void RefreshInfo()
         {
             if (n == 0) return;
-            GameManager GM = GameManager.instance;
-            int gold = (int)Math.Round(n * GM.timeDataManager.goldPerSec);
+            int gold = (int)Math.Round(n * GameManager.instance.timeDataManager.goldPerSec);
             info = info.Replace("{n}", gold.ToString());
+            isInfoFixed = true;
         }
 
-        // {m} 으로 된 이펙트 정보를 매개변수로 치환한 정보를 반환
+        /// <summary> {n} 으로 된 정보를 매개변수로 치환한 정보를 반환, 실제로 치환해서 결정짓지 않음 </summary>
+        public string GetInfo()
+        {
+            if (n == 0 || isInfoFixed) return info;
+            int gold = (int)Math.Round(n * GameManager.instance.timeDataManager.goldPerSec);
+            return info.Replace("{n}", gold.ToString());
+        }
+
+        /// <summary> {m} 으로 된 이펙트 정보를 매개변수로 치환한 정보를 반환 </summary>
         public string GetEffectInfo(int m)
         {
             return effectInfo.Replace("{m}", m.ToString());

@@ -35,7 +35,7 @@ public class PopUp : MonoBehaviour
             grade.text = "Legendary";
             grade.color = gameManager.lvEvent.legendaryColor;
         }
-        info.text = gameManager.data.relicDatas[relicIndex].info;
+        info.text = gameManager.data.relicDatas[relicIndex].GetInfo();
         
         var combineList = gameManager.relicManager.GetCombineFormula((Data.RelicIndex)relicIndex);
         if(combineList != null){
