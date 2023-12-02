@@ -154,6 +154,7 @@ public class InfoManager : MonoBehaviour
     public void ToggleUI(){
         if(canvas.activeSelf == false && Time.timeScale == 1.0f){
             canvas.SetActive(true);
+            gameManager.gameStopManager.AddStopUI();
             SetImage();
             if(flag == 0){
                 RemoveImage(scrollViewContentDps);
@@ -162,12 +163,13 @@ public class InfoManager : MonoBehaviour
                 RemoveImage(scrollViewContent);
                 SetTotalDamagePanel();
             }
-            Time.timeScale = 0.0f;
+            //Time.timeScale = 0.0f;
         }else if(canvas.activeSelf == true){
             canvas.SetActive(false);
+            gameManager.gameStopManager.MinusStopUI();
             RemoveImage(scrollViewContent);
             RemoveImage(scrollViewContentDps);
-            Time.timeScale = 1.0f;
+            //Time.timeScale = 1.0f;
         }
     }
 
