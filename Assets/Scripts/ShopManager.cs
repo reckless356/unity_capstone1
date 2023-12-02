@@ -21,6 +21,8 @@ public class ShopManager : MonoBehaviour
     public TextMeshProUGUI[] percent = new TextMeshProUGUI[5];
     public CanvasGroup[] buyButtonCanvas = new CanvasGroup[3];
     public ParticleSystem sellParticle;
+    public bool doingAnimation1 = false;
+    public bool doingAnimation2 = false;
 
     public int[] summonIndex = new int[3];
     public int[] summonPrice = new int[3];
@@ -293,13 +295,15 @@ public class ShopManager : MonoBehaviour
                     RandomizeShop();
                 }
             }else{
-                if(playerData.gold < summonPrice[buttonIndex]){
-                    StartCoroutine(FailClickButton(goldPanel, currentGold));
+                if(playerData.gold < summonPrice[buttonIndex] && doingAnimation1 == false){
+                    doingAnimation1 = true;
+                    StartCoroutine(FailClickButton(goldPanel, currentGold, 1));
                 }
             }
         }else{
-            if(afterBuy > data.levelDatas[playerData.level].maxSummon){
-                StartCoroutine(FailClickButton(numOfSummonPanel, numberOfSummon));
+            if(afterBuy > data.levelDatas[playerData.level].maxSummon && doingAnimation2 == false){
+                doingAnimation2 = true;
+                StartCoroutine(FailClickButton(numOfSummonPanel, numberOfSummon, 2));
             }
         }
         Refresh();
@@ -326,9 +330,10 @@ public class ShopManager : MonoBehaviour
             sellParticle.Play();
             StartCoroutine(RerollEffect());
         }else{
-            if(playerData.gold < data.levelDatas[playerData.level].rerollCost)
-            {
-                StartCoroutine(FailClickButton(goldPanel, currentGold));
+            if(playerData.gold < data.levelDatas[playerData.level].rerollCost && doingAnimation1 == false)
+            {   
+                doingAnimation1 = true;
+                StartCoroutine(FailClickButton(goldPanel, currentGold, 1));
             }
         }
     }
@@ -345,35 +350,41 @@ public class ShopManager : MonoBehaviour
             level.LevelUP();
             Refresh();
         }else{
-            if(playerData.gold < data.levelDatas[playerData.level].levelUpCost)
-            {
-                StartCoroutine(FailClickButton(goldPanel, currentGold));
+            if(playerData.gold < data.levelDatas[playerData.level].levelUpCost && doingAnimation1 == false)
+            {   
+                doingAnimation1 = true;
+                StartCoroutine(FailClickButton(goldPanel, currentGold, 1));
             }
         }
     }
 
-    IEnumerator FailClickButton(Image curImage, TextMeshProUGUI curText){
+    IEnumerator FailClickButton(Image curImage, TextMeshProUGUI curText, int idx){
         int flag = 0;
-        float rotationSpeed = 30f;
+        
         curText.color = Color.red;
-        while(flag < 200){
-            yield return new WaitForSeconds(0.001f);
-            if(flag < 25){
-                curImage.rectTransform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
-            }else if(flag < 75){
-                curImage.rectTransform.Rotate(Vector3.back, rotationSpeed * Time.deltaTime);
-            }else if(flag < 125){
-                curImage.rectTransform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
-            }else if(flag < 175){
-                curImage.rectTransform.Rotate(Vector3.back, rotationSpeed * Time.deltaTime);
+        while(flag < 40){
+            yield return new WaitForSeconds(0.01f);
+            if(flag < 5){
+                curImage.rectTransform.Rotate(Vector3.forward, 1f);
+            }else if(flag < 15){
+                curImage.rectTransform.Rotate(Vector3.back, 1f);
+            }else if(flag < 25){
+                curImage.rectTransform.Rotate(Vector3.forward, 1f);
+            }else if(flag < 35){
+                    curImage.rectTransform.Rotate(Vector3.back, 1f);
             }else{
-                curImage.rectTransform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
+                curImage.rectTransform.Rotate(Vector3.forward, 1f);
             }
             flag++;
         }
         curImage.rectTransform.rotation = new Quaternion(0.0f, 0.0f, 0.0f, 0.0f);
         curText.color = Color.white;
         Refresh();
+        if(idx == 1){
+            doingAnimation1 = false;
+        }else if(idx == 2){
+            doingAnimation2 = false;
+        }
     }
 
     public bool isResection = false;
