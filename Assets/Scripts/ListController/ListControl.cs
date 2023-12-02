@@ -180,7 +180,7 @@ public class ListControl : MonoBehaviour
         shopManager.Refresh();
     }
 
-    public int MostHavingUnit()
+    public int MostHavingUnit(out int num)
     {
         int i, j;
         int mostUnit = -1;
@@ -218,6 +218,7 @@ public class ListControl : MonoBehaviour
             }
             tempNum = 0;
         }
+        num = mostNum;
         return mostUnit;
     }
 
@@ -415,10 +416,10 @@ public class ListControl : MonoBehaviour
         }*/
         if (flagMHU)
         {
-            int unitNum = MostHavingUnit();
+            int unitNum = MostHavingUnit(out int num);
             if (unitNum != relicManager.mhUnit)
             {
-                relicManager.UpdateMHUnit(unitNum);
+                relicManager.UpdateMHUnit(unitNum, num);
             }
         }
 
@@ -469,10 +470,10 @@ public class ListControl : MonoBehaviour
                             }*/
                             if (flagMHU)
                             {
-                                int unitNum = MostHavingUnit();
+                                int unitNum = MostHavingUnit(out int num);
                                 if (unitNum != relicManager.mhUnit)
                                 {
-                                    relicManager.UpdateMHUnit(unitNum);
+                                    relicManager.UpdateMHUnit(unitNum, num);
                                 }
                             }
                         }

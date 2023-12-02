@@ -212,6 +212,7 @@ public class Data : MonoBehaviour
             attackSpeed = statOrigin.attackSpeed / statBonus.attackSpeedM;
             power = statOrigin.power * statBonus.powerM;
             crit = statOrigin.crit + statBonus.critA;
+            if (crit > 100) crit = 100;
             critDamage = 200 + statBonus.critDamageA;
             lifesteal = statOrigin.lifesteal + statBonus.lifestealA;
             range = statOrigin.range * statBonus.rangeM;

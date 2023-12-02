@@ -587,7 +587,13 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isRevenge = true;
-                    revengeCritA = 10;
+                    revengeCritA = 1;
+                }
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.RefreshEffectPercent(0, 0);
                 }
                 break;
 
@@ -597,7 +603,7 @@ public partial class RelicManager : MonoBehaviour
                     isLegacy = true;
                     legacyPercent = 0.8f;
                     isRevenge = true;
-                    revengeCritA = 20;
+                    revengeCritA = 2;
                 }
                 break;
 
@@ -618,7 +624,7 @@ public partial class RelicManager : MonoBehaviour
                     isLegacy = true;
                     legacyPercent = 1.0f;
                     isRevenge = true;
-                    revengeCritA = 50;
+                    revengeCritA = 5;
 
                     isBloodyCoin = true;
                 }
@@ -731,10 +737,18 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.TeamUniform: // case 84
                 GM.listControl.flagMHU = true;
                 mhR = 1.0f;
-                mhUnit = GM.listControl.MostHavingUnit();
+                mhUnit = GM.listControl.MostHavingUnit(out int num);
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);
                 SpecificSummons(mhUnit, attackSpeedM, mhR * 0.5f, plus);
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    string mhName = GM.data.summonDatas[mhUnit].star[0].name;
+                    relicEffect.RefreshEffectString(mhName, num);
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
 
             case Data.RelicIndex.LargeFamily: // case 85
@@ -751,6 +765,14 @@ public partial class RelicManager : MonoBehaviour
 
                 allR = 0.5f;
                 AllUnit(plus);
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    string mhName = GM.data.summonDatas[mhUnit].star[0].name;
+                    relicEffect.RefreshEffectString(mhName, mhUnitNum);
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
 
             case Data.RelicIndex.PiggyBank:

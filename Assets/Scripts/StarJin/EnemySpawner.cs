@@ -18,25 +18,25 @@ public class EnemySpawner : MonoBehaviour
 
     void Update()
     {
-        // R 을 눌러서 적 10마리 생성
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            for (int i = 0; i < 10; i++)
-                SpawnEnemy(enemyIndex, 0, 0);
-        }
+        // // R 을 눌러서 적 10마리 생성
+        // if (Input.GetKeyDown(KeyCode.R))
+        // {
+        //     for (int i = 0; i < 10; i++)
+        //         SpawnEnemy(enemyIndex, 0, 0);
+        // }
 
-        // T 을 눌러서 적 100마리 생성
-        if (Input.GetKeyDown(KeyCode.T))
-        {
-            for (int i = 0; i < 100; i++)
-                SpawnEnemy(enemyIndex, 0, 0);
-        }
+        // // T 을 눌러서 적 100마리 생성
+        // if (Input.GetKeyDown(KeyCode.T))
+        // {
+        //     for (int i = 0; i < 100; i++)
+        //         SpawnEnemy(enemyIndex, 0, 0);
+        // }
 
-        // F 를 눌러서 적 인덱스 변경
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            enemyIndex[0] = (Data.EnemyIndex)((int)(enemyIndex[0] + 1) % Data.enemyIndexCount);
-        }
+        // // F 를 눌러서 적 인덱스 변경
+        // if (Input.GetKeyDown(KeyCode.F))
+        // {
+        //     enemyIndex[0] = (Data.EnemyIndex)((int)(enemyIndex[0] + 1) % Data.enemyIndexCount);
+        // }
     }
 
     public bool isSpawnStop = false;

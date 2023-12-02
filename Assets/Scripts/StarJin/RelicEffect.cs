@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.WSA;
 
 public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -77,7 +78,14 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     public void RefreshEffectPercent(float f, int m = 0)
     {
-        timeText.text = $"{f * 100}%";
+        int nearestInt = Mathf.RoundToInt(f * 100);
+        timeText.text = $"{nearestInt}%";
+        RefreshEffectInfo(m);
+    }
+
+    public void RefreshEffectString(string str, int m = 0)
+    {
+        timeText.text = str;
         RefreshEffectInfo(m);
     }
 
@@ -85,6 +93,18 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         var relicData = GM.data.relicDatas[(int)myIndex];
         infoText.text = relicData.GetEffectInfo(m);
+    }
+
+    // public void RefreshEffectInfo(string str, int m = 0)
+    // {
+    //     var relicData = GM.data.relicDatas[(int)myIndex];
+    //     string temp = relicData.GetEffectInfo(m);
+    //     infoText.text = temp.Replace("{str}", str);
+    // }
+
+    public void Activate()
+    {
+        anim.SetTrigger("Activate");
     }
 
     public IEnumerator LoopRelic(int delay, int loopLimit = -1)

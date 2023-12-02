@@ -44,6 +44,7 @@ public class RelicDropsSpawner : MonoBehaviour
             DisableRelic(Data.RelicIndex.LoanShark, 19);
             DisableRelic(Data.RelicIndex.StolenTreasure, 19);
             DisableRelic(Data.RelicIndex.BountyHunter, 19);
+            DisableRelic(Data.RelicIndex.Restart, 20);
 
             yield return Util.wait1sec;
             sec++;
@@ -61,7 +62,7 @@ public class RelicDropsSpawner : MonoBehaviour
     }
 
     // 미 보유중인 유물중에서 등급에 맞는 랜덤 유물 인덱스 반환
-    public int GetRandomRelic(Data.RelicGrade grade)
+    public int GetRandomRelic(Data.RelicGrade grade, bool isDrop = false)
     {
         if (relicSeeds[(int)grade].Count <= 3)
             SetRandomSeed(grade);
@@ -69,7 +70,7 @@ public class RelicDropsSpawner : MonoBehaviour
         if (relicSeeds[(int)grade].Count == 0)
         {
             print("등급 내의 남은 유물 없음");
-            return 3; // 바람 부츠
+            return (int)Data.RelicIndex.WoodenSword; // 목검
         }
 
         var relic = relicSeeds[(int)grade][0];

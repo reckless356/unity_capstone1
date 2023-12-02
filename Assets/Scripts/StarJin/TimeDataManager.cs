@@ -29,7 +29,7 @@ public class TimeDataManager : MonoBehaviour
     public double relicDivide = 30;
 
     // 구글 시트 미연동 변수
-    public double attackSpdelayPow = 0.8;
+    public double attackSpdelayPow = 0.6;
 
     public double goldPerSec;
     public double goldTotal;

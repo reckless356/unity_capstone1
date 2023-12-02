@@ -478,7 +478,7 @@ public class Summon : Entity
 
         if (GM.relicManager.canBloodRage) GM.relicManager.BloodRage();
         if (GM.relicManager.isLegacy) RelicLegacy();
-        if (GM.relicManager.isRevenge) RelicRevenge();
+        if (GM.relicManager.isRevenge) GM.relicManager.Revenge();
         GM.endingControl.deadNum++;
         GM.endingControl.summonList[(int)stat.index, stat.star+3] += totalDamage;
         GM.playerSummon.DeleteSummon(this);
@@ -500,17 +500,6 @@ public class Summon : Entity
     void RelicLegacy()
     {
         StartCoroutine(DropCoin((int)(boughtPrice * GM.relicManager.legacyPercent), 1));
-    }
-
-    void RelicRevenge()
-    {
-        int myIndex = (int)stat.index;
-        for (int i = 0; i < 3; i++)
-        {
-            var _stat = GM.data.summonDatas[myIndex].star[i];
-            _stat.statBonus.critA += GM.relicManager.revengeCritA;
-            _stat.ReFreshStat();
-        }
     }
 
     public virtual void Sell(int sellPrice)

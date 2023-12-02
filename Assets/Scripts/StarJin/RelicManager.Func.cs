@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public partial class RelicManager : MonoBehaviour
@@ -118,6 +119,18 @@ public partial class RelicManager : MonoBehaviour
 
     public bool isRevenge = false;
     public int revengeCritA = 2;
+    public int revengeTotal = 0;
+    public int revengeNum = 0;
+    public void Revenge()
+    {
+        revengeTotal += revengeCritA;
+        revengeNum++;
+        if(revengeTotal > 100) revengeTotal = 100;
+        AllSummons(critA, revengeCritA, 1);
+        var relicEffect = ownedEffect[(int)Data.RelicIndex.RevengeOfTheSameRace].FirstOrDefault();
+        relicEffect.RefreshEffectPercent(revengeTotal * 0.01f, revengeNum);
+        relicEffect.Activate();
+    }
 
     public bool isBloodyCoin = false;
 
@@ -150,14 +163,22 @@ public partial class RelicManager : MonoBehaviour
     }
 
     public int mhUnit = -1;
+    public int mhUnitNum = 0;
     public float mhR = 0.0f;
-    public void UpdateMHUnit(int unitIndex)
+    public void UpdateMHUnit(int unitIndex, int num)
     {
         SpecificSummons(mhUnit, damageM, mhR, -1);
         SpecificSummons(mhUnit, hpM, mhR, -1);
         mhUnit = unitIndex;
+        mhUnitNum = num;
         SpecificSummons(mhUnit, damageM, mhR, 1);
         SpecificSummons(mhUnit, hpM, mhR, 1);
+
+        var relicEffect = ownedEffect[(int)Data.RelicIndex.TeamUniform].FirstOrDefault();
+        if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.TribalSociety].FirstOrDefault();
+        string mhName = GM.data.summonDatas[mhUnit].star[0].name;
+        relicEffect.RefreshEffectString(mhName, num);
+        relicEffect.Activate();
     }
 
     public float allR = 0.0f;
