@@ -28,6 +28,7 @@ public class EndingControl : MonoBehaviour
     public int[] relicList = new int[5];
     public Sprite[] summonPortrait = new Sprite[21];
     private Sprite[] enemyPortrait = new Sprite[3];
+    private Sprite[] endingPortrait = new Sprite[2];
     public Material commonMaterial;
     public Material uncommonMaterial;
     public Material rearMaterial;
@@ -39,10 +40,17 @@ public class EndingControl : MonoBehaviour
     public GameObject relicPrefab;
 
     GameManager GM;
-    public GameObject canvas;
+    public GameObject blackPanel;
+    public GameObject mainPanel;
+    public GameObject subPanel;
     private GameObject centerContent;
     private GameObject leftContent;
     private GameObject rightContent;
+    public CanvasGroup blackCanvas;
+    public CanvasGroup mainCanvas;
+    public CanvasGroup subCanvas;
+    public Image endingScreenImage;
+    float flag = 0;
 
     void Start()
     {
@@ -89,6 +97,9 @@ public class EndingControl : MonoBehaviour
         enemyPortrait[1] = Resources.Load<Sprite>("UI/enemy/LampSkeleton");
         enemyPortrait[2] = Resources.Load<Sprite>("UI/enemy/LightningGod");
 
+        endingPortrait[0] = Resources.Load<Sprite>("UI/main/Victory");
+        endingPortrait[1] = Resources.Load<Sprite>("UI/main/Defeat");
+
         commonRelic.Add(3);commonRelic.Add(4);commonRelic.Add(6);commonRelic.Add(10);
         commonRelic.Add(13);commonRelic.Add(16);commonRelic.Add(20);commonRelic.Add(21);
         commonRelic.Add(23);commonRelic.Add(31);commonRelic.Add(32);commonRelic.Add(38);
@@ -118,18 +129,53 @@ public class EndingControl : MonoBehaviour
 
     public void PrintEnding()
     {
-        if (canvas != null)
+        if (blackPanel != null)
         {
-            canvas.SetActive(!canvas.activeSelf);
+            blackPanel.SetActive(!blackPanel.activeSelf);
+            mainPanel.SetActive(!mainPanel.activeSelf);
+            subPanel.SetActive(!subPanel.activeSelf);
         }
-        if (canvas.activeSelf == true)
+        if (blackPanel.activeSelf == true)
         {
             Time.timeScale = 0.0f;
+            if (isWin) {
+                endingScreenImage.sprite = endingPortrait[0];
+            }
+            else {
+                endingScreenImage.sprite = endingPortrait[1];
+            }
+
+            StartCoroutine(EndingScreenOpen());
             SetEnding();
         }
         else
         {
             Time.timeScale = 1.0f;
+        }
+    }
+
+    public IEnumerator EndingScreenOpen() {
+        float mainAlpha = 0.0f;
+        float subAlpha = 0.0f;
+        
+        while (flag < 4)
+        {
+            yield return new WaitForSecondsRealtime(0.01f);
+            if (flag < 2) {
+                mainAlpha += 0.005f;
+                blackCanvas.alpha = mainAlpha;
+            }
+            else if (flag < 3) {
+
+            }
+            else 
+            {
+                mainAlpha -= 0.007f;
+                subAlpha += 0.01f;
+                subCanvas.alpha = subAlpha;
+            }
+            mainCanvas.alpha = mainAlpha;
+            flag += 0.01f;
         }
     }
 

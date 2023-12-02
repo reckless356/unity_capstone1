@@ -11,7 +11,5 @@ public class EndingScreen : MonoBehaviour
 
     void Start()
     {
-        Time.timeScale = 0.0f;
-        
     }
 }
