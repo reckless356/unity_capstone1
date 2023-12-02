@@ -70,7 +70,7 @@ public class ShopManager : MonoBehaviour
         string summonCountStr = summonCount.ToString(summonCount % 1 == 0 ? "F0" : "F1");
 
         currentGold.text = playerData.gold.ToString();
-        currentLevel.text = "Lv. " + playerData.level.ToString();
+        currentLevel.text = "LV. " + playerData.level.ToString();
         numberOfSummon.text = summonCountStr + " / " + data.levelDatas[playerData.level].maxSummon.ToString();
         if(data.levelDatas[playerData.level].maxSummon <= summonCount){
             numberOfSummon.color = Color.red;
