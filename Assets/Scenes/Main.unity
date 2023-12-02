@@ -3857,7 +3857,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -78296,7 +78296,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -149009,7 +149009,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 175, y: -50.005}
+  m_AnchoredPosition: {x: 175, y: -50.005005}
   m_SizeDelta: {x: 300, y: 50.010002}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1420094079
@@ -149066,7 +149066,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -214347,7 +214347,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -220564,7 +220564,6 @@ MonoBehaviour:
   timerManager: {fileID: 981634698}
   endingControl: {fileID: 419308065}
   mainScreen: {fileID: 1543554095}
-  endingScreen: {fileID: 0}
   gameStopManager: {fileID: 1950247194}
   data: {fileID: 2110091159}
   level: {fileID: 1410520271}
@@ -220577,7 +220576,7 @@ MonoBehaviour:
   defensedColor: {r: 0.1273585, g: 0.3353159, b: 1, a: 1}
   healedColor: {r: 0.18138742, g: 0.9339623, b: 0, a: 1}
   goldColor: {r: 0.9622642, g: 0.85039896, b: 0, a: 1}
-  bloodyColor: {r: 0, g: 0, b: 0, a: 0}
+  bloodyColor: {r: 0.7169812, g: 0.10484158, b: 0.10484158, a: 1}
   cam: {fileID: 793124982}
   camOriginSize: 4
   camMultiplier: 1
@@ -287159,7 +287158,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:

@@ -77,6 +77,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2207667428898384584, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: bossRadius
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207667428898384584, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: attackAnimTime.Array.data[0]
       value: 0.5167
       objectReference: {fileID: 0}
