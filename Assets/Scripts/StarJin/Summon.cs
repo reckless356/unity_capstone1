@@ -340,14 +340,6 @@ public class Summon : Entity
                 break;
 
             case State.chasing:
-                // 원거리는 추격을 하지 않는다
-                // if(stat.type == Data.SummonType.ranger)
-                // {
-                //     if (isMoving)
-                //         SetIsMoving(false);
-                //     rb.velocity = Vector3.zero;
-                //     return;
-                // }
                 float enemyPlayerSqrD = (chasingEnemy.transform.position - GM.playerPos).sqrMagnitude;
                 float playerOriginSightDist = Vector3.Distance(myOriginPos, GM.playerPos) + stat.sight;
                 if (enemyPlayerSqrD > playerOriginSightDist * playerOriginSightDist)

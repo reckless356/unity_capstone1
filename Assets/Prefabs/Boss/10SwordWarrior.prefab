@@ -89,6 +89,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2207667428898384584, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: bossRadius
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207667428898384584, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: isMultiAttackAnim
       value: 1
       objectReference: {fileID: 0}

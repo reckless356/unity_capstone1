@@ -55,8 +55,10 @@ public class SummonRanger : Summon
     {
         float distance = (chasingEnemy.transform.position - transform.position).sqrMagnitude;
 
-        if(state == State.chasing && distance > stat.range * stat.range * 0.8f) return;
+        // 거리가 멀다면 발사 대신에 추격을 이어가자
+        if (state == State.chasing && distance > stat.range * stat.range * 0.8f) return;
 
+        // 공격 거리에 들어왔다면
         if (distance < stat.range * stat.range)
         {
             // 공격 쿨타임이 끝났다면
@@ -74,7 +76,12 @@ public class SummonRanger : Summon
                 attackDir = (chasingEnemy.transform.position - muzzle.position).normalized;
                 StartCoroutine(Shooting());
             }
-            else if (state != State.shooting) StartShooting();
+            else if (state != State.shooting)
+            {
+                State temp = state;
+                StartShooting();
+                print($"last={temp}, new={state}");
+            }
             return;
         }
 
