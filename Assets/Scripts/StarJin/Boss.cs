@@ -51,7 +51,7 @@ public class Boss : Enemy
         }
 
         // 플레이어를 공격하지 못하면 화가 난다
-        if (angerTime < angerTimeMax) angerTime += Time.deltaTime;
+        if (GM.playerSummon.combatBoss == this && angerTime < angerTimeMax) angerTime += Time.deltaTime;
     }
 
     public bool IsCombatWithMe()

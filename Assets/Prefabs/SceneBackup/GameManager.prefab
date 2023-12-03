@@ -1691,11 +1691,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bgmClip: []
-  bgmVolume: 0.1
+  bgmVolume: 0.02
   sfxClip:
   - {fileID: 8300000, guid: 0bddcb411d826e14bb26d40ae45d8e22, type: 3}
   - {fileID: 8300000, guid: 8b18798e0f6e89543885beb2aad15e1a, type: 3}
-  sfxVolume: 0.2
+  sfxVolume: 0.02
   channels: 16
 --- !u!1 &6424806200684629286
 GameObject:
@@ -1909,6 +1909,7 @@ MonoBehaviour:
   relicManager: {fileID: 6979735206037258010}
   relicDropsSpawner: {fileID: 3544734290654296051}
   relicEffectManager: {fileID: 0}
+  relicCombiner: {fileID: 0}
   valueTester: {fileID: 0}
   shopManager: {fileID: 0}
   listControl: {fileID: 5463355874927952119}
@@ -1937,6 +1938,7 @@ MonoBehaviour:
   camOriginSize: 4
   camMultiplier: 1
   playerPos: {x: 0, y: 0, z: 0}
+  playerPosPredict: {x: 0, y: 0, z: 0}
   isDisplayDamage: 1
 --- !u!114 &3444408517371614149
 MonoBehaviour:
