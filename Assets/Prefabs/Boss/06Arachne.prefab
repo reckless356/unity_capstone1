@@ -66,11 +66,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2133131364554537006, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.559
+      value: 0.68
       objectReference: {fileID: 0}
     - target: {fileID: 2133131364554537006, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.691
+      value: 0.67
       objectReference: {fileID: 0}
     - target: {fileID: 2133131364554537006, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -86,7 +86,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2528986590929164739, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Radius
-      value: 2.41
+      value: 2.81
       objectReference: {fileID: 0}
     - target: {fileID: 3214993119219456449, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_text
