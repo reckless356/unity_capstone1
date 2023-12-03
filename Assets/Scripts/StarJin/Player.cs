@@ -42,6 +42,16 @@ public class Player : Entity
         }
     }
 
+    // 디버깅용
+    private void OnDrawGizmos()
+    {
+        if(GM)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(GM.playerPosPredict, 0.5f);
+        }
+    }
+
     // 소수점 gold만큼을 더하고 1원을 넘는다면 true
     public bool AddGold(float gold)
     {
@@ -116,7 +126,7 @@ public class Player : Entity
         {
             straightTime -= Time.deltaTime;
             if (straightTime < 0) straightTime = 0;
-            GM.playerPosPredict = (Vector2)GM.playerPos + prevDirection * GM.playerData.moveSpeed * straightTime;
+            GM.playerPosPredict = (Vector2)GM.playerPos + prevDirection * GM.playerData.moveSpeed * straightTime / straightTimeMax;
         }
     }
 
@@ -165,14 +175,16 @@ public class Player : Entity
     }
 
     public float straightTime = 0;
+    const float straightTimeMax = 2;
     Vector2 prevDirection = Vector2.one;
     void SetPlayerPosPredict(Vector2 dir)
     {
         float dot = Vector2.Dot(dir, prevDirection);
-        if (dot > 0.995f) straightTime += Time.deltaTime;
-        else straightTime -= Time.deltaTime;
-        straightTime = Mathf.Clamp(straightTime, 0, 1);
-        GM.playerPosPredict = (Vector2)GM.playerPos + dir * GM.playerData.moveSpeed * straightTime;
+        if (dot > 0.996f) straightTime += Time.deltaTime;
+        else if (dot < -0.5f) straightTime *= 0.5f;
+        else straightTime -= Time.deltaTime * 2;
+        straightTime = Mathf.Clamp(straightTime, 0, straightTimeMax);
+        GM.playerPosPredict = (Vector2)GM.playerPos + dir * GM.playerData.moveSpeed * straightTime / straightTimeMax;
 
         prevDirection = dir;
     }

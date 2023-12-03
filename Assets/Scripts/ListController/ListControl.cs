@@ -142,7 +142,7 @@ public class ListControl : MonoBehaviour
                         if (summonList[i, j][k] == summon)
                         {
                             Summon cur = summonList[i, j][k];
-                            cur.Sell((int)(cur.boughtPrice * sellPercent));
+                            cur.Sell(Mathf.RoundToInt(cur.boughtPrice * sellPercent));
                             shopManager.Refresh();
                         }
                     }
@@ -388,7 +388,7 @@ public class ListControl : MonoBehaviour
 
         if (flagUpgrade && j == 1)
         {
-            player.PaybackCoin(data.summonDatas[i].star[1].price);
+            player.PaybackCoin(Mathf.RoundToInt(data.summonDatas[i].star[1].price * (1 - GM.relicManager.summonDiscount)));
             if (flagReroll == 0)
             {
                 shopManager.Refresh();
@@ -410,7 +410,7 @@ public class ListControl : MonoBehaviour
     public void SellUnit(int i, int j)
     {
         Summon cur = summonList[i, j][0];
-        cur.Sell((int)(cur.boughtPrice * sellPercent));
+        cur.Sell(Mathf.RoundToInt(cur.boughtPrice * sellPercent));
         shopManager.Refresh();
     }
 
@@ -547,7 +547,7 @@ public class ListControl : MonoBehaviour
         }
     }
 
-    const float zeroAlpha = 0.04f;
+    const float zeroAlpha = 0.03f;
     public void AddButton(int index)
     {
         if (!listPanel[index].activeSelf)

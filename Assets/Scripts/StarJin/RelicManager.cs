@@ -391,7 +391,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Thrifty: // case 49
-                GM.listControl.sellPercent = 0.9f;
+                GM.listControl.sellPercent = 0.8f;
                 break;
 
             case Data.RelicIndex.LoanShark: // case 50
@@ -443,7 +443,7 @@ public partial class RelicManager : MonoBehaviour
                     relicEffect.RefreshEffectInfo((int)GM.timeDataManager.goldPerSec * 2);
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
-                GM.listControl.sellPercent = 0.99f;
+                GM.listControl.sellPercent = 0.9f;
                 break;
 
             case Data.RelicIndex.HermesGodOfCommerce: // case 53
@@ -479,7 +479,7 @@ public partial class RelicManager : MonoBehaviour
                     GM.shopManager.isResection = true;
                     GM.shopManager.resectionPercent = 0.54f;
                 }
-                GM.listControl.sellPercent = 1.0f;
+                GM.listControl.sellPercent = 0.99f;
                 break;
 
             case Data.RelicIndex.Voracity:
@@ -719,9 +719,9 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.StolenTreasure:
-                isStolen = true;
                 if (get)
                 {
+                    isStolen = true;
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
                     relicEffect.RefreshEffectGold(0);
                 }
