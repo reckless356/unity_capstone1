@@ -49,6 +49,9 @@ public class Boss : Enemy
                 Heal(maxHp / 10);
             }
         }
+
+        // 플레이어를 공격하지 못하면 화가 난다
+        if (angerTime < angerTimeMax) angerTime += Time.deltaTime;
     }
 
     public bool IsCombatWithMe()
@@ -57,6 +60,9 @@ public class Boss : Enemy
     }
 
     float comebackM = 2;
+    public float angerTime = 0;
+    const float angerTimeMax = 10;
+    const float angerMult = 0.05f;
     protected override void Move()
     {
         if (isAttacking) rb.velocity = Vector2.zero;
@@ -72,7 +78,7 @@ public class Boss : Enemy
                 SetIsMoving(true);
 
             if (IsCombatWithMe())
-                Util.MoveToDirection(rb, direction, moveSpeed);
+                Util.MoveToDirection(rb, direction, moveSpeed * (1 + angerTime * angerMult));
             else
                 Util.MoveToDirection(rb, direction, moveSpeed * comebackM);
         }

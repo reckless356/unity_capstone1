@@ -61,14 +61,16 @@ public class Player : Entity
     }
 
     float remainRegen;
-    // 1초마다 체력 1% 회복
+    const float regenBoostA = 0.02f;
+    // 1초마다 체력 1% 회복, 플레이어는 체력이 적을수록 더 빨리 회복
     IEnumerator RegenerateHP()
     {
         while (!isDied)
         {
             yield return Util.wait1sec;
 
-            float regen = maxHp * (0.01f * hpRegen);
+            float regenBoost = 1 - (float)curHp / maxHp; // 1 ~ 0
+            float regen = maxHp * ((0.01f + regenBoostA * regenBoost) * hpRegen);
             remainRegen += regen % 1;
             if (remainRegen >= 1)
             {
@@ -85,6 +87,9 @@ public class Player : Entity
     {
         int ret = base.Damaged(damage, crit, critDamage);
         RefreshHpSlider();
+
+        // 보스에게 공격받으면 보스의 화가 풀린다.
+        if(GM.playerSummon.combatBoss) GM.playerSummon.combatBoss.angerTime = 0;
         return ret;
     }
 
@@ -104,11 +109,19 @@ public class Player : Entity
 
     void MovePlayer()
     {
-        KeyboradMove();
+        KeyboardMove();
         MouseMove();
+
+        if (!isKeboardMoving && !isMouseMoving)
+        {
+            straightTime -= Time.deltaTime;
+            if (straightTime < 0) straightTime = 0;
+            GM.playerPosPredict = (Vector2)GM.playerPos + prevDirection * GM.playerData.moveSpeed * straightTime;
+        }
     }
 
-    void KeyboradMove()
+    bool isKeboardMoving = false;
+    void KeyboardMove()
     {
         float horizontal = 0f;
         float vertical = 0f;
@@ -136,30 +149,41 @@ public class Player : Entity
 
         if (horizontal != 0 || vertical != 0)
         {
+            isKeboardMoving = true;
             targetPosition = transform.position;
-            Vector2 inputVec = new Vector2(horizontal, vertical);
-            Util.MoveToDirection(rb, inputVec.normalized, GameManager.instance.playerData.moveSpeed);
-            AnimationAndFlip(inputVec);
+            Vector2 inputVecNorm = new Vector2(horizontal, vertical).normalized;
+            Util.MoveToDirection(rb, inputVecNorm, GameManager.instance.playerData.moveSpeed);
+            SetPlayerPosPredict(inputVecNorm);
+            AnimationAndFlip(inputVecNorm);
         }
         else
         {
+            isKeboardMoving = false;
             rb.velocity = Vector2.zero;
             AnimationAndFlip(Vector2.zero);
         }
     }
 
+    public float straightTime = 0;
+    Vector2 prevDirection = Vector2.one;
+    void SetPlayerPosPredict(Vector2 dir)
+    {
+        float dot = Vector2.Dot(dir, prevDirection);
+        if (dot > 0.995f) straightTime += Time.deltaTime;
+        else straightTime -= Time.deltaTime;
+        straightTime = Mathf.Clamp(straightTime, 0, 1);
+        GM.playerPosPredict = (Vector2)GM.playerPos + dir * GM.playerData.moveSpeed * straightTime;
+
+        prevDirection = dir;
+    }
+
     void MouseMove()
     {
-        if (Input.GetMouseButton(1)) // 우클릭 감지 (1은 마우스 오른쪽 버튼)
+        if (Input.GetMouseButton(1) && Input.mousePosition.x > Screen.width * 0.15) // 우클릭 감지 (1은 마우스 오른쪽 버튼)
         {
             targetPosition = cam.ScreenToWorldPoint(Input.mousePosition);
             targetPosition.z = transform.position.z; // z-좌표는 변경하지 않음
             isMouseMoving = true;
-        }
-
-        if (Input.mousePosition.x <= Screen.width * 0.15)
-        {
-            isMouseMoving = false;
         }
 
         if ((transform.position - targetPosition).sqrMagnitude < 0.1f)
@@ -169,10 +193,10 @@ public class Player : Entity
 
         if (isMouseMoving)
         {
-            Vector2 moveDirection = targetPosition - transform.position;
-            Util.MoveToDirection(rb, moveDirection.normalized, GameManager.instance.playerData.moveSpeed);
-
-            AnimationAndFlip(moveDirection);
+            Vector2 moveDirectionNorm = (targetPosition - transform.position).normalized;
+            Util.MoveToDirection(rb, moveDirectionNorm, GameManager.instance.playerData.moveSpeed);
+            SetPlayerPosPredict(moveDirectionNorm);
+            AnimationAndFlip(moveDirectionNorm);
         }
     }
 

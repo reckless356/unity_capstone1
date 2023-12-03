@@ -60,11 +60,15 @@ public class RelicCombiner : MonoBehaviour
         image.material = GM.relicDropsSpawner.gradeMaterials[(int)grade_];
     }
 
+    float[] lifeTimes = { 1, 1, 1.2f, 1.6f, 2.8f };
     public void StartParticle()
     {
         particle.Clear();
         var main = particle.main;
         main.startColor = particleColor[(int)grade];
+        main.startLifetime = 0.4f * lifeTimes[(int)grade];
+        main.duration = 0.1f * lifeTimes[(int)grade];
+        main.startSpeedMultiplier = lifeTimes[(int)grade];
         particle.Play();
 
         for (int i = 0; i < result; i++)
@@ -81,11 +85,15 @@ public class RelicCombiner : MonoBehaviour
     {
         Color color = relicImages[result].color;
 
-        for (float f = 1; f >= 0; f -= 0.02f)
+        yield return new WaitForSeconds(lifeTimes[(int)grade] * 0.5f);
+
+        float fadeDuration = lifeTimes[(int)grade];
+        float fadeTick = 0.01f / fadeDuration;
+        for (float f = 1; f >= 0; f -= fadeTick)
         {
             color.a = f;
             relicImages[result].color = color;
-            yield return new WaitForSeconds(0.02f);
+            yield return new WaitForSeconds(0.01f);
         }
 
         // 조합 유물을 얻는다

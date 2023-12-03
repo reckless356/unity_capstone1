@@ -160,11 +160,11 @@ public class Enemy : Entity
                 // 나가야 하는지 검사는 한번만
                 if (!isAwayChecked)
                 {
-                    float playerSqrD = (transform.position - GM.playerPos).sqrMagnitude;
+                    float playerSqrD = (transform.position - GM.playerPosPredict).sqrMagnitude;
                     float camAway = GM.enemySpawner.spawnRadius * GM.camMultiplier;
                     if (playerSqrD < camAway * camAway)
                     {
-                        direction = -(GM.playerPos - transform.position).normalized;
+                        direction = -(GM.playerPosPredict - transform.position).normalized;
                         isCamAwayMove = true;
                     }
                     else
@@ -176,7 +176,7 @@ public class Enemy : Entity
             }
             else
             {
-                direction = (GM.playerPos - transform.position).normalized;
+                direction = (GM.playerPosPredict - transform.position).normalized;
                 isAwayChecked = false;
             }
             yield return Util.wait05Sec;

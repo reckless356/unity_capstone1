@@ -30,6 +30,7 @@ public class AttackArea : MonoBehaviour
         GM = GameManager.instance;
     }
 
+    List<Entity> attackedEntities = new List<Entity>();
     /// <summary>
     /// 공격당할 적들의 배열을 반환
     /// </summary>
@@ -54,6 +55,14 @@ public class AttackArea : MonoBehaviour
                     entity = summon;
                 else entity = GM.player;
 
+            // 일반 적은 항상 플레이어를 우선적으로 공격한다.
+            if (multi == 1 && entity == GM.player)
+            {
+                attackedEntities.Clear();
+                attackedEntities.Add(entity);
+                return attackedEntities;
+            }
+
             if (entity != null)
             {
                 // 'multi'개를 유지하면서 새로운 요소를 추가
@@ -74,7 +83,7 @@ public class AttackArea : MonoBehaviour
             }
         }
 
-        List<Entity> attackedEntities = new List<Entity>();
+        attackedEntities.Clear();
         attackedEntities.AddRange(nearestEntities.Values);
         attackedEntities.AddRange(sameDistances);
         return attackedEntities;

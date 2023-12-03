@@ -151,6 +151,7 @@ public class Summon : Entity
         totalDamage = 0;
         summonedTime = Time.time;
         curIndex = index;
+        RefreshHpSlider();
     }
 
     // 디버깅용
@@ -255,6 +256,7 @@ public class Summon : Entity
             isOutside = false;
     }
 
+    const float slowComeback = 0.3f;
     float comebackSpeed = 1.4f;
     float wallX = 9f;
     float wallY = 5f;
@@ -310,12 +312,15 @@ public class Summon : Entity
             return;
         }
 
-        // 근거리는 공격 쿨타임 중에도 움직이지 않음
+        // 근거리는 공격 쿨타임 동안은 플레이어 쪽으로 천천히 이동
         if (stat.type == Data.SummonType.melee && Time.time < endAttackCooltime)
         {
-            if (isMoving)
-                SetIsMoving(false);
-            rb.velocity = Vector3.zero;
+            // 플레이어 방향
+            direction = (GM.playerPosPredict - transform.position).normalized;
+
+            Util.MoveToDirection(rb, direction, stat.moveSpeed * slowComeback);
+            if (!isMoving)
+                SetIsMoving(true);
             return;
         }
 

@@ -24,8 +24,8 @@ public class BossCircle : MonoBehaviour
         float playerSqrD = (GM.playerPos - transform.position).sqrMagnitude;
         if (playerSqrD < radius * radius * 0.25f && !isBossDied)
         {
-            // 이미 전투중인 적이 있다면 그 전투가 우선
-            if (!GM.playerSummon.combatBoss)
+            // 이미 전투중인 적이 있다면 그 전투가 우선 && 범위에 더 들어와야 감지 시작
+            if (!GM.playerSummon.combatBoss && playerSqrD < radius * radius * 0.25f * 0.6f)
             {
                 GM.playerSummon.combatBoss = boss;
                 if (!boss.bodyCollider.enabled)
