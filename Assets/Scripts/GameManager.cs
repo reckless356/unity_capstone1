@@ -49,7 +49,7 @@ public class GameManager : MonoBehaviour
     public float camMultiplier = 1;
 
     // Transform.position은 성능에 영향을 끼친다. 따라서 이 변수를 사용
-    public Vector3 playerPos, playerPosPredict;
+    public Vector3 playerPos, playerPosPredict = Vector3.zero;
     public bool isDisplayDamage = true;
 
     //public ItemData itemData;

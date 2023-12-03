@@ -60,7 +60,7 @@ public class RelicCombiner : MonoBehaviour
         image.material = GM.relicDropsSpawner.gradeMaterials[(int)grade_];
     }
 
-    float[] lifeTimes = { 1, 1, 1.2f, 1.6f, 2.8f };
+    float[] lifeTimes = { 1, 1, 1.2f, 1.8f, 3f };
     public void StartParticle()
     {
         particle.Clear();

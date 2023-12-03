@@ -27,6 +27,8 @@ public class TimeDataManager : MonoBehaviour
     public int earningSec = 10;
     public double expectDefenseCoe = 0.25;
     public double relicDivide = 30;
+    public double toDPSRatio0m = 1;
+    public double toDPSRatio30m = 1.2;
 
     // 구글 시트 미연동 변수
     public double attackSpdelayPow = 0.6;
@@ -42,6 +44,7 @@ public class TimeDataManager : MonoBehaviour
     double summonHptotal;
     double hpBonus;
     double expectDefense;
+    double toDPSRatio;
 
     public double spDelay = 5;
     public int hp;
@@ -82,7 +85,9 @@ public class TimeDataManager : MonoBehaviour
         double Ar_ = Math.Pow(gold30m / gold0m, Math.Max(relicSec - earningSec - relicSec / 60, 0) / 1800d);
         double B = Math.Pow(hpBouns30m / hpBouns0m, _sec / 1800d);
         double C = Math.Pow(attackMult30m / attackMult0m, _sec / 1800d);
+        double D = Math.Pow(toDPSRatio30m / toDPSRatio0m, _sec / 1800d);
         attackMult = attackMult0m * C;
+        toDPSRatio = toDPSRatio0m * D;
         hpBonus = hpBouns0m * B;
         goldPerSec = gold0m * A;
         goldTotal = gold0m * (A_ - 1) / Math.Log(Math.Pow(gold30m / gold0m, 1 / 1800d)) + initGold;
@@ -94,7 +99,7 @@ public class TimeDataManager : MonoBehaviour
         summonHpPerOne = Math.Pow(goldPerOne, Mathf.Log(2) / Mathf.Log(3)) * hpBonus * 23.39225d;
         summonHptotal = summonHpPerOne * maxSummon * meleeRatio;
 
-        goldToDPS = goldToDPS0m * Math.Pow(goldToDPS30m / goldToDPS0m, _sec / 1800d);
+        goldToDPS = goldToDPS0m * Math.Pow(goldToDPS30m / goldToDPS0m, _sec * toDPSRatio / 1800d);
         dpsTotal = goldTotal * goldToDPS;
         dpsPerOne = dpsTotal / maxSummon;
         expectDefense = min * expectDefenseCoe;
@@ -110,9 +115,9 @@ public class TimeDataManager : MonoBehaviour
         // 최종 적 방어력
         defense = dpsPerOne * 0.1d / attackMult * moreDMGDEF;
         // 최종 적 이동속도
-        moveSpeed = (float)(_sec / 1800d * 1.4d + 1);
+        moveSpeed = (float)(_sec / 1800d * 1.2d + 1);
         // 최종 적 크기
-        scale = (float)(_sec / 1800d * 0.8d + 1);
+        scale = (float)(_sec / 1800d * 0.7d + 1);
         // 부스터는 3분까지만
         boostOrigin = (float)Math.Max(0, 3 - _sec / 60);
 
