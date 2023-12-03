@@ -100,8 +100,8 @@ public class BossSpawner : MonoBehaviour
         {
             pos = GM.playerPos;
 
-            // 플레이어 기준 위쪽 부채꼴 240도 15~25m + 엘리트인덱스m * 2 에 소환
-            float randomRadius = Random.Range(15, 25) + eliteIndex * 2;
+            // 플레이어 기준 위쪽 부채꼴 240도 25~35m + 엘리트인덱스m * 2 에 소환
+            float randomRadius = Random.Range(25, 35) + eliteIndex * 2;
             float randomDegree = Random.Range(-30, 210f);
             spawnPos = Util.CalculateCirclePos(pos, randomRadius, randomDegree);
 
@@ -115,8 +115,8 @@ public class BossSpawner : MonoBehaviour
             float lastSqrD = (GM.playerPos - lastElite.transform.position).sqrMagnitude;
             while (count++ < 50)
             {
-                // 플레이어 기준 위쪽 부채꼴 240도 15~25m + 엘리트인덱스m * 2 에 소환
-                float randomRadius = Random.Range(15, 25) + eliteIndex * 2;
+                // 플레이어 기준 위쪽 부채꼴 240도 25~35m + 엘리트인덱스m * 2 에 소환
+                float randomRadius = Random.Range(25, 35) + eliteIndex * 2;
                 float randomDegree = Random.Range(-30, 210f);
 
                 spawnPos = Util.CalculateCirclePos(pos, randomRadius, randomDegree);
@@ -132,6 +132,10 @@ public class BossSpawner : MonoBehaviour
         }
 
         SpawnBossElite(eliteIndex + Data.bossIndexCount, spawnPos);
+
+        // 2분 시점의 위치와 11마리 엘리트의 위치를 전달
+        if (eliteIndex == 0) GM.mapColorManager.SetNextMapPos(0, GM.playerPos);
+        GM.mapColorManager.SetNextMapPos(eliteIndex + 1, spawnPos);
         curElites++;
     }
 

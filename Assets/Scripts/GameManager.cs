@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public TimeDataManager timeDataManager;
     public SpawnSeedManager spawnSeedManager;
     public BossSpawner bossSpawner;
+    public MapColorManager mapColorManager;
     public PoolManager pool;
     public NumberEffectSizing numberEffectSizing;
     public MaterialManager materialManager;

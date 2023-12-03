@@ -320,7 +320,10 @@ public class Entity : MonoBehaviour
         // 플레이어는 체력이 적을수록 받는 데미지 감소 (최대 50% 감소)
         if (isPlayer)
         {
-            float x = (float)curHp / maxHp;
+            int expectHp = curHp - realDamage;
+            if(expectHp < 0) expectHp = 0;
+
+            float x = (float)expectHp / maxHp;
             float resist = -0.5f * (x - 1) * (x - 1) + 1;
             realDamage = Mathf.RoundToInt(realDamage * resist);
         }

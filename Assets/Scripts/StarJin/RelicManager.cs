@@ -120,13 +120,13 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(regenM, 0.6f, plus);
                 break;
             case Data.RelicIndex.WoodenSword: // case 10
-                AllSummons(damageM, 0.10f, plus);
+                AllSummons(damageM, 0.12f, plus);
                 break;
             case Data.RelicIndex.LongSword: // case 11
-                AllSummons(damageM, 0.25f, plus);
+                AllSummons(damageM, 0.3f, plus);
                 break;
             case Data.RelicIndex.Excalibur: // case 12
-                AllSummons(damageM, 0.60f, plus);
+                AllSummons(damageM, 0.75f, plus);
                 break;
             case Data.RelicIndex.Needle: // case 13
                 AllSummons(damageA, 10, plus);
@@ -150,7 +150,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.AresGodOfWar: // case 19
                 AllSummons(damageM, 1.00f, plus);
-                AllSummons(damageA, 200, plus);
+                AllSummons(damageA, 300, plus);
                 AllSummons(defenseA, 6, plus);
                 TypeSummons(Data.SummonType.melee, defenseA, 4, plus);
                 break;
@@ -177,7 +177,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.GoldenCollector: // case 26
                 GM.listControl.flagThree = true;
-                attM = 0.03f;
+                attM = 0.02f;
                 int num3star = GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
 
@@ -189,19 +189,20 @@ public partial class RelicManager : MonoBehaviour
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
             case Data.RelicIndex.GoldenSword: // case 27
-                StarSummons(2, damageM, 0.20f, plus);
-                StarSummons(2, critA, 20, plus);
+                StarSummons(2, critA, 15, plus);
+                StarSummons(2, critDamageA, 15, plus);
                 break;
             case Data.RelicIndex.GoldenArmor: // case 28
                 StarSummons(2, hpM, 0.30f, plus);
                 StarSummons(2, defenseM, 0.30f, plus);
                 break;
             case Data.RelicIndex.GoldenPalace: // case 29
-                StarSummons(2, critA, 40, plus);
+                StarSummons(2, critA, 25, plus);
+                StarSummons(2, critDamageA, 25, plus);
                 StarSummons(2, hpM, 0.40f, plus);
                 StarSummons(2, defenseM, 0.40f, plus);
                 GM.listControl.flagThree = true;
-                attM = 0.05f;
+                attM = 0.03f;
                 num3star = GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
 
@@ -365,7 +366,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isDiscount = true;
-                    relicDiscount = 0.2f;
+                    relicDiscount = 0.15f;
                     GM.shopManager.Refresh();
                 }
                 break;
@@ -374,7 +375,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isDiscount = true;
-                    lastDiscount = 0.35f;
+                    lastDiscount = 0.30f;
                     GM.shopManager.Refresh();
                 }
                 break;
@@ -383,9 +384,9 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isDiscount = true;
-                    summonDiscount = 0.2f;
-                    relicDiscount = 0.2f;
-                    lastDiscount = 0.4f;
+                    summonDiscount = 0.15f;
+                    relicDiscount = 0.15f;
+                    lastDiscount = 0.35f;
                     GM.shopManager.Refresh();
                 }
                 break;
@@ -412,7 +413,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.SavingsBank:
-                int interestDelay = 4;
+                int interestDelay = 6;
                 if (get)
                 {
                     // 이자 코루틴 시작
@@ -471,7 +472,7 @@ public partial class RelicManager : MonoBehaviour
                     isDiscount = true;
                     summonDiscount = 0.2f;
                     relicDiscount = 0.2f;
-                    lastDiscount = 0.3f;
+                    lastDiscount = 0.4f;
                     GM.shopManager.Refresh();
 
                     isFreeCoupon = true;
