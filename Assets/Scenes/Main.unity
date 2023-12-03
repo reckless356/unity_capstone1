@@ -3270,14 +3270,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 351750911085513388, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1357914436638528659, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 10308, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 2284980168937065877, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
       propertyPath: m_Name
       value: RelicCombineCanvas
@@ -3286,74 +3278,6 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 793124982}
-    - target: {fileID: 5144263846412600212, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5244528763968570418, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5663816817397576448, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: lengthInSec
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: LightsModule.enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: InitialModule.gravitySource
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: InitialModule.startSpeed.scalar
-      value: 140
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: InitialModule.startSpeed.minScalar
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: InitialModule.gravityModifier.scalar
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: ColorBySpeedModule.gradient.maxGradient.ctime0
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: ColorBySpeedModule.gradient.maxGradient.key0.a
-      value: 0.47058824
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: ColorBySpeedModule.gradient.maxGradient.key0.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: ColorBySpeedModule.gradient.maxGradient.key0.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: ColorBySpeedModule.gradient.maxGradient.key0.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: ColorBySpeedModule.gradient.maxGradient.key1.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: ColorBySpeedModule.gradient.maxGradient.key1.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5853781351585166450, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: ColorBySpeedModule.gradient.maxGradient.key1.r
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7488843865606249542, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -3433,54 +3357,6 @@ PrefabInstance:
     - target: {fileID: 7488843865606249542, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[1].b
-      value: 0.18396229
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[1].g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[1].r
-      value: 0.21127734
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[2].b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[2].g
-      value: 0.58713865
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[2].r
-      value: 0.2235294
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[3].b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[3].g
-      value: 0.30588233
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[3].r
-      value: 0.9901444
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[4].b
-      value: 0.33490568
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[4].g
-      value: 0.89354384
-      objectReference: {fileID: 0}
-    - target: {fileID: 9141732029770700957, guid: af7e4eae4a4f98549a9e4742bed47fbc, type: 3}
-      propertyPath: particleColor.Array.data[4].r
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
