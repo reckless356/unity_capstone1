@@ -45,7 +45,7 @@ public class GameManager : MonoBehaviour
     public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor, bloodyColor;
 
     public Camera cam;
-    public float camOriginSize = 4f;
+    public float camOriginZ = -6f;
     public float camMultiplier = 1;
 
     // Transform.position은 성능에 영향을 끼친다. 따라서 이 변수를 사용

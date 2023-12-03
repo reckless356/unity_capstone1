@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 public class PlayerSummon : MonoBehaviour
 {
     GameManager GM;
-    public Camera cam;
+    public Transform camTransform;
 
     /// <summary> 모든 소환수 프리팹 리스트 </summary>
     public List<GameObject> summonPrefabs = new List<GameObject>();
@@ -145,9 +145,6 @@ public class PlayerSummon : MonoBehaviour
         }
     }
 
-    public float camVar = 2;
-    public float camMul = 1.6f;
-    public float camPow = 0.8f;
     /// <summary>
     /// 소환수를 한 마리 추가하는 함수
     /// </summary>
@@ -233,14 +230,17 @@ public class PlayerSummon : MonoBehaviour
         summon.InitiateStat(index, nextStar);
     }
 
+    public float camVar = -6;
+    public float camMul = 1.5f;
+    public float camPow = 0.3f;
     void RefreshInfos(Summon summon)
     {
         CalculateSummonRadius();
         CalculateSummonPositions();
         foreach (var _summon in summons)
             _summon.RePosition(summon.stat.type);
-        startValue = cam.orthographicSize;
-        endValue = camVar + Mathf.Pow(GetSummonCount(), camPow) * camMul;
+        startValue = camTransform.position.z;
+        endValue = camVar - Mathf.Pow(GetSummonCount(), camPow) * camMul;
         currentTime = 0;
     }
 
@@ -258,8 +258,10 @@ public class PlayerSummon : MonoBehaviour
 
             float smoothedValue = Mathf.Lerp(startValue, endValue, t);
 
-            cam.orthographicSize = smoothedValue;
-            GameManager.instance.camMultiplier = smoothedValue / GameManager.instance.camOriginSize;
+            Vector3 camPos = camTransform.position;
+            camPos.z = smoothedValue;
+            camTransform.position = camPos;
+            GameManager.instance.camMultiplier = smoothedValue / GameManager.instance.camOriginZ;
         }
     }
 }

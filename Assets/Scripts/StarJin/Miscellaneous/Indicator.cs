@@ -29,7 +29,7 @@ public class Indicator : MonoBehaviour
             else
             {
                 indicator.SetActive(true);
-                Vector3 screenEgde = GM.cam.ViewportToWorldPoint(new Vector3(Mathf.Clamp(targetViewportPosition.x, 0.1f, 0.9f), Mathf.Clamp(targetViewportPosition.y, 0.1f, 0.9f), 0));
+                Vector3 screenEgde = GM.cam.ViewportToWorldPoint(new Vector3(Mathf.Clamp(targetViewportPosition.x, 0.1f, 0.9f), Mathf.Clamp(targetViewportPosition.y, 0.1f, 0.9f), targetViewportPosition.z));
                 indicator.transform.position = new Vector2(screenEgde.x, screenEgde.y);
 
                 float distance = Vector2.Distance(transform.position, GM.playerPos);

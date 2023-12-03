@@ -84,8 +84,8 @@ public class SummonMelee : Summon
     //     // Gizmos.DrawWireSphere(transform.position, stat.sight);
     // }
 
+    const int targetMult = 3;
     Collider2D[] hitColliders;
-
     /// <summary> 가장 가까운 적을 추격 (Idle 상태에서만 호출) </summary>
     protected override bool FindEnemy()
     {
@@ -106,11 +106,10 @@ public class SummonMelee : Summon
             float enemyPlayerDistance = Vector2.Distance(enemy.transform.position, GameManager.instance.playerPos);
             float enemySummonDistance = Vector2.Distance(enemy.transform.position, transform.position);
             int targetNum = enemy.GetTargetNum();
-            if (chasingEnemy == enemy) targetNum--;
             if (chasingEnemy == GM.playerSummon.combatBoss) targetNum = 0;
 
             // 적과 플레이어 거리(가중치2배) + 적과 소환수 거리, 그리고 적을 노리는 소환수가 적을수록 우선
-            float score = (enemyPlayerDistance * 2 + enemySummonDistance) * (targetNum + 1);
+            float score = (enemyPlayerDistance * 2 + enemySummonDistance) * (targetNum + 1 + targetMult);
 
             // 시야 밖을 쫒으려 하지말자
             float playerOriginSightDist = Vector3.Distance(myOriginPos, GM.playerPos) + stat.sight;

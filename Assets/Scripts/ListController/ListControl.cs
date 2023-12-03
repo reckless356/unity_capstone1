@@ -547,6 +547,7 @@ public class ListControl : MonoBehaviour
         }
     }
 
+    const float zeroAlpha = 0.04f;
     public void AddButton(int index)
     {
         if (!listPanel[index].activeSelf)
@@ -560,7 +561,7 @@ public class ListControl : MonoBehaviour
             if (summonList[index, i].Count == 0)
             {
                 color = listImage[i, index].color;
-                color.a = 0.2f;
+                color.a = i == 2 ? zeroAlpha * 0.5f : zeroAlpha;
                 listImage[i, index].color = color;
             }
             else
@@ -579,7 +580,7 @@ public class ListControl : MonoBehaviour
         if (summonList[index, star].Count == 0)
         {
             color = listImage[star, index].color;
-            color.a = 0.2f;
+            color.a = star == 2 ? zeroAlpha * 0.5f : zeroAlpha;
             listImage[star, index].color = color;
         }
         if (summonList[index, 0].Count + summonList[index, 1].Count + summonList[index, 2].Count == 0)

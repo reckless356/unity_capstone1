@@ -216,7 +216,7 @@ Transform:
   m_GameObject: {fileID: 2625429698680298225}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -500}
+  m_LocalPosition: {x: 0, y: 0, z: -6}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -253,10 +253,10 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
+  near clip plane: 5
+  far clip plane: 110
   field of view: 60
-  orthographic: 1
+  orthographic: 0
   orthographic size: 3.726768
   m_Depth: 0
   m_CullingMask:
@@ -482,6 +482,7 @@ MonoBehaviour:
   hpSlider: {fileID: 4420185712464464653}
   hpRegen: 1
   savedGold: 0
+  straightTime: 0
 --- !u!114 &3881182255918928510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,7 +495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a732bc04e52fdc34491929b4ae1867ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cam: {fileID: 7233961822091108764}
+  camTransform: {fileID: 4428552722067172543}
   summonPrefabs:
   - {fileID: 442871298458869299, guid: e2d43c2e824e36d45860ad12e44c658a, type: 3}
   - {fileID: 442871298458869299, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
@@ -509,7 +510,7 @@ MonoBehaviour:
   spawnIndex: 0
   combatBoss: {fileID: 0}
   summonPopulation: 0
-  camVar: 2.5
+  camVar: -6
   camMul: 1.5
   camPow: 0.3
 --- !u!58 &5651546678423963196
