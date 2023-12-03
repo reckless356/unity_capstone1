@@ -312,15 +312,25 @@ public class Summon : Entity
             return;
         }
 
-        // 근거리는 공격 쿨타임 동안은 플레이어 쪽으로 천천히 이동
-        if (stat.type == Data.SummonType.melee && Time.time < endAttackCooltime)
+        // 근거리는 공격 쿨타임 동안 멈추거나, 쫒는다 (적이 플레이어에 더 가깝다면)
+        if (stat.type == Data.SummonType.melee && chasingEnemy && Time.time < endAttackCooltime)
         {
-            // 플레이어 방향
-            direction = (GM.playerPosPredict - transform.position).normalized;
+            float enemyPlayerSqrD = (chasingEnemy.transform.position - GM.playerPos).sqrMagnitude;
+            if (playerSummonSqrD > enemyPlayerSqrD)
+            {
+                // 적을 추격하는 방향
+                direction = (chasingEnemy.transform.position - transform.position).normalized;
 
-            Util.MoveToDirection(rb, direction, stat.moveSpeed * slowComeback);
-            if (!isMoving)
-                SetIsMoving(true);
+                Util.MoveToDirection(rb, direction, stat.moveSpeed);
+                if (!isMoving)
+                    SetIsMoving(true);
+            }
+            else
+            {
+                if (isMoving)
+                    SetIsMoving(false);
+                rb.velocity = Vector3.zero;
+            }
             return;
         }
 

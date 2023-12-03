@@ -89,7 +89,7 @@ public class Player : Entity
         RefreshHpSlider();
 
         // 보스에게 공격받으면 보스의 화가 풀린다.
-        if(GM.playerSummon.combatBoss) GM.playerSummon.combatBoss.angerTime = 0;
+        if (GM.playerSummon.combatBoss) GM.playerSummon.combatBoss.angerTime = 0;
         return ret;
     }
 
@@ -181,8 +181,16 @@ public class Player : Entity
     {
         if (Input.GetMouseButton(1) && Input.mousePosition.x > Screen.width * 0.15) // 우클릭 감지 (1은 마우스 오른쪽 버튼)
         {
-            targetPosition = cam.ScreenToWorldPoint(Input.mousePosition);
-            targetPosition.z = transform.position.z; // z-좌표는 변경하지 않음
+            float desiredDepth = 0;
+
+            Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+            Plane plane = new Plane(Vector3.forward, new Vector3(0, 0, desiredDepth));
+
+            if (plane.Raycast(ray, out float enter))
+            {
+                targetPosition = ray.GetPoint(enter);
+                targetPosition.z = transform.position.z; // z-좌표는 변경하지 않음
+            }
             isMouseMoving = true;
         }
 

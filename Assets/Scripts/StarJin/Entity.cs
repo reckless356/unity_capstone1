@@ -142,9 +142,15 @@ public class Entity : MonoBehaviour
             Move();
         }
 
-        // 자식 Sprite의 z posiiton을 y diff값과 일치시켜 동일 Layer상에서 Order를 명확히 정렬
-        float playerDiffY = transform.position.y - GM.playerPos.y;
-        childTF.localPosition = new Vector3(childTF.localPosition.x, childTF.localPosition.y, playerDiffY);
+        if (!isPlayer)
+        {
+            // 자식 Sprite의 z posiiton을 y diff값과 일치시켜 동일 Layer상에서 Order를 명확히 정렬
+            float playerDiffY = transform.position.y - GM.playerPos.y;
+            int diffToInt = (int)(-playerDiffY * 2000);
+            if (diffToInt > 32767) diffToInt = 32767;
+            else if (diffToInt < -32768) diffToInt = -32768;
+            childSR.sortingOrder = diffToInt;
+        }
 
         // Sprite 방향 전환은 넉백중이 아닐 때, 공격중이 아닐 때, 플레이어는 알아서 Flip 하고 있음
         if (!isStun && !isAttacking && !isPlayer)
