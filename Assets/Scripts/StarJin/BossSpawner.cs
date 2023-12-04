@@ -34,6 +34,9 @@ public class BossSpawner : MonoBehaviour
     {
         curElites--;
         leftTime /= 2;
+
+        // 짝수 번째 엘리트가 죽으면 이번 맵은 끝
+        if (eliteIndex % 2 == 1) GM.mapColorManager.FinishCurMap();
     }
 
     public void BossKilled()
@@ -133,9 +136,8 @@ public class BossSpawner : MonoBehaviour
 
         SpawnBossElite(eliteIndex + Data.bossIndexCount, spawnPos);
 
-        // 2분 시점의 위치와 11마리 엘리트의 위치를 전달
-        if (eliteIndex == 0) GM.mapColorManager.SetNextMapPos(0, GM.playerPos);
-        GM.mapColorManager.SetNextMapPos(eliteIndex + 1, spawnPos);
+        // 짝수 번째 엘리트가 생성될때마다 현재 위치와 다음 엘리트 위치를 전달
+        if (eliteIndex % 2 == 1) GM.mapColorManager.SetNextMapPos(GM.playerPos, spawnPos);
         curElites++;
     }
 
