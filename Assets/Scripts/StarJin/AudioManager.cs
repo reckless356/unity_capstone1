@@ -17,9 +17,16 @@ public class AudioManager : MonoBehaviour
     AudioSource[] sfxPlayers;
     int channelIndex;
 
+    public enum BGM
+    {
+        ingameBGM, mainScreenBGM, endingScreenBGM, eliteBGM,
+        bossSwordmaster, bossMutantSkeleton, bossLightningGod
+    }
+
     public enum Sfx
     {
-        enemyHit, coinCollect
+        enemyHit, coinCollect, purchaseSummon, sellSummon, upgradeSummon,
+        rerollShop, levelupShop, failToBuyReroll, relicDrop
     }
 
     void Awake()

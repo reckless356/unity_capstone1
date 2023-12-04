@@ -533,6 +533,8 @@ public class Summon : Entity
 
         GM.endingControl.sellNum++;
         GM.endingControl.summonList[(int)stat.index, stat.star + 3] += totalDamage;
+        
+        GM.audioManager.PlaySfx(AudioManager.Sfx.sellSummon);
         StartCoroutine(Selling());
         GM.playerSummon.DeleteSummon(this);
     }
@@ -562,7 +564,8 @@ public class Summon : Entity
         var soul = GM.pool.Get(PoolManager.PoolIndex.upgradeSoul, transform.position);
         soul.GetComponent<UpgradeSoul>().SetTarget(target);
         GM.endingControl.summonList[(int)stat.index, stat.star + 3] += totalDamage;
-
+        
+        GM.audioManager.PlaySfx(AudioManager.Sfx.upgradeSummon);
         StartCoroutine(Upgrading());
         GM.playerSummon.DeleteSummon(this);
     }
