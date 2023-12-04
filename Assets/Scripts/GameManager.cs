@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
     public LVEvent lvEvent;
     public PopUp popUp;
     public ShopPopUp shopPopUp;
+    public GetRelicEffect getRelicEffect;
 
     public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor, bloodyColor;
 

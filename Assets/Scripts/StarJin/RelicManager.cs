@@ -69,7 +69,10 @@ public partial class RelicManager : MonoBehaviour
         }
         else ownedRelic[(int)index] -= 1;
 
-        if (get) print($"Get Relic {index}");
+        if (get) {
+            print($"Get Relic {index}");
+            GM.getRelicEffect.AddRelic((int)index);
+        }
         else print($"Loss Relic {index}");
 
         CheckCombineFormula(index);
