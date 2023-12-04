@@ -1629,6 +1629,8 @@ MonoBehaviour:
   earningSec: 10
   expectDefenseCoe: 0.25
   relicDivide: 30
+  toDPSRatio0m: 1
+  toDPSRatio30m: 1.2
   attackSpdelayPow: 0.8
   goldPerSec: 0
   goldTotal: 0
@@ -1690,12 +1692,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20eaaf504d0dc2c49b0960f5889d8f17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bgmClip: []
-  bgmVolume: 0.02
+  bgmClip:
+  - {fileID: 8300000, guid: a8bad3a055c883648995aead621558bc, type: 3}
+  - {fileID: 8300000, guid: 1cb5cf3853266334295ee3b16a2b4d92, type: 3}
+  - {fileID: 8300000, guid: ecf2b2a9ba6b1bd4ea73aee15cebd1a5, type: 3}
+  - {fileID: 8300000, guid: d1a9060f87805d34a822153be39d381a, type: 3}
+  - {fileID: 8300000, guid: aa7242688ff02cd4c8143516bef980fe, type: 3}
+  - {fileID: 8300000, guid: aa7242688ff02cd4c8143516bef980fe, type: 3}
+  - {fileID: 8300000, guid: 9990917f531fd87468be73bec8b09c96, type: 3}
+  bgmVolume: 0.05
   sfxClip:
   - {fileID: 8300000, guid: 0bddcb411d826e14bb26d40ae45d8e22, type: 3}
   - {fileID: 8300000, guid: 8b18798e0f6e89543885beb2aad15e1a, type: 3}
-  sfxVolume: 0.02
+  - {fileID: 8300000, guid: bad7e4af7c89e4742be0668e41d04ec5, type: 3}
+  - {fileID: 8300000, guid: a47c57dc0667cf14c80b36158655c0fe, type: 3}
+  - {fileID: 8300000, guid: 65d67f1de2f2e0247a9773a893b72584, type: 3}
+  - {fileID: 8300000, guid: d3d3540cf3541044f9e027d8ebbf2c1a, type: 3}
+  - {fileID: 8300000, guid: 2375a5b74f342d045a20fae83b19a21c, type: 3}
+  - {fileID: 8300000, guid: b29faaec64cccfd4e80340140ab0a9c1, type: 3}
+  - {fileID: 8300000, guid: c593dfe39986c5847b5d61adbfcdeae9, type: 3}
+  sfxVolume: 0.1
   channels: 16
 --- !u!1 &6424806200684629286
 GameObject:
@@ -1903,6 +1919,7 @@ MonoBehaviour:
   timeDataManager: {fileID: 7861221854325827026}
   spawnSeedManager: {fileID: 0}
   bossSpawner: {fileID: 1900417094898684648}
+  mapColorManager: {fileID: 0}
   pool: {fileID: 0}
   numberEffectSizing: {fileID: 5106456412280973800}
   materialManager: {fileID: 3166095297714444614}
@@ -1927,6 +1944,7 @@ MonoBehaviour:
   lvEvent: {fileID: 0}
   popUp: {fileID: 0}
   shopPopUp: {fileID: 0}
+  getRelicEffect: {fileID: 0}
   normalColor: {r: 0.8962264, g: 0.8962264, b: 0.8962264, a: 1}
   criticalColor: {r: 0.9339623, g: 0.3039826, b: 0, a: 1}
   attackedColor: {r: 1, g: 0, b: 0, a: 1}
@@ -1935,7 +1953,7 @@ MonoBehaviour:
   goldColor: {r: 0.9622642, g: 0.85039896, b: 0, a: 1}
   bloodyColor: {r: 0.7169812, g: 0.10484158, b: 0.10484158, a: 1}
   cam: {fileID: 0}
-  camOriginSize: 4
+  camOriginZ: -6
   camMultiplier: 1
   playerPos: {x: 0, y: 0, z: 0}
   playerPosPredict: {x: 0, y: 0, z: 0}

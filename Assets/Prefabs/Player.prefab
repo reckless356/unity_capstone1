@@ -512,7 +512,7 @@ MonoBehaviour:
   summonPopulation: 0
   camVar: -6
   camMul: 1.5
-  camPow: 0.4
+  camPow: 0.38
 --- !u!58 &5651546678423963196
 CircleCollider2D:
   m_ObjectHideFlags: 0
