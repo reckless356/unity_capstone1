@@ -12,10 +12,10 @@ public partial class RelicManager : MonoBehaviour
     public List<RelicEffect>[] ownedEffect = new List<RelicEffect>[Data.relicIndexCount];
 
     // 조합이 지금 가능한지 체크하고, 가능하다면 조합
-    void CheckCombineFormula(Data.RelicIndex index)
+    IEnumerator CheckCombineFormula(Data.RelicIndex index)
     {
         List<int> formula = GetCombineFormula(index);
-        if (formula == null) return;
+        if (formula == null) yield break;
 
         for (int i = 0; i < formula.Count - 1; i++)
         {
@@ -23,8 +23,11 @@ public partial class RelicManager : MonoBehaviour
             List<int> cur = formula.FindAll(item => item == formula[i]);
 
             // 재료가 충분하지 않으면 실패
-            if (ownedRelic[formula[i]] < cur.Count) return;
+            if (ownedRelic[formula[i]] < cur.Count) yield break;
         }
+
+        // 1 프레임 딜레이를 줘서 get과 loss가 겹치지 않게
+        yield return null;
 
         // 조합 성공
         for (int i = 0; i < formula.Count - 1; i++)
@@ -75,7 +78,7 @@ public partial class RelicManager : MonoBehaviour
         }
         else print($"Loss Relic {index}");
 
-        CheckCombineFormula(index);
+        StartCoroutine(CheckCombineFormula(index));
 
         ApplyRelic(index, get);
         if (get)
