@@ -2769,6 +2769,70 @@ PrefabInstance:
       propertyPath: canvasPanel
       value: 
       objectReference: {fileID: 1723107326}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: bgmClip.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: sfxClip.Array.size
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: bgmClip.Array.data[0]
+      value: 
+      objectReference: {fileID: 8300000, guid: a8bad3a055c883648995aead621558bc, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: bgmClip.Array.data[1]
+      value: 
+      objectReference: {fileID: 8300000, guid: 1cb5cf3853266334295ee3b16a2b4d92, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: bgmClip.Array.data[2]
+      value: 
+      objectReference: {fileID: 8300000, guid: ecf2b2a9ba6b1bd4ea73aee15cebd1a5, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: bgmClip.Array.data[3]
+      value: 
+      objectReference: {fileID: 8300000, guid: d1a9060f87805d34a822153be39d381a, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: bgmClip.Array.data[4]
+      value: 
+      objectReference: {fileID: 8300000, guid: aa7242688ff02cd4c8143516bef980fe, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: bgmClip.Array.data[5]
+      value: 
+      objectReference: {fileID: 8300000, guid: aa7242688ff02cd4c8143516bef980fe, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: bgmClip.Array.data[6]
+      value: 
+      objectReference: {fileID: 8300000, guid: 9990917f531fd87468be73bec8b09c96, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: sfxClip.Array.data[2]
+      value: 
+      objectReference: {fileID: 8300000, guid: bad7e4af7c89e4742be0668e41d04ec5, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: sfxClip.Array.data[3]
+      value: 
+      objectReference: {fileID: 8300000, guid: a47c57dc0667cf14c80b36158655c0fe, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: sfxClip.Array.data[4]
+      value: 
+      objectReference: {fileID: 8300000, guid: 65d67f1de2f2e0247a9773a893b72584, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: sfxClip.Array.data[5]
+      value: 
+      objectReference: {fileID: 8300000, guid: d3d3540cf3541044f9e027d8ebbf2c1a, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: sfxClip.Array.data[6]
+      value: 
+      objectReference: {fileID: 8300000, guid: 2375a5b74f342d045a20fae83b19a21c, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: sfxClip.Array.data[7]
+      value: 
+      objectReference: {fileID: 8300000, guid: b29faaec64cccfd4e80340140ab0a9c1, type: 3}
+    - target: {fileID: 2390493954619570740, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: sfxClip.Array.data[8]
+      value: 
+      objectReference: {fileID: 8300000, guid: c593dfe39986c5847b5d61adbfcdeae9, type: 3}
     - target: {fileID: 4948975868713669234, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.63945735
