@@ -64139,7 +64139,7 @@ Tilemap:
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
-  m_Color: {r: 0.6544589, g: 0.7264151, b: 0.66160095, a: 1}
+  m_Color: {r: 0.654902, g: 0.7254902, b: 0.6627451, a: 1}
   m_Origin: {x: -41, y: -42, z: 0}
   m_Size: {x: 82, y: 83, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
@@ -128482,7 +128482,7 @@ Tilemap:
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
-  m_Color: {r: 0.6544589, g: 0.7264151, b: 0.66160095, a: 1}
+  m_Color: {r: 0.654902, g: 0.7254902, b: 0.6627451, a: 1}
   m_Origin: {x: -41, y: -42, z: 0}
   m_Size: {x: 82, y: 83, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
@@ -192825,7 +192825,7 @@ Tilemap:
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
-  m_Color: {r: 0.6544589, g: 0.7264151, b: 0.66160095, a: 1}
+  m_Color: {r: 0.654902, g: 0.7254902, b: 0.6627451, a: 1}
   m_Origin: {x: -41, y: -42, z: 0}
   m_Size: {x: 82, y: 83, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
@@ -193039,6 +193039,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5623476323346865429}
   - component: {fileID: 3176611782418498298}
+  - component: {fileID: 5152974553276329439}
   m_Layer: 0
   m_Name: Grid
   m_TagString: Untagged
@@ -193077,6 +193078,34 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
+--- !u!114 &5152974553276329439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5904862962520394052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d94a3e94a3e7ef44a4f60e192773c24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grasses:
+  - {fileID: 2437384456406985030}
+  - {fileID: 784686670948505885}
+  - {fileID: 8597003525587055889}
+  - {fileID: 3424172138841033073}
+  mapColors:
+  - {r: 0.654902, g: 0.7254902, b: 0.6627451, a: 1}
+  - {r: 0.6039216, g: 0.6745098, b: 0.8509804, a: 0.99215686}
+  - {r: 0.64705884, g: 0.63529414, b: 0.85882354, a: 0.99215686}
+  - {r: 0.79607844, g: 0.60784316, b: 0.83137256, a: 0.99215686}
+  - {r: 0.8509804, g: 0.54901963, b: 0.68235296, a: 0.99215686}
+  - {r: 0.7529412, g: 0.45882353, b: 0.47058824, a: 0.99215686}
+  curPos: {x: 0, y: 0}
+  nextPos: {x: 0, y: 0}
+  nextMap: 0
+  f: 0
 --- !u!1 &7655865228006416635
 GameObject:
   m_ObjectHideFlags: 0
@@ -257216,7 +257245,7 @@ Tilemap:
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
-  m_Color: {r: 0.6544589, g: 0.7264151, b: 0.66160095, a: 1}
+  m_Color: {r: 0.654902, g: 0.7254902, b: 0.6627451, a: 1}
   m_Origin: {x: -41, y: -42, z: 0}
   m_Size: {x: 82, y: 83, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
