@@ -24,6 +24,18 @@ public class GetRelicEffect : MonoBehaviour
         Transform childTransform2 = temp.transform.Find("RelicName");
         TextMeshProUGUI relicName = childTransform2.GetComponent<TextMeshProUGUI>();
 
+        if(GM.data.relicDatas[index].grade == Data.RelicGrade.common){
+            portrait.material = GM.lvEvent.commonMaterial;
+        }else if(GM.data.relicDatas[index].grade == Data.RelicGrade.uncommon){
+            portrait.material = GM.lvEvent.uncommonMaterial;
+        }else if(GM.data.relicDatas[index].grade == Data.RelicGrade.rare){
+            portrait.material = GM.lvEvent.rareMaterial;
+        }else if(GM.data.relicDatas[index].grade == Data.RelicGrade.epic){
+            portrait.material = GM.lvEvent.epicMaterial;
+        }else if(GM.data.relicDatas[index].grade == Data.RelicGrade.legendary){
+            portrait.material = GM.lvEvent.legendaryMaterial;
+        } 
+
         portrait.sprite = GM.relicDropsSpawner.sprites[index];
         relicName.text = GM.data.relicDatas[index].name;
     }
