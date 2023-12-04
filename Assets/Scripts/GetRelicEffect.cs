@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using System.Linq;
 
 
 public class GetRelicEffect : MonoBehaviour
 {
     public Transform parent;
     public GameObject relicpanel;
-    public int stack = 0;
+    public Queue<GetRelicAnimation> myQueue = new Queue<GetRelicAnimation>();
 
     GameManager GM;
     void Start()
@@ -18,8 +19,8 @@ public class GetRelicEffect : MonoBehaviour
     }
 
     public void AddRelic(int index){
-        stack += 3;
         GameObject newPanel = Instantiate(relicpanel, parent);
+        GetRelicAnimation myScript = newPanel.GetComponent<GetRelicAnimation>();
         Transform temp = newPanel.transform.Find("Image").Find("PortraitPanel");
         Transform childTransform = temp.transform.Find("RelicPortrait");
         Image portrait = childTransform.GetComponent<Image>();
@@ -57,5 +58,30 @@ public class GetRelicEffect : MonoBehaviour
         portrait.sprite = GM.relicDropsSpawner.sprites[index];
         relicName.text = GM.data.relicDatas[index].name;
         info.text = GM.data.relicDatas[index].info;
+        myScript.time = (GM.data.relicDatas[index].info.Length / 20) + 1;
+        
+        EnqueueItem(myScript);
+        if(myQueue.Count == 1){
+            StartFirstAnimation();
+        }
     }
+    public void StartFirstAnimation(){
+        if(myQueue.Count != 0){
+            StartCoroutine(myQueue.Peek().Animation());
+        }
+    }
+    public void EnqueueItem(GetRelicAnimation item)
+    {
+        myQueue.Enqueue(item);
+    }
+
+    public void DequeueItem()
+    {
+        if (myQueue.Count > 0)
+        {
+            GetRelicAnimation dequeuedItem = myQueue.Dequeue();
+            
+        }
+    }
+    
 }
