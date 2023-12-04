@@ -19,7 +19,7 @@ public class EndingControl : MonoBehaviour
     public int bossNum = 0;
     public int relicNum = 0;
     public int goldNum = 0;
-    public int[,] summonList = new int[21, 8];
+    public int[,] summonList = new int[21, 7];
     public List<int> commonRelic;
     public List<int> uncommonRelic;
     public List<int> rearRelic;
@@ -63,7 +63,6 @@ public class EndingControl : MonoBehaviour
             {
                 summonList[i, j] = 0;
             }
-            summonList[i, 7] = i;
         }
         for (i=0;i<5;i++) {
             relicList[0] = 0;
@@ -183,6 +182,16 @@ public class EndingControl : MonoBehaviour
 
     public void SetEnding()
     {
+        int i,j; string s;
+        Summon temp;
+        
+        if (GM.playerSummon.summons.Count != 0) {
+            for (i=0;i<GM.playerSummon.summons.Count;i++) {
+                temp = GM.playerSummon.summons[i];
+                summonList[(int)temp.curIndex, temp.stat.star+3] += temp.totalDamage;
+            }
+        }
+
         centerContent = GameObject.Find("CenterPanel");
         leftContent = GameObject.Find("LeftPanel");
         rightContent = GameObject.Find("RightPanel");
@@ -251,7 +260,6 @@ public class EndingControl : MonoBehaviour
             textInLeft[15].text = goldNum.ToString();
         }
 
-        int i,j; string s;
         summonContent = GameObject.Find("SummonContent");
         relicContent = GameObject.Find("RelicContent");
 
