@@ -1,5 +1,51 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &132394985879873157
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4455381962196834610}
+  - component: {fileID: 5255103467298110164}
+  m_Layer: 0
+  m_Name: GameStopManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4455381962196834610
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132394985879873157}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4948975868713669234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5255103467298110164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132394985879873157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da56a381a813e742a16a0cc986e2a81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiStack: 0
+  defaultSpeed: 1
 --- !u!1 &1476592927350342055
 GameObject:
   m_ObjectHideFlags: 0
@@ -1870,7 +1916,6 @@ GameObject:
   - component: {fileID: 5106456412280973800}
   - component: {fileID: 5463355874927952119}
   - component: {fileID: 8562065846748609565}
-  - component: {fileID: 6632177202940264712}
   - component: {fileID: 2165705552076972785}
   m_Layer: 0
   m_Name: GameManager
@@ -1898,6 +1943,7 @@ Transform:
   - {fileID: 7577889301639417524}
   - {fileID: 4847600325556429499}
   - {fileID: 4830100586566321443}
+  - {fileID: 4455381962196834610}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2075303080887247810
@@ -1937,7 +1983,7 @@ MonoBehaviour:
   timerManager: {fileID: 0}
   endingControl: {fileID: 0}
   mainScreen: {fileID: 0}
-  gameStopManager: {fileID: 6632177202940264712}
+  gameStopManager: {fileID: 5255103467298110164}
   audioManager: {fileID: 2390493954619570740}
   data: {fileID: 2020947690175303872}
   level: {fileID: 0}
@@ -2231,19 +2277,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b396f2a02f04e1342a7b6492aff80d9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6632177202940264712
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6917952606301211313}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2da56a381a813e742a16a0cc986e2a81, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  uiStack: 0
 --- !u!114 &2165705552076972785
 MonoBehaviour:
   m_ObjectHideFlags: 0

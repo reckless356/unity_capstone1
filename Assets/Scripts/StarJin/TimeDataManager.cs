@@ -100,7 +100,7 @@ public class TimeDataManager : MonoBehaviour
         summonHptotal = summonHpPerOne * maxSummon * meleeRatio;
 
         goldToDPS = goldToDPS0m * Math.Pow(goldToDPS30m / goldToDPS0m, _sec * toDPSRatio / 1800d);
-        dpsTotal = goldTotal * goldToDPS;
+        dpsTotal = goldTotal * goldToDPS * difficult;
         dpsPerOne = dpsTotal / maxSummon;
         expectDefense = min * expectDefenseCoe;
 
@@ -109,7 +109,7 @@ public class TimeDataManager : MonoBehaviour
         // 최종 적 공격력
         damage = (summonHptotal * Math.Pow(spDelay, attackSpdelayPow) * damage0m / 250.205d + expectDefense) * moreDMGDEF;
         // 최종 적 체력
-        hp = (int)(spDelay * dpsTotal * difficult * moreHp);
+        hp = (int)(spDelay * dpsTotal * moreHp);
         // 최종 적 골드
         dropGold = goldPerSec * spDelay * moreGold;
         // 최종 적 방어력
@@ -146,7 +146,8 @@ public class TimeDataManager : MonoBehaviour
         GM.playerData.gold = initGold;
         GM.shopManager.Refresh();
 
-        while (sec < 1800)
+        // 최대 40분까지
+        while (sec < 2400)
         {
             CalculateValue(sec);
             yield return Util.wait1sec;

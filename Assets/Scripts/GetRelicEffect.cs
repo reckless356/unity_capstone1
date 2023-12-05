@@ -57,7 +57,7 @@ public class GetRelicEffect : MonoBehaviour
 
         portrait.sprite = GM.relicDropsSpawner.sprites[index];
         relicName.text = GM.data.relicDatas[index].name;
-        info.text = GM.data.relicDatas[index].info;
+        info.text = GM.data.relicDatas[index].GetInfo();
         myScript.time = (GM.data.relicDatas[index].info.Length / 20) + 1;
         
         EnqueueItem(myScript);

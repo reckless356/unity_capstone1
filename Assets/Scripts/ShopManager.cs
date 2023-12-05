@@ -157,7 +157,7 @@ public class ShopManager : MonoBehaviour
 
                 if (buyFlag == 2)
                 {
-                    currentPrice = (int)(currentPrice * (1 - RM.lastDiscount));
+                    currentPrice = Mathf.RoundToInt(currentPrice * (1 - RM.lastDiscount));
                 }
             }
             summonPrice[i] = currentPrice;

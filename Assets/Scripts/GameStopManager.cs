@@ -5,6 +5,7 @@ using UnityEngine;
 public class GameStopManager : MonoBehaviour
 {
     public int uiStack;
+    public float defaultSpeed = 1.0f;
   
     public void AddStopUI(){
         uiStack++;
@@ -14,7 +15,7 @@ public class GameStopManager : MonoBehaviour
     public void MinusStopUI(){
         uiStack--;
         if(uiStack == 0){
-            Time.timeScale = 1.0f;
+            Time.timeScale = defaultSpeed;
         }
     }
 }

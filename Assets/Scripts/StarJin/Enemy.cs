@@ -44,6 +44,12 @@ public class Enemy : Entity
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
+
+        // Z와 P를 동시에 누르면 적 사망
+        if(Input.GetKey(KeyCode.Z) && Input.GetKeyDown(KeyCode.P))
+        {
+            Die();
+        }
     }
 
     protected override void OnEnable()

@@ -135,13 +135,13 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(damageM, 0.75f, plus);
                 break;
             case Data.RelicIndex.Needle: // case 13
-                AllSummons(damageA, 10, plus);
+                AllSummons(damageA, 12, plus);
                 break;
             case Data.RelicIndex.Spear: // case 14
-                AllSummons(damageA, 30, plus);
+                AllSummons(damageA, 40, plus);
                 break;
             case Data.RelicIndex.SpearOfLonginus: // case 15
-                AllSummons(damageA, 100, plus);
+                AllSummons(damageA, 150, plus);
                 break;
             case Data.RelicIndex.WoodenShield: // case 16
                 AllSummons(defenseA, 1, plus);
@@ -155,10 +155,10 @@ public partial class RelicManager : MonoBehaviour
                 TypeSummons(Data.SummonType.melee, defenseA, 3, plus);
                 break;
             case Data.RelicIndex.AresGodOfWar: // case 19
-                AllSummons(damageM, 1.00f, plus);
-                AllSummons(damageA, 300, plus);
-                AllSummons(defenseA, 6, plus);
-                TypeSummons(Data.SummonType.melee, defenseA, 4, plus);
+                AllSummons(damageM, 1.50f, plus);
+                AllSummons(damageA, 500, plus);
+                AllSummons(defenseA, 7, plus);
+                TypeSummons(Data.SummonType.melee, defenseA, 5, plus);
                 break;
             case Data.RelicIndex.RubberHammer: // case 20
                 TypeSummons(Data.SummonType.melee, powerM, 0.25f, plus);
@@ -233,17 +233,20 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.PerfectTeamWork: // case 33
                 AllSummons(hpM, 0.30f, plus);
                 AllSummons(defenseM, 0.30f, plus);
-                AllSummons(critA, 0.25f, plus);
-                AllSummons(moveSpeedM, 0.20f, plus);
-                AllSummons(attackSpeedM, 0.20f, plus);
+                AllSummons(critA, 0.30f, plus);
+                AllSummons(moveSpeedM, 0.30f, plus);
+                AllSummons(attackSpeedM, 0.30f, plus);
                 break;
             case Data.RelicIndex.SmallGiant: // case 34
-                CostSummons(1, hpM, 0.60f, plus);
-                CostSummons(2, hpM, 0.40f, plus);
-                CostSummons(3, hpM, 0.20f, plus);
+                CostSummons(1, hpM, 0.40f, plus);
+                CostSummons(2, hpM, 0.20f, plus);
+                CostSummons(3, hpM, 0.10f, plus);
+                CostSummons(1, attackSpeedM, 0.40f, plus);
+                CostSummons(2, attackSpeedM, 0.20f, plus);
+                CostSummons(3, attackSpeedM, 0.10f, plus);
                 break;
             case Data.RelicIndex.SmallArmor: // case 35
-                CostSummons(1, defenseA, 4, plus);
+                CostSummons(1, defenseA, 3, plus);
                 CostSummons(2, defenseA, 2, plus);
                 CostSummons(3, defenseA, 1, plus);
                 break;
@@ -261,9 +264,12 @@ public partial class RelicManager : MonoBehaviour
                     isSmallFood = true;
                     SetSmallFood(0.4f, 0.7f, 0.85f, 1);
                 }
-                CostSummons(1, hpM, 1.00f, plus);
-                CostSummons(2, hpM, 0.50f, plus);
-                CostSummons(3, hpM, 0.25f, plus);
+                CostSummons(1, hpM, 0.80f, plus);
+                CostSummons(2, hpM, 0.40f, plus);
+                CostSummons(3, hpM, 0.20f, plus);
+                CostSummons(1, attackSpeedM, 0.80f, plus);
+                CostSummons(2, attackSpeedM, 0.40f, plus);
+                CostSummons(3, attackSpeedM, 0.20f, plus);
                 CostSummons(1, defenseA, 6, plus);
                 CostSummons(2, defenseA, 4, plus);
                 CostSummons(3, defenseA, 2, plus);
@@ -280,7 +286,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Guv: // case 39
                 //GM.listControl.flagMVU = true;
-                mvR = 0.20f;
+                mvR = 0.15f;
                 mvUnit = GM.listControl.FindDpsUnit();
                 IndexSummons(mvUnit, damageM, mvR, plus);
                 IndexSummons(mvUnit, attackSpeedM, mvR, plus);
@@ -303,7 +309,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.LegendarySummon: // case 40
-                mvR = 0.30f;
+                mvR = 0.25f;
                 IndexSummons(mvUnit, damageM, mvR, plus);
                 IndexSummons(mvUnit, attackSpeedM, mvR, plus);
                 IndexSummons(mvUnit, hpM, mvR, plus);
@@ -360,19 +366,20 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.SummonDiscount:
+                summonDiscount += 0.1f * plus;
+                relicDiscount -= 0.05f * plus;
                 if (get)
                 {
                     isDiscount = true;
-                    summonDiscount = 0.1f;
                     GM.shopManager.Refresh();
                 }
                 break;
 
             case Data.RelicIndex.RelicDiscount:
+                relicDiscount += 0.15f * plus;
                 if (get)
                 {
                     isDiscount = true;
-                    relicDiscount = 0.15f;
                     GM.shopManager.Refresh();
                 }
                 break;
@@ -387,11 +394,11 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.SpecialDiscountEvent:
+                summonDiscount += 0.15f * plus;
+                relicDiscount += 0.15f * plus;
                 if (get)
                 {
                     isDiscount = true;
-                    summonDiscount = 0.15f;
-                    relicDiscount = 0.15f;
                     lastDiscount = 0.35f;
                     GM.shopManager.Refresh();
                 }
@@ -459,6 +466,9 @@ public partial class RelicManager : MonoBehaviour
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
 
+                summonDiscount += 0.20f * plus;
+                relicDiscount += 0.20f * plus;
+
                 if (get)
                 {
                     // 이자 코루틴 시작
@@ -476,8 +486,6 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isDiscount = true;
-                    summonDiscount = 0.2f;
-                    relicDiscount = 0.2f;
                     lastDiscount = 0.4f;
                     GM.shopManager.Refresh();
 
@@ -687,7 +695,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.HighRiseBuilding:
-                Data.LevelDataBonus.maxSummonA += 16 * (int)plus;
+                Data.LevelDataBonus.maxSummonA += 18 * (int)plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
@@ -771,7 +779,6 @@ public partial class RelicManager : MonoBehaviour
                 mhUnit = GM.listControl.MostHavingUnit(out int num);
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);
-                SpecificSummons(mhUnit, attackSpeedM, mhR * 0.5f, plus);
 
                 if (get)
                 {
@@ -783,7 +790,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.LargeFamily: // case 85
-                allR = 0.4f;
+                allR = 0.3f;
                 AllUnit(plus);
                 break;
 
@@ -792,7 +799,6 @@ public partial class RelicManager : MonoBehaviour
                 mhR = 1.5f;
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);
-                SpecificSummons(mhUnit, attackSpeedM, mhR * 0.5f, plus);
 
                 allR = 0.5f;
                 AllUnit(plus);
@@ -824,7 +830,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Restart: // case 89
-                if (get) GM.listControl.SellAllUnit(2);
+                if (get) GM.listControl.SellAllUnit(1.5f);
                 break;
         }
     }
