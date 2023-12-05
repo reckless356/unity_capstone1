@@ -379,7 +379,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parent: {fileID: 40679314}
   relicpanel: {fileID: 7493904733812594566, guid: d9192f015447e934b8fb47fce5c72b53, type: 3}
-  stack: 0
 --- !u!114 &75581840 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6752201077681389126, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
@@ -4971,6 +4970,18 @@ PrefabInstance:
     - target: {fileID: 4674519643746534264, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4868371247179373898, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4868371247179373898, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4868371247179373898, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4957391015667359857, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
       propertyPath: m_AnchorMax.y
