@@ -17,6 +17,8 @@ public class Indicator : MonoBehaviour
         indicator.transform.SetParent(null);
     }
 
+    const float offsetLR = 0.08f;
+    const float offsetUD = 0.125f;
     void Update()
     {
         if (indicator)
@@ -29,7 +31,7 @@ public class Indicator : MonoBehaviour
             else
             {
                 indicator.SetActive(true);
-                Vector3 screenEgde = GM.cam.ViewportToWorldPoint(new Vector3(Mathf.Clamp(targetViewportPosition.x, 0.1f, 0.9f), Mathf.Clamp(targetViewportPosition.y, 0.1f, 0.9f), targetViewportPosition.z));
+                Vector3 screenEgde = GM.cam.ViewportToWorldPoint(new Vector3(Mathf.Clamp(targetViewportPosition.x, offsetLR, 1 - offsetLR), Mathf.Clamp(targetViewportPosition.y, offsetUD, 1 - offsetUD), targetViewportPosition.z));
                 indicator.transform.position = new Vector2(screenEgde.x, screenEgde.y);
 
                 float distance = Vector2.Distance(transform.position, GM.playerPos);

@@ -130,7 +130,7 @@ public class SummonRanger : Summon
                     Quaternion rotation = Quaternion.Euler(0, 0, angle * i);
                     Vector3 rotatedAttackDir = rotation * attackDir;
 
-                    if (stat.name == "mage")
+                    if (stat.index == Data.SummonIndex.mage)
                     {
                         projIndex += a;
                         a *= -1;

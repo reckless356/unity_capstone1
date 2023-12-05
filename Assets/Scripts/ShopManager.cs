@@ -289,6 +289,7 @@ public class ShopManager : MonoBehaviour
                     GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21));
                 }
                 buyButton[buttonIndex].interactable = false;
+                GM.audioManager.PlaySfx(AudioManager.Sfx.purchaseSummon);
                 buyFlag++;
                 if (buyFlag == 3)
                 {
@@ -328,6 +329,7 @@ public class ShopManager : MonoBehaviour
 
             sellParticle.Clear();
             sellParticle.Play();
+            GM.audioManager.PlaySfx(AudioManager.Sfx.rerollShop);
             StartCoroutine(RerollEffect());
         }else{
             if(playerData.gold < data.levelDatas[playerData.level].rerollCost && doingAnimation1 == false)
@@ -348,6 +350,7 @@ public class ShopManager : MonoBehaviour
         {
             playerData.gold -= data.levelDatas[playerData.level].levelUpCost;
             level.LevelUP();
+            GM.audioManager.PlaySfx(AudioManager.Sfx.levelupShop);
             Refresh();
         }else{
             if(playerData.gold < data.levelDatas[playerData.level].levelUpCost && doingAnimation1 == false)
@@ -361,6 +364,7 @@ public class ShopManager : MonoBehaviour
     IEnumerator FailClickButton(Image curImage, TextMeshProUGUI curText, int idx){
         int flag = 0;
         
+        GM.audioManager.PlaySfx(AudioManager.Sfx.failToBuyReroll);
         curText.color = Color.red;
         while(flag < 40){
             yield return new WaitForSeconds(0.01f);

@@ -63,6 +63,9 @@ public class Drops : MonoBehaviour
 
     void Update()
     {
+        // 왜 동전에만 NaN 에러가 뜰까
+        if(Time.timeScale == 0) return;
+
         // 수집 되었다면
         if (isCollected)
         {
