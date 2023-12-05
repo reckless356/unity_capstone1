@@ -84,8 +84,8 @@ public class ShopPopUp : MonoBehaviour
             hp.text = GM.data.summonDatas[index].star[0].hp.ToString();
             defense.text = GM.data.summonDatas[index].star[0].defense.ToString();
             atk.text = GM.data.summonDatas[index].star[0].damage.ToString();
-            atkSpeed.text = GM.data.summonDatas[index].star[0].attackSpeed.ToString();
-            range.text = GM.data.summonDatas[index].star[0].range.ToString();
+            atkSpeed.text = GM.data.summonDatas[index].star[0].attackSpeed.ToString("F2");
+            range.text = GM.data.summonDatas[index].star[0].range.ToString("F2");
             crit.text = GM.data.summonDatas[index].star[0].crit.ToString();
         }
     }
