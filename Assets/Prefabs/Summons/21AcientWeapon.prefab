@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 22100000, guid: ac8621c7f84a7504bbc36468c76e174f, type: 2}
     - target: {fileID: 5558669919670010972, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Radius
-      value: 1.75
+      value: 1.94
       objectReference: {fileID: 0}
     - target: {fileID: 5687515695870043778, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_Sprite
@@ -86,11 +86,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6833435846521116642, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.889
+      value: 0.977
       objectReference: {fileID: 0}
     - target: {fileID: 6833435846521116642, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.425
+      value: -0.366
       objectReference: {fileID: 0}
     - target: {fileID: 7614272499230036919, guid: aeb52674e40d5484abf52f151061783b, type: 3}
       propertyPath: m_LocalScale.x

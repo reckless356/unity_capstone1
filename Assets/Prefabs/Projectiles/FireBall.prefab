@@ -86,7 +86,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3890156931578665996, guid: d2285e1bd36ac794597664563846a880, type: 3}
       propertyPath: m_Radius
-      value: 0.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4469578757827538969, guid: d2285e1bd36ac794597664563846a880, type: 3}
       propertyPath: m_Sprite
