@@ -166,7 +166,8 @@ public class Boss : Enemy
             GM.bossSpawner.BossKilled();
             GM.playerSummon.combatBoss = null;
 
-            if (GM.endingControl.bossNum++ == 3)
+            GM.endingControl.bossNum++;
+            if (GM.endingControl.bossNum == 3)
             {
                 GM.endingControl.isWin = true;
                 GM.endingControl.PrintEnding();
