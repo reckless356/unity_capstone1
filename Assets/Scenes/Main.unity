@@ -1992,7 +1992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1325976259547982783, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1422224087998356888, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: exitButton
@@ -3496,6 +3496,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 601999759778693240, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745959540951790930, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1745959540951790930, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2641719158922032893, guid: 4d801999d5f8f224b931c6bb1cecdf4d, type: 3}

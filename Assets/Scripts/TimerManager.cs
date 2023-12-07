@@ -32,7 +32,7 @@ public class TimerManager : MonoBehaviour
     {
         while (curTime <= 1800)
         {
-            if (curTime == 60) GM.bossSpawner.StartCoroutine(GM.bossSpawner.StartEliteRoutine());
+            if (curTime == 0) GM.bossSpawner.StartCoroutine(GM.bossSpawner.StartEliteRoutine());
 
             if (curTime != 0 && curTime % 600 == 0)
             {

@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 131122688243418793, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.11999512
+      objectReference: {fileID: 0}
     - target: {fileID: 881971821469208083, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.8
@@ -136,6 +140,14 @@ PrefabInstance:
       propertyPath: m_text
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 3859983795158170167, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3859983795158170167, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 5.43
+      objectReference: {fileID: 0}
     - target: {fileID: 4380484685749325828, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Radius
       value: 2.78
@@ -184,6 +196,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5411535788813359017, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5411535788813359017, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5688788584885144995, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.16
@@ -208,6 +228,22 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: 6de00cb5119c7094fafed9e3150c8db8, type: 2}
+    - target: {fileID: 7820006864131153765, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 7820006864131153765, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.004752
+      objectReference: {fileID: 0}
+    - target: {fileID: 7820006864131153765, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.011
+      objectReference: {fileID: 0}
+    - target: {fileID: 7820006864131153765, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.011
+      objectReference: {fileID: 0}
     - target: {fileID: 7832781974704968620, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_LocalPosition.y
       value: -1.24

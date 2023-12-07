@@ -201,6 +201,7 @@ public class Entity : MonoBehaviour
 
     protected float prevAttackSpeedM = 1;
     protected float animTimeM = 1;
+    const float warningRatio = 0.8f;
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
     protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0, int critDamage = 200)
     {
@@ -224,6 +225,7 @@ public class Entity : MonoBehaviour
         for (int ac = 0; ac < 3; ac++)
         {
             if (attackAnimTime[ac] == 0) break;
+            if (isNamed) StartCoroutine(attackArea.AreaWarning(attackAnimTime[ac] * animTimeM * warningRatio));
             yield return new WaitForSeconds(attackAnimTime[ac] * animTimeM);
             attackFinish -= attackAnimTime[ac] * animTimeM;
 
@@ -321,7 +323,7 @@ public class Entity : MonoBehaviour
         if (isPlayer)
         {
             int expectHp = curHp - realDamage;
-            if(expectHp < 0) expectHp = 0;
+            if (expectHp < 0) expectHp = 0;
 
             float x = (float)expectHp / maxHp;
             float resist = -0.5f * (x - 1) * (x - 1) + 1;
@@ -445,12 +447,15 @@ public class Entity : MonoBehaviour
         isImmune = false;
     }
 
+    // 보스는 한 프레임에 여러 코인 생성 허용
+    const int bossFrameCoin = 3;
     /// <summary> type 0 = 일반몹, 1 = 유물능력, 2 = 네임드 </summary>
     public IEnumerator DropCoin(float goldTotal, int type, int coinValue = -1, bool bloody = false)
     {
         float power = 0, groundDistance = 0;
         int maxValue = 0;
         int coinGold;
+        int frameCoin = 0;
 
         switch (type)
         {
@@ -467,7 +472,7 @@ public class Entity : MonoBehaviour
             // 네임드
             case 2:
                 maxValue = coinValue == -1 ? 5 : coinValue;
-                power = Mathf.Sqrt(goldTotal) * 0.06f;
+                power = Mathf.Sqrt(goldTotal / maxValue) * 0.12f;
                 break;
         }
 
@@ -493,8 +498,8 @@ public class Entity : MonoBehaviour
                     break;
             }
 
-            // 600개가 넘는 코인을 생성하려 한다면 코인 1개의 가치를 늘리자
-            if (goldTotal / maxValue > 600) maxValue *= 2;
+            // 600개가 넘는 코인을 생성하려 한다면 코인 1개의 가치를 늘리자, 보스는 제외
+            if (type != 2 && goldTotal / maxValue > 600) maxValue = Mathf.RoundToInt(maxValue * 1.5f);
 
             // 남은 골드가 코인 1개보다 많으면 코인 1개 생성
             if (goldTotal > maxValue)
@@ -528,7 +533,17 @@ public class Entity : MonoBehaviour
             var poolIndex = bloody ? PoolManager.PoolIndex.bloodyCoin : PoolManager.PoolIndex.coin;
             var coin = GM.pool.Get(poolIndex, pos);
             Dictionaries.gameobjectDropsDict[coin].InitiateCoin(groundDistance, (int)coinGold, power * 1.8f, power * 3);
-            yield return null;
+
+
+            if (type != 2)
+                yield return null;
+            else if (frameCoin >= bossFrameCoin)
+            {
+                frameCoin = 0;
+                yield return null;
+            }
+            else frameCoin++;
+
         }
     }
 }

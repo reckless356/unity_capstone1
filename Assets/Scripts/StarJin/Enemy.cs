@@ -40,13 +40,24 @@ public class Enemy : Entity
         base.Start();
     }
 
+    protected override void Update()
+    {
+        base.Update();
+
+        // 플레이어에 붙어서 멈춰있을때는 Collision을 감지 못하므로 여기서 공격 실행
+        if (isPlayerTouching && !Util.Cooldown(attackSpeed, ref endAttackCooltime))
+        {
+            StartCoroutine(Attack(damage, power, multi, summonLayer));
+        }
+    }
+
     // Update is called once per frame
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
 
         // Z와 P를 동시에 누르면 적 사망
-        if(Input.GetKey(KeyCode.Z) && Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKey(KeyCode.Z) && Input.GetKeyDown(KeyCode.P))
         {
             Die();
         }
@@ -97,7 +108,7 @@ public class Enemy : Entity
                     boostDuration = GM.timeDataManager.boostOrigin * 0.5f;
                     break;
                 case SpawnSeedManager.Special.anger:
-                    damage = (int)(damage * 1.5f);
+                    damage = (int)(damage * 2f);
                     attackSpeed *= 1.5f;
                     power *= 1.5f;
                     break;
@@ -200,17 +211,28 @@ public class Enemy : Entity
         }
     }
 
+    public bool isPlayerTouching = false;
     // 충돌시 공격
     private void OnCollisionStay2D(Collision2D other)
     {
         // 소환수와의 충돌만 감지
         if (!(other.gameObject.CompareTag("Summon") || other.gameObject.CompareTag("Player"))) return;
 
+        if (other.gameObject.CompareTag("Player"))
+            isPlayerTouching = true;
+
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackSpeed, ref endAttackCooltime))
         {
             StartCoroutine(Attack(damage, power, multi, summonLayer));
         }
+    }
+
+    // 플레이어와 떨어지면 호출
+    private void OnCollisionExit2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+            isPlayerTouching = false;
     }
 
     // 피격 (외부에서 호출)

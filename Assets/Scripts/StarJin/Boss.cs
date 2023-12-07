@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Diagnostics;
+using UnityEngine.UI;
 
 public class Boss : Enemy
 {
@@ -13,6 +14,8 @@ public class Boss : Enemy
     bool isMultiAttackAnim = false;
     [SerializeField]
     public bool isElite;
+    [SerializeField]
+    Slider hpSlider;
 
     [SerializeField]
     Indicator indicator;
@@ -47,6 +50,7 @@ public class Boss : Enemy
             if (!Util.Cooldown(healDelay, ref endHealTime))
             {
                 Heal(maxHp / 10);
+                if (isElite) RefreshHpSlider();
             }
         }
 
@@ -63,6 +67,7 @@ public class Boss : Enemy
     public float angerTime = 0;
     const float angerTimeMax = 10;
     const float angerMult = 0.05f;
+    const float touching = 0.001f;
     protected override void Move()
     {
         if (isAttacking) rb.velocity = Vector2.zero;
@@ -78,7 +83,11 @@ public class Boss : Enemy
                 SetIsMoving(true);
 
             if (IsCombatWithMe())
-                Util.MoveToDirection(rb, direction, moveSpeed * (1 + angerTime * angerMult));
+                if (isPlayerTouching)
+                    rb.velocity = Vector2.zero;
+                else
+                    Util.MoveToDirection(rb, direction, moveSpeed * (1 + angerTime * angerMult));
+
             else
                 Util.MoveToDirection(rb, direction, moveSpeed * comebackM);
         }
@@ -112,10 +121,16 @@ public class Boss : Enemy
         return base.Attack(_damage, _power, multi, opponentLayer, crit, critDamage);
     }
 
+    protected void RefreshHpSlider()
+    {
+        if (curHp <= 0) hpSlider.value = 0;
+        else hpSlider.value = curHp / (float)maxHp;
+    }
 
     public override void Attacked(Entity opponent, int _damage, float _power, int crit = 0, int critDamage = 200)
     {
         if (isNamed && !isElite) GM.timerManager.RefreshBossHp(curHp, maxHp);
+        if (isElite) RefreshHpSlider();
 
         // 사망하면 위의 코드가 실행되지 않으므로 순서 중요
         base.Attacked(opponent, _damage, _power, crit, critDamage);
@@ -170,8 +185,14 @@ public class Boss : Enemy
             if (GM.endingControl.bossNum == 3)
             {
                 GM.endingControl.isWin = true;
-                GM.endingControl.PrintEnding();
+                GM.endingControl.StartCoroutine(EndingDelay(5));
             }
         }
+    }
+
+    IEnumerator EndingDelay(int sec)
+    {
+        yield return new WaitForSeconds(sec);
+        GM.endingControl.PrintEnding();
     }
 }
