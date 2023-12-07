@@ -32,7 +32,9 @@ public class Player : Entity
     protected override void Update()
     {
         base.Update();
-        MovePlayer();
+
+        if (!isDied)
+            MovePlayer();
 
         // 1틱 (0.1초) 안에 너무많은 코인을 습득하면 텍스트를 합치자
         if (Time.time > nextTick)
@@ -45,7 +47,7 @@ public class Player : Entity
     // 디버깅용
     private void OnDrawGizmos()
     {
-        if(GM)
+        if (GM)
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(GM.playerPosPredict, 0.5f);

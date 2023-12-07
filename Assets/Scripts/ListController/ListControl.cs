@@ -7,7 +7,6 @@ using JetBrains.Annotations;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System;
-using UnityEditor.SceneManagement;
 using TMPro;
 using System.Dynamic;
 

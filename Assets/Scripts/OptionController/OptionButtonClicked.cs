@@ -9,11 +9,13 @@ public class OptionButtonClicked : MonoBehaviour
 {
     GameManager GM;
 
-    void Start() {
+    void Start()
+    {
         GM = GameManager.instance;
     }
 
-    public void OnOptionButtonClicked() {
+    public void OnOptionButtonClicked()
+    {
         GameObject clickedButton = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject;
 
         if (clickedButton.name == "MVolumeButton")
@@ -28,6 +30,10 @@ public class OptionButtonClicked : MonoBehaviour
         if (clickedButton.name == "Back")
         {
             GM.optionControl.ControlOption();
+        }
+        if (clickedButton.name == "MainMenu" || clickedButton.name == "Exit")
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);
         }
     }
 }

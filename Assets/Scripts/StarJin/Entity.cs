@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Search;
 using UnityEngine;
 
 public class Entity : MonoBehaviour
@@ -328,6 +327,7 @@ public class Entity : MonoBehaviour
             float x = (float)expectHp / maxHp;
             float resist = -0.5f * (x - 1) * (x - 1) + 1;
             realDamage = Mathf.RoundToInt(realDamage * resist);
+            if (realDamage < 1) realDamage = 1;
         }
 
         curHp -= realDamage;

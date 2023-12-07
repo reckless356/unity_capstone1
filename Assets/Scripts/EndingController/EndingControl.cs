@@ -377,5 +377,9 @@ public class EndingControl : MonoBehaviour
         {
             PrintEnding();
         }
+        if ((blackPanel.activeSelf == true) && Input.GetKeyDown(KeyCode.Escape))
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);
+        }
     }
 }

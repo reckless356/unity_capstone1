@@ -139,6 +139,7 @@ public class Boss : Enemy
     protected override void Die()
     {
         bossCircle.StartCoroutine(bossCircle.Appear(false));
+        if (isElite) hpSlider.gameObject.SetActive(false);
         base.Die();
 
         int randomRelic;

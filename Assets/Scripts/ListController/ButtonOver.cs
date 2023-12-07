@@ -5,7 +5,6 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Text.RegularExpressions;
 using System;
-using UnityEditor.SceneManagement;
 using TMPro;
 using System.Dynamic;
 
