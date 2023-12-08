@@ -54,6 +54,7 @@ public class TimeDataManager : MonoBehaviour
     public int relicPrice;
 
     public float scale;
+    public float weight;
     public float moveSpeed;
     public float boostOrigin;
 
@@ -115,9 +116,11 @@ public class TimeDataManager : MonoBehaviour
         // 최종 적 방어력
         defense = dpsPerOne * 0.1d / attackMult * moreDMGDEF;
         // 최종 적 이동속도
-        moveSpeed = (float)(_sec / 1800d * 1.2d + 1);
+        moveSpeed = (float)(_sec / 1800d * 1.3d + 1);
         // 최종 적 크기
         scale = (float)(_sec / 1800d * 0.7d + 1);
+        // 최종 적 무게
+        weight = (float)(_sec / 1800d * 0.5d + 1);
         // 부스터는 3분까지만
         boostOrigin = (float)Math.Max(0, 3 - _sec / 60);
 
@@ -138,6 +141,7 @@ public class TimeDataManager : MonoBehaviour
         for (int i = 0; i < Data.enemyIndexCount; i++)
         {
             data.enemyStats[i].moveSpeed = data.enemyStats[i].moveSpeedM * moveSpeed;
+            data.enemyStats[i].weight = data.enemyStats[i].weightM * weight;
         }
     }
 

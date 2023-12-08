@@ -272,6 +272,7 @@ public class Data : MonoBehaviour
         public float hpM;
         public float defenseM; // 일반 적의 방어 배율
         public float moveSpeedM;
+        public float weightM;
         public float scale = 1;
 
         public int damage;
@@ -327,18 +328,21 @@ public class Data : MonoBehaviour
 
         public void RefreshBonus()
         {
-            maxSummon = maxSummonO + LevelDataBonus.maxSummonA;
-            levelUpCost = (int)Mathf.Round(levelUpCostO * LevelDataBonus.levelUpCostM);
-            rerollCost = (int)Mathf.Round(rerollCostO * LevelDataBonus.rerollCostM);
+            GameManager GM = GameManager.instance;
+
+            maxSummon = maxSummonO + GM.data.levelDataBonus.maxSummonA;
+            levelUpCost = (int)Mathf.Round(levelUpCostO * GM.data.levelDataBonus.levelUpCostM);
+            rerollCost = (int)Mathf.Round(rerollCostO * GM.data.levelDataBonus.rerollCostM);
         }
     }
 
+    public LevelDataBonus levelDataBonus = new LevelDataBonus();
     public class LevelDataBonus
     {
         // Bouns 값
-        public static int maxSummonA = 0;
-        public static float levelUpCostM = 1;
-        public static float rerollCostM = 1;
+        public int maxSummonA = 0;
+        public float levelUpCostM = 1;
+        public float rerollCostM = 1;
     }
 
     [System.Serializable]

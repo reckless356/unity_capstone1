@@ -144,7 +144,7 @@ public class GoogleSheetManager : MonoBehaviour
         {
             { "MULTI", (data, value) => data.multi = int.Parse(value) },
             { "MOVMULT", (data, value) => data.moveSpeedM = float.Parse(value) },
-            { "WEI", (data, value) => data.weight = float.Parse(value) },
+            { "WEI", (data, value) => data.weightM = float.Parse(value) },
             { "HP", (data, value) => data.originHp = int.Parse(value) } ,
             { "DEF", (data, value) => data.defense = int.Parse(value) },
             { "ATK", (data, value) => data.damage = int.Parse(value) },

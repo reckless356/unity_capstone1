@@ -472,7 +472,7 @@ public class Entity : MonoBehaviour
             // 네임드
             case 2:
                 maxValue = coinValue == -1 ? 5 : coinValue;
-                power = Mathf.Sqrt(goldTotal / maxValue) * 0.12f;
+                power = Mathf.Sqrt(goldTotal / maxValue) * 0.18f;
                 break;
         }
 
@@ -494,7 +494,7 @@ public class Entity : MonoBehaviour
                     break;
                 // 네임드
                 case 2:
-                    groundDistance = bodyRadius * (0.6f + UnityEngine.Random.Range(-2f, 2f));
+                    groundDistance = bodyRadius * (0.6f + UnityEngine.Random.Range(-2.2f, 2.2f));
                     break;
             }
 

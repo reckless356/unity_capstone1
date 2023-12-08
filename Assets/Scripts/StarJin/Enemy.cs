@@ -78,7 +78,6 @@ public class Enemy : Entity
         enemyStat = GM.data.enemyStats[(int)index];
         maxHp = enemyStat.hp;
         if (maxHp == 0) maxHp = enemyStat.originHp;
-        curHp = maxHp;
         defense = enemyStat.defense;
         damage = enemyStat.damage;
         attackSpeed = enemyStat.attackSpeed;
@@ -102,6 +101,7 @@ public class Enemy : Entity
                 case SpawnSeedManager.Special.armor:
                     defense *= 2;
                     defense += 2;
+                    maxHp = Mathf.RoundToInt(maxHp * 1.1f);
                     break;
                 case SpawnSeedManager.Special.boots:
                     moveSpeed *= 2f;
@@ -121,7 +121,6 @@ public class Enemy : Entity
             int n = isGiant;
             float sqrt = Mathf.Sqrt(isGiant);
             maxHp *= n;
-            curHp = maxHp;
             defense += 2;
             gold *= n;
             damage = (int)Mathf.Round(damage * sqrt);
@@ -131,6 +130,7 @@ public class Enemy : Entity
         }
         else transform.localScale = scale;
 
+        curHp = maxHp;
         StartCoroutine(InitBoost());
     }
 
