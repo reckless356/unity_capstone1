@@ -774,7 +774,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.TeamUniform: // case 84
-                GM.listControl.flagMHU = true;
+                GM.listControl.flagMHU = get;
                 mhR = 1.0f;
                 mhUnit = GM.listControl.MostHavingUnit(out int num);
                 SpecificSummons(mhUnit, damageM, mhR, plus);
@@ -795,7 +795,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.TribalSociety: // case 86
-                GM.listControl.flagMHU = true;
+                GM.listControl.flagMHU = get;
                 mhR = 1.5f;
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);

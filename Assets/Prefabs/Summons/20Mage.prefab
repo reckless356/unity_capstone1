@@ -83,7 +83,7 @@ PrefabInstance:
     - target: {fileID: 4447958184297534293, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -1337396547, guid: b6c6c3c07f5f87d43b1c0ed0426c3b4d, type: 3}
+      objectReference: {fileID: 1855470382, guid: 292aa87ae20d76e49918a8753ebec09d, type: 3}
     - target: {fileID: 5794334100860528066, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.568
