@@ -281,7 +281,6 @@ public class EndingControl : MonoBehaviour
         }
 
         GameObject summonObj;
-        GameObject tmp;
         Image[] summonImage;
         TextMeshProUGUI[] textInChild;
         Color existColor = new Color(1,1,1,0.2f);
