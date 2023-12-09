@@ -281,6 +281,7 @@ public class EndingControl : MonoBehaviour
         }
 
         GameObject summonObj;
+        GameObject tmp;
         Image[] summonImage;
         TextMeshProUGUI[] textInChild;
         Color existColor = new Color(1,1,1,0.2f);
@@ -297,8 +298,9 @@ public class EndingControl : MonoBehaviour
         for (i=0;i<21;i++) {
             if (summonList[i,0] + summonList[i,1] + summonList[i,2] != 0) {
                 summonObj = Instantiate(summonPrefab, summonContent.transform);
-                summonImage = summonObj.GetComponentsInChildren<Image>();
-                textInChild = summonObj.GetComponentsInChildren<TextMeshProUGUI>();
+                Transform tmpTransform = summonObj.transform.Find("Image");
+                summonImage = tmpTransform.GetComponentsInChildren<Image>();
+                textInChild = tmpTransform.GetComponentsInChildren<TextMeshProUGUI>();
                 textInChild[0].text = GM.data.summonDatas[i].star[0].name;
                 for (j=0;j<3;j++) {
                     summonImage[j*2+2].sprite = summonPortrait[i];
