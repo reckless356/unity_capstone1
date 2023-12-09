@@ -2604,10 +2604,10 @@ MonoBehaviour:
   m_Horizontal: 0
   m_Vertical: 0
   m_MovementType: 1
-  m_Elasticity: 100
+  m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 0
+  m_ScrollSensitivity: 20
   m_Viewport: {fileID: 2795283325726727901}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 0}
@@ -5714,12 +5714,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5414361472859017307, guid: a62ceb65e22166f4a94515f5fd92a1b8, type: 3}
+      propertyPath: m_Elasticity
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5414361472859017307, guid: a62ceb65e22166f4a94515f5fd92a1b8, type: 3}
       propertyPath: m_Horizontal
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5414361472859017307, guid: a62ceb65e22166f4a94515f5fd92a1b8, type: 3}
       propertyPath: m_ScrollSensitivity
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7017761829126240771, guid: a62ceb65e22166f4a94515f5fd92a1b8, type: 3}
       propertyPath: m_Pivot.x
