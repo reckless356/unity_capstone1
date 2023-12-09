@@ -34,6 +34,7 @@ public class SpawnSeedManager : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         StartCoroutine(PlaySeed(spawnSeed));
         StartCoroutine(GM.timerManager.StartTimer());
+        StartCoroutine(GM.relicDropsSpawner.RelicCoditionTimer());
     }
 
     void GenerateNewBlock(List<SpawnBlock> spawnThread, int sec, float spDelay)

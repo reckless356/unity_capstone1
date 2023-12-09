@@ -54,6 +54,7 @@ public class PlayerSummon : MonoBehaviour
         CalculateSummonPositions();
         SmoothCameraMove();
 
+#if UNITY_EDITOR
         // Z 를 눌러서 소환수 하나 추가
         if (Input.GetKeyDown(KeyCode.Z))
             AddSummon((Data.SummonIndex)spawnIndex, 0);
@@ -67,6 +68,8 @@ public class PlayerSummon : MonoBehaviour
         {
             summons[summons.Count - 1].Damaged(10000);
         }
+#endif
+
     }
 
     public float summonPopulation = 0;

@@ -85,6 +85,7 @@ public class GameManager : MonoBehaviour
         //     print(Time.timeScale);
         // }
 
+#if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.Alpha9))
         {
             Time.timeScale *= 2;
@@ -96,6 +97,7 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 1f;
             print(Time.timeScale);
         }
+#endif
 
         // if (Input.GetKeyDown(KeyCode.C))
         // {
