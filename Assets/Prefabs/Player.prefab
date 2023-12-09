@@ -390,7 +390,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 1.5
-  gold: 20
+  gold: 0
   level: 1
   maxLevel: 15
   hpM15: 1.2
