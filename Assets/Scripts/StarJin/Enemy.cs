@@ -56,11 +56,13 @@ public class Enemy : Entity
     {
         base.FixedUpdate();
 
+#if UNITY_EDITOR
         // Z와 P를 동시에 누르면 적 사망
         if (Input.GetKey(KeyCode.Z) && Input.GetKeyDown(KeyCode.P))
         {
             Die();
         }
+#endif
     }
 
     protected override void OnEnable()

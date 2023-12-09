@@ -60,10 +60,7 @@ public class GoogleSheetManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.U))
-        {
-            data.summonDatas[0].star[0].cost = 100;
-        }
+
     }
 
     void SheetToSummonData(string tsv)

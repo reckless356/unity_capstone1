@@ -25,9 +25,11 @@ public class BossSpawner : MonoBehaviour
 
     void Update()
     {
+#if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.B)) SpawnBoss(spawnIndex % 3);
         if (Input.GetKeyDown(KeyCode.H)) SpawnElite(spawnIndex % 11);
         if (Input.GetKeyDown(KeyCode.N)) spawnIndex++;
+#endif
     }
 
     public void EliteKilled()

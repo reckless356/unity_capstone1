@@ -40,11 +40,11 @@ public class RelicDropsSpawner : MonoBehaviour
 
         while (sec <= 1800)
         {
-            DisableRelic(Data.RelicIndex.SummoningRitual, 5);
-            DisableRelic(Data.RelicIndex.LoanShark, 19);
+            DisableRelic(Data.RelicIndex.SummoningRitual, 10);
             DisableRelic(Data.RelicIndex.StolenTreasure, 19);
-            DisableRelic(Data.RelicIndex.BountyHunter, 19);
-            DisableRelic(Data.RelicIndex.Restart, 20);
+            DisableRelic(Data.RelicIndex.Restart, 19);
+            DisableRelic(Data.RelicIndex.BountyHunter, 21);
+            DisableRelic(Data.RelicIndex.LoanShark, 24);
 
             yield return Util.wait1sec;
             sec++;
