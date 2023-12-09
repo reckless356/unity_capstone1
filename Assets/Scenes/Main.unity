@@ -4367,9 +4367,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 79717052680086187, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_text
-      value: "\uBA54\uC778\uBA54\uB274(Esc)"
+    - target: {fileID: 1023460145118768064, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
+      propertyPath: m_Elasticity
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1023460145118768064, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
+      propertyPath: m_ScrollSensitivity
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4603485311434968090, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
       propertyPath: m_Camera
@@ -4459,13 +4463,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: EndingCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 8065663776547067931, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_IsActive
-      value: 0
+    - target: {fileID: 5907052693904651781, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
+      propertyPath: m_Elasticity
+      value: 0.1
       objectReference: {fileID: 0}
-    - target: {fileID: 8962076819910579978, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_Alpha
-      value: 0
+    - target: {fileID: 5907052693904651781, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
+      propertyPath: m_ScrollSensitivity
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5541,6 +5545,18 @@ PrefabInstance:
     - target: {fileID: 9159730241183385711, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -20
+      objectReference: {fileID: 0}
+    - target: {fileID: 9173441902490485296, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
+      propertyPath: green.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9173441902490485296, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
+      propertyPath: purple.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9173441902490485296, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
+      propertyPath: yellow.a
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
