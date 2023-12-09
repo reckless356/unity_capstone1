@@ -92,7 +92,7 @@ public class Drops : MonoBehaviour
             }
             pullSpeed *= 1.02f;
         }
-        else if (Time.time > limitTime)
+        else if (Time.time > limitTime && dropsType != DropsType.relic)
             Collected(GM.player.transform);
     }
 

@@ -3628,6 +3628,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: InfoCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4172975076347290168, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
+      propertyPath: m_ScrollSensitivity
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8152668547609660567, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -4337,6 +4341,14 @@ PrefabInstance:
     - target: {fileID: 6923762161343892748, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
       propertyPath: m_Name
       value: ListCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 7175568375774878967, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
+      propertyPath: m_Elasticity
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7175568375774878967, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
+      propertyPath: m_ScrollSensitivity
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

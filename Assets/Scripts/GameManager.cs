@@ -73,18 +73,19 @@ public class GameManager : MonoBehaviour
     private void Update() {
         playerPos = player.transform.position;
 
-        if(Input.GetKeyDown(KeyCode.UpArrow))
-        {
-            Time.timeScale += 0.1f;
-            print(Time.timeScale);
-        }
+        // if(Input.GetKeyDown(KeyCode.UpArrow))
+        // {
+        //     Time.timeScale += 0.1f;
+        //     print(Time.timeScale);
+        // }
 
-        if (Input.GetKeyDown(KeyCode.DownArrow))
-        {
-            Time.timeScale -= 0.1f;
-            print(Time.timeScale);
-        }
+        // if (Input.GetKeyDown(KeyCode.DownArrow))
+        // {
+        //     Time.timeScale -= 0.1f;
+        //     print(Time.timeScale);
+        // }
 
+#if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.Alpha9))
         {
             Time.timeScale *= 2;
@@ -96,12 +97,13 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 1f;
             print(Time.timeScale);
         }
+#endif
 
-        if (Input.GetKeyDown(KeyCode.C))
-        {
-            Vector2 mousePosition = Input.mousePosition;
-            Vector2 worldMousePosition = cam.ScreenToWorldPoint(mousePosition);
-            pool.Get(PoolManager.PoolIndex.coin, worldMousePosition);
-        }
+        // if (Input.GetKeyDown(KeyCode.C))
+        // {
+        //     Vector2 mousePosition = Input.mousePosition;
+        //     Vector2 worldMousePosition = cam.ScreenToWorldPoint(mousePosition);
+        //     pool.Get(PoolManager.PoolIndex.coin, worldMousePosition);
+        // }
     }
 }

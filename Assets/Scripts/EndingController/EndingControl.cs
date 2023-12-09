@@ -374,10 +374,13 @@ public class EndingControl : MonoBehaviour
 
     void Update()
     {
+#if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.K))
         {
             PrintEnding();
         }
+#endif
+
         if ((blackPanel.activeSelf == true) && Input.GetKeyDown(KeyCode.Escape))
         {
             UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);

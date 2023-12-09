@@ -184,7 +184,7 @@ public class ListControl : MonoBehaviour
     {
         int randomValue;
 
-        randomValue = UnityEngine.Random.Range(18, 20);
+        randomValue = UnityEngine.Random.Range(18, 21);
         playerSummon.AddSummon((Data.SummonIndex)randomValue, _star, GM.playerPos, data.summonDatas[randomValue].star[_star].price);
     }
 
@@ -201,7 +201,7 @@ public class ListControl : MonoBehaviour
                     for (k = summonList[i, j].Count - 1; k >= 0; k--)
                     {
                         Summon cur = summonList[i, j][k];
-                        cur.Sell((int)(cur.boughtPrice * _sellPercent));
+                        cur.Sell((int)(cur.boughtPrice * _sellPercent), false);
                     }
                 }
             }

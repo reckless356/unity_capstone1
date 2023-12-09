@@ -67,6 +67,7 @@ public partial class RelicManager : MonoBehaviour
         {
             // 먹었다면 드랍 풀에서 1개 제거
             GM.data.relicDatas[(int)index].dropNum--;
+            GM.relicDropsSpawner.SetRandomSeed(GM.data.relicDatas[(int)index].grade);
             ownedRelic[(int)index] += 1;
             GM.endingControl.relicNum++;
         }
@@ -135,13 +136,13 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(damageM, 0.75f, plus);
                 break;
             case Data.RelicIndex.Needle: // case 13
-                AllSummons(damageA, 12, plus);
+                AllSummons(damageA, 10, plus);
                 break;
             case Data.RelicIndex.Spear: // case 14
-                AllSummons(damageA, 40, plus);
+                AllSummons(damageA, 30, plus);
                 break;
             case Data.RelicIndex.SpearOfLonginus: // case 15
-                AllSummons(damageA, 150, plus);
+                AllSummons(damageA, 100, plus);
                 break;
             case Data.RelicIndex.WoodenShield: // case 16
                 AllSummons(defenseA, 1, plus);
@@ -329,7 +330,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.HalfPriceCoupon:
-                Data.LevelDataBonus.rerollCostM -= 0.5f * plus;
+                GM.data.levelDataBonus.rerollCostM -= 0.5f * plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
@@ -352,7 +353,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.LargeShoppingMall:
-                Data.LevelDataBonus.rerollCostM -= 0.5f * plus;
+                GM.data.levelDataBonus.rerollCostM -= 0.5f * plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
@@ -462,7 +463,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.HermesGodOfCommerce: // case 53
                 interestDelay = 2;
-                Data.LevelDataBonus.rerollCostM -= 0.5f * plus;
+                GM.data.levelDataBonus.rerollCostM -= 0.5f * plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
 
@@ -517,7 +518,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.SilverMine:
                 if (get)
                 {
-                    if (!isSilverMining) StartCoroutine(SilverMine(30, 4));
+                    if (!isSilverMining) StartCoroutine(SilverMine(30, 2));
                 }
                 else isSilverMining = false;
 
@@ -532,7 +533,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenMine:
                 if (get)
                 {
-                    if (!isGoldenMining) StartCoroutine(GoldenMine(30, 7));
+                    if (!isGoldenMining) StartCoroutine(GoldenMine(30, 4));
                 }
                 else isGoldenMining = false;
 
@@ -681,21 +682,21 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Hut:
-                Data.LevelDataBonus.maxSummonA += 3 * (int)plus;
+                GM.data.levelDataBonus.maxSummonA += 3 * (int)plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.House:
-                Data.LevelDataBonus.maxSummonA += 7 * (int)plus;
+                GM.data.levelDataBonus.maxSummonA += 7 * (int)plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.HighRiseBuilding:
-                Data.LevelDataBonus.maxSummonA += 18 * (int)plus;
+                GM.data.levelDataBonus.maxSummonA += 18 * (int)plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
@@ -714,7 +715,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.EfficientLearning:
-                Data.LevelDataBonus.levelUpCostM -= 0.4f * plus;
+                GM.data.levelDataBonus.levelUpCostM -= 0.4f * plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
@@ -722,7 +723,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.InfinitePotential:
                 if (get) GM.playerData.maxLevel = 20;
-                Data.LevelDataBonus.levelUpCostM -= 0.5f * plus;
+                GM.data.levelDataBonus.levelUpCostM -= 0.5f * plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
@@ -774,7 +775,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.TeamUniform: // case 84
-                GM.listControl.flagMHU = true;
+                GM.listControl.flagMHU = get;
                 mhR = 1.0f;
                 mhUnit = GM.listControl.MostHavingUnit(out int num);
                 SpecificSummons(mhUnit, damageM, mhR, plus);
@@ -795,7 +796,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.TribalSociety: // case 86
-                GM.listControl.flagMHU = true;
+                GM.listControl.flagMHU = get;
                 mhR = 1.5f;
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);
