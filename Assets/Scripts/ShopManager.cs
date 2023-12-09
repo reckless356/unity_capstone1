@@ -413,31 +413,33 @@ public class ShopManager : MonoBehaviour
         }
     }
     void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            OnRerollButtonClick();
-        }
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            OnLevelUpButtonClick();
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            if(buyButton[0].interactable == true ){
-                OnBuyButtonClick(0);
+    {   
+        if(Time.timeScale == 1.0f){
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                OnRerollButtonClick();
             }
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            if(buyButton[1].interactable == true ){
-                OnBuyButtonClick(1);
+            if (Input.GetKeyDown(KeyCode.F))
+            {
+                OnLevelUpButtonClick();
             }
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            if(buyButton[2].interactable == true ){
-                OnBuyButtonClick(2);
+            if (Input.GetKeyDown(KeyCode.Alpha1))
+            {
+                if(buyButton[0].interactable == true ){
+                    OnBuyButtonClick(0);
+                }
+            }
+            if (Input.GetKeyDown(KeyCode.Alpha2))
+            {
+                if(buyButton[1].interactable == true ){
+                    OnBuyButtonClick(1);
+                }
+            }
+            if (Input.GetKeyDown(KeyCode.Alpha3))
+            {
+                if(buyButton[2].interactable == true ){
+                    OnBuyButtonClick(2);
+                }
             }
         }
     }
