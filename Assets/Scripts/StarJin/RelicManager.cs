@@ -67,6 +67,7 @@ public partial class RelicManager : MonoBehaviour
         {
             // 먹었다면 드랍 풀에서 1개 제거
             GM.data.relicDatas[(int)index].dropNum--;
+            GM.relicDropsSpawner.SetRandomSeed(GM.data.relicDatas[(int)index].grade);
             ownedRelic[(int)index] += 1;
             GM.endingControl.relicNum++;
         }

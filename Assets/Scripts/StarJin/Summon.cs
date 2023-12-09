@@ -522,25 +522,28 @@ public class Summon : Entity
         Die();
     }
 
-    public virtual void Sell(int sellPrice)
+    public virtual void Sell(int sellPrice, bool isParticle = true)
     {
         liststate = 0;
         isDied = true;
 
         GainGold(sellPrice, 1f);
-        sellParticle.Clear();
-        sellParticle.Play();
+        if (isParticle)
+        {
+            sellParticle.Clear();
+            sellParticle.Play();
+        }
 
         GM.endingControl.sellNum++;
         GM.endingControl.summonList[(int)stat.index, stat.star + 3] += totalDamage;
-        
+
         GM.audioManager.PlaySfx(AudioManager.Sfx.sellSummon);
-        StartCoroutine(Selling());
+        StartCoroutine(Selling(isParticle));
         GM.playerSummon.DeleteSummon(this);
     }
 
 
-    protected virtual IEnumerator Selling()
+    protected virtual IEnumerator Selling(bool isParticle = true)
     {
         bodyCollider.enabled = false;
         for (float f = 1.0f; f > 0; f -= 0.02f)
@@ -550,7 +553,8 @@ public class Summon : Entity
             childSR.color = fadeColor;
             yield return new WaitForSeconds(0.01f);
         }
-        sellParticle.Stop();
+        if (isParticle)
+            sellParticle.Stop();
         gameObject.SetActive(false);
     }
 
@@ -564,7 +568,7 @@ public class Summon : Entity
         var soul = GM.pool.Get(PoolManager.PoolIndex.upgradeSoul, transform.position);
         soul.GetComponent<UpgradeSoul>().SetTarget(target);
         GM.endingControl.summonList[(int)stat.index, stat.star + 3] += totalDamage;
-        
+
         GM.audioManager.PlaySfx(AudioManager.Sfx.upgradeSummon);
         StartCoroutine(Upgrading());
         GM.playerSummon.DeleteSummon(this);

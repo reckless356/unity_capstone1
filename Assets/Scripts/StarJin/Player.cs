@@ -138,14 +138,14 @@ public class Player : Entity
         float horizontal = 0f;
         float vertical = 0f;
 
-        if (Input.GetKey(KeyCode.A))
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
         {
             horizontal = -1f;
             Vector3 scale = spriteTF.localScale;
             scale.x = -1;
             spriteTF.localScale = scale;
         }
-        else if (Input.GetKey(KeyCode.D))
+        else if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
         {
             horizontal = 1f;
             Vector3 scale = spriteTF.localScale;
@@ -153,9 +153,9 @@ public class Player : Entity
             spriteTF.localScale = scale;
         }
 
-        if (Input.GetKey(KeyCode.W))
+        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
             vertical = 1f;
-        else if (Input.GetKey(KeyCode.S))
+        else if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
             vertical = -1f;
 
 

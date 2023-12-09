@@ -84,8 +84,10 @@ public class RelicDropsSpawner : MonoBehaviour
         var relicSR = relic.GetComponentInChildren<SpriteRenderer>();
         relicSR.sprite = sprites[index];
 
-        int grade = (int)GM.data.relicDatas[index].grade;
+        var relicData = GM.data.relicDatas[(int)index];
+        int grade = (int)relicData.grade;
         relicSR.material = gradeMaterials[grade];
+        relicData.dropNum--;
 
         float groundDistance = 0.3f + Random.Range(0, 0.3f);
 
@@ -93,7 +95,7 @@ public class RelicDropsSpawner : MonoBehaviour
     }
 
     // 유물 등장 순서를 정하는 함수
-    int SetRandomSeed(Data.RelicGrade grade)
+    public int SetRandomSeed(Data.RelicGrade grade)
     {
         List<int> all = new List<int>();
         for (int i = 3; i < Data.relicIndexCount; i++)

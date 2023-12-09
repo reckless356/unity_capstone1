@@ -201,7 +201,7 @@ public class ListControl : MonoBehaviour
                     for (k = summonList[i, j].Count - 1; k >= 0; k--)
                     {
                         Summon cur = summonList[i, j][k];
-                        cur.Sell((int)(cur.boughtPrice * _sellPercent));
+                        cur.Sell((int)(cur.boughtPrice * _sellPercent), false);
                     }
                 }
             }
