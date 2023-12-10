@@ -96,6 +96,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 1573321186, guid: fc5a5bcb26b7ab045b88c0c356c9270c, type: 3}
+    - target: {fileID: 5498368795899887213, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
+      propertyPath: m_Radius
+      value: 0.44
+      objectReference: {fileID: 0}
     - target: {fileID: 6328632329600112931, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.209
@@ -106,11 +110,11 @@ PrefabInstance:
       objectReference: {fileID: 22100000, guid: 7ab5255eddc5c184085f1806c08df925, type: 2}
     - target: {fileID: 8330459450137015674, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.08
+      value: 0.097
       objectReference: {fileID: 0}
     - target: {fileID: 8330459450137015674, guid: 4bcc3604e62d1254e87d54596bb22120, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.118
+      value: 0.148
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -226,6 +226,10 @@ public class Entity : MonoBehaviour
             if (attackAnimTime[ac] == 0) break;
             if (isNamed) StartCoroutine(attackArea.AreaWarning(attackAnimTime[ac] * animTimeM * warningRatio));
             yield return new WaitForSeconds(attackAnimTime[ac] * animTimeM);
+
+            // 공격 도중 죽었다면 break
+            if (isDied) yield break;
+
             attackFinish -= attackAnimTime[ac] * animTimeM;
 
             List<Entity> opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);

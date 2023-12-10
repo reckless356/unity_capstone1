@@ -9,6 +9,8 @@ public class AttackArea : MonoBehaviour
 
     [SerializeField]
     SpriteRenderer sr;
+    [SerializeField]
+    Transform parentTF;
 
     public float radius = 0.5f;
     public int maxColliders;
@@ -60,7 +62,8 @@ public class AttackArea : MonoBehaviour
     /// </summary>
     public List<Entity> AttackedEntities(Transform attacker, int multi, LayerMask opponentLayer)
     {
-        int numColliders = Physics2D.OverlapCircleNonAlloc(transform.position, radius, hitColliders, opponentLayer);
+        float _radius = parentTF == null ? radius : radius * Mathf.Abs(parentTF.localScale.x);
+        int numColliders = Physics2D.OverlapCircleNonAlloc(transform.position, _radius, hitColliders, opponentLayer);
         nearestEntities.Clear();
         sameDistances.Clear();
 
