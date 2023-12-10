@@ -8,8 +8,8 @@ using UnityEngine.Rendering;
 
 public partial class RelicManager : MonoBehaviour
 {
-    public int[] ownedRelic = new int[Data.relicIndexCount];
-    public List<RelicEffect>[] ownedEffect = new List<RelicEffect>[Data.relicIndexCount];
+    public int[] ownedRelic;
+    public List<RelicEffect>[] ownedEffect;
 
     // 조합이 지금 가능한지 체크하고, 가능하다면 조합
     IEnumerator CheckCombineFormula(Data.RelicIndex index)

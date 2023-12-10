@@ -26,6 +26,9 @@ public partial class RelicManager : MonoBehaviour
         critDamageA = new StatBonusDelegate(CritDamageABonus);
         lifeStealA = new StatBonusDelegate(LifeStealABonus);
 
+        ownedRelic = new int[Data.relicIndexCount];
+        ownedEffect = new List<RelicEffect>[Data.relicIndexCount];
+
         for (int i = 0; i < Data.relicIndexCount; i++)
         {
             ownedEffect[i] = new List<RelicEffect>();

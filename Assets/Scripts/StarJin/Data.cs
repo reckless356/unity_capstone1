@@ -27,6 +27,7 @@ public class Data : MonoBehaviour
         none0,
         none1,
         none2,
+
         WindBoots,
         WindGloves,
         ProtectionOfWind,
@@ -34,6 +35,11 @@ public class Data : MonoBehaviour
         HeartDiamond,
         BraceletOfLife,
         ProtectionOfLife,
+        Voracity,
+        Trot,
+        HealthyBody,
+        DemterGoddessOfEarth,
+
         WoodenSword,
         LongSword,
         Excalibur,
@@ -44,27 +50,45 @@ public class Data : MonoBehaviour
         SteelShield,
         Aegis,
         AresGodOfWar,
+
         RubberHammer,
         RubberArrow,
         ElasticEquipment,
         LaserPointer,
         SniperScope,
         Sniper,
-        GoldenCollector,
-        GoldenSword,
-        GoldenArmor,
-        GoldenPalace,
         Vanguard,
         Latecomers,
         Scout,
         PerfectTeamWork,
+        NikeGoddessOfVictory,
+
+        GoldenCollector,
+        GoldenSword,
+        GoldenArmor,
+        GoldenPalace,
         SmallGiant,
         SmallArmor,
         SmallFood,
         DwarfCountry,
+        TeamUniform,
+        LargeFamily,
+        TribalSociety,
+        KratosGodOfPower,
+
         SummoningRitual,
         Guv,
         LegendarySummon,
+        Subsidy,
+        Breakthrough,
+        EfficientLearning,
+        InfinitePotential,
+        StolenTreasure,
+        GoldenGoblin,
+        BountyHunter,
+        RichTreasureHunter,
+        ZeusTheKingOfTheGods,
+
         HalfPriceCoupon,
         FreeCoupon,
         Resection,
@@ -78,11 +102,7 @@ public class Data : MonoBehaviour
         SavingsBank,
         InvestmentGenius,
         HermesGodOfCommerce,
-        Voracity,
-        Trot,
-        HealthyBody,
-        SilverMine,
-        GoldenMine,
+
         Larger,
         More,
         Stronger,
@@ -94,26 +114,39 @@ public class Data : MonoBehaviour
         RevengeOfTheSameRace,
         EndlessRevenge,
         NemesisGodOfRevenge,
+
         Hut,
         House,
         HighRiseBuilding,
-        Subsidy,
-        Breakthrough,
-        EfficientLearning,
-        InfinitePotential,
-        StolenTreasure,
-        GoldenGoblin,
-        BountyHunter,
-        RichTreasureHunter,
         Payback,
         OnceMore,
         InfinitePower,
-        TeamUniform,
-        LargeFamily,
-        TribalSociety,
+        EmptyRoom,
+        AbandonedHouse,
+        ForgottenRuin,
+        AbandonedPlanet,
+        ChaosGodOfVoid,
+
+        SilverMine,
+        GoldenMine,
+        ExcavatingRelics,
+        RelicSelection,
+        FragmentShop,
+        RelicExpert,
+
         PiggyBank,
         ThinkAboutItLater,
-        Restart
+        Restart,
+
+        SmallRelicFragments,
+        GreenRelicFragments,
+        BlueRelicsFragments,
+        GreenAlchemy,
+        BlueAlchemy,
+        StrangeSeeds,
+        StrangeSaplings,
+        SmallFruit,
+        WellRipenedFruit
     }
 
     public enum RelicGrade
@@ -130,7 +163,7 @@ public class Data : MonoBehaviour
     public const int bossIndexCount = 3;
     public const int eliteIndexCount = 11;
 
-    public const int relicIndexCount = 90;
+    public const int relicIndexCount = 112;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
@@ -142,7 +175,7 @@ public class Data : MonoBehaviour
     public SummonData[] summonDatas = new SummonData[summonIndexCount];
     public EnemyStat[] enemyStats = new EnemyStat[enemyIndexCount];
     public LevelData[] levelDatas = new LevelData[21];
-    public RelicData[] relicDatas = new RelicData[relicIndexCount];
+    public RelicData[] relicDatas;
 
     private void Awake()
     {
@@ -156,6 +189,7 @@ public class Data : MonoBehaviour
             enemyStats[i] = new EnemyStat();
         }
 
+        relicDatas = new RelicData[relicIndexCount];
         for (int i = 0; i < relicIndexCount; i++)
         {
             relicDatas[i] = new RelicData();
