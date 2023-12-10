@@ -73,7 +73,8 @@ public partial class RelicManager : MonoBehaviour
         }
         else ownedRelic[(int)index] -= 1;
 
-        if (get) {
+        if (get)
+        {
             print($"Get Relic {index}");
             GM.getRelicEffect.AddRelic((int)index);
         }
@@ -145,20 +146,20 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(damageA, 100, plus);
                 break;
             case Data.RelicIndex.WoodenShield: // case 16
-                AllSummons(defenseA, 1, plus);
+                AllSummons(defenseA, 2, plus);
                 break;
             case Data.RelicIndex.SteelShield: // case 17
-                AllSummons(defenseA, 2, plus);
+                AllSummons(defenseA, 4, plus);
                 TypeSummons(Data.SummonType.melee, defenseA, 1, plus);
                 break;
             case Data.RelicIndex.Aegis: // case 18
-                AllSummons(defenseA, 5, plus);
+                AllSummons(defenseA, 9, plus);
                 TypeSummons(Data.SummonType.melee, defenseA, 3, plus);
                 break;
             case Data.RelicIndex.AresGodOfWar: // case 19
                 AllSummons(damageM, 1.50f, plus);
                 AllSummons(damageA, 500, plus);
-                AllSummons(defenseA, 7, plus);
+                AllSummons(defenseA, 12, plus);
                 TypeSummons(Data.SummonType.melee, defenseA, 5, plus);
                 break;
             case Data.RelicIndex.RubberHammer: // case 20
@@ -247,7 +248,7 @@ public partial class RelicManager : MonoBehaviour
                 CostSummons(3, attackSpeedM, 0.10f, plus);
                 break;
             case Data.RelicIndex.SmallArmor: // case 35
-                CostSummons(1, defenseA, 3, plus);
+                CostSummons(1, defenseA, 4, plus);
                 CostSummons(2, defenseA, 2, plus);
                 CostSummons(3, defenseA, 1, plus);
                 break;
@@ -348,7 +349,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     GM.shopManager.isResection = true;
-                    GM.shopManager.resectionPercent = 0.5f;
+                    GM.shopManager.resectionPercent = 0.6f;
                 }
                 break;
 
@@ -362,7 +363,7 @@ public partial class RelicManager : MonoBehaviour
                     isFreeCoupon = true;
                     freeCouponPercent = 0.4f;
                     GM.shopManager.isResection = true;
-                    GM.shopManager.resectionPercent = 0.52f;
+                    GM.shopManager.resectionPercent = 0.7f;
                 }
                 break;
 
@@ -491,27 +492,27 @@ public partial class RelicManager : MonoBehaviour
                     GM.shopManager.Refresh();
 
                     isFreeCoupon = true;
-                    freeCouponPercent = 0.45f;
+                    freeCouponPercent = 0.5f;
                     GM.shopManager.isResection = true;
-                    GM.shopManager.resectionPercent = 0.54f;
+                    GM.shopManager.resectionPercent = 0.8f;
                 }
-                GM.listControl.sellPercent = 0.99f;
+                GM.listControl.sellPercent = 0.95f;
                 break;
 
             case Data.RelicIndex.Voracity:
-                GM.playerData.hpM += 0.4f * plus;
-                GM.playerData.moveSpeedM += -0.1f * plus;
+                GM.playerData.hpM += 0.30f * plus;
+                GM.playerData.moveSpeedM += -0.05f * plus;
                 GM.playerData.RelicRefreshPlayerStat();
                 break;
 
             case Data.RelicIndex.Trot:
-                GM.playerData.moveSpeedM += 0.2f * plus;
+                GM.playerData.moveSpeedM += 0.15f * plus;
                 GM.playerData.RelicRefreshPlayerStat();
                 break;
 
             case Data.RelicIndex.HealthyBody:
-                GM.playerData.hpM += 0.5f * plus;
-                GM.playerData.moveSpeedM += 0.2f * plus;
+                GM.playerData.hpM += 0.4f * plus;
+                GM.playerData.moveSpeedM += 0.18f * plus;
                 GM.playerData.RelicRefreshPlayerStat();
                 break;
 
@@ -833,6 +834,52 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.Restart: // case 89
                 if (get) GM.listControl.SellAllUnit(1.5f);
                 break;
+
+            case Data.RelicIndex.EmptyRoom:
+                emptyBonus += 0.015f * plus;
+                if (get)
+                {
+                    isEmptyRelic = true;
+                    UpdateEmptyPopulation();
+                }
+                break;
+
+            case Data.RelicIndex.AbandonedHouse:
+                emptyBonus += 0.03f * plus;
+                if (get)
+                {
+                    isEmptyRelic = true;
+                    UpdateEmptyPopulation();
+                }
+                break;
+
+            case Data.RelicIndex.ForgottenRuin:
+                emptyBonus += 0.06f * plus;
+                if (get)
+                {
+                    isEmptyRelic = true;
+                    UpdateEmptyPopulation();
+                }
+                break;
+
+            case Data.RelicIndex.AbandonedPlanet:
+                emptyBonus += 0.12f * plus;
+                if (get)
+                {
+                    isEmptyRelic = true;
+                    UpdateEmptyPopulation();
+                }
+                break;
+
+            case Data.RelicIndex.ExcavatingRelics:
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(240, 3));
+                    relicEffect.RefreshEffectInfo(3);
+                }
+                break;
+
         }
     }
 }

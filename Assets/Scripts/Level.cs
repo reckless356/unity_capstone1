@@ -31,6 +31,8 @@ public class Level : MonoBehaviour
 
     public void LevelUP(){
         playerData.level++;
+        if (GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
+
         //levelUpEvent.ActivateEventUI();
         lVEvent.ActiveLevelUpUI();
         GM.playerData.LevelUpPlayerStat();

@@ -106,16 +106,25 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         anim.SetTrigger("Activate");
     }
 
+    public int loopCount = 0;
     public IEnumerator LoopRelic(int delay, int loopLimit = -1)
     {
+        RelicManager RM = GM.relicManager;
         int sec = delay;
-        int loopCount = 0;
+        loopCount = 0;
 
         while (true)
         {
             if (sec == 0)
             {
                 anim.SetTrigger("Activate");
+
+                if (myIndex == Data.RelicIndex.ExcavatingRelics)
+                {
+                    RM.ExcavatingRelic();
+                    RefreshEffectInfo(loopLimit - loopCount - 1);
+                }
+
                 if (++loopCount == loopLimit) break;
             }
             else if (sec < 0) sec = delay - 1;

@@ -49,6 +49,9 @@ public class RelicCombiner : MonoBehaviour
         grade = GM.data.relicDatas[indexes[indexes.Count - 1]].grade;
         anim.SetTrigger("Combine");
         formula = indexes.ToList();
+
+        // 조합 유물을 얻는다
+        GM.relicManager.GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
     }
 
     void InitRelicImage(int relicIndex, Image image)
@@ -95,9 +98,6 @@ public class RelicCombiner : MonoBehaviour
             relicImages[result].color = color;
             yield return new WaitForSeconds(0.01f);
         }
-
-        // 조합 유물을 얻는다
-        GM.relicManager.GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
 
         isCombining = false;
         if (listList.Count >= 1)

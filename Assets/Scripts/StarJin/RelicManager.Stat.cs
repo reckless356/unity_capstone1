@@ -7,7 +7,7 @@ public partial class RelicManager : MonoBehaviour
 {
     GameManager GM;
     public StatBonusDelegate moveSpeedM, hpM, regenM, defenseM, defenseA,
-        damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA;
+        damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA, modifierM;
 
     void Start()
     {
@@ -25,6 +25,7 @@ public partial class RelicManager : MonoBehaviour
         critA = new StatBonusDelegate(CritABonus);
         critDamageA = new StatBonusDelegate(CritDamageABonus);
         lifeStealA = new StatBonusDelegate(LifeStealABonus);
+        modifierM = new StatBonusDelegate(ModifierMBonus);
 
         ownedRelic = new int[Data.relicIndexCount];
         ownedEffect = new List<RelicEffect>[Data.relicIndexCount];
@@ -200,5 +201,10 @@ public partial class RelicManager : MonoBehaviour
     public void LifeStealABonus(Data.SummonStat stat, float bonus)
     {
         stat.statBonus.lifestealA += (int)bonus;
+    }
+
+    public void ModifierMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.modifierM = 1 + bonus;
     }
 }

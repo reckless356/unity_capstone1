@@ -210,4 +210,20 @@ public partial class RelicManager : MonoBehaviour
     public float relicDiscount = 0;
     public float lastDiscount = 0;
     public bool isDiscount = false;
+
+    public float emptyBonus = 0.01f;
+    public bool isEmptyRelic = false;
+    public void UpdateEmptyPopulation()
+    {
+        int emptyNum = GM.shopManager.GetEmptyNum();
+
+        AllSummons(modifierM, emptyNum * emptyBonus, 1);
+    }
+
+    public void ExcavatingRelic()
+    {
+        // 랜덤 파편 얻기
+        int randomFragment = Util.RandomSelect3(1, 1, 1);
+        GetRelic(Data.RelicIndex.SmallRelicFragments + randomFragment);
+    }
 }

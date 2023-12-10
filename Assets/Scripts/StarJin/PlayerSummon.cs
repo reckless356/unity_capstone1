@@ -185,6 +185,7 @@ public class PlayerSummon : MonoBehaviour
 
         RefreshInfos(summon);
         if (GM.relicManager.isSmallFood) RefreshSummonPopulation();
+        if (GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
 
         return summon;
     }
@@ -213,6 +214,7 @@ public class PlayerSummon : MonoBehaviour
 
         RefreshInfos(summon);
         if (GM.relicManager.isSmallFood) RefreshSummonPopulation();
+        if (GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
     }
 
     public IEnumerator UpgradeSummon(Summon summon, int star)

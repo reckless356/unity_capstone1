@@ -242,7 +242,7 @@ public class Data : MonoBehaviour
             hp = (int)Mathf.Round(statOrigin.hp * statBonus.hpM);
             regen = statOrigin.regen * statBonus.regenM;
             defense = (int)Mathf.Round((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
-            damage = (int)Mathf.Round(statOrigin.damage * statBonus.damageM) + statBonus.damageA;
+            damage = (int)Mathf.Round((statOrigin.damage * statBonus.damageM + statBonus.damageA) * statBonus.modifierM);
             attackSpeed = statOrigin.attackSpeed / statBonus.attackSpeedM;
             power = statOrigin.power * statBonus.powerM;
             crit = statOrigin.crit + statBonus.critA;
@@ -272,6 +272,7 @@ public class Data : MonoBehaviour
         public int critA = 0;
         public int critDamageA = 0;
         public int lifestealA = 0;
+        public float modifierM = 1;
     }
 
     // 본래의 스탯 값
@@ -365,6 +366,8 @@ public class Data : MonoBehaviour
             GameManager GM = GameManager.instance;
 
             maxSummon = maxSummonO + GM.data.levelDataBonus.maxSummonA;
+            if(GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
+
             levelUpCost = (int)Mathf.Round(levelUpCostO * GM.data.levelDataBonus.levelUpCostM);
             rerollCost = (int)Mathf.Round(rerollCostO * GM.data.levelDataBonus.rerollCostM);
         }

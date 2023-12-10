@@ -248,6 +248,11 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+    public int GetEmptyNum()
+    {
+        return data.levelDatas[playerData.level].maxSummon - (int)playerSummon.GetSummonCount();
+    }
+
     public void OnBuyButtonClick(int buttonIndex)
     {
         // 구매 후의 소환수 개수가 최대 개수를 넘지 않는지
