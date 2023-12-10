@@ -2094,7 +2094,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3197513606421855366, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: m_ScreenMatchMode
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3197513606421855366, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: m_MatchWidthOrHeight
@@ -4543,7 +4543,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5418445696035876235, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.000061035156
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5618130614360741652, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
       propertyPath: m_Pivot.x
@@ -5010,6 +5010,26 @@ PrefabInstance:
     - target: {fileID: 5014197952701251904, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_SizeDelta.y
       value: 36.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329916888436940772, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: m_Options.m_Options.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329916888436940772, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[2].m_Text
+      value: 1280 x 720
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329916888436940772, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[3].m_Text
+      value: 720 x 480
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329916888436940772, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[4].m_Text
+      value: 720 x 480
+      objectReference: {fileID: 0}
+    - target: {fileID: 5329916888436940772, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[5].m_Text
+      value: 720 x 480
       objectReference: {fileID: 0}
     - target: {fileID: 5383376921005929824, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_AnchorMax.x

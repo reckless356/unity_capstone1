@@ -66,11 +66,7 @@ public class OptionControl : MonoBehaviour
         {
             new Resolution { width = 1920, height = 1080 },
             new Resolution { width = 1600, height = 900 },
-            new Resolution { width = 1280, height = 1024 },
             new Resolution { width = 1280, height = 720 },
-            new Resolution { width = 1024, height = 768 },
-            new Resolution { width = 800, height = 600 },
-            new Resolution { width = 720, height = 480 },
         };
 
         // 선택된 해상도로 변경
