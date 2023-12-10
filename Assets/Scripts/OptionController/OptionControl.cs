@@ -13,6 +13,8 @@ public class OptionControl : MonoBehaviour
     public Slider alphaSliderShop, alphaSliderList;
     public Toggle fullscreenToggle;
     public TMPro.TMP_Dropdown resolutionDropdown;
+    public Transform shopTransform;
+    public Transform listTransform;
 
     void Start() {
         GM = GameManager.instance;
@@ -50,6 +52,9 @@ public class OptionControl : MonoBehaviour
         PlayerPrefs.SetFloat("ShopScaleValue", scaleSliderShop.value);
         PlayerPrefs.SetFloat("ListScaleValue", scaleSliderList.value);
 
+        PlayerPrefs.SetFloat("ShopAlphaValue", alphaSliderShop.value);
+        PlayerPrefs.SetFloat("ListAlphaValue", alphaSliderList.value);
+
         // 변경사항 저장
         PlayerPrefs.Save();
         UpdateOption();
@@ -80,8 +85,26 @@ public class OptionControl : MonoBehaviour
         int savedResolutionIndex = PlayerPrefs.GetInt("ResolutionDropdownValue", 0); // 기본값은 0으로 설정
         ChangeResolution(savedResolutionIndex);
         resolutionDropdown.value = savedResolutionIndex;
+
         bool isFullscreen = PlayerPrefs.GetInt("FullscreenMode", 1) == 1; // 기본값은 true(풀스크린)로 설정
         SetFullscreen(isFullscreen);
         fullscreenToggle.isOn = isFullscreen;
+
+        // 슬라이더 값 불러오기 및 설정
+        float shopScale = PlayerPrefs.GetFloat("ShopScaleValue", 1.0f); // 기본값은 1.0f로 설정
+        scaleSliderShop.value = shopScale;
+        shopTransform.localScale = new Vector3(shopScale, shopScale, 1);
+   
+
+        float listScale = PlayerPrefs.GetFloat("ListScaleValue", 1.0f); // 기본값은 1.0f로 설정
+        scaleSliderList.value = listScale;
+        listTransform.localScale = new Vector3(listScale, 1, 1);
+
+        float shopAlpha = PlayerPrefs.GetFloat("ShopAlphaValue", 0.3f); // 기본값은 1.0f로 설정
+        alphaSliderShop.value = shopAlpha;
+        
+
+        float listAlpha = PlayerPrefs.GetFloat("ListAlphaValue", 0.3f); // 기본값은 1.0f로 설정
+        alphaSliderList.value = listAlpha;
     }
 }
