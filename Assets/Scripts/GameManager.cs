@@ -70,20 +70,14 @@ public class GameManager : MonoBehaviour
         //DontDestroyOnLoad(gameObject);
     }
 
+    private void Start()
+    {
+        // static 사전 초기화
+        Dictionaries.ClearDicts();
+    }
+
     private void Update() {
         playerPos = player.transform.position;
-
-        // if(Input.GetKeyDown(KeyCode.UpArrow))
-        // {
-        //     Time.timeScale += 0.1f;
-        //     print(Time.timeScale);
-        // }
-
-        // if (Input.GetKeyDown(KeyCode.DownArrow))
-        // {
-        //     Time.timeScale -= 0.1f;
-        //     print(Time.timeScale);
-        // }
 
 #if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.Alpha9))
@@ -96,6 +90,11 @@ public class GameManager : MonoBehaviour
         {
             Time.timeScale = 1f;
             print(Time.timeScale);
+        }
+
+        if(Input.GetKeyDown(KeyCode.P))
+        {
+            print(Dictionaries.colliderEnemyDict.Count);
         }
 #endif
 

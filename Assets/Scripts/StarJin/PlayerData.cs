@@ -111,6 +111,7 @@ public class PlayerData : MonoBehaviour
 
             int saving = (int)(gold * _saving);
             gold -= saving;
+            GM.endingControl.goldNum -= saving;
             savingTotal += saving;
             GM.shopManager.Refresh();
             var relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.PiggyBank].FirstOrDefault();
