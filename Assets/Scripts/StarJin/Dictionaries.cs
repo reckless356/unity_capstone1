@@ -15,4 +15,13 @@ public class Dictionaries : MonoBehaviour
 
     /// <summary> 오브젝트에 대응하는 Drops 사전 </summary>
     public static Dictionary<GameObject, Drops> gameobjectDropsDict = new Dictionary<GameObject, Drops>();
+
+    // Dicts 초기화
+    public static void ClearDicts()
+    {
+        colliderSummonDict.Clear();
+        colliderEnemyDict.Clear();
+        colliderDropsDict.Clear();
+        gameobjectDropsDict.Clear();
+    }
 }

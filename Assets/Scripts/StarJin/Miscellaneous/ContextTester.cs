@@ -20,4 +20,11 @@ public class ContextTester : MonoBehaviour
     {
         GM.relicManager.GetRelic(relicIndex);
     }
+
+    public int showMeTheMoney;
+    [ContextMenu("ShowMeTheMoney")]
+    void ShowMeTheMoney()
+    {
+        GM.player.StartCoroutine(GM.player.DropCoin(showMeTheMoney, 1));
+    }
 }
