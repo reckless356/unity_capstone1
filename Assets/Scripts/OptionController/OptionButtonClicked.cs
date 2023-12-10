@@ -24,7 +24,7 @@ public class OptionButtonClicked : MonoBehaviour
         }
         if (clickedButton.name == "Save")
         {
-            GM.optionSControl.SetDefault();
+            GM.optionControl.SaveOptionValue();
             GM.optionControl.ControlOption();
         }
         if (clickedButton.name == "Back")
