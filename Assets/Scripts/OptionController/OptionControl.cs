@@ -15,6 +15,7 @@ public class OptionControl : MonoBehaviour
     public TMPro.TMP_Dropdown resolutionDropdown;
     public Transform shopTransform;
     public Transform listTransform, listTransform2;
+    public CanvasGroup shopCanvas, listCanvas;
 
     void Start() {
         GM = GameManager.instance;
@@ -99,9 +100,11 @@ public class OptionControl : MonoBehaviour
 
         float shopAlpha = PlayerPrefs.GetFloat("ShopAlphaValue", 0.3f); // 기본값은 1.0f로 설정
         alphaSliderShop.value = shopAlpha;
+        shopCanvas.alpha = shopAlpha;
         
 
         float listAlpha = PlayerPrefs.GetFloat("ListAlphaValue", 0.3f); // 기본값은 1.0f로 설정
         alphaSliderList.value = listAlpha;
+        listCanvas.alpha = listAlpha;
     }
 }

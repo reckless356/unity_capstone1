@@ -29,6 +29,7 @@ public class OptionButtonClicked : MonoBehaviour
         }
         if (clickedButton.name == "Back")
         {
+            GM.optionControl.UpdateOption();
             GM.optionControl.ControlOption();
         }
         if (clickedButton.name == "MainMenu" || clickedButton.name == "Exit")
