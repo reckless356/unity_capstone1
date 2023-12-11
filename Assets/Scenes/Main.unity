@@ -2046,7 +2046,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1325976259547982783, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1422224087998356888, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: exitButton
@@ -2521,6 +2521,11 @@ MonoBehaviour:
 --- !u!1 &1916397496 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2397829833154012737, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
+  m_PrefabInstance: {fileID: 3901659523133826374}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &1935824897 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5418445696035876235, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
   m_PrefabInstance: {fileID: 3901659523133826374}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1945904038 stripped
@@ -4883,6 +4888,10 @@ PrefabInstance:
       propertyPath: shopTransform
       value: 
       objectReference: {fileID: 63839959}
+    - target: {fileID: 3339787643167258225, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: listTransform2
+      value: 
+      objectReference: {fileID: 1935824897}
     - target: {fileID: 3404316016567027624, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -5171,6 +5180,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 793124982}
+    - target: {fileID: 8624864744874118628, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8876705187446995264, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_Pivot.x
       value: 0
