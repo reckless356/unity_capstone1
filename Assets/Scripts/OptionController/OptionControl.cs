@@ -36,10 +36,12 @@ public class OptionControl : MonoBehaviour
             canvas.SetActive(!canvas.activeSelf);
         }
         if (canvas.activeSelf == true) {
+            UpdateOption();
             GM.gameStopManager.AddStopUI();
         }
         else {
-             GM.gameStopManager.MinusStopUI();
+            UpdateOption();
+            GM.gameStopManager.MinusStopUI();
         }
     }
 
