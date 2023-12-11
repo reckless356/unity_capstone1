@@ -14,7 +14,8 @@ public class OptionControl : MonoBehaviour
     public Toggle fullscreenToggle;
     public TMPro.TMP_Dropdown resolutionDropdown;
     public Transform shopTransform;
-    public Transform listTransform;
+    public Transform listTransform, listTransform2;
+    public CanvasGroup shopCanvas, listCanvas;
 
     void Start() {
         GM = GameManager.instance;
@@ -95,12 +96,15 @@ public class OptionControl : MonoBehaviour
         float listScale = PlayerPrefs.GetFloat("ListScaleValue", 1.0f); // 기본값은 1.0f로 설정
         scaleSliderList.value = listScale;
         listTransform.localScale = new Vector3(listScale, 1, 1);
+        listTransform2.localScale = new Vector3(1, listScale, 1);
 
         float shopAlpha = PlayerPrefs.GetFloat("ShopAlphaValue", 0.3f); // 기본값은 1.0f로 설정
         alphaSliderShop.value = shopAlpha;
+        shopCanvas.alpha = shopAlpha;
         
 
         float listAlpha = PlayerPrefs.GetFloat("ListAlphaValue", 0.3f); // 기본값은 1.0f로 설정
         alphaSliderList.value = listAlpha;
+        listCanvas.alpha = listAlpha;
     }
 }
