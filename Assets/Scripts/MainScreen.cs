@@ -75,7 +75,7 @@ public class MainScreen : MonoBehaviour
     }
 
     public void OnExitButtonClick(){
-
+        Application.Quit();
     }
 
 }

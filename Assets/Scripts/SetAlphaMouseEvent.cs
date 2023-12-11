@@ -7,7 +7,13 @@ using UnityEngine.UI;
 public class SetAlphaMouseEvent : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public float myAlpha;
-    public CanvasGroup rootCanvasGroup; 
+    public CanvasGroup rootCanvasGroup;
+    public bool isShop;
+    GameManager GM;
+    
+    void Start(){
+        GM = GameManager.instance;
+    }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -17,7 +23,11 @@ public class SetAlphaMouseEvent : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        
-        rootCanvasGroup.alpha = myAlpha;
+        //rootCanvasGroup.alpha = myAlpha;
+        if(isShop == true){
+            rootCanvasGroup.alpha = GM.optionControl.alphaSliderShop.value;
+        }else{
+            rootCanvasGroup.alpha = GM.optionControl.alphaSliderList.value;
+        }
     }
 }
