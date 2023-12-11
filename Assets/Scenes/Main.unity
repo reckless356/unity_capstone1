@@ -5218,7 +5218,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7219697198190313543, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_MinValue
-      value: 0.5
+      value: 0.467
       objectReference: {fileID: 0}
     - target: {fileID: 7471339912646374269, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_AnchorMax.y
