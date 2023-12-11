@@ -10,7 +10,8 @@ public class ContextTester : MonoBehaviour
     [ContextMenu("SpawnRandomRelic")]
     void Test1()
     {
-        int randomRelic = GM.relicDropsSpawner.GetRandomRelic(grade);
+        var relicList = GM.relicDropsSpawner.GetRandomRelic(grade, 1);
+        var randomRelic = relicList[0];
         GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
     }
 

@@ -26,7 +26,7 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     void Awake()
     {
         GM = GameManager.instance;
-        button.onClick.AddListener(() => ClickPiggyBank());
+        button.onClick.AddListener(() => ClickRelic());
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -42,9 +42,20 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         infoPanel.SetActive(false);
     }
 
-    public void ClickPiggyBank()
+    public void ClickRelic()
     {
-        GM.playerData.RelicPiggyBankDestroy();
+        switch (myIndex)
+        {
+            case Data.RelicIndex.PiggyBank:
+                GM.playerData.RelicPiggyBankDestroy();
+                break;
+            case Data.RelicIndex.UnripenedFruit:
+                HarvestFruit(Data.RelicIndex.UnripenedFruit);
+                break;
+            case Data.RelicIndex.WellRipenedFruit:
+                HarvestFruit(Data.RelicIndex.WellRipenedFruit);
+                break;
+        }
     }
 
     // [ContextMenu("PlayAnim")]
@@ -56,7 +67,8 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public void InitiateRelicEffect(Data.RelicIndex relicIndex)
     {
         myIndex = relicIndex;
-        if (myIndex == Data.RelicIndex.PiggyBank) button.interactable = true;
+        if (myIndex == Data.RelicIndex.PiggyBank || myIndex == Data.RelicIndex.UnripenedFruit
+        || myIndex == Data.RelicIndex.WellRipenedFruit) button.interactable = true;
         else button.interactable = false;
 
         relicImage.sprite = GM.relicDropsSpawner.sprites[(int)relicIndex];
@@ -94,6 +106,16 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         infoText.text = relicData.GetEffectInfo(m);
     }
 
+    // 사채업자는 m 변수가 2개라서 추가 문자열이 필요
+    public void RefreshEffectInfo(string str, bool isPrefix = false, int m = 0)
+    {
+        var relicData = GM.data.relicDatas[(int)myIndex];
+        if (isPrefix)
+            infoText.text = str + relicData.GetEffectInfo(m);
+        else
+            infoText.text = relicData.GetEffectInfo(m) + str;
+    }
+
     // public void RefreshEffectInfo(string str, int m = 0)
     // {
     //     var relicData = GM.data.relicDatas[(int)myIndex];
@@ -124,6 +146,11 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                     RM.ExcavatingRelic();
                     RefreshEffectInfo(loopLimit - loopCount - 1);
                 }
+                else if (myIndex == Data.RelicIndex.StrangeSaplings)
+                {
+                    GM.relicManager.GetRelic(Data.RelicIndex.UnripenedFruit, true);
+                    RefreshEffectInfo(loopLimit - loopCount - 1);
+                }
 
                 if (++loopCount == loopLimit) break;
             }
@@ -138,7 +165,7 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         GM.relicEffectManager.RemoveRelicEffect(this);
     }
 
-    public IEnumerator LoopPiggyBank(int delay)
+    public IEnumerator LoopInfinite(int delay)
     {
         int sec = delay;
 
@@ -171,5 +198,78 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
         if (myIndex == GM.relicManager.bloodRageIndex) GM.relicManager.FinishBloodRage();
         gameObject.SetActive(false);
+    }
+
+    public IEnumerator WaitingRelic(int waitSec)
+    {
+        int sec = waitSec;
+
+        while (gameObject.activeSelf)
+        {
+            timeText.text = sec.ToString();
+            if (sec == 0) break;
+
+            yield return Util.wait1sec;
+            sec--;
+        }
+
+        if (myIndex == Data.RelicIndex.StrangeSeeds)
+        {
+            GM.relicManager.GetRelic(Data.RelicIndex.StrangeSeeds, false);
+            GM.relicManager.GetRelic(Data.RelicIndex.UnripenedFruit, true);
+        }
+        else if (myIndex == Data.RelicIndex.UnripenedFruit)
+        {
+            GM.relicManager.GetRelic(Data.RelicIndex.UnripenedFruit, false);
+            GM.relicManager.GetRelic(Data.RelicIndex.WellRipenedFruit, true);
+        }
+        GM.relicEffectManager.RemoveRelicEffect(this);
+    }
+
+    int gold, amount, bonus;
+    public void MemorizeFruit(int _gold, int _amount, int _bonus)
+    {
+        gold = _gold;
+        amount = _amount;
+        bonus = _bonus;
+    }
+
+    void HarvestFruit(Data.RelicIndex relicIndex)
+    {
+        string str = "소환수 " + Util.IntToBonus(bonus) + $" +{amount}%";
+        Color color = Color.white;
+
+        switch (bonus)
+        {
+            case 0: color = new Color(255 / 255f, 51 / 255f, 51 / 255f); break;
+            case 1: color = new Color(220 / 255f, 220 / 255f, 0 / 255f); break;
+            case 2: color = new Color(0 / 255f, 153 / 255f, 0 / 255f); break;
+            case 3: color = new Color(0 / 255f, 102 / 255f, 204 / 255f); break;
+            case 4: color = new Color(0 / 255f, 220 / 255f, 220 / 255f); break;
+            case 5: color = new Color(255 / 255f, 128 / 255f, 0 / 255f); break;
+        }
+
+        GM.player.StartCoroutine(GM.player.DropCoin(gold, 1));
+        GM.player.DisplayText(str, 1 * GM.camMultiplier, color);
+
+        float realBonus = IntToDelegate(bonus) == GM.relicManager.critA ? amount : amount * 0.01f;
+        GM.relicManager.AllSummons(IntToDelegate(bonus), realBonus, 1);
+
+        GM.relicEffectManager.RemoveRelicEffect(this);
+        GM.relicManager.GetRelic(relicIndex, false);
+    }
+
+    RelicManager.StatBonusDelegate IntToDelegate(int bonus)
+    {
+        switch (bonus)
+        {
+            case 0: return GM.relicManager.damageM;
+            case 1: return GM.relicManager.attackSpeedM;
+            case 2: return GM.relicManager.hpM;
+            case 3: return GM.relicManager.defenseM;
+            case 4: return GM.relicManager.moveSpeedM;
+            case 5: return GM.relicManager.critA;
+        }
+        return GM.relicManager.damageM;
     }
 }

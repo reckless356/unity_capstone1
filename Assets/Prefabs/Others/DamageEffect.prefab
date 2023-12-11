@@ -187,6 +187,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tmp: {fileID: 458844368074096796}
   anim: {fileID: 5103873455381978043}
+  numberFont: {fileID: 11400000, guid: b01ad3bb78d32ce409efa1b4ade34821, type: 2}
+  stringFont: {fileID: 11400000, guid: 0d5730069af824516aedba7350399bcf, type: 2}
 --- !u!95 &5103873455381978043
 Animator:
   serializedVersion: 5

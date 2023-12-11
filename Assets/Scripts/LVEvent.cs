@@ -49,20 +49,26 @@ public class LVEvent : MonoBehaviour
 
     public void RandomizeEvent(){
         if((playerData.level-1) % 5  == 0){
-            for(int i = 0; i< 3; i++){
-                relicIndex[i] = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
+            var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 3);
+
+            for (int i = 0; i< 3; i++){
+                relicIndex[i] = relicList[i];
                 SetRelic(i);
             }
             return;
         }else if((playerData.level-1) % 2 == 0){
-            for(int i = 0; i< 3; i++){
-                relicIndex[i] = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon);
+            var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon, 3);
+
+            for (int i = 0; i< 3; i++){
+                relicIndex[i] = relicList[i];
                 SetRelic(i);
             }
             return;
         }else{
-            for(int i = 0; i< 3; i++){
-                relicIndex[i] = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common);
+            var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 3);
+
+            for (int i = 0; i< 3; i++){
+                relicIndex[i] = relicList[i];
                 SetRelic(i);
             }
             return;

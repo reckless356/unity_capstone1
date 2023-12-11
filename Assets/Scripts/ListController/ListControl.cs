@@ -41,7 +41,6 @@ public class ListControl : MonoBehaviour
 
     public float sellPercent = 0.5f;
     public bool flagUpgrade = false;
-    public int flagReroll = 0;
     public bool flagThree = false;
     //public bool flagMVU = false;
     public int unitNum = -1;
@@ -291,7 +290,9 @@ public class ListControl : MonoBehaviour
 
     public int FindDpsUnit()
     {
+        if (GM.playerSummon.summons.Count == 0) return 0;
         List<Summon> sortedSummons = GM.playerSummon.summons;
+
         float curTime = Time.time;
         for (int i = 0; i < sortedSummons.Count; i++)
         {
@@ -324,7 +325,9 @@ public class ListControl : MonoBehaviour
                 GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
             }
             Debug.Log((int)sortedSummons[0].stat.index);*/
+            if (GM.playerSummon.summons.Count == 0) continue;
             List<Summon> sortedSummons = GM.playerSummon.summons;
+
             float curTime = Time.time;
             for (int i = 0; i < sortedSummons.Count; i++)
             {
@@ -388,17 +391,9 @@ public class ListControl : MonoBehaviour
         if (flagUpgrade && j == 1)
         {
             player.PaybackCoin(Mathf.RoundToInt(data.summonDatas[i].star[1].price * (1 - GM.relicManager.summonDiscount)));
-            if (flagReroll == 0)
-            {
-                shopManager.Refresh();
-            }
         }
 
-        if (flagReroll > 0)
-        {
-            shopManager.freeReroll += flagReroll;
-            shopManager.Refresh();
-        }
+        if (GM.relicManager.rebirthFlag != 0) GM.relicManager.Rebirth((Data.SummonIndex)i, j);
 
         if (flagThree && j == 1)
         {

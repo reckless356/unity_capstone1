@@ -121,11 +121,16 @@ public partial class RelicManager : MonoBehaviour
     public int revengeCritA = 2;
     public int revengeTotal = 0;
     public int revengeNum = 0;
+    public int revengeMax = 60;
     public void Revenge()
     {
         revengeTotal += revengeCritA;
         revengeNum++;
-        if (revengeTotal > 100) revengeTotal = 100;
+        if (revengeTotal > revengeMax)
+        {
+            revengeTotal = revengeMax;
+            return;
+        }
         AllSummons(critA, revengeCritA, 1);
         var relicEffect = ownedEffect[(int)Data.RelicIndex.RevengeOfTheSameRace].FirstOrDefault();
         relicEffect.RefreshEffectPercent(revengeTotal * 0.01f, revengeNum);
@@ -225,5 +230,60 @@ public partial class RelicManager : MonoBehaviour
         // 랜덤 파편 얻기
         int randomFragment = Util.RandomSelect3(1, 1, 1);
         GetRelic(Data.RelicIndex.SmallRelicFragments + randomFragment);
+    }
+
+    public int rebirthFlag = 0; // 1은 랜덤1성, 2는 해당1성, 3은 2/3성업글 전부 해당1성
+    // star가 0이면 2성업글, 1이면 3성업글
+    public void Rebirth(Data.SummonIndex summonIndex, int star)
+    {
+        var summonData = GM.data.summonDatas[(int)summonIndex];
+        int cost = summonData.star[0].cost;
+        Data.SummonIndex rebirthIndex = 0;
+
+        switch (rebirthFlag)
+        {
+            case 1:
+                if (star == 0)
+                {
+                    rebirthIndex = GetRandomSameCost(cost);
+                    GM.playerSummon.AddSummon(rebirthIndex, 0, GM.playerPos, (int)(summonData.star[0].price * (1 - summonDiscount)));
+                }
+                break;
+            case 2:
+                if (star == 0)
+                {
+                    rebirthIndex = summonIndex;
+                    GM.playerSummon.AddSummon(rebirthIndex, 0, GM.playerPos, (int)(summonData.star[0].price * (1 - summonDiscount)));
+                }
+                break;
+            case 3:
+                rebirthIndex = summonIndex;
+                GM.playerSummon.AddSummon(rebirthIndex, 0, GM.playerPos, (int)(summonData.star[0].price * (1 - summonDiscount)));
+                break;
+        }
+        GM.shopManager.Refresh();
+    }
+
+    // 동일 코스트의 랜덤 소환수 인덱스 반환
+    public Data.SummonIndex GetRandomSameCost(int cost)
+    {
+        Data.SummonIndex randomIndex = 0;
+        switch (cost)
+        {
+            case 1:
+                randomIndex = (Data.SummonIndex)Random.Range(0, 6);
+                break;
+            case 2:
+                randomIndex = (Data.SummonIndex)Random.Range(6, 12);
+                break;
+            case 3:
+                randomIndex = (Data.SummonIndex)Random.Range(12, 18);
+                break;
+            case 4:
+                randomIndex = (Data.SummonIndex)Random.Range(18, 21);
+                break;
+        }
+
+        return randomIndex;
     }
 }

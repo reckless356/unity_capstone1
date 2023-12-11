@@ -119,7 +119,7 @@ public class Data : MonoBehaviour
         House,
         HighRiseBuilding,
         Payback,
-        OnceMore,
+        Rebirth,
         InfinitePower,
         EmptyRoom,
         AbandonedHouse,
@@ -145,8 +145,9 @@ public class Data : MonoBehaviour
         BlueAlchemy,
         StrangeSeeds,
         StrangeSaplings,
-        SmallFruit,
-        WellRipenedFruit
+        UnripenedFruit,
+        WellRipenedFruit,
+        CompletedRelic,
     }
 
     public enum RelicGrade
@@ -163,7 +164,7 @@ public class Data : MonoBehaviour
     public const int bossIndexCount = 3;
     public const int eliteIndexCount = 11;
 
-    public const int relicIndexCount = 112;
+    public const int relicIndexCount = 113;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 

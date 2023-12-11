@@ -35,6 +35,7 @@ public class SpawnSeedManager : MonoBehaviour
         StartCoroutine(PlaySeed(spawnSeed));
         StartCoroutine(GM.timerManager.StartTimer());
         StartCoroutine(GM.relicDropsSpawner.RelicCoditionTimer());
+        GM.relicDropsSpawner.InitiateRelicPool();
     }
 
     void GenerateNewBlock(List<SpawnBlock> spawnThread, int sec, float spDelay)

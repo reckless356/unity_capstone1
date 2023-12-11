@@ -118,4 +118,18 @@ public static class Util
         else if (r < a + b + c + d) return 3;
         else return 4;
     }
+
+    public static string IntToBonus(int bonus)
+    {
+        switch (bonus)
+        {
+            case 0: return "공격력";
+            case 1: return "공격속도";
+            case 2: return "체력";
+            case 3: return "방어력";
+            case 4: return "이동속도";
+            case 5: return "치명타율";
+        }
+        return "";
+    }
 }

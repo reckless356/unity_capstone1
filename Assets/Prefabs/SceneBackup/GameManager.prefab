@@ -1937,6 +1937,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 187e3b820eefa824bb8a8bf12489eaf5, type: 3}
   - {fileID: 21300000, guid: 938e80accb5f8ff43b845d0244300ce5, type: 3}
   - {fileID: 21300000, guid: a47cc57b7d7e29c4fab22ef277dcaf53, type: 3}
+  - {fileID: 21300000, guid: 34e387b2ca7fdf74f81ee6c000d87c1d, type: 3}
   gradeMaterials:
   - {fileID: 2100000, guid: f2bc654230f343749a95dbd98936b507, type: 2}
   - {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}
@@ -2107,6 +2108,8 @@ MonoBehaviour:
   relicDiscount: 0
   lastDiscount: 0
   isDiscount: 0
+  emptyBonus: 0.01
+  isEmptyRelic: 0
 --- !u!114 &5106456412280973800
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -65,9 +65,10 @@ public partial class RelicManager : MonoBehaviour
     {
         if (get)
         {
-            // 먹었다면 드랍 풀에서 1개 제거
-            GM.data.relicDatas[(int)index].dropNum--;
-            GM.relicDropsSpawner.SetRandomSeed(GM.data.relicDatas[(int)index].grade);
+            // 먹었다면 드랍 풀에서 1개 제거, 파편 제외
+            if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments && index != Data.RelicIndex.BlueRelicsFragments)
+                GM.relicDropsSpawner.RemoveToPool(index);
+
             ownedRelic[(int)index] += 1;
             GM.endingControl.relicNum++;
         }
@@ -201,8 +202,8 @@ public partial class RelicManager : MonoBehaviour
                 StarSummons(2, critDamageA, 15, plus);
                 break;
             case Data.RelicIndex.GoldenArmor: // case 28
-                StarSummons(2, hpM, 0.30f, plus);
-                StarSummons(2, defenseM, 0.30f, plus);
+                StarSummons(2, hpM, 0.20f, plus);
+                StarSummons(2, defenseM, 0.20f, plus);
                 break;
             case Data.RelicIndex.GoldenPalace: // case 29
                 StarSummons(2, critA, 25, plus);
@@ -422,7 +423,8 @@ public partial class RelicManager : MonoBehaviour
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
                     relicEffect.StartCoroutine(relicEffect.LoopRelic(60, 10));
-                    relicEffect.RefreshEffectInfo(loanCoin / 10);
+                    string str = $"\n10번 남았습니다.";
+                    relicEffect.RefreshEffectInfo(str, false, loanCoin / 10);
                 }
                 // else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index]); 사채 업자의 상환은 이어짐
                 break;
@@ -548,7 +550,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Larger:
                 GM.timeDataManager.moreHp += 0.15d * plus;
-                GM.timeDataManager.moreGold += 0.15d * plus;
+                GM.timeDataManager.moreGold += 0.18d * plus;
                 break;
 
             case Data.RelicIndex.More:
@@ -557,7 +559,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Stronger:
                 GM.timeDataManager.moreDMGDEF += 0.5d * plus;
-                GM.timeDataManager.moreGold += 0.5d * plus;
+                GM.timeDataManager.moreGold += 0.55d * plus;
                 break;
 
             case Data.RelicIndex.EndlessTrials:
@@ -569,6 +571,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.VampiresTeeth:
                 TypeSummons(Data.SummonType.melee, lifeStealA, 3, plus);
+                TypeSummons(Data.SummonType.melee, critDamageA, 25, plus);
                 break;
 
             case Data.RelicIndex.BloodRage:
@@ -577,7 +580,7 @@ public partial class RelicManager : MonoBehaviour
                     canBloodRage = true;
                     bloodRageIndex = index;
                     bloodRageDuration = 10;
-                    bloodRageAttackSpeed = 0.3f;
+                    bloodRageAttackSpeed = 0.35f;
                 }
 
                 if (get)
@@ -594,13 +597,14 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.EndlessAnger:
-                TypeSummons(Data.SummonType.melee, lifeStealA, 3, plus);
+                TypeSummons(Data.SummonType.melee, lifeStealA, 4, plus);
+                TypeSummons(Data.SummonType.melee, critDamageA, 40, plus);
                 if (get)
                 {
                     canBloodRage = true;
                     bloodRageIndex = index;
                     bloodRageDuration = 15;
-                    bloodRageAttackSpeed = 0.4f;
+                    bloodRageAttackSpeed = 0.45f;
                     bloodRageLifeSteal = 2;
                 }
 
@@ -629,6 +633,7 @@ public partial class RelicManager : MonoBehaviour
                 {
                     isRevenge = true;
                     revengeCritA = 1;
+                    revengeMax = 60;
                 }
 
                 if (get)
@@ -645,6 +650,7 @@ public partial class RelicManager : MonoBehaviour
                     legacyPercent = 0.8f;
                     isRevenge = true;
                     revengeCritA = 2;
+                    revengeMax = 80;
                 }
                 break;
 
@@ -654,6 +660,8 @@ public partial class RelicManager : MonoBehaviour
                 GM.timeDataManager.moreDMGDEF += 0.8d * plus;
                 // GM.enemyDataManager.moreGold += 1d * plus; 대신 피묻은 동전
                 TypeSummons(Data.SummonType.melee, lifeStealA, 5, plus);
+                TypeSummons(Data.SummonType.melee, critDamageA, 75, plus);
+
                 if (get)
                 {
                     canBloodRage = true;
@@ -666,6 +674,7 @@ public partial class RelicManager : MonoBehaviour
                     legacyPercent = 1.0f;
                     isRevenge = true;
                     revengeCritA = 5;
+                    revengeMax = 100;
 
                     isBloodyCoin = true;
                 }
@@ -697,7 +706,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.HighRiseBuilding:
-                GM.data.levelDataBonus.maxSummonA += 18 * (int)plus;
+                GM.data.levelDataBonus.maxSummonA += 16 * (int)plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
@@ -766,13 +775,13 @@ public partial class RelicManager : MonoBehaviour
                 GM.listControl.flagUpgrade = true;
                 break;
 
-            case Data.RelicIndex.OnceMore: // case 82
-                GM.listControl.flagReroll = 1;
+            case Data.RelicIndex.Rebirth: // case 82
+                if (get) rebirthFlag = 1;
                 break;
 
             case Data.RelicIndex.InfinitePower: // case 83
                 GM.listControl.flagUpgrade = true;
-                GM.listControl.flagReroll = 2;
+                if (get) rebirthFlag = 2;
                 break;
 
             case Data.RelicIndex.TeamUniform: // case 84
@@ -816,12 +825,12 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.PiggyBank:
                 if (get) StartCoroutine(GM.playerData.RelicPiggyBank(3, 0.05f));
-                else GM.data.relicDatas[(int)index].dropNum++;
+                else GM.relicDropsSpawner.AddToPool(index);
 
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopPiggyBank(3));
+                    relicEffect.StartCoroutine(relicEffect.LoopInfinite(3));
                     relicEffect.RefreshEffectGold(0);
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
@@ -880,6 +889,85 @@ public partial class RelicManager : MonoBehaviour
                 }
                 break;
 
+            case Data.RelicIndex.RelicSelection:
+
+                break;
+
+            case Data.RelicIndex.FragmentShop:
+                if (get)
+                {
+                    GM.shopManager.pRelicM = 2;
+                    GM.data.relicDatas[(int)Data.RelicIndex.SmallRelicFragments].dropNum *= 3;
+                    GM.data.relicDatas[(int)Data.RelicIndex.GreenRelicFragments].dropNum *= 3;
+                    GM.data.relicDatas[(int)Data.RelicIndex.BlueRelicsFragments].dropNum *= 3;
+                }
+                break;
+
+            case Data.RelicIndex.GreenAlchemy:
+                if (get)
+                {
+                    GetRelic(Data.RelicIndex.SmallRelicFragments);
+                    GetRelic(Data.RelicIndex.SmallRelicFragments);
+                }
+                break;
+
+            case Data.RelicIndex.BlueAlchemy:
+                if (get)
+                {
+                    GetRelic(Data.RelicIndex.GreenRelicFragments);
+                    GetRelic(Data.RelicIndex.GreenRelicFragments);
+                }
+                break;
+
+            case Data.RelicIndex.StrangeSeeds:
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(180));
+                    relicEffect.RefreshEffectInfo();
+                }
+                break;
+
+            case Data.RelicIndex.StrangeSaplings:
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(60, 4));
+                    relicEffect.RefreshEffectInfo(4);
+                }
+                break;
+
+            case Data.RelicIndex.UnripenedFruit:
+                if (get)
+                {
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
+                    int bonusAmount = UnityEngine.Random.Range(10, 20 + 1);
+                    int bonus = UnityEngine.Random.Range(0, 6); // 공격력, 공속, 체력, 방어력, 이속, 치명타
+
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(240));
+                    string str = Util.IntToBonus(bonus) + $" {bonusAmount}%\n";
+                    relicEffect.RefreshEffectInfo(str, true, gold);
+                    relicEffect.MemorizeFruit(gold, bonusAmount, bonus);
+                }
+                break;
+
+            case Data.RelicIndex.WellRipenedFruit:
+                if (get)
+                {
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
+                    int bonusAmount = UnityEngine.Random.Range(20, 30 + 1);
+                    int bonus = UnityEngine.Random.Range(0, 6); // 공격력, 공속, 체력, 방어력, 이속, 치명타
+
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopInfinite(2));
+                    string canHarvest = "클릭!";
+                    relicEffect.RefreshEffectString(canHarvest);
+                    string str = Util.IntToBonus(bonus) + $" {bonusAmount}%\n";
+                    relicEffect.RefreshEffectInfo(str, true, gold);
+                    relicEffect.MemorizeFruit(gold, bonusAmount, bonus);
+                }
+                break;
         }
     }
 }

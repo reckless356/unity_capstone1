@@ -2874,10 +2874,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 66439274}
     - target: {fileID: 2075303080887247810, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
-      propertyPath: optionSControl
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2075303080887247810, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
       propertyPath: mapColorManager
       value: 
       objectReference: {fileID: 1503356460}

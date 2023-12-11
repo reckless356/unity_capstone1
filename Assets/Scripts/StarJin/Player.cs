@@ -281,9 +281,7 @@ public class Player : Entity
         Color color = bloody ? GM.bloodyColor : GM.goldColor;
         effect = gold > 0 ? $"+{gold}G" : $"{gold}G";
 
-        float pY = transform.position.y + bodyCollider.radius * Random.Range(2f, 4.8f);
-        float pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);
-        Vector3 textPos = new Vector3(pX, pY, transform.position.z);
+        Vector3 textPos = GetRandomTextPos();
 
         var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
         prevEffect = damageEffect.GetComponent<NumberEffect>();
@@ -295,5 +293,22 @@ public class Player : Entity
         GM.endingControl.goldNum += gold;
         GM.shopManager.Refresh();
         GM.audioManager.PlaySfx(AudioManager.Sfx.coinCollect);
+    }
+
+    Vector3 GetRandomTextPos()
+    {
+        float pY = transform.position.y + bodyCollider.radius * Random.Range(2f, 4.8f);
+        float pX = transform.position.x + bodyCollider.radius * Random.Range(-1.2f, 1.2f);
+        return new Vector3(pX, pY, transform.position.z);
+    }
+
+    public void DisplayText(string str, float textSize, Color color)
+    {
+        Vector3 textPos = GetRandomTextPos();
+
+        var damageEffect = GM.pool.Get(PoolManager.PoolIndex.damageEffect, textPos);
+        var effect = damageEffect.GetComponent<NumberEffect>();
+        effect.Initiate(str, color, textSize, false);
+        effect.StartCustomAnim(1 / 3f);
     }
 }

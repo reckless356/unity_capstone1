@@ -4,6 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using System.Linq;
 
 public class ShopManager : MonoBehaviour
 {
@@ -223,29 +224,29 @@ public class ShopManager : MonoBehaviour
         Refresh();
     }
 
+    public float pRelicM = 1;
     private int GetRandomIndexByLevel()
     {
         int tmp = Random.Range(0, 100);
-        if (tmp < data.levelDatas[playerData.level].pCost10)
+
+        var L = data.levelDatas[playerData.level];
+        int select = Util.RandomSelect5(L.pCost10, L.pCost30, L.pCost100, L.pCost300, L.pRelic * pRelicM);
+
+        switch(select)
         {
-            return Random.Range(0, 6);
+            case 0:
+                return Random.Range(0, 6);
+            case 1:
+                return Random.Range(6, 12);
+            case 2:
+                return Random.Range(12, 18);
+            case 3:
+                return Random.Range(18, 21);
+            case 4:
+                return GM.relicDropsSpawner.GetRandomRelic((Data.RelicGrade)Util.RandomSelect3(4, 3, 1), 1).FirstOrDefault() + 21;
         }
-        else if (tmp < data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30)
-        {
-            return Random.Range(6, 12);
-        }
-        else if (tmp < data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30 + data.levelDatas[playerData.level].pCost100)
-        {
-            return Random.Range(12, 18);
-        }
-        else if (tmp < data.levelDatas[playerData.level].pCost10 + data.levelDatas[playerData.level].pCost30 + data.levelDatas[playerData.level].pCost100 + data.levelDatas[playerData.level].pCost300)
-        {
-            return Random.Range(18, 21);
-        }
-        else
-        {
-            return GM.relicDropsSpawner.GetRandomRelic((Data.RelicGrade)Util.RandomSelect3(4, 3, 1)) + 21;
-        }
+
+        return 0;
     }
 
     public int GetEmptyNum()

@@ -37,6 +37,10 @@ public class PlayerData : MonoBehaviour
             }
 
             loanTime++;
+
+            string str = $"\n{10 - loanTime}번 남았습니다.";
+            var relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.LoanShark].FirstOrDefault();
+            relicEffect.RefreshEffectInfo(str, false, loanCoin);
         }
     }
 
