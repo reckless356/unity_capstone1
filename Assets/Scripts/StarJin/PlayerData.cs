@@ -89,11 +89,12 @@ public class PlayerData : MonoBehaviour
     // Healthy body 플레이어의 체력이 50%, 이동속도가 20% 증가합니다.
     public float hpM = 1;
     public float moveSpeedM = 1;
-    int hpOrigin = 50;
-    float moveSpeedOrigin = 1.5f;
+    public int hpOrigin = 50;
+    public int hpA = 0;
+    public float moveSpeedOrigin = 1.5f;
     public void RelicRefreshPlayerStat()
     {
-        int _maxHp = (int)(hpOrigin * hpM);
+        int _maxHp = (int)(hpOrigin * hpM) + hpA;
         int moreHp = _maxHp - GM.player.maxHp;
         GM.player.maxHp = _maxHp;
         GM.player.curHp += moreHp;

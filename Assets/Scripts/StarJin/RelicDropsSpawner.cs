@@ -115,20 +115,23 @@ public class RelicDropsSpawner : MonoBehaviour
         return selectedRelics;
     }
 
-    public void SpawnRelic(int index, Vector2 position)
+    public void SpawnRelic(Data.RelicIndex index, Vector2 position)
     {
         var relic = Instantiate(relicDropsPrefab, position, Quaternion.identity);
         var relicSR = relic.GetComponentInChildren<SpriteRenderer>();
-        relicSR.sprite = sprites[index];
+        relicSR.sprite = sprites[(int)index];
 
         var relicData = GM.data.relicDatas[(int)index];
         int grade = (int)relicData.grade;
         relicSR.material = gradeMaterials[grade];
-        RemoveToPool((Data.RelicIndex)index);
+        
+        // 먹었다면 드랍 풀에서 1개 제거, 파편 제외
+        if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments && index != Data.RelicIndex.BlueRelicsFragments)
+            GM.relicDropsSpawner.RemoveToPool(index);
 
         float groundDistance = 0.3f + Random.Range(0, 0.3f);
 
-        relic.GetComponent<Drops>().InitiateRelic(groundDistance, index, 1, 2f);
+        relic.GetComponent<Drops>().InitiateRelic(groundDistance, (int)index, 1, 2f);
     }
 
     // // 유물 등장 순서를 정하는 함수

@@ -12,7 +12,7 @@ public class ContextTester : MonoBehaviour
     {
         var relicList = GM.relicDropsSpawner.GetRandomRelic(grade, 1);
         var randomRelic = relicList[0];
-        GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+        GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
     }
 
     public Data.RelicIndex relicIndex;

@@ -95,7 +95,7 @@ public class Data : MonoBehaviour
         LargeShoppingMall,
         SummonDiscount,
         RelicDiscount,
-        Clearance,
+        NewProduct,
         SpecialDiscountEvent,
         Thrifty,
         LoanShark,
@@ -130,7 +130,7 @@ public class Data : MonoBehaviour
         SilverMine,
         GoldenMine,
         ExcavatingRelics,
-        RelicSelection,
+        FragmentDiscount,
         FragmentShop,
         RelicExpert,
 
@@ -369,7 +369,7 @@ public class Data : MonoBehaviour
             maxSummon = maxSummonO + GM.data.levelDataBonus.maxSummonA;
             if(GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
 
-            levelUpCost = (int)Mathf.Round(levelUpCostO * GM.data.levelDataBonus.levelUpCostM);
+            levelUpCost = (int)Mathf.Round(levelUpCostO * GM.data.levelDataBonus.levelUpCostM * GM.data.levelDataBonus.restartCostM);
             rerollCost = (int)Mathf.Round(rerollCostO * GM.data.levelDataBonus.rerollCostM);
         }
     }
@@ -381,6 +381,8 @@ public class Data : MonoBehaviour
         public int maxSummonA = 0;
         public float levelUpCostM = 1;
         public float rerollCostM = 1;
+
+        public float restartCostM = 1;
     }
 
     [System.Serializable]

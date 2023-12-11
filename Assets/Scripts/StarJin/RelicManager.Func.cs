@@ -86,14 +86,6 @@ public partial class RelicManager : MonoBehaviour
 
     public int bountyHunterM = 1;
 
-    public bool isThinkAboutItLater = false;
-    IEnumerator ThinkAboutItLater(int sec)
-    {
-        isThinkAboutItLater = true;
-        yield return new WaitForSeconds(sec);
-        isThinkAboutItLater = false;
-    }
-
     public bool isSmallFood = false;
     public float[] smallFoods = new float[4];
     void SetSmallFood(float a, float b, float c, float d)
@@ -213,7 +205,7 @@ public partial class RelicManager : MonoBehaviour
 
     public float summonDiscount = 0;
     public float relicDiscount = 0;
-    public float lastDiscount = 0;
+    public float firstDiscount = 0;
     public bool isDiscount = false;
 
     public float emptyBonus = 0.01f;
@@ -229,7 +221,8 @@ public partial class RelicManager : MonoBehaviour
     {
         // 랜덤 파편 얻기
         int randomFragment = Util.RandomSelect3(1, 1, 1);
-        GetRelic(Data.RelicIndex.SmallRelicFragments + randomFragment);
+
+        GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments + randomFragment, GM.playerPos);
     }
 
     public int rebirthFlag = 0; // 1은 랜덤1성, 2는 해당1성, 3은 2/3성업글 전부 해당1성
@@ -286,4 +279,6 @@ public partial class RelicManager : MonoBehaviour
 
         return randomIndex;
     }
+
+    public float fragmentDiscount = 0;
 }

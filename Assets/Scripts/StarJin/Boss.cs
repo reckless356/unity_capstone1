@@ -156,7 +156,7 @@ public class Boss : Enemy
             GM.endingControl.eliteNum++;
 
             randomRelic = GM.relicDropsSpawner.GetRandomRelic(relicGrade, 1).FirstOrDefault();
-            GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+            GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
 
             // Indicator 파괴해주기
             Destroy(indicator.indicator.gameObject);
@@ -170,14 +170,14 @@ public class Boss : Enemy
                 GM.relicManager.isStolen = false;
                 StartCoroutine(DropCoin(dropGold, 2));
                 randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1).FirstOrDefault();
-                GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+                GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
                 StartCoroutine(DropCoin(GM.relicManager.stolenGold * 2, 2));
                 GM.relicEffectManager.RemoveRelicEffect(GM.relicManager.ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault());
             }
 
             StartCoroutine(DropCoin(dropGold, 2));
             randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1).FirstOrDefault();
-            GM.relicDropsSpawner.SpawnRelic(randomRelic, transform.position);
+            GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
 
             GM.bossSpawner.BossKilled();
             GM.playerSummon.combatBoss = null;

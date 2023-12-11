@@ -387,11 +387,11 @@ public partial class RelicManager : MonoBehaviour
                 }
                 break;
 
-            case Data.RelicIndex.Clearance:
+            case Data.RelicIndex.NewProduct:
                 if (get)
                 {
                     isDiscount = true;
-                    lastDiscount = 0.30f;
+                    firstDiscount = 0.25f;
                     GM.shopManager.Refresh();
                 }
                 break;
@@ -402,7 +402,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isDiscount = true;
-                    lastDiscount = 0.35f;
+                    firstDiscount = 0.30f;
                     GM.shopManager.Refresh();
                 }
                 break;
@@ -490,7 +490,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isDiscount = true;
-                    lastDiscount = 0.4f;
+                    firstDiscount = 0.35f;
                     GM.shopManager.Refresh();
 
                     isFreeCoupon = true;
@@ -801,7 +801,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.LargeFamily: // case 85
-                allR = 0.3f;
+                allR = 0.35f;
                 AllUnit(plus);
                 break;
 
@@ -837,11 +837,25 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.ThinkAboutItLater:
-                if (get) StartCoroutine(ThinkAboutItLater(20));
+                GM.shopManager.thinkDiscount = 0.2f;
+                if (get) GM.shopManager.RelicThinkAboutItLater(false);
                 break;
 
             case Data.RelicIndex.Restart: // case 89
-                if (get) GM.listControl.SellAllUnit(1.5f);
+                //if (get) GM.listControl.SellAllUnit(1.5f); 다시시작은 더이상 모든유닛을 팔지 않는다
+                GM.data.levelDataBonus.restartCostM = 3;
+                GM.data.levelDataBonus.maxSummonA += 15 * (int)plus;
+
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.playerData.level = 1;
+                GM.playerData.hpOrigin = 50;
+                GM.playerData.moveSpeedOrigin = 1.5f * 1.20f;
+                GM.playerData.hpA = 200;
+
+                GM.playerData.RelicRefreshPlayerStat();
+
+                GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.EmptyRoom:
@@ -889,17 +903,38 @@ public partial class RelicManager : MonoBehaviour
                 }
                 break;
 
-            case Data.RelicIndex.RelicSelection:
-
+            case Data.RelicIndex.FragmentDiscount:
+                if (get)
+                {
+                    fragmentDiscount = 0.2f;
+                    GM.data.relicDatas[(int)Data.RelicIndex.SmallRelicFragments].dropNum *= 3;
+                    GM.data.relicDatas[(int)Data.RelicIndex.GreenRelicFragments].dropNum *= 3;
+                    GM.data.relicDatas[(int)Data.RelicIndex.BlueRelicsFragments].dropNum *= 3;
+                }
                 break;
 
             case Data.RelicIndex.FragmentShop:
                 if (get)
                 {
                     GM.shopManager.pRelicM = 2;
-                    GM.data.relicDatas[(int)Data.RelicIndex.SmallRelicFragments].dropNum *= 3;
-                    GM.data.relicDatas[(int)Data.RelicIndex.GreenRelicFragments].dropNum *= 3;
-                    GM.data.relicDatas[(int)Data.RelicIndex.BlueRelicsFragments].dropNum *= 3;
+                }
+                break;
+
+            case Data.RelicIndex.RelicExpert:
+                if (get)
+                {
+                    ExcavatingRelic();
+
+                    GM.shopManager.pRelicM = 3;
+
+                    fragmentDiscount = 0.3f;
+                    GM.data.relicDatas[(int)Data.RelicIndex.SmallRelicFragments].dropNum *= 4;
+                    GM.data.relicDatas[(int)Data.RelicIndex.GreenRelicFragments].dropNum *= 4;
+                    GM.data.relicDatas[(int)Data.RelicIndex.BlueRelicsFragments].dropNum *= 4;
+
+                    GM.data.relicDatas[(int)Data.RelicIndex.SmallRelicFragments].dropNum /= 3;
+                    GM.data.relicDatas[(int)Data.RelicIndex.GreenRelicFragments].dropNum /= 3;
+                    GM.data.relicDatas[(int)Data.RelicIndex.BlueRelicsFragments].dropNum /= 3;
                 }
                 break;
 
