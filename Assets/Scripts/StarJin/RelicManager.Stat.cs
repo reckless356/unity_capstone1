@@ -160,7 +160,7 @@ public partial class RelicManager : MonoBehaviour
 
     public void DefenseMBonus(Data.SummonStat stat, float bonus)
     {
-        stat.statBonus.regenM += bonus;
+        stat.statBonus.defenseM += bonus;
     }
 
     public void DefenseABonus(Data.SummonStat stat, float bonus)

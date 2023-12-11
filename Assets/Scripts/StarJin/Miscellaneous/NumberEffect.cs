@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using System.Dynamic;
 
 public class NumberEffect : MonoBehaviour
 {
@@ -24,10 +25,13 @@ public class NumberEffect : MonoBehaviour
         Initiate(number.ToString(), color, size);
     }
 
+    const float victoryAttackSize = 1.2f;
     public void Initiate(string str, Color color, float size = 1, bool isNumber = true)
     {
         tmp.text = str;
         tmp.color = color;
+        if (color == GameManager.instance.victoryAttackColor) size *= victoryAttackSize;
+
         tmp.fontSize = defaultSize * size;
         if (!isNumber)
             tmp.font = stringFont;

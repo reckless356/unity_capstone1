@@ -151,6 +151,13 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                     GM.relicManager.GetRelic(Data.RelicIndex.UnripenedFruit, true);
                     RefreshEffectInfo(loopLimit - loopCount - 1);
                 }
+                else if (myIndex == Data.RelicIndex.DemterGoddessOfEarth)
+                {
+                    // 씨앗을 심고 풀에서 빠진 씨앗을 다시 채워주자
+                    GM.relicManager.GetRelic(Data.RelicIndex.StrangeSeeds, true);
+                    GM.relicDropsSpawner.AddToPool(myIndex);
+                    RefreshEffectInfo(loopCount + 1);
+                }
 
                 if (++loopCount == loopLimit) break;
             }

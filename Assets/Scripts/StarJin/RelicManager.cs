@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Win32.SafeHandles;
 using TMPro;
 using UnityEngine;
@@ -220,14 +221,13 @@ public partial class RelicManager : MonoBehaviour
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
                     relicEffect.RefreshEffectPercent(attM_three, num3star);
                 }
-                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
             case Data.RelicIndex.Vanguard: // case 30
                 TypeSummons(Data.SummonType.melee, hpM, 0.30f, plus);
                 TypeSummons(Data.SummonType.melee, defenseM, 0.30f, plus);
                 break;
             case Data.RelicIndex.Latecomers: // case 31
-                TypeSummons(Data.SummonType.ranger, critA, 0.30f, plus);
+                TypeSummons(Data.SummonType.ranger, critA, 30, plus);
                 break;
             case Data.RelicIndex.Scout: // case 32
                 TypeSummons(Data.SummonType.flight, moveSpeedM, 0.30f, plus);
@@ -236,10 +236,27 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.PerfectTeamWork: // case 33
                 AllSummons(hpM, 0.30f, plus);
                 AllSummons(defenseM, 0.30f, plus);
-                AllSummons(critA, 0.30f, plus);
+                AllSummons(critA, 30, plus);
                 AllSummons(moveSpeedM, 0.30f, plus);
                 AllSummons(attackSpeedM, 0.30f, plus);
                 break;
+
+            case Data.RelicIndex.NikeGoddessOfVictory:
+                TypeSummons(Data.SummonType.melee, powerM, 1f, plus);
+                TypeSummons(Data.SummonType.ranger, powerM, 1f, plus);
+                TypeSummons(Data.SummonType.flight, powerM, 1f, plus);
+
+                AllSummons(hpM, 0.40f, plus);
+                AllSummons(defenseM, 0.40f, plus);
+                AllSummons(moveSpeedM, 0.40f, plus);
+                AllSummons(attackSpeedM, 0.40f, plus);
+
+                AllSummons(critA, 60, plus);
+                AllSummons(critDamageA, 100, plus);
+
+                isNike = true;
+                break;
+
             case Data.RelicIndex.SmallGiant: // case 34
                 CostSummons(1, hpM, 0.40f, plus);
                 CostSummons(2, hpM, 0.20f, plus);
@@ -281,6 +298,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.SummoningRitual: // case 38
                 if (get)
                 {
+                    GM.listControl.KillRandomUnit();
                     GM.listControl.KillRandomUnit();
                     GM.listControl.KillRandomUnit();
                     GM.listControl.GetRandom3StarUnit(1);
@@ -329,6 +347,42 @@ public partial class RelicManager : MonoBehaviour
                     relicEffect.RefreshEffectString(mvStr.Replace("\r", ""));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
+                break;
+
+            case Data.RelicIndex.ZeusTheKingOfTheGods:
+                if (get) GM.playerData.maxLevel = 20;
+                GM.data.levelDataBonus.levelUpCostM -= 0.75f * plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
+                if (get)
+                {
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
+                    GM.player.StartCoroutine(GM.player.DropCoin(gold, 1));
+                }
+
+                GM.timeDataManager.moreGold += 0.5d * plus;
+                if (get) bountyHunterM = 4.00f;
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    string mvStr = GM.data.summonDatas[mvUnit / 3].star[0].name;
+                    int star = mvUnit % 3 + 1;
+                    mvStr += $" {star}성";
+                    relicEffect.RefreshEffectString(mvStr.Replace("\r", ""));
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
+
+                isZeus = true;
+                mvR = 0.40f;
+                IndexSummons(mvUnit, damageM, mvR, plus);
+                IndexSummons(mvUnit, attackSpeedM, mvR, plus);
+                IndexSummons(mvUnit, hpM, mvR, plus);
+                IndexSummons(mvUnit, defenseM, mvR, plus);
+                IndexSummons(mvUnit, critA, mvR * 100, plus);
+                IndexSummons(mvUnit, moveSpeedM, mvR, plus);
+                UpdateMVUnit(mvUnit);
                 break;
 
             case Data.RelicIndex.HalfPriceCoupon:
@@ -430,7 +484,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.SavingsBank:
-                int interestDelay = 6;
+                int interestDelay = 10;
                 if (get)
                 {
                     // 이자 코루틴 시작
@@ -441,13 +495,13 @@ public partial class RelicManager : MonoBehaviour
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
                     relicEffect.StartCoroutine(relicEffect.LoopRelic(interestDelay));
-                    relicEffect.RefreshEffectInfo((int)GM.timeDataManager.goldPerSec * 2);
+                    relicEffect.RefreshEffectInfo((int)(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
 
             case Data.RelicIndex.InvestmentGenius: // case 52
-                interestDelay = 3;
+                interestDelay = 6;
                 if (get)
                 {
                     // 이자 코루틴 시작
@@ -458,14 +512,14 @@ public partial class RelicManager : MonoBehaviour
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
                     relicEffect.StartCoroutine(relicEffect.LoopRelic(interestDelay));
-                    relicEffect.RefreshEffectInfo((int)GM.timeDataManager.goldPerSec * 2);
+                    relicEffect.RefreshEffectInfo((int)(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 GM.listControl.sellPercent = 0.9f;
                 break;
 
             case Data.RelicIndex.HermesGodOfCommerce: // case 53
-                interestDelay = 2;
+                interestDelay = 4;
                 GM.data.levelDataBonus.rerollCostM -= 0.5f * plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
@@ -483,7 +537,7 @@ public partial class RelicManager : MonoBehaviour
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
                     relicEffect.StartCoroutine(relicEffect.LoopRelic(interestDelay));
-                    relicEffect.RefreshEffectInfo((int)GM.timeDataManager.goldPerSec * 2);
+                    relicEffect.RefreshEffectInfo((int)(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
 
@@ -517,6 +571,25 @@ public partial class RelicManager : MonoBehaviour
                 GM.playerData.moveSpeedM += 0.18f * plus;
                 GM.playerData.RelicRefreshPlayerStat();
                 break;
+
+            case Data.RelicIndex.DemterGoddessOfEarth:
+                AllSummons(moveSpeedM, 0.50f, plus);
+                AllSummons(attackSpeedM, 0.50f, plus);
+
+                GM.playerData.hpM += 0.5f * plus;
+                GM.playerData.moveSpeedM += 0.25f * plus;
+                GM.playerData.RelicRefreshPlayerStat();
+
+                if (get)
+                {
+                    demterGrowM = 0.5f;
+
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(60, 4));
+                    relicEffect.RefreshEffectInfo(0);
+                }
+                break;
+
 
             case Data.RelicIndex.SilverMine:
                 if (get)
@@ -763,12 +836,12 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.BountyHunter:
-                if (get) bountyHunterM = 2;
+                if (get) bountyHunterM = 1.8f;
                 break;
 
             case Data.RelicIndex.RichTreasureHunter:
                 GM.timeDataManager.moreGold += 0.3d * plus;
-                if (get) bountyHunterM = 3;
+                if (get) bountyHunterM = 2.5f;
                 break;
 
             case Data.RelicIndex.Payback: // case 81
@@ -783,6 +856,7 @@ public partial class RelicManager : MonoBehaviour
                 GM.listControl.flagUpgrade = true;
                 if (get) rebirthFlag = 2;
                 break;
+
 
             case Data.RelicIndex.TeamUniform: // case 84
                 GM.listControl.flagMHU = get;
@@ -808,6 +882,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.TribalSociety: // case 86
                 GM.listControl.flagMHU = get;
                 mhR = 1.5f;
+                mhUnit = GM.listControl.MostHavingUnit(out num);
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);
 
@@ -818,7 +893,58 @@ public partial class RelicManager : MonoBehaviour
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
                     string mhName = GM.data.summonDatas[mhUnit].star[0].name;
-                    relicEffect.RefreshEffectString(mhName, mhUnitNum);
+                    relicEffect.RefreshEffectString(mhName, num);
+                }
+                else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
+                break;
+
+
+            case Data.RelicIndex.KratosGodOfPower: // case 86
+                GM.listControl.flagMHU = get;
+                mhR = 3f;
+                mhUnit = GM.listControl.MostHavingUnit(out num);
+                SpecificSummons(mhUnit, damageM, mhR, plus);
+                SpecificSummons(mhUnit, hpM, mhR, plus);
+
+                allR = 0.7f;
+                AllUnit(plus);
+
+                CostSummons(1, hpM, 1.20f, plus);
+                CostSummons(2, hpM, 0.80f, plus);
+                CostSummons(3, hpM, 0.50f, plus);
+                CostSummons(4, hpM, 0.20f, plus);
+                CostSummons(1, attackSpeedM, 1.20f, plus);
+                CostSummons(2, attackSpeedM, 0.80f, plus);
+                CostSummons(3, attackSpeedM, 0.50f, plus);
+                CostSummons(4, attackSpeedM, 0.20f, plus);
+                CostSummons(1, defenseA, 10, plus);
+                CostSummons(2, defenseA, 6, plus);
+                CostSummons(3, defenseA, 4, plus);
+                CostSummons(4, defenseA, 2, plus);
+
+                StarSummons(2, critA, 40, plus);
+                StarSummons(2, critDamageA, 40, plus);
+                StarSummons(2, hpM, 0.60f, plus);
+                StarSummons(2, defenseM, 0.60f, plus);
+                GM.listControl.flagThree = true;
+                attM = 0.05f;
+                num3star = GetCurrentThree();
+                StarSummons(2, damageM, attM_three, plus);
+
+                if (get)
+                {
+                    isSmallFood = true;
+                    SetSmallFood(0.3f, 0.6f, 0.8f, 1);
+                }
+
+                if (get)
+                {
+                    var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
+                    string mhName = GM.data.summonDatas[mhUnit].star[0].name;
+                    relicEffect.RefreshEffectString(mhName, num);
+
+                    var relicEffect_ = ownedEffect[(int)Data.RelicIndex.GoldenPalace].FirstOrDefault();
+                    relicEffect_.RefreshEffectPercent(attM_three, num3star);
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
@@ -894,6 +1020,23 @@ public partial class RelicManager : MonoBehaviour
                 }
                 break;
 
+            case Data.RelicIndex.ChaosGodOfVoid:
+                GM.data.levelDataBonus.maxSummonA += 20 * (int)plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
+
+                emptyBonus += 0.15f * plus;
+
+                GM.listControl.flagUpgrade = true;
+                if (get)
+                {
+                    rebirthFlag = 3;
+                    isEmptyRelic = true;
+                    UpdateEmptyPopulation();
+                }
+                break;
+
             case Data.RelicIndex.ExcavatingRelics:
                 if (get)
                 {
@@ -958,7 +1101,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(180));
+                    relicEffect.StartCoroutine(relicEffect.WaitingRelic((int)(180 * demterGrowM)));
                     relicEffect.RefreshEffectInfo();
                 }
                 break;
@@ -967,7 +1110,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic(60, 4));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic((int)(60 * demterGrowM), 4));
                     relicEffect.RefreshEffectInfo(4);
                 }
                 break;
@@ -980,7 +1123,7 @@ public partial class RelicManager : MonoBehaviour
                     int bonus = UnityEngine.Random.Range(0, 6); // 공격력, 공속, 체력, 방어력, 이속, 치명타
 
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(240));
+                    relicEffect.StartCoroutine(relicEffect.WaitingRelic((int)(240 * demterGrowM)));
                     string str = Util.IntToBonus(bonus) + $" {bonusAmount}%\n";
                     relicEffect.RefreshEffectInfo(str, true, gold);
                     relicEffect.MemorizeFruit(gold, bonusAmount, bonus);

@@ -208,6 +208,7 @@ public class ListControl : MonoBehaviour
         shopManager.Refresh();
     }
 
+    // MH유닛의 인덱스를 반환, out으로는 개수를 반환
     public int MostHavingUnit(out int num)
     {
         int i, j;
@@ -310,7 +311,7 @@ public class ListControl : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(10);
+            yield return new WaitForSeconds(2);
             /*List<Summon> sortedSummons = GM.playerSummon.summons;
             float curTime = Time.time;
             for (int i = 0; i < sortedSummons.Count; i++){

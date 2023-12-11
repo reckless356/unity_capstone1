@@ -7,14 +7,14 @@ public class Entity : MonoBehaviour
 {
     public Transform childTF;
     public CircleCollider2D bodyCollider;
+    public SpriteRenderer childSR;
     protected Rigidbody2D rb;
-    protected SpriteRenderer childSR;
     protected Animator anim;
     protected Animator animShadow;
     protected AttackArea attackArea;
 
     [SerializeField]
-    protected TextureOutline textureOutline;
+    public TextureOutline textureOutline;
     [SerializeField]
     protected GameObject hpCanvas;
 
@@ -311,6 +311,9 @@ public class Entity : MonoBehaviour
     {
         bool isSummon = false;
         bool isCrit = UnityEngine.Random.Range(0, 100) < crit;
+        bool isVictoryAttack = false;
+        if (GM.relicManager.isNike && crit > 100)
+            isVictoryAttack = UnityEngine.Random.Range(0, 100) < (crit - 100);
 
         if (gameObject.CompareTag("Summon") || gameObject.CompareTag("FlightSummon"))
             isSummon = true;
@@ -318,6 +321,8 @@ public class Entity : MonoBehaviour
             isSummon = false;
 
         int _defense = isSummon ? stat.defense : defense;
+
+        if (isVictoryAttack) damage *= 2;
         int realDamage = isCrit ? (int)(damage * (critDamage * 0.01f)) - _defense : damage - _defense;
         Color color;
 
@@ -368,7 +373,12 @@ public class Entity : MonoBehaviour
             }
             else
             {
-                if (isCrit)
+                if (isVictoryAttack)
+                {
+                    color = GM.victoryAttackColor;
+                    effect = $"{realDamage}!!!";
+                }
+                else if (isCrit)
                 {
                     color = GM.criticalColor;
                     effect = $"{realDamage}!";

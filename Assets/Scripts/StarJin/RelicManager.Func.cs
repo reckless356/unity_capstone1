@@ -84,7 +84,7 @@ public partial class RelicManager : MonoBehaviour
     public float stolenGold = 0;
     public bool isStolen = false;
 
-    public int bountyHunterM = 1;
+    public float bountyHunterM = 1;
 
     public bool isSmallFood = false;
     public float[] smallFoods = new float[4];
@@ -142,6 +142,8 @@ public partial class RelicManager : MonoBehaviour
 
     public int mvUnit = -1;
     public float mvR = 0.0f;
+    bool isZeus = false;
+    const float godSizeM = 1.3f;
     public void UpdateMVUnit(int unitIndex)
     {
         IndexSummons(mvUnit, damageM, mvR, -1);
@@ -150,6 +152,20 @@ public partial class RelicManager : MonoBehaviour
         IndexSummons(mvUnit, defenseM, mvR, -1);
         IndexSummons(mvUnit, critA, mvR * 100, -1);
         IndexSummons(mvUnit, moveSpeedM, mvR, -1);
+        if (isZeus)
+        {
+            int index = mvUnit / 3;
+            int s = mvUnit % 3;
+            GM.materialManager.RevertFromGod((Data.SummonIndex)index, s);
+
+            var summons = GM.listControl.summonList[index, s];
+            for (int i = 0; i < summons.Count; i++)
+            {
+                summons[i].childSR.SetPropertyBlock(summons[i].textureOutline.SetMyMPB((Data.SummonIndex)index, s));
+                summons[i].StartCoroutine(summons[i].RevertSize(s));
+            }
+        }
+
         mvUnit = unitIndex;
         IndexSummons(mvUnit, damageM, mvR, 1);
         IndexSummons(mvUnit, attackSpeedM, mvR, 1);
@@ -157,9 +173,24 @@ public partial class RelicManager : MonoBehaviour
         IndexSummons(mvUnit, defenseM, mvR, 1);
         IndexSummons(mvUnit, critA, mvR * 100, 1);
         IndexSummons(mvUnit, moveSpeedM, mvR, 1);
+        if (isZeus)
+        {
+            int index = mvUnit / 3;
+            int s = mvUnit % 3;
+            GM.materialManager.ChangeToGod((Data.SummonIndex)index, s);
+
+            var summons = GM.listControl.summonList[index, s];
+            for (int i = 0; i < summons.Count; i++)
+            {
+                summons[i].childSR.SetPropertyBlock(summons[i].textureOutline.SetMyMPB((Data.SummonIndex)index, s));
+                summons[i].StartCoroutine(summons[i].ChangingSize(godSizeM));
+            }
+        }
 
         var relicEffect = ownedEffect[(int)Data.RelicIndex.Guv].FirstOrDefault();
         if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.LegendarySummon].FirstOrDefault();
+        if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.ZeusTheKingOfTheGods].FirstOrDefault();
+
         string mvStr = GM.data.summonDatas[mvUnit / 3].star[0].name;
         int star = mvUnit % 3 + 1;
         mvStr += $" {star}성";
@@ -181,6 +212,8 @@ public partial class RelicManager : MonoBehaviour
 
         var relicEffect = ownedEffect[(int)Data.RelicIndex.TeamUniform].FirstOrDefault();
         if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.TribalSociety].FirstOrDefault();
+        if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.KratosGodOfPower].FirstOrDefault();
+
         string mhName = GM.data.summonDatas[mhUnit].star[0].name;
         relicEffect.RefreshEffectString(mhName, num);
         relicEffect.Activate();
@@ -281,4 +314,8 @@ public partial class RelicManager : MonoBehaviour
     }
 
     public float fragmentDiscount = 0;
+
+    public float demterGrowM = 1f;
+
+    public bool isNike = false;
 }

@@ -19,6 +19,9 @@ public class MaterialManager : MonoBehaviour
     [ColorUsage(true, true)]
     public Color[] specialColor = new Color[specials];
 
+    [ColorUsage(true, true)]
+    public Color[] godColor = new Color[1];
+
     private void Start()
     {
         for (int i = 0; i < Data.summonIndexCount; i++)
@@ -36,5 +39,21 @@ public class MaterialManager : MonoBehaviour
                 enemyMPBs[i, j] = new MaterialPropertyBlock();
             }
         }
+    }
+
+    public void ChangeToGod(Data.SummonIndex summonIndex, int _star)
+    {
+        var MPBmanager = GameManager.instance.materialManager;
+        var MPB = MPBmanager.summonMPBs[(int)summonIndex, _star];
+
+        MPB.SetColor("_Color", MPBmanager.godColor[0]);
+    }
+
+    public void RevertFromGod(Data.SummonIndex summonIndex, int _star)
+    {
+        var MPBmanager = GameManager.instance.materialManager;
+        var MPB = MPBmanager.summonMPBs[(int)summonIndex, _star];
+
+        MPB.SetColor("_Color", MPBmanager.starColor[_star]);
     }
 }

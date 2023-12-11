@@ -123,6 +123,7 @@ public class Summon : Entity
     public int boughtPrice = 0; // 구매 했던 그 가격
     public float dps;
     public Data.SummonIndex curIndex;
+    public float[] starSize = { 1f, 1.2f, 1.45f };
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
     {
@@ -133,18 +134,7 @@ public class Summon : Entity
         rb.mass = stat.weight;
         knockbackMult = 0.2f / rb.mass;
         isLeft = false;
-        switch (s)
-        {
-            case 0:
-                transform.localScale = Vector3.one;
-                break;
-            case 1:
-                transform.localScale = Vector3.one * 1.2f;
-                break;
-            case 2:
-                transform.localScale = Vector3.one * 1.45f;
-                break;
-        }
+        transform.localScale = Vector3.one * starSize[s];
 
         childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, s));
         childSR.color = originColor;
@@ -152,6 +142,49 @@ public class Summon : Entity
         summonedTime = Time.time;
         curIndex = index;
         RefreshHpSlider();
+    }
+
+    const float changingDuration = 0.5f;
+    public IEnumerator ChangingSize(float sizeM)
+    {
+        Vector3 initialSize = transform.localScale;
+        Vector3 endSize = initialSize * sizeM;
+        float elapsedTime = 0;
+
+        while (elapsedTime < changingDuration)
+        {
+            float proportionCompleted = elapsedTime / changingDuration;
+
+            transform.localScale = Vector3.Lerp(initialSize, endSize, proportionCompleted);
+
+            elapsedTime += Time.deltaTime;
+
+            yield return null;
+        }
+
+        transform.localScale = endSize;
+    }
+
+    public IEnumerator RevertSize(int star)
+    {
+        Vector3 initialSize = transform.localScale;
+        Vector3 endSize = Vector3.one * starSize[star];
+        if (initialSize == endSize) yield break;
+
+        float elapsedTime = 0;
+
+        while (elapsedTime < changingDuration)
+        {
+            float proportionCompleted = elapsedTime / changingDuration;
+
+            transform.localScale = Vector3.Lerp(initialSize, endSize, proportionCompleted);
+
+            elapsedTime += Time.deltaTime;
+
+            yield return null;
+        }
+
+        transform.localScale = endSize;
     }
 
     // 디버깅용
