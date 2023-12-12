@@ -499,7 +499,7 @@ public class ShopManager : MonoBehaviour
     }
     void Update()
     {
-        if (Time.timeScale == 1.0f)
+        if (Time.timeScale != 0f)
         {
             if (Input.GetKeyDown(KeyCode.R))
             {

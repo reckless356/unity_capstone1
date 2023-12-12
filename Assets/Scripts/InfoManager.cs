@@ -88,7 +88,7 @@ public class InfoManager : MonoBehaviour
             float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
             float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
             sortedSummons[i].dps = dps;
-            damageText.text = $"{sortedSummons[i].totalDamage} dmg / {summonTime.ToString("F2")} s\n{dps.ToString("F2")} DPS";
+            damageText.text = $"총 {summonTime.ToString("F2")} 초 동안\n{sortedSummons[i].totalDamage} 데미지";
     
             if (sortedSummons[0].totalDamage != 0){
                 damageBar.fillAmount = (float)sortedSummons[i].totalDamage / (float)sortedSummons[0].totalDamage;
@@ -102,10 +102,12 @@ public class InfoManager : MonoBehaviour
         List<Summon> sortedSummons = gameManager.playerSummon.summons;
         float curTime = Time.time;
         dpsOrTotal.text = "DPS";
+
         for (int i = 0; i < sortedSummons.Count; i++){
-            float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
-            float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
-            sortedSummons[i].dps = dps;
+            // float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
+            // float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+            // sortedSummons[i].dps = dps;
+            sortedSummons[i].dps = sortedSummons[i].CalculateDPS();
         }
 
         sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
@@ -131,12 +133,13 @@ public class InfoManager : MonoBehaviour
             Transform childTransform3 = childTransform2.transform.Find("damageText");
             Image damageBar = childTransform2.GetComponent<Image>();
             TextMeshProUGUI damageText = childTransform3.GetComponent<TextMeshProUGUI>();
-            
+
             //float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
             //float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
             //sortedSummons[i].dps = dps;
-            damageText.text = $"{sortedSummons[i].dps.ToString("F2")} DPS\n{sortedSummons[i].totalDamage} dmg / {(curTime - sortedSummons[i].summonedTime).ToString("F2")} s";
-    
+            //damageText.text = $"{sortedSummons[i].dps.ToString("F2")} DPS\n{sortedSummons[i].totalDamage} dmg / {(curTime - sortedSummons[i].summonedTime).ToString("F2")} s";
+            damageText.text = $"초당 {sortedSummons[i].dps.ToString("F2")} 데미지";
+
             if (sortedSummons[0].dps != 0){
                 damageBar.fillAmount = (float)sortedSummons[i].dps / (float)sortedSummons[0].dps;
             }

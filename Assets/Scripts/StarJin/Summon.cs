@@ -106,6 +106,9 @@ public class Summon : Entity
         }
         else if (childSR.color != Color.white) childSR.color = new Color(1, 1, 1, childSR.color.a);
 
+        // 데미지 레코드는 업데이트에서 계속 최신화 해야함
+        RecordDamage(0);
+
         // 디버깅용 코드
         if (chasingEnemy)
         {
@@ -138,8 +141,12 @@ public class Summon : Entity
 
         childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, s));
         childSR.color = originColor;
+
         totalDamage = 0;
         summonedTime = Time.time;
+        nextIntervalTime = Time.time + intervalDuration;
+        damageIntervals.Clear();
+
         curIndex = index;
         RefreshHpSlider();
     }

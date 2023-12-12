@@ -255,6 +255,7 @@ public class Entity : MonoBehaviour
         {
             opponent.LifeStealing(realDamage);
             opponent.totalDamage += realDamage;
+            opponent.RecordDamage(realDamage);
         }
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
     }
@@ -267,6 +268,7 @@ public class Entity : MonoBehaviour
         {
             projectile.summon.LifeStealing(realDamage);
             projectile.summon.totalDamage += realDamage;
+            projectile.summon.RecordDamage(realDamage);
         }
         Knockback(GM.playerPos, projectile.power);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
@@ -559,5 +561,54 @@ public class Entity : MonoBehaviour
             else frameCoin++;
 
         }
+    }
+
+    protected Queue<(float totalDamage, float endTime)> damageIntervals = new Queue<(float, float)>();
+    protected float intervalDuration = 1f; // 1초마다 데미지 저장
+    protected float currentIntervalDamage = 0f;
+    protected float nextIntervalTime;
+    protected const float dpsCalculateTime = 30;
+
+    // 데미지를 입힐때마다 호출되어야함
+    public void RecordDamage(float damageAmount)
+    {
+        if (Time.time >= nextIntervalTime)
+        {
+            damageIntervals.Enqueue((currentIntervalDamage, nextIntervalTime));
+            currentIntervalDamage = 0f;
+            nextIntervalTime += intervalDuration;
+
+            // 30초가 넘는 데이터를 Dequeue
+            while (damageIntervals.Count > 0 && damageIntervals.Peek().endTime < Time.time - dpsCalculateTime)
+            {
+                damageIntervals.Dequeue();
+            }
+        }
+
+        currentIntervalDamage += damageAmount;
+    }
+
+    /// <summary> dps 시간 (ex:30초) 동안의 DPS를 반환하는 함수 </summary>
+    public float CalculateDPS()
+    {
+        float totalDamage = currentIntervalDamage;
+        float oldestIntervalEndTime = Time.time - dpsCalculateTime; // Adjust this to your dpsCalculateTime
+        float firstIntervalStartTime = Time.time;
+
+        // Sum damage and find the start time of the oldest interval within the last 30 seconds
+        foreach (var interval in damageIntervals)
+        {
+            if (interval.endTime > oldestIntervalEndTime)
+            {
+                totalDamage += interval.totalDamage;
+                firstIntervalStartTime = Mathf.Min(firstIntervalStartTime, interval.endTime - intervalDuration);
+            }
+        }
+
+        float activeTime = Time.time - firstIntervalStartTime;
+        activeTime = Mathf.Max(activeTime, 5f); // Ensure active time is at least 5 seconds
+        activeTime = Mathf.Min(activeTime, dpsCalculateTime); // Ensure active time does not exceed 30 seconds
+
+        return totalDamage / activeTime; // Divide by adjusted active time
     }
 }
