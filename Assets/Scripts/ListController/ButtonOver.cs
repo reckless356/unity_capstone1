@@ -78,24 +78,27 @@ public class ButtonOver : MonoBehaviour
         RectTransform buttonRect = buttonObj.GetComponent<RectTransform>();
         RectTransform rectTransform = canvasContent.GetComponent<RectTransform>();
         Vector3 buttonPosition = rectTransform.InverseTransformPoint(buttonObj.transform.position);
+        Vector3 buttonWorldPos = buttonObj.transform.position;
 
         TextMeshProUGUI txtInChild;
         Button button = buttonObj.GetComponent<Button>();
-        if (button == null) {
+        if (button == null)
+        {
             txtInChild = buttonObj.transform.parent.GetComponentInChildren<TextMeshProUGUI>();
         }
-        else {
+        else
+        {
             txtInChild = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
         }
         int num = int.Parse(txtInChild.text);
-        index = num/3;
-        star = num%3;
+        index = num / 3;
+        star = num % 3;
         listControl.ButtonOver(index, star);
-        
+
         if (listControl.summonList[index, star].Count > 0)
         {
             double attackSpeedF = Math.Round(data.summonDatas[index].star[star].attackSpeed, 2);
-            listControl.textInChild[0].text = (star+1).ToString();
+            listControl.textInChild[0].text = (star + 1).ToString();
             listControl.textInChild[1].text = data.summonDatas[index].star[star].name;
             listControl.textInChild[2].text = data.summonDatas[index].star[star].hp.ToString();
             listControl.textInChild[3].text = data.summonDatas[index].star[star].defense.ToString();
@@ -105,7 +108,7 @@ public class ButtonOver : MonoBehaviour
             listControl.textInChild[7].text = data.summonDatas[index].star[star].crit.ToString();
             listControl.textInChild[8].text = data.summonDatas[index].star[star].info.Replace("\\n", "\n");
             listControl.textInChild[9].text = data.summonDatas[index].star[star].starBonus;
-            if(star == 2) listControl.SetStarBonus(true);
+            if (star == 2) listControl.SetStarBonus(true);
             else listControl.SetStarBonus(false);
 
             listControl.summonImage.sprite = summonPortrait[index];
@@ -125,12 +128,17 @@ public class ButtonOver : MonoBehaviour
             float posY = Mathf.Clamp(buttonPosition.y, -280, 280);
             panelRect.anchoredPosition = new Vector3(posX, posY, 0);
             canvasPanel.alpha = 1.0f;
+
+            var sellSummon = listControl.summonList[index, star][0];
+            listControl.DisplaySellIcon(true, Mathf.RoundToInt(sellSummon.boughtPrice * listControl.sellPercent), buttonWorldPos);
         }
     }
     const float infoDistance = 5;
 
-    public void OnPointerExitCallback(PointerEventData eventData) {
-        listControl.ButtonOut(index,star);
+    public void OnPointerExitCallback(PointerEventData eventData)
+    {
+        listControl.DisplaySellIcon(false);
+        listControl.ButtonOut(index, star);
         canvasPanel.alpha = 0.0f;
     }
 }

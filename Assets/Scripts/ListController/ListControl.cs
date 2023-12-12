@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 using System;
 using TMPro;
 using System.Dynamic;
+using UnityEditor.U2D.Animation;
 
 public class ListControl : MonoBehaviour
 {
@@ -604,6 +605,23 @@ public class ListControl : MonoBehaviour
             starBonusText[0].color = disableText;
             starBonusText[1].color = disableText;
             starBonusText[2].color = disableText;
+        }
+    }
+
+    public GameObject sellIcon;
+    public RectTransform sellRect;
+    public TextMeshProUGUI sellText;
+    public void DisplaySellIcon(bool isDisplay, int sellPrice = 0, Vector3? position = null)
+    {
+        if (isDisplay)
+        {
+            sellIcon.SetActive(true);
+            sellIcon.transform.position = (Vector3)position;
+            sellText.text = $"{sellPrice}G";
+        }
+        else
+        {
+            sellIcon.SetActive(false);
         }
     }
 }

@@ -161,6 +161,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ifPanel: {fileID: 0}
+  canvasPanel: {fileID: 0}
+  textInChild:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  summonImage: {fileID: 0}
+  panelRect: {fileID: 0}
 --- !u!1001 &1161379564767366343
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -260,13 +274,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4482669843670262352, guid: 673456c22a5e09a48b91afc57615fe90, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5195657658421415900}
   m_SourcePrefab: {fileID: 100100000, guid: 673456c22a5e09a48b91afc57615fe90, type: 3}
 --- !u!224 &2570524173714893385 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3725139426839357070, guid: 673456c22a5e09a48b91afc57615fe90, type: 3}
   m_PrefabInstance: {fileID: 1161379564767366343}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3326938530332618391 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4482669843670262352, guid: 673456c22a5e09a48b91afc57615fe90, type: 3}
+  m_PrefabInstance: {fileID: 1161379564767366343}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &5195657658421415900
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3326938530332618391}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1001 &1279638137450975753
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -275,6 +309,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7228609473581785750}
     m_Modifications:
+    - target: {fileID: 1289698696994033660, guid: 2ed6f423a85fb0f458e2f5184d8a17ed, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4669687742265412385, guid: 2ed6f423a85fb0f458e2f5184d8a17ed, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

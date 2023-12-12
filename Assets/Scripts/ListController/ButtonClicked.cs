@@ -25,6 +25,8 @@ public class ButtonClicked : MonoBehaviour
 
         if (listControl.summonList[i, j].Count > 0)
         {
+            if (listControl.summonList[i, j].Count == 1) listControl.DisplaySellIcon(false);
+            
             listControl.SellUnit(i, j);
         }
     }    
