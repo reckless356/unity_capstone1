@@ -58,6 +58,7 @@ public class Boss : Enemy
         if (GM.playerSummon.combatBoss == this && angerTime < angerTimeMax) angerTime += Time.deltaTime;
     }
 
+    public float combatStartedTime = 0;
     public bool IsCombatWithMe()
     {
         return GM.playerSummon.combatBoss == this;

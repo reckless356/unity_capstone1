@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using System;
 using System.Linq;
 using TMPro;
+using UnityEngine.Analytics;
 
 public class EndingControl : MonoBehaviour
 {
@@ -212,10 +213,12 @@ public class EndingControl : MonoBehaviour
         if (isWin)
         {
             textInCenter[0].text = "승리";
+            GM.analysticManager.OnGameOver(-10, goldNum);
         }
         else
         {
             textInCenter[0].text = "패배";
+            GM.analysticManager.OnGameOver(GM.timerManager.curTime, goldNum);
         }
         textInCenter[1].text = "LV" + GM.playerData.level;
         textInCenter[2].text = GM.timerManager.minute.ToString("00") + ":" + GM.timerManager.second.ToString("00");

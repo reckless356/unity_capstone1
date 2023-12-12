@@ -196,10 +196,27 @@ public class Enemy : Entity
             else
             {
                 direction = (GM.playerPosPredict - transform.position).normalized;
-                isAwayChecked = false;
+
+                // 네임드 전투가 끝나면 부스트
+                if (isAwayChecked)
+                {
+                    isAwayChecked = false;
+                    StartCoroutine(AwayBoost());
+                }
             }
             yield return Util.wait05Sec;
         }
+    }
+
+    float awayBoostDuration = 5f;
+    IEnumerator AwayBoost()
+    {
+        float randomBoost = Random.Range(1, 2f);
+        moveSpeed *= randomBoost;
+
+        yield return new WaitForSeconds(awayBoostDuration);
+
+        moveSpeed /= randomBoost;
     }
 
     float boostDuration = 3f;

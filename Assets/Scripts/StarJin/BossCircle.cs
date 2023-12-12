@@ -28,6 +28,7 @@ public class BossCircle : MonoBehaviour
             if (!GM.playerSummon.combatBoss && playerSqrD < radius * radius * 0.25f * 0.2f)
             {
                 GM.playerSummon.combatBoss = boss;
+                boss.combatStartedTime = Time.time;
                 if (!boss.bodyCollider.enabled)
                 {
                     boss.bodyCollider.enabled = true;

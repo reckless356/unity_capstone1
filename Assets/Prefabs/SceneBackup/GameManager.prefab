@@ -46,6 +46,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   uiStack: 0
   defaultSpeed: 1
+--- !u!1 &1346405106404559835
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6789200466558514803}
+  - component: {fileID: 8018228011016385284}
+  m_Layer: 0
+  m_Name: AnalysticManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6789200466558514803
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346405106404559835}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4948975868713669234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8018228011016385284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346405106404559835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c33a0fc856d446f45b26027adb1847bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1476592927350342055
 GameObject:
   m_ObjectHideFlags: 0
@@ -1991,6 +2035,7 @@ Transform:
   - {fileID: 4847600325556429499}
   - {fileID: 4830100586566321443}
   - {fileID: 4455381962196834610}
+  - {fileID: 6789200466558514803}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2075303080887247810
@@ -2022,6 +2067,7 @@ MonoBehaviour:
   relicCombiner: {fileID: 0}
   starBonusManager: {fileID: 3398643030478157230}
   valueTester: {fileID: 0}
+  analysticManager: {fileID: 8018228011016385284}
   shopManager: {fileID: 0}
   listControl: {fileID: 5463355874927952119}
   buttonOver: {fileID: 2165705552076972785}
@@ -2330,6 +2376,9 @@ MonoBehaviour:
   activeText: {r: 1, g: 0.9529412, b: 0, a: 1}
   disableStar: {r: 0.7372549, g: 0.7372549, b: 0.7372549, a: 0.12156863}
   disableText: {r: 0.48235294, g: 0.48235294, b: 0.48235294, a: 1}
+  sellIcon: {fileID: 0}
+  sellRect: {fileID: 0}
+  sellText: {fileID: 0}
 --- !u!114 &8562065846748609565
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
     public RelicCombiner relicCombiner;
     public StarBonusManager starBonusManager;
     public ValueTester valueTester;
+    public AnalysticManager analysticManager;
 
     public ShopManager shopManager;
     public ListControl listControl;
