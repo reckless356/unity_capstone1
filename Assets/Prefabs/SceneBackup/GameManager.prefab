@@ -2301,8 +2301,11 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   ifPanel: {fileID: 0}
+  listPanelRect: {fileID: 0}
   canvasPanel: {fileID: 0}
   textInChild:
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -2319,6 +2322,14 @@ MonoBehaviour:
   mostUnit: -1
   mostPrice: -1
   flagMHU: 0
+  starBonusText:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  starBonusStar: {fileID: 0}
+  activeText: {r: 1, g: 0.9529412, b: 0, a: 1}
+  disableStar: {r: 0.7372549, g: 0.7372549, b: 0.7372549, a: 0.12156863}
+  disableText: {r: 0.48235294, g: 0.48235294, b: 0.48235294, a: 1}
 --- !u!114 &8562065846748609565
 MonoBehaviour:
   m_ObjectHideFlags: 0

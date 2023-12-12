@@ -27,6 +27,7 @@ public class ListControl : MonoBehaviour
     public Image[,] listImage = new Image[3, 21];
 
     public GameObject ifPanel;
+    public RectTransform listPanelRect;
     public CanvasGroup canvasPanel;
     public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[8];
     public Image summonImage;
@@ -581,6 +582,28 @@ public class ListControl : MonoBehaviour
         if (summonList[index, 0].Count + summonList[index, 1].Count + summonList[index, 2].Count == 0)
         {
             listPanel[index].SetActive(false);
+        }
+    }
+
+    public TextMeshProUGUI[] starBonusText = new TextMeshProUGUI[3];
+    public Image starBonusStar;
+    public Color activeText;
+    public Color disableStar, disableText;
+    public void SetStarBonus(bool isSet)
+    {
+        if (isSet)
+        {
+            starBonusStar.color = Color.white;
+            starBonusText[0].color = activeText;
+            starBonusText[1].color = activeText;
+            starBonusText[2].color = Color.white;
+        }
+        else
+        {
+            starBonusStar.color = disableStar;
+            starBonusText[0].color = disableText;
+            starBonusText[1].color = disableText;
+            starBonusText[2].color = disableText;
         }
     }
 }

@@ -15,7 +15,8 @@ public class ButtonOver : MonoBehaviour
     private GameObject canvasContent;
     public GameObject ifPanel;
     public CanvasGroup canvasPanel;
-    public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[8];
+    public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[10];
+
     public Image summonImage;
     private int index, star;
     private Sprite[] summonPortrait = new Sprite[21];
@@ -94,31 +95,39 @@ public class ButtonOver : MonoBehaviour
         if (listControl.summonList[index, star].Count > 0)
         {
             double attackSpeedF = Math.Round(data.summonDatas[index].star[star].attackSpeed, 2);
-            double rangeF = Math.Round(data.summonDatas[index].star[star].range, 2);
             listControl.textInChild[0].text = (star+1).ToString();
             listControl.textInChild[1].text = data.summonDatas[index].star[star].name;
             listControl.textInChild[2].text = data.summonDatas[index].star[star].hp.ToString();
             listControl.textInChild[3].text = data.summonDatas[index].star[star].defense.ToString();
             listControl.textInChild[4].text = data.summonDatas[index].star[star].damage.ToString();
             listControl.textInChild[5].text = attackSpeedF.ToString();
-            listControl.textInChild[6].text = rangeF.ToString();
+            listControl.textInChild[6].text = data.summonDatas[index].star[star].moveSpeed.ToString("F2");
             listControl.textInChild[7].text = data.summonDatas[index].star[star].crit.ToString();
+            listControl.textInChild[8].text = data.summonDatas[index].star[star].info.Replace("\\n", "\n");
+            listControl.textInChild[9].text = data.summonDatas[index].star[star].starBonus;
+            if(star == 2) listControl.SetStarBonus(true);
+            else listControl.SetStarBonus(false);
 
             listControl.summonImage.sprite = summonPortrait[index];
 
-            if (mousePos.y > Screen.height * 0.3)
-            {
-                if (button) panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y - buttonRect.rect.height*1.5f, 0);
-                else panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*4.0f, buttonPosition.y - buttonRect.rect.height*2.5f, 0);
-            }
-            else
-            {
-                if (button) panelRect.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y + buttonRect.rect.height*1.5f, 0);
-                else panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*4.2f, buttonPosition.y + buttonRect.rect.height*4.8f, 0);
-            }
+            // if (mousePos.y > Screen.height * 0.3)
+            // {
+            //     if (button) panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y - buttonRect.rect.height*1.5f, 0);
+            //     else panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*4.0f, buttonPosition.y - buttonRect.rect.height*2.5f, 0);
+            // }
+            // else
+            // {
+            //     if (button) panelRect.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y + buttonRect.rect.height*1.5f, 0);
+            //     else panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*4.2f, buttonPosition.y + buttonRect.rect.height*4.8f, 0);
+            // }
+            float panelX = listControl.listPanelRect.localScale.x;
+            float posX = listControl.listPanelRect.rect.width * panelX + panelRect.rect.width * 0.5f + infoDistance * panelX;
+            float posY = Mathf.Clamp(buttonPosition.y, -280, 280);
+            panelRect.anchoredPosition = new Vector3(posX, posY, 0);
             canvasPanel.alpha = 1.0f;
         }
     }
+    const float infoDistance = 5;
 
     public void OnPointerExitCallback(PointerEventData eventData) {
         listControl.ButtonOut(index,star);
