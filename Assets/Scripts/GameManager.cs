@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     public RelicDropsSpawner relicDropsSpawner;
     public RelicEffectManager relicEffectManager;
     public RelicCombiner relicCombiner;
+    public StarBonusManager starBonusManager;
     public ValueTester valueTester;
 
     public ShopManager shopManager;
@@ -44,7 +45,7 @@ public class GameManager : MonoBehaviour
     public ShopPopUp shopPopUp;
     public GetRelicEffect getRelicEffect;
 
-    public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor, bloodyColor;
+    public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor, bloodyColor, victoryAttackColor;
 
     public Camera cam;
     public float camOriginZ = -6f;

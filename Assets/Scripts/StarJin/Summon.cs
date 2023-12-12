@@ -106,6 +106,9 @@ public class Summon : Entity
         }
         else if (childSR.color != Color.white) childSR.color = new Color(1, 1, 1, childSR.color.a);
 
+        // 데미지 레코드는 업데이트에서 계속 최신화 해야함
+        RecordDamage(0);
+
         // 디버깅용 코드
         if (chasingEnemy)
         {
@@ -123,6 +126,7 @@ public class Summon : Entity
     public int boughtPrice = 0; // 구매 했던 그 가격
     public float dps;
     public Data.SummonIndex curIndex;
+    public float[] starSize = { 1f, 1.2f, 1.45f };
     // 소환수 index와 star 등급으로 Stat 초기화
     public void InitiateStat(Data.SummonIndex index, int s)
     {
@@ -133,25 +137,61 @@ public class Summon : Entity
         rb.mass = stat.weight;
         knockbackMult = 0.2f / rb.mass;
         isLeft = false;
-        switch (s)
-        {
-            case 0:
-                transform.localScale = Vector3.one;
-                break;
-            case 1:
-                transform.localScale = Vector3.one * 1.2f;
-                break;
-            case 2:
-                transform.localScale = Vector3.one * 1.45f;
-                break;
-        }
+        transform.localScale = Vector3.one * starSize[s];
 
         childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, s));
         childSR.color = originColor;
+
         totalDamage = 0;
         summonedTime = Time.time;
+        nextIntervalTime = Time.time + intervalDuration;
+        damageIntervals.Clear();
+
         curIndex = index;
         RefreshHpSlider();
+    }
+
+    const float changingDuration = 0.5f;
+    public IEnumerator ChangingSize(float sizeM)
+    {
+        Vector3 initialSize = transform.localScale;
+        Vector3 endSize = initialSize * sizeM;
+        float elapsedTime = 0;
+
+        while (elapsedTime < changingDuration)
+        {
+            float proportionCompleted = elapsedTime / changingDuration;
+
+            transform.localScale = Vector3.Lerp(initialSize, endSize, proportionCompleted);
+
+            elapsedTime += Time.deltaTime;
+
+            yield return null;
+        }
+
+        transform.localScale = endSize;
+    }
+
+    public IEnumerator RevertSize(int star)
+    {
+        Vector3 initialSize = transform.localScale;
+        Vector3 endSize = Vector3.one * starSize[star];
+        if (initialSize == endSize) yield break;
+
+        float elapsedTime = 0;
+
+        while (elapsedTime < changingDuration)
+        {
+            float proportionCompleted = elapsedTime / changingDuration;
+
+            transform.localScale = Vector3.Lerp(initialSize, endSize, proportionCompleted);
+
+            elapsedTime += Time.deltaTime;
+
+            yield return null;
+        }
+
+        transform.localScale = endSize;
     }
 
     // 디버깅용

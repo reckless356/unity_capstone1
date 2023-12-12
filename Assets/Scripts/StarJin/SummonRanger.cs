@@ -122,10 +122,11 @@ public class SummonRanger : Summon
                     projectile.GetComponent<Projectile>().InitiateExplosion(attackDir, stat.projectileSpeed, stat.damage, stat.power, stat.projectileExplosion, stat.multi, stat.index, this, stat.crit, stat.critDamage);
                 break;
             case ShootType.spread:
-                float angle = 360 / stat.projectileNum;
+                var pNum = stat.projectileNum + stat.statBonus.projectileA;
+                float angle = 360 / pNum;
 
                 int a = 1;
-                for (int i = 0; i < stat.projectileNum; i++)
+                for (int i = 0; i < pNum; i++)
                 {
                     Quaternion rotation = Quaternion.Euler(0, 0, angle * i);
                     Vector3 rotatedAttackDir = rotation * attackDir;
@@ -143,11 +144,12 @@ public class SummonRanger : Summon
                 }
                 break;
             case ShootType.sector:
+                pNum = stat.projectileNum + stat.statBonus.projectileA;
                 float spreadAngle = 60f;
                 float startAngle = -spreadAngle / 2;
-                float angleIncrement = spreadAngle / (stat.projectileNum - 1);
+                float angleIncrement = spreadAngle / (pNum - 1);
 
-                for (int i = 0; i < stat.projectileNum; i++)
+                for (int i = 0; i < pNum; i++)
                 {
                     Quaternion rotation = Quaternion.Euler(0, 0, startAngle + angleIncrement * i);
                     Vector3 rotatedAttackDir = rotation * attackDir;

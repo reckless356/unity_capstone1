@@ -25,14 +25,6 @@ public class RelicDropsSpawner : MonoBehaviour
         }
     }
 
-    [ContextMenu("RandomSeedTest")]
-    void RandomSeedTest()
-    {
-        print(SetRandomSeed(Data.RelicGrade.common));
-        print(SetRandomSeed(Data.RelicGrade.uncommon));
-        print(SetRandomSeed(Data.RelicGrade.rare));
-    }
-
     const int min = 60;
     int sec = 0;
     public IEnumerator RelicCoditionTimer()
@@ -57,90 +49,138 @@ public class RelicDropsSpawner : MonoBehaviour
         {
             var relicData = GM.data.relicDatas[(int)relicIndex];
             relicData.dropNum = 0;
-            SetRandomSeed(relicData.grade);
         }
     }
 
-    // 미 보유중인 유물중에서 등급에 맞는 랜덤 유물 인덱스 반환
-    public int GetRandomRelic(Data.RelicGrade grade, bool isDrop = false)
+    public List<int>[] relicPool = new List<int>[5];
+    public void InitiateRelicPool()
     {
-        if (relicSeeds[(int)grade].Count <= 3)
-            SetRandomSeed(grade);
-
-        if (relicSeeds[(int)grade].Count == 0)
+        for (int i = 0; i < 5; i++)
         {
-            print("등급 내의 남은 유물 없음");
-            return (int)Data.RelicIndex.WoodenSword; // 목검
+            relicPool[i] = new List<int>();
         }
 
-        var relic = relicSeeds[(int)grade][0];
-        relicSeeds[(int)grade].RemoveAt(0);
-        return relic;
+        for (int i = 3; i < Data.relicIndexCount; i++)
+        {
+            var relicData = GM.data.relicDatas[i];
+            int grade = (int)relicData.grade;
+
+            // 드랍 가능 개수만큼 집어넣음
+            for (int j = 0; j < relicData.dropNum; j++)
+                relicPool[grade].Add(i);
+        }
     }
 
-    public void SpawnRelic(int index, Vector2 position)
+    // 풀에서 해당 유물을 제거 (획득 했을때)
+    public void RemoveToPool(Data.RelicIndex index)
+    {
+        int grade = (int)GM.data.relicDatas[(int)index].grade;
+        relicPool[grade].Remove((int)index);
+    }
+
+    // 풀에 해당 유물을 추가 (돼지저금통이나 파편)
+    public void AddToPool(Data.RelicIndex index)
+    {
+        int grade = (int)GM.data.relicDatas[(int)index].grade;
+        relicPool[grade].Add((int)index);
+    }
+
+    List<int> selectedRelics = new List<int>();
+    List<int> leftRelics = new List<int>();
+    // relicPool에 존재하는 유물중에서 등급에 맞는 랜덤 유물 인덱스 리스트 반환
+    public List<int> GetRandomRelic(Data.RelicGrade grade, int num)
+    {
+        int randomIndex;
+        int numCount = 0;
+        selectedRelics.Clear();
+        while (numCount < num)
+        {
+            // 골라진 유물을 제외하고 leftRelics 리스트를 채우자
+            leftRelics.Clear();
+            for (int i = 0; i < relicPool[(int)grade].Count; i++)
+            {
+                int relicIndex = relicPool[(int)grade][i];
+
+                if (!selectedRelics.Contains(relicIndex)) leftRelics.Add(relicIndex);
+            }
+
+            // leftRelics 리스트에서 하나 랜덤으로 선택
+            randomIndex = Random.Range(0, leftRelics.Count);
+            int randomRelic = leftRelics[randomIndex];
+
+            selectedRelics.Add(randomRelic);
+            numCount++;
+        }
+
+        return selectedRelics;
+    }
+
+    public void SpawnRelic(Data.RelicIndex index, Vector2 position)
     {
         var relic = Instantiate(relicDropsPrefab, position, Quaternion.identity);
         var relicSR = relic.GetComponentInChildren<SpriteRenderer>();
-        relicSR.sprite = sprites[index];
+        relicSR.sprite = sprites[(int)index];
 
         var relicData = GM.data.relicDatas[(int)index];
         int grade = (int)relicData.grade;
         relicSR.material = gradeMaterials[grade];
-        relicData.dropNum--;
+        
+        // 먹었다면 드랍 풀에서 1개 제거, 파편 제외
+        if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments && index != Data.RelicIndex.BlueRelicsFragments)
+            GM.relicDropsSpawner.RemoveToPool(index);
 
         float groundDistance = 0.3f + Random.Range(0, 0.3f);
 
-        relic.GetComponent<Drops>().InitiateRelic(groundDistance, index, 1, 2f);
+        relic.GetComponent<Drops>().InitiateRelic(groundDistance, (int)index, 1, 2f);
     }
 
-    // 유물 등장 순서를 정하는 함수
-    public int SetRandomSeed(Data.RelicGrade grade)
-    {
-        List<int> all = new List<int>();
-        for (int i = 3; i < Data.relicIndexCount; i++)
-        {
-            var relicData = GM.data.relicDatas[i];
-            if (relicData.grade == grade)
-            {
-                // 드랍 가능 개수만큼 집어넣고
-                for (int j = 0; j < relicData.dropNum; j++)
-                    all.Add(i);
-            }
-        }
-        relicSeeds[(int)grade].Clear();
+    // // 유물 등장 순서를 정하는 함수
+    // public int SetRandomSeed(Data.RelicGrade grade)
+    // {
+    //     List<int> all = new List<int>();
+    //     for (int i = 3; i < Data.relicIndexCount; i++)
+    //     {
+    //         var relicData = GM.data.relicDatas[i];
+    //         if (relicData.grade == grade)
+    //         {
+    //             // 드랍 가능 개수만큼 집어넣고
+    //             for (int j = 0; j < relicData.dropNum; j++)
+    //                 all.Add(i);
+    //         }
+    //     }
+    //     relicSeeds[(int)grade].Clear();
 
-        int shuffles = 1;
-        Util.Shuffle(all);
-        // 유효한 시드가 나올때까지 반복
-        while (!IsValidSeed(all))
-        {
-            Util.Shuffle(all);
-            shuffles++;
+    //     int shuffles = 1;
+    //     Util.Shuffle(all);
+    //     // 유효한 시드가 나올때까지 반복
+    //     while (!IsValidSeed(all))
+    //     {
+    //         Util.Shuffle(all);
+    //         shuffles++;
 
-            if (shuffles > 100)
-            {
-                print("100번 넘게 시드 섞임");
-                break;
-            }
-        }
-        relicSeeds[(int)grade] = all;
+    //         if (shuffles > 100)
+    //         {
+    //             print("100번 넘게 시드 섞임");
+    //             break;
+    //         }
+    //     }
+    //     relicSeeds[(int)grade] = all;
 
-        // 총 몇번 섞었는지 궁금하니깐
-        return shuffles;
-    }
+    //     // 총 몇번 섞었는지 궁금하니깐
+    //     return shuffles;
+    // }
 
 
-    // 인접한 2칸 이내에 동일한 유물이 있으면 안됨
-    bool IsValidSeed(List<int> list)
-    {
-        for (int i = 2; i < list.Count; i++)
-        {
-            if (list[i] == list[i - 1] || list[i] == list[i - 2])
-            {
-                return false;
-            }
-        }
-        return true;
-    }
+    // // 인접한 2칸 이내에 동일한 유물이 있으면 안됨
+    // bool IsValidSeed(List<int> list)
+    // {
+    //     for (int i = 2; i < list.Count; i++)
+    //     {
+    //         if (list[i] == list[i - 1] || list[i] == list[i - 2])
+    //         {
+    //             return false;
+    //         }
+    //     }
+    //     return true;
+    // }
 }

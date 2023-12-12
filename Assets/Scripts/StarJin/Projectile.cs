@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
@@ -72,7 +73,8 @@ public class Projectile : MonoBehaviour
                 break;
 
             case ProjectileType.explosion:
-                List<Entity> enemies = attackArea.AttackedEntities(this.transform, multi, enemyLayer);
+                var attackAreaM = summon.stat.statBonus.attackAreaM;
+                List<Entity> enemies = attackArea.AttackedEntities(this.transform, multi, enemyLayer, attackAreaM);
                 foreach (var e in enemies)
                 {
                     e.Shooted(this);

@@ -47,9 +47,9 @@ Material:
     - _StencilOp: 0
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
-    - _Thickness: 0.0008
+    - _Thickness: 0.00103
     m_Colors:
-    - _Color: {r: 0.023529412, g: 1, b: 0, a: 0.39215687}
+    - _Color: {r: 0.65234655, g: 2.6011102, b: 2.9424996, a: 1}
     - _FixedOffset: {r: 0.833, g: 6.666, b: 0, a: 0}
     - _WidthHeight: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

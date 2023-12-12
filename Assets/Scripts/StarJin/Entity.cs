@@ -7,14 +7,14 @@ public class Entity : MonoBehaviour
 {
     public Transform childTF;
     public CircleCollider2D bodyCollider;
+    public SpriteRenderer childSR;
     protected Rigidbody2D rb;
-    protected SpriteRenderer childSR;
     protected Animator anim;
     protected Animator animShadow;
     protected AttackArea attackArea;
 
     [SerializeField]
-    protected TextureOutline textureOutline;
+    public TextureOutline textureOutline;
     [SerializeField]
     protected GameObject hpCanvas;
 
@@ -232,7 +232,10 @@ public class Entity : MonoBehaviour
 
             attackFinish -= attackAnimTime[ac] * animTimeM;
 
-            List<Entity> opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);
+            float attackAreaM = 1;
+            // 소환수는 공격범위 보너스 가능
+            if (!isEnemy) attackAreaM = stat.statBonus.attackAreaM;
+            List<Entity> opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer, attackAreaM);
             if (opponents != null)
             {
                 foreach (Entity opponent in opponents)
@@ -255,6 +258,7 @@ public class Entity : MonoBehaviour
         {
             opponent.LifeStealing(realDamage);
             opponent.totalDamage += realDamage;
+            opponent.RecordDamage(realDamage);
         }
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
     }
@@ -267,6 +271,7 @@ public class Entity : MonoBehaviour
         {
             projectile.summon.LifeStealing(realDamage);
             projectile.summon.totalDamage += realDamage;
+            projectile.summon.RecordDamage(realDamage);
         }
         Knockback(GM.playerPos, projectile.power);
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
@@ -311,6 +316,9 @@ public class Entity : MonoBehaviour
     {
         bool isSummon = false;
         bool isCrit = UnityEngine.Random.Range(0, 100) < crit;
+        bool isVictoryAttack = false;
+        if (GM.relicManager.isNike && crit > 100)
+            isVictoryAttack = UnityEngine.Random.Range(0, 100) < (crit - 100);
 
         if (gameObject.CompareTag("Summon") || gameObject.CompareTag("FlightSummon"))
             isSummon = true;
@@ -318,6 +326,8 @@ public class Entity : MonoBehaviour
             isSummon = false;
 
         int _defense = isSummon ? stat.defense : defense;
+
+        if (isVictoryAttack) damage *= 2;
         int realDamage = isCrit ? (int)(damage * (critDamage * 0.01f)) - _defense : damage - _defense;
         Color color;
 
@@ -368,7 +378,12 @@ public class Entity : MonoBehaviour
             }
             else
             {
-                if (isCrit)
+                if (isVictoryAttack)
+                {
+                    color = GM.victoryAttackColor;
+                    effect = $"{realDamage}!!!";
+                }
+                else if (isCrit)
                 {
                     color = GM.criticalColor;
                     effect = $"{realDamage}!";
@@ -549,5 +564,54 @@ public class Entity : MonoBehaviour
             else frameCoin++;
 
         }
+    }
+
+    protected Queue<(float totalDamage, float endTime)> damageIntervals = new Queue<(float, float)>();
+    protected float intervalDuration = 1f; // 1초마다 데미지 저장
+    protected float currentIntervalDamage = 0f;
+    protected float nextIntervalTime;
+    protected const float dpsCalculateTime = 30;
+
+    // 데미지를 입힐때마다 호출되어야함
+    public void RecordDamage(float damageAmount)
+    {
+        if (Time.time >= nextIntervalTime)
+        {
+            damageIntervals.Enqueue((currentIntervalDamage, nextIntervalTime));
+            currentIntervalDamage = 0f;
+            nextIntervalTime += intervalDuration;
+
+            // 30초가 넘는 데이터를 Dequeue
+            while (damageIntervals.Count > 0 && damageIntervals.Peek().endTime < Time.time - dpsCalculateTime)
+            {
+                damageIntervals.Dequeue();
+            }
+        }
+
+        currentIntervalDamage += damageAmount;
+    }
+
+    /// <summary> dps 시간 (ex:30초) 동안의 DPS를 반환하는 함수 </summary>
+    public float CalculateDPS()
+    {
+        float totalDamage = currentIntervalDamage;
+        float oldestIntervalEndTime = Time.time - dpsCalculateTime; // Adjust this to your dpsCalculateTime
+        float firstIntervalStartTime = Time.time;
+
+        // Sum damage and find the start time of the oldest interval within the last 30 seconds
+        foreach (var interval in damageIntervals)
+        {
+            if (interval.endTime > oldestIntervalEndTime)
+            {
+                totalDamage += interval.totalDamage;
+                firstIntervalStartTime = Mathf.Min(firstIntervalStartTime, interval.endTime - intervalDuration);
+            }
+        }
+
+        float activeTime = Time.time - firstIntervalStartTime;
+        activeTime = Mathf.Max(activeTime, 5f); // Ensure active time is at least 5 seconds
+        activeTime = Mathf.Min(activeTime, dpsCalculateTime); // Ensure active time does not exceed 30 seconds
+
+        return totalDamage / activeTime; // Divide by adjusted active time
     }
 }

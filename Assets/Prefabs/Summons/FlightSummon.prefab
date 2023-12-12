@@ -51,13 +51,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   childTF: {fileID: 0}
+  bodyCollider: {fileID: 0}
+  childSR: {fileID: 0}
   textureOutline: {fileID: 5727839825701039204}
+  hpCanvas: {fileID: 3542225941045064842}
   GM: {fileID: 0}
   isStun: 0
   isImmune: 0
   isLeft: 0
   isAttacking: 0
   isDied: 0
+  isTargetable: 1
   curHp: 0
   defense: 0
   liststate: 0
@@ -66,7 +70,10 @@ MonoBehaviour:
     cost: 0
     type: 0
     price: 0
+    star: 0
     name: 
+    info: 
+    starBonus: 
     multi: 0
     moveSpeed: 0
     sight: 0
@@ -84,21 +91,48 @@ MonoBehaviour:
     projectileNum: 0
     projectileSpeed: 0
     projectileExplosion: 0
+    statBonus:
+      moveSpeedM: 1
+      sightM: 1
+      rangeM: 1
+      weightM: 1
+      hpA: 0
+      hpM: 1
+      regenM: 1
+      defenseM: 1
+      defenseA: 0
+      damageM: 1
+      damageA: 0
+      attackSpeedM: 1
+      powerM: 1
+      critA: 0
+      critDamageA: 0
+      lifestealA: 0
+      modifierM: 1
   attackAnimTime:
   - 0
   - 0
   - 0
   attackEndTime: 0
   isDummy: 0
-  isBoss: 0
+  isNamed: 0
   isEnemy: 0
   isPlayer: 0
   hitColor: {r: 1, g: 0.5411765, b: 0.5411765, a: 1}
+  totalDamage: 0
+  maxHp: 100
   sellParticle: {fileID: 1113127291871984043}
   hpSlider: {fileID: 1964141169319200116}
-  hpCanvas: {fileID: 3542225941045064842}
   chasingEnemy: {fileID: 0}
   state: 0
+  summonedTime: 0
+  boughtPrice: 0
+  dps: 0
+  curIndex: 0
+  starSize:
+  - 1
+  - 1.2
+  - 1.45
 --- !u!50 &1869026953702131457
 Rigidbody2D:
   serializedVersion: 4
@@ -241,6 +275,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b77bcb9d6e79aa4f967ef5d92419de4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sr: {fileID: 0}
+  parentTF: {fileID: 8476941990247022703}
+  myEntity: {fileID: -3279330866764758709}
   radius: 0.5
   maxColliders: 0
 --- !u!1 &6855629521803006691

@@ -99,6 +99,8 @@ MonoBehaviour:
   - {r: 0.11887969, g: 0.5469433, b: 4.5412054, a: 1}
   - {r: 0.12918158, g: 0.95061666, b: 1.3041189, a: 1}
   - {r: 2.9960787, g: 0, b: 0, a: 1}
+  godColor:
+  - {r: 1.0445994, g: 2.2419903, b: 2.433572, a: 1}
 --- !u!1 &3095211033827236062
 GameObject:
   m_ObjectHideFlags: 0
@@ -1914,7 +1916,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c0a6fed66653c3a4e9022f31fa684610, type: 3}
   - {fileID: 21300000, guid: 2bdef8dad2e6481459ea8262c9a5b915, type: 3}
   - {fileID: 21300000, guid: 2c4b5f5e8177e5a45b550fb71039c367, type: 3}
-  - {fileID: 21300000, guid: 150375caf24ac934597034fa9dcaca1c, type: 3}
+  - {fileID: 21300000, guid: fc1d5d4b2089e6547a3fd7af57370c75, type: 3}
   - {fileID: 21300000, guid: 66b831cd5061da04a9c2444df33e249d, type: 3}
   - {fileID: 21300000, guid: f7b6213b8f931a44c9cd7c694f85024b, type: 3}
   - {fileID: 21300000, guid: 04ff701b54d5c494faafd4d7d95bba93, type: 3}
@@ -1937,6 +1939,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 187e3b820eefa824bb8a8bf12489eaf5, type: 3}
   - {fileID: 21300000, guid: 938e80accb5f8ff43b845d0244300ce5, type: 3}
   - {fileID: 21300000, guid: a47cc57b7d7e29c4fab22ef277dcaf53, type: 3}
+  - {fileID: 21300000, guid: 34e387b2ca7fdf74f81ee6c000d87c1d, type: 3}
   gradeMaterials:
   - {fileID: 2100000, guid: f2bc654230f343749a95dbd98936b507, type: 2}
   - {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}
@@ -1960,6 +1963,7 @@ GameObject:
   - component: {fileID: 5463355874927952119}
   - component: {fileID: 8562065846748609565}
   - component: {fileID: 2165705552076972785}
+  - component: {fileID: 3398643030478157230}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -2016,6 +2020,7 @@ MonoBehaviour:
   relicDropsSpawner: {fileID: 3544734290654296051}
   relicEffectManager: {fileID: 0}
   relicCombiner: {fileID: 0}
+  starBonusManager: {fileID: 3398643030478157230}
   valueTester: {fileID: 0}
   shopManager: {fileID: 0}
   listControl: {fileID: 5463355874927952119}
@@ -2041,6 +2046,7 @@ MonoBehaviour:
   healedColor: {r: 0.18138742, g: 0.9339623, b: 0, a: 1}
   goldColor: {r: 0.9622642, g: 0.85039896, b: 0, a: 1}
   bloodyColor: {r: 0.7169812, g: 0.10484158, b: 0.10484158, a: 1}
+  victoryAttackColor: {r: 0.0047169924, g: 0.97639066, b: 1, a: 1}
   cam: {fileID: 0}
   camOriginZ: -6
   camMultiplier: 1
@@ -2079,7 +2085,6 @@ MonoBehaviour:
   stolenGold: 0
   isStolen: 0
   bountyHunterM: 1
-  isThinkAboutItLater: 0
   isSmallFood: 0
   smallFoods:
   - 0
@@ -2094,6 +2099,7 @@ MonoBehaviour:
   revengeCritA: 2
   revengeTotal: 0
   revengeNum: 0
+  revengeMax: 60
   isBloodyCoin: 0
   attM: 0
   attM_three: 0
@@ -2105,8 +2111,14 @@ MonoBehaviour:
   allR: 0
   summonDiscount: 0
   relicDiscount: 0
-  lastDiscount: 0
+  firstDiscount: 0
   isDiscount: 0
+  emptyBonus: 0.01
+  isEmptyRelic: 0
+  rebirthFlag: 0
+  fragmentDiscount: 0
+  demterGrowM: 1
+  isNike: 0
 --- !u!114 &5106456412280973800
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2289,8 +2301,11 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   ifPanel: {fileID: 0}
+  listPanelRect: {fileID: 0}
   canvasPanel: {fileID: 0}
   textInChild:
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -2302,12 +2317,19 @@ MonoBehaviour:
   summonImage: {fileID: 0}
   sellPercent: 0.5
   flagUpgrade: 0
-  flagReroll: 0
   flagThree: 0
   unitNum: -1
   mostUnit: -1
   mostPrice: -1
   flagMHU: 0
+  starBonusText:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  starBonusStar: {fileID: 0}
+  activeText: {r: 1, g: 0.9529412, b: 0, a: 1}
+  disableStar: {r: 0.7372549, g: 0.7372549, b: 0.7372549, a: 0.12156863}
+  disableText: {r: 0.48235294, g: 0.48235294, b: 0.48235294, a: 1}
 --- !u!114 &8562065846748609565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2345,6 +2367,18 @@ MonoBehaviour:
   - {fileID: 0}
   summonImage: {fileID: 0}
   panelRect: {fileID: 0}
+--- !u!114 &3398643030478157230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98ed1e222a02cfd43b766a6dd46126ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7826553978218672637
 GameObject:
   m_ObjectHideFlags: 0

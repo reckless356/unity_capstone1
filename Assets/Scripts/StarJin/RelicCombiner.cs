@@ -50,8 +50,11 @@ public class RelicCombiner : MonoBehaviour
         anim.SetTrigger("Combine");
         formula = indexes.ToList();
 
-        // 조합 유물을 얻는다
-        GM.relicManager.GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
+        // 조합 유물을 얻는다, 파편 조합시에는 패스
+        if ((Data.RelicIndex)formula[formula.Count - 1] != Data.RelicIndex.CompletedRelic)
+            GM.relicManager.GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
+        else
+            grade = GM.data.relicDatas[indexes[0]].grade;
     }
 
     void InitRelicImage(int relicIndex, Image image)
@@ -86,18 +89,30 @@ public class RelicCombiner : MonoBehaviour
 
     IEnumerator FadeResult()
     {
-        Color color = relicImages[result].color;
-
-        yield return new WaitForSeconds(lifeTimes[(int)grade] * 0.5f);
-
-        float fadeDuration = lifeTimes[(int)grade];
-        float fadeTick = 0.01f / fadeDuration;
-        for (float f = 1; f >= 0; f -= fadeTick)
+        if ((Data.RelicIndex)formula[formula.Count - 1] != Data.RelicIndex.CompletedRelic)
         {
-            color.a = f;
-            relicImages[result].color = color;
-            yield return new WaitForSeconds(0.01f);
+            Color color = relicImages[result].color;
+
+            yield return new WaitForSeconds(lifeTimes[(int)grade] * 0.5f);
+
+            float fadeDuration = lifeTimes[(int)grade] * 0.5f;
+            float fadeTick = 0.01f / fadeDuration;
+            for (float f = 1; f >= 0; f -= fadeTick)
+            {
+                color.a = f;
+                relicImages[result].color = color;
+                yield return new WaitForSeconds(0.01f);
+            }
         }
+        else
+        {
+            relicImages[result].color = Color.clear;
+            yield return new WaitForSeconds(lifeTimes[(int)grade] * 0.5f);
+
+            // 임시로 파편 조합시 레벨업 이벤트 출력
+            GM.lvEvent.ActiveLevelUpUI();
+        }
+
 
         isCombining = false;
         if (listList.Count >= 1)

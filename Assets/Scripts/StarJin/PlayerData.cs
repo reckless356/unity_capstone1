@@ -37,6 +37,10 @@ public class PlayerData : MonoBehaviour
             }
 
             loanTime++;
+
+            string str = $"\n{10 - loanTime}번 남았습니다.";
+            var relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.LoanShark].FirstOrDefault();
+            relicEffect.RefreshEffectInfo(str, false, loanCoin);
         }
     }
 
@@ -50,17 +54,22 @@ public class PlayerData : MonoBehaviour
             for (int i = 0; i < interestDelay; i++)
                 yield return Util.wait1sec;
 
-            maxInterest = (int)GM.timeDataManager.goldPerSec * 2;
+            Data.RelicIndex relicIndex = 0;
+            switch (type)
+            {
+                case 0: relicIndex = Data.RelicIndex.SavingsBank; break;
+                case 1: relicIndex = Data.RelicIndex.InvestmentGenius; break;
+                case 2: relicIndex = Data.RelicIndex.HermesGodOfCommerce; break;
+            }
+            maxInterest = (int)(GM.data.relicDatas[(int)relicIndex].n * GM.timeDataManager.goldPerSec);
 
             RelicEffect relicEffect;
-            if (type == 0) relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.SavingsBank].FirstOrDefault();
-            else if (type == 1) relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.InvestmentGenius].FirstOrDefault();
-            else relicEffect = GM.relicManager.ownedEffect[(int)Data.RelicIndex.HermesGodOfCommerce].FirstOrDefault();
+            relicEffect = GM.relicManager.ownedEffect[(int)relicIndex].FirstOrDefault();
 
             if (relicEffect) relicEffect.RefreshEffectInfo(maxInterest);
             else break;
 
-            interest = gold / 100;
+            interest = gold / 20;
             if (interest > maxInterest) interest = maxInterest;
 
             // 유물 능력
@@ -85,11 +94,12 @@ public class PlayerData : MonoBehaviour
     // Healthy body 플레이어의 체력이 50%, 이동속도가 20% 증가합니다.
     public float hpM = 1;
     public float moveSpeedM = 1;
-    int hpOrigin = 50;
-    float moveSpeedOrigin = 1.5f;
+    public int hpOrigin = 50;
+    public int hpA = 0;
+    public float moveSpeedOrigin = 1.5f;
     public void RelicRefreshPlayerStat()
     {
-        int _maxHp = (int)(hpOrigin * hpM);
+        int _maxHp = (int)(hpOrigin * hpM) + hpA;
         int moreHp = _maxHp - GM.player.maxHp;
         GM.player.maxHp = _maxHp;
         GM.player.curHp += moreHp;

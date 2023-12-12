@@ -95,7 +95,7 @@ public class Data : MonoBehaviour
         LargeShoppingMall,
         SummonDiscount,
         RelicDiscount,
-        Clearance,
+        NewProduct,
         SpecialDiscountEvent,
         Thrifty,
         LoanShark,
@@ -119,7 +119,7 @@ public class Data : MonoBehaviour
         House,
         HighRiseBuilding,
         Payback,
-        OnceMore,
+        Rebirth,
         InfinitePower,
         EmptyRoom,
         AbandonedHouse,
@@ -130,7 +130,7 @@ public class Data : MonoBehaviour
         SilverMine,
         GoldenMine,
         ExcavatingRelics,
-        RelicSelection,
+        FragmentDiscount,
         FragmentShop,
         RelicExpert,
 
@@ -145,8 +145,9 @@ public class Data : MonoBehaviour
         BlueAlchemy,
         StrangeSeeds,
         StrangeSaplings,
-        SmallFruit,
-        WellRipenedFruit
+        UnripenedFruit,
+        WellRipenedFruit,
+        CompletedRelic,
     }
 
     public enum RelicGrade
@@ -163,7 +164,7 @@ public class Data : MonoBehaviour
     public const int bossIndexCount = 3;
     public const int eliteIndexCount = 11;
 
-    public const int relicIndexCount = 112;
+    public const int relicIndexCount = 113;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
@@ -208,6 +209,8 @@ public class Data : MonoBehaviour
         public int price; // 10, 30, 100, 300골드
         public int star;
         public string name;
+        public string info;
+        public string starBonus;
 
         // 스탯 보너스 적용 가능한 목록
         public int multi;
@@ -239,14 +242,13 @@ public class Data : MonoBehaviour
             sight = statOrigin.sight * statBonus.sightM;
             range = statOrigin.range * statBonus.rangeM;
             weight = statOrigin.weight * statBonus.weightM;
-            hp = (int)Mathf.Round(statOrigin.hp * statBonus.hpM);
+            hp = (int)Mathf.Round((statOrigin.hp + statBonus.hpA) * statBonus.hpM);
             regen = statOrigin.regen * statBonus.regenM;
             defense = (int)Mathf.Round((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
             damage = (int)Mathf.Round((statOrigin.damage * statBonus.damageM + statBonus.damageA) * statBonus.modifierM);
             attackSpeed = statOrigin.attackSpeed / statBonus.attackSpeedM;
             power = statOrigin.power * statBonus.powerM;
             crit = statOrigin.crit + statBonus.critA;
-            if (crit > 100) crit = 100;
             critDamage = 200 + statBonus.critDamageA;
             lifesteal = statOrigin.lifesteal + statBonus.lifestealA;
             range = statOrigin.range * statBonus.rangeM;
@@ -261,6 +263,7 @@ public class Data : MonoBehaviour
         public float sightM = 1;
         public float rangeM = 1;
         public float weightM = 1;
+        public int hpA = 0;
         public float hpM = 1;
         public float regenM = 1;
         public float defenseM = 1;
@@ -272,7 +275,9 @@ public class Data : MonoBehaviour
         public int critA = 0;
         public int critDamageA = 0;
         public int lifestealA = 0;
-        public float modifierM = 1;
+        public float modifierM = 1; // 추가피해
+        public float attackAreaM = 1; // 공격범위
+        public int projectileA = 0; // 추가투사체
     }
 
     // 본래의 스탯 값
@@ -368,7 +373,7 @@ public class Data : MonoBehaviour
             maxSummon = maxSummonO + GM.data.levelDataBonus.maxSummonA;
             if(GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
 
-            levelUpCost = (int)Mathf.Round(levelUpCostO * GM.data.levelDataBonus.levelUpCostM);
+            levelUpCost = (int)Mathf.Round(levelUpCostO * GM.data.levelDataBonus.levelUpCostM * GM.data.levelDataBonus.restartCostM);
             rerollCost = (int)Mathf.Round(rerollCostO * GM.data.levelDataBonus.rerollCostM);
         }
     }
@@ -380,6 +385,8 @@ public class Data : MonoBehaviour
         public int maxSummonA = 0;
         public float levelUpCostM = 1;
         public float rerollCostM = 1;
+
+        public float restartCostM = 1;
     }
 
     [System.Serializable]

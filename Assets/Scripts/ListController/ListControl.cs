@@ -27,6 +27,7 @@ public class ListControl : MonoBehaviour
     public Image[,] listImage = new Image[3, 21];
 
     public GameObject ifPanel;
+    public RectTransform listPanelRect;
     public CanvasGroup canvasPanel;
     public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[8];
     public Image summonImage;
@@ -41,7 +42,6 @@ public class ListControl : MonoBehaviour
 
     public float sellPercent = 0.5f;
     public bool flagUpgrade = false;
-    public int flagReroll = 0;
     public bool flagThree = false;
     //public bool flagMVU = false;
     public int unitNum = -1;
@@ -209,6 +209,7 @@ public class ListControl : MonoBehaviour
         shopManager.Refresh();
     }
 
+    // MH유닛의 인덱스를 반환, out으로는 개수를 반환
     public int MostHavingUnit(out int num)
     {
         int i, j;
@@ -291,7 +292,9 @@ public class ListControl : MonoBehaviour
 
     public int FindDpsUnit()
     {
+        if (GM.playerSummon.summons.Count == 0) return 0;
         List<Summon> sortedSummons = GM.playerSummon.summons;
+
         float curTime = Time.time;
         for (int i = 0; i < sortedSummons.Count; i++)
         {
@@ -309,7 +312,7 @@ public class ListControl : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(10);
+            yield return new WaitForSeconds(2);
             /*List<Summon> sortedSummons = GM.playerSummon.summons;
             float curTime = Time.time;
             for (int i = 0; i < sortedSummons.Count; i++){
@@ -324,7 +327,9 @@ public class ListControl : MonoBehaviour
                 GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
             }
             Debug.Log((int)sortedSummons[0].stat.index);*/
+            if (GM.playerSummon.summons.Count == 0) continue;
             List<Summon> sortedSummons = GM.playerSummon.summons;
+
             float curTime = Time.time;
             for (int i = 0; i < sortedSummons.Count; i++)
             {
@@ -388,17 +393,9 @@ public class ListControl : MonoBehaviour
         if (flagUpgrade && j == 1)
         {
             player.PaybackCoin(Mathf.RoundToInt(data.summonDatas[i].star[1].price * (1 - GM.relicManager.summonDiscount)));
-            if (flagReroll == 0)
-            {
-                shopManager.Refresh();
-            }
         }
 
-        if (flagReroll > 0)
-        {
-            shopManager.freeReroll += flagReroll;
-            shopManager.Refresh();
-        }
+        if (GM.relicManager.rebirthFlag != 0) GM.relicManager.Rebirth((Data.SummonIndex)i, j);
 
         if (flagThree && j == 1)
         {
@@ -585,6 +582,28 @@ public class ListControl : MonoBehaviour
         if (summonList[index, 0].Count + summonList[index, 1].Count + summonList[index, 2].Count == 0)
         {
             listPanel[index].SetActive(false);
+        }
+    }
+
+    public TextMeshProUGUI[] starBonusText = new TextMeshProUGUI[3];
+    public Image starBonusStar;
+    public Color activeText;
+    public Color disableStar, disableText;
+    public void SetStarBonus(bool isSet)
+    {
+        if (isSet)
+        {
+            starBonusStar.color = Color.white;
+            starBonusText[0].color = activeText;
+            starBonusText[1].color = activeText;
+            starBonusText[2].color = Color.white;
+        }
+        else
+        {
+            starBonusStar.color = disableStar;
+            starBonusText[0].color = disableText;
+            starBonusText[1].color = disableText;
+            starBonusText[2].color = disableText;
         }
     }
 }

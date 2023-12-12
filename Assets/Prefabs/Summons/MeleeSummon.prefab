@@ -51,6 +51,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   childTF: {fileID: 0}
+  bodyCollider: {fileID: 0}
+  childSR: {fileID: 0}
   textureOutline: {fileID: 4231229309248898522}
   hpCanvas: {fileID: 7551148575719723862}
   GM: {fileID: 0}
@@ -59,6 +61,7 @@ MonoBehaviour:
   isLeft: 0
   isAttacking: 0
   isDied: 0
+  isTargetable: 1
   curHp: 0
   defense: 0
   liststate: 0
@@ -69,6 +72,8 @@ MonoBehaviour:
     price: 0
     star: 0
     name: 
+    info: 
+    starBonus: 
     multi: 0
     moveSpeed: 0
     sight: 0
@@ -91,6 +96,7 @@ MonoBehaviour:
       sightM: 1
       rangeM: 1
       weightM: 1
+      hpA: 0
       hpM: 1
       regenM: 1
       defenseM: 1
@@ -102,6 +108,7 @@ MonoBehaviour:
       critA: 0
       critDamageA: 0
       lifestealA: 0
+      modifierM: 1
   attackAnimTime:
   - 0
   - 0
@@ -112,10 +119,20 @@ MonoBehaviour:
   isEnemy: 0
   isPlayer: 0
   hitColor: {r: 1, g: 0.5411765, b: 0.5411765, a: 1}
+  totalDamage: 0
+  maxHp: 100
   sellParticle: {fileID: 5562409299779724350}
   hpSlider: {fileID: 4801283442533687976}
   chasingEnemy: {fileID: 0}
   state: 0
+  summonedTime: 0
+  boughtPrice: 0
+  dps: 0
+  curIndex: 0
+  starSize:
+  - 1
+  - 1.2
+  - 1.45
 --- !u!58 &4391037438361429636
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -252,7 +269,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 753984839
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 689233296, guid: 25a4e991dbaa55048aabeea8168367ae, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -379,6 +396,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b77bcb9d6e79aa4f967ef5d92419de4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sr: {fileID: 0}
+  parentTF: {fileID: 8476941990247022703}
+  myEntity: {fileID: 3850082750722594195}
   radius: 0.5
   maxColliders: 0
 --- !u!1 &6583909110537478867

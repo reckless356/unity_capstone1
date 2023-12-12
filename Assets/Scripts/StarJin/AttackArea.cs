@@ -60,9 +60,10 @@ public class AttackArea : MonoBehaviour
     /// <summary>
     /// 공격당할 적들의 배열을 반환
     /// </summary>
-    public List<Entity> AttackedEntities(Transform attacker, int multi, LayerMask opponentLayer)
+    public List<Entity> AttackedEntities(Transform attacker, int multi, LayerMask opponentLayer, float attackAreaM)
     {
         float _radius = parentTF == null ? radius : radius * Mathf.Abs(parentTF.localScale.x);
+        _radius *= attackAreaM;
         int numColliders = Physics2D.OverlapCircleNonAlloc(transform.position, _radius, hitColliders, opponentLayer);
         nearestEntities.Clear();
         sameDistances.Clear();

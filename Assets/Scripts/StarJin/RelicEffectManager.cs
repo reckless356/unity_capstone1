@@ -36,6 +36,7 @@ public class RelicEffectManager : MonoBehaviour
 
     public void RemoveRelicEffect(RelicEffect relicEffect)
     {
+        if (!relicEffect) return;
         relicEffects.Remove(relicEffect);
         GM.relicManager.ownedEffect[(int)relicEffect.myIndex].Remove(relicEffect);
         Destroy(relicEffect.gameObject);

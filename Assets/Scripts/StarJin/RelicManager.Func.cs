@@ -84,15 +84,7 @@ public partial class RelicManager : MonoBehaviour
     public float stolenGold = 0;
     public bool isStolen = false;
 
-    public int bountyHunterM = 1;
-
-    public bool isThinkAboutItLater = false;
-    IEnumerator ThinkAboutItLater(int sec)
-    {
-        isThinkAboutItLater = true;
-        yield return new WaitForSeconds(sec);
-        isThinkAboutItLater = false;
-    }
+    public float bountyHunterM = 1;
 
     public bool isSmallFood = false;
     public float[] smallFoods = new float[4];
@@ -121,11 +113,16 @@ public partial class RelicManager : MonoBehaviour
     public int revengeCritA = 2;
     public int revengeTotal = 0;
     public int revengeNum = 0;
+    public int revengeMax = 60;
     public void Revenge()
     {
         revengeTotal += revengeCritA;
         revengeNum++;
-        if (revengeTotal > 100) revengeTotal = 100;
+        if (revengeTotal > revengeMax)
+        {
+            revengeTotal = revengeMax;
+            return;
+        }
         AllSummons(critA, revengeCritA, 1);
         var relicEffect = ownedEffect[(int)Data.RelicIndex.RevengeOfTheSameRace].FirstOrDefault();
         relicEffect.RefreshEffectPercent(revengeTotal * 0.01f, revengeNum);
@@ -145,6 +142,8 @@ public partial class RelicManager : MonoBehaviour
 
     public int mvUnit = -1;
     public float mvR = 0.0f;
+    bool isZeus = false;
+    const float godSizeM = 1.3f;
     public void UpdateMVUnit(int unitIndex)
     {
         IndexSummons(mvUnit, damageM, mvR, -1);
@@ -153,6 +152,20 @@ public partial class RelicManager : MonoBehaviour
         IndexSummons(mvUnit, defenseM, mvR, -1);
         IndexSummons(mvUnit, critA, mvR * 100, -1);
         IndexSummons(mvUnit, moveSpeedM, mvR, -1);
+        if (isZeus)
+        {
+            int index = mvUnit / 3;
+            int s = mvUnit % 3;
+            GM.materialManager.RevertFromGod((Data.SummonIndex)index, s);
+
+            var summons = GM.listControl.summonList[index, s];
+            for (int i = 0; i < summons.Count; i++)
+            {
+                summons[i].childSR.SetPropertyBlock(summons[i].textureOutline.SetMyMPB((Data.SummonIndex)index, s));
+                summons[i].StartCoroutine(summons[i].RevertSize(s));
+            }
+        }
+
         mvUnit = unitIndex;
         IndexSummons(mvUnit, damageM, mvR, 1);
         IndexSummons(mvUnit, attackSpeedM, mvR, 1);
@@ -160,9 +173,24 @@ public partial class RelicManager : MonoBehaviour
         IndexSummons(mvUnit, defenseM, mvR, 1);
         IndexSummons(mvUnit, critA, mvR * 100, 1);
         IndexSummons(mvUnit, moveSpeedM, mvR, 1);
+        if (isZeus)
+        {
+            int index = mvUnit / 3;
+            int s = mvUnit % 3;
+            GM.materialManager.ChangeToGod((Data.SummonIndex)index, s);
+
+            var summons = GM.listControl.summonList[index, s];
+            for (int i = 0; i < summons.Count; i++)
+            {
+                summons[i].childSR.SetPropertyBlock(summons[i].textureOutline.SetMyMPB((Data.SummonIndex)index, s));
+                summons[i].StartCoroutine(summons[i].ChangingSize(godSizeM));
+            }
+        }
 
         var relicEffect = ownedEffect[(int)Data.RelicIndex.Guv].FirstOrDefault();
         if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.LegendarySummon].FirstOrDefault();
+        if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.ZeusTheKingOfTheGods].FirstOrDefault();
+
         string mvStr = GM.data.summonDatas[mvUnit / 3].star[0].name;
         int star = mvUnit % 3 + 1;
         mvStr += $" {star}성";
@@ -184,6 +212,8 @@ public partial class RelicManager : MonoBehaviour
 
         var relicEffect = ownedEffect[(int)Data.RelicIndex.TeamUniform].FirstOrDefault();
         if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.TribalSociety].FirstOrDefault();
+        if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.KratosGodOfPower].FirstOrDefault();
+
         string mhName = GM.data.summonDatas[mhUnit].star[0].name;
         relicEffect.RefreshEffectString(mhName, num);
         relicEffect.Activate();
@@ -208,7 +238,7 @@ public partial class RelicManager : MonoBehaviour
 
     public float summonDiscount = 0;
     public float relicDiscount = 0;
-    public float lastDiscount = 0;
+    public float firstDiscount = 0;
     public bool isDiscount = false;
 
     public float emptyBonus = 0.01f;
@@ -224,6 +254,68 @@ public partial class RelicManager : MonoBehaviour
     {
         // 랜덤 파편 얻기
         int randomFragment = Util.RandomSelect3(1, 1, 1);
-        GetRelic(Data.RelicIndex.SmallRelicFragments + randomFragment);
+
+        GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments + randomFragment, GM.playerPos);
     }
+
+    public int rebirthFlag = 0; // 1은 랜덤1성, 2는 해당1성, 3은 2/3성업글 전부 해당1성
+    // star가 0이면 2성업글, 1이면 3성업글
+    public void Rebirth(Data.SummonIndex summonIndex, int star)
+    {
+        var summonData = GM.data.summonDatas[(int)summonIndex];
+        int cost = summonData.star[0].cost;
+        Data.SummonIndex rebirthIndex = 0;
+
+        switch (rebirthFlag)
+        {
+            case 1:
+                if (star == 0)
+                {
+                    rebirthIndex = GetRandomSameCost(cost);
+                    GM.playerSummon.AddSummon(rebirthIndex, 0, GM.playerPos, (int)(summonData.star[0].price * (1 - summonDiscount)));
+                }
+                break;
+            case 2:
+                if (star == 0)
+                {
+                    rebirthIndex = summonIndex;
+                    GM.playerSummon.AddSummon(rebirthIndex, 0, GM.playerPos, (int)(summonData.star[0].price * (1 - summonDiscount)));
+                }
+                break;
+            case 3:
+                rebirthIndex = summonIndex;
+                GM.playerSummon.AddSummon(rebirthIndex, 0, GM.playerPos, (int)(summonData.star[0].price * (1 - summonDiscount)));
+                break;
+        }
+        GM.shopManager.Refresh();
+    }
+
+    // 동일 코스트의 랜덤 소환수 인덱스 반환
+    public Data.SummonIndex GetRandomSameCost(int cost)
+    {
+        Data.SummonIndex randomIndex = 0;
+        switch (cost)
+        {
+            case 1:
+                randomIndex = (Data.SummonIndex)Random.Range(0, 6);
+                break;
+            case 2:
+                randomIndex = (Data.SummonIndex)Random.Range(6, 12);
+                break;
+            case 3:
+                randomIndex = (Data.SummonIndex)Random.Range(12, 18);
+                break;
+            case 4:
+                randomIndex = (Data.SummonIndex)Random.Range(18, 21);
+                break;
+        }
+
+        return randomIndex;
+    }
+
+    public float fragmentDiscount = 0;
+
+    public float demterGrowM = 1f;
+
+    public bool isNike = false;
 }
