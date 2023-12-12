@@ -1963,6 +1963,7 @@ GameObject:
   - component: {fileID: 5463355874927952119}
   - component: {fileID: 8562065846748609565}
   - component: {fileID: 2165705552076972785}
+  - component: {fileID: 3398643030478157230}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -2019,6 +2020,7 @@ MonoBehaviour:
   relicDropsSpawner: {fileID: 3544734290654296051}
   relicEffectManager: {fileID: 0}
   relicCombiner: {fileID: 0}
+  starBonusManager: {fileID: 3398643030478157230}
   valueTester: {fileID: 0}
   shopManager: {fileID: 0}
   listControl: {fileID: 5463355874927952119}
@@ -2354,6 +2356,18 @@ MonoBehaviour:
   - {fileID: 0}
   summonImage: {fileID: 0}
   panelRect: {fileID: 0}
+--- !u!114 &3398643030478157230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98ed1e222a02cfd43b766a6dd46126ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7826553978218672637
 GameObject:
   m_ObjectHideFlags: 0

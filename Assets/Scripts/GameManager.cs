@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     public RelicDropsSpawner relicDropsSpawner;
     public RelicEffectManager relicEffectManager;
     public RelicCombiner relicCombiner;
+    public StarBonusManager starBonusManager;
     public ValueTester valueTester;
 
     public ShopManager shopManager;

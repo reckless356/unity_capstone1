@@ -362,7 +362,7 @@ public partial class RelicManager : MonoBehaviour
                 }
 
                 GM.timeDataManager.moreGold += 0.5d * plus;
-                if (get) bountyHunterM = 4.00f;
+                bountyHunterM += plus * 3.00f;
 
                 if (get)
                 {
@@ -836,12 +836,12 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.BountyHunter:
-                if (get) bountyHunterM = 1.8f;
+                bountyHunterM += plus * 0.80f;
                 break;
 
             case Data.RelicIndex.RichTreasureHunter:
                 GM.timeDataManager.moreGold += 0.3d * plus;
-                if (get) bountyHunterM = 2.5f;
+                bountyHunterM += plus * 1.50f;
                 break;
 
             case Data.RelicIndex.Payback: // case 81

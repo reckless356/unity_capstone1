@@ -187,15 +187,19 @@ public class PlayerSummon : MonoBehaviour
         if (GM.relicManager.isSmallFood) RefreshSummonPopulation();
         if (GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
 
+        if (star == 2) GM.starBonusManager.UpdateStarBonus(index, 1);
+
         return summon;
     }
 
     /// <summary>
-    /// 특정 소환수를 리스트에서 제거하는 함수, 소환수가 죽거나 합쳐질 때 호출
+    /// 특정 소환수를 리스트에서 제거하는 함수, 소환수가 죽거나 합쳐지거나, 팔릴 때 호출
     /// </summary>
     /// <param name="summon">소환수 스크립트</param>
     public void DeleteSummon(Summon summon)
     {
+        var index = summon.stat.index;
+        var star = summon.stat.star;
         summons.Remove(summon);
         listControl.DeathUnit(summon);
 
@@ -215,8 +219,11 @@ public class PlayerSummon : MonoBehaviour
         RefreshInfos(summon);
         if (GM.relicManager.isSmallFood) RefreshSummonPopulation();
         if (GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
+
+        if (star == 2) GM.starBonusManager.UpdateStarBonus(index, -1);
     }
 
+    // 대상 소환수를 업그레이드하는 함수
     public IEnumerator UpgradeSummon(Summon summon, int star)
     {
         int nextStar = star + 1;
@@ -227,12 +234,19 @@ public class PlayerSummon : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
-        if (listControl.summonList[(int)index, nextStar].Count == 3 && nextStar == 1) {
+        if (listControl.summonList[(int)index, nextStar].Count == 3 && nextStar == 1)
+        {
             listControl.UpgradeUnit((int)index, nextStar);
             listControl.AddButton((int)index);
         }
 
         summon.InitiateStat(index, nextStar);
+
+        if (nextStar == 2)
+        {
+            GM.starBonusManager.UpdateStarBonus(index, 1);
+            GM.starBonusManager.SlimeStarBonus();
+        }
     }
 
     public float camVar = -6;

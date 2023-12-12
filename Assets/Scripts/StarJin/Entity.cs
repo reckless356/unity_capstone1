@@ -232,7 +232,10 @@ public class Entity : MonoBehaviour
 
             attackFinish -= attackAnimTime[ac] * animTimeM;
 
-            List<Entity> opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer);
+            float attackAreaM = 1;
+            // 소환수는 공격범위 보너스 가능
+            if (!isEnemy) attackAreaM = stat.statBonus.attackAreaM;
+            List<Entity> opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer, attackAreaM);
             if (opponents != null)
             {
                 foreach (Entity opponent in opponents)

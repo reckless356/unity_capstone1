@@ -6,8 +6,8 @@ using UnityEngine;
 public partial class RelicManager : MonoBehaviour
 {
     GameManager GM;
-    public StatBonusDelegate moveSpeedM, hpM, regenM, defenseM, defenseA,
-        damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA, modifierM;
+    public StatBonusDelegate moveSpeedM, hpM, hpA, regenM, defenseM, defenseA, attackAreaM,
+        damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA, modifierM, prjoectileA;
 
     void Start()
     {
@@ -15,6 +15,7 @@ public partial class RelicManager : MonoBehaviour
 
         moveSpeedM = new StatBonusDelegate(MoveSpeedMBonus);
         hpM = new StatBonusDelegate(HPMBonus);
+        hpA = new StatBonusDelegate(HPABonus);
         regenM = new StatBonusDelegate(RegenMBonus);
         defenseM = new StatBonusDelegate(DefenseMBonus);
         defenseA = new StatBonusDelegate(DefenseABonus);
@@ -26,6 +27,8 @@ public partial class RelicManager : MonoBehaviour
         critDamageA = new StatBonusDelegate(CritDamageABonus);
         lifeStealA = new StatBonusDelegate(LifeStealABonus);
         modifierM = new StatBonusDelegate(ModifierMBonus);
+        attackAreaM = new StatBonusDelegate(AttackAreaMBonus);
+        prjoectileA = new StatBonusDelegate(ProjectileABonus);
 
         ownedRelic = new int[Data.relicIndexCount];
         ownedEffect = new List<RelicEffect>[Data.relicIndexCount];
@@ -153,6 +156,11 @@ public partial class RelicManager : MonoBehaviour
         stat.statBonus.hpM += bonus;
     }
 
+    public void HPABonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.hpA += (int)bonus;
+    }
+
     public void RegenMBonus(Data.SummonStat stat, float bonus)
     {
         stat.statBonus.regenM += bonus;
@@ -206,5 +214,15 @@ public partial class RelicManager : MonoBehaviour
     public void ModifierMBonus(Data.SummonStat stat, float bonus)
     {
         stat.statBonus.modifierM = 1 + bonus;
+    }
+
+    public void AttackAreaMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.attackAreaM += bonus;
+    }
+
+    public void ProjectileABonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.projectileA += (int)bonus;
     }
 }

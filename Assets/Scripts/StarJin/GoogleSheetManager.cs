@@ -7,7 +7,7 @@ using System.Linq;
 
 public class GoogleSheetManager : MonoBehaviour
 {
-    const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:U22";
+    const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:W22";
     const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:M21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
     const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1516866314&&range=B2:J112";
@@ -93,7 +93,9 @@ public class GoogleSheetManager : MonoBehaviour
             { "PNUM", (data, value) => data.star[0].projectileNum = int.Parse(value) },
             { "PEXPL", (data, value) => data.star[0].projectileExplosion = float.Parse(value) },
             { "PSPEED", (data, value) => data.star[0].projectileSpeed = float.Parse(value) },
-            { "KORNAME", (data, value) => data.star[0].name = value }
+            { "KORNAME", (data, value) => data.star[0].name = value },
+            { "INFO", (data, value) => data.star[0].info = value },
+            { "STARBONUS", (data, value) => data.star[0].starBonus = value },
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복

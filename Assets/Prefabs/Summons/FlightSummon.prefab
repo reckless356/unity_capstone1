@@ -52,6 +52,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   childTF: {fileID: 0}
   bodyCollider: {fileID: 0}
+  childSR: {fileID: 0}
   textureOutline: {fileID: 5727839825701039204}
   hpCanvas: {fileID: 3542225941045064842}
   GM: {fileID: 0}
@@ -71,6 +72,8 @@ MonoBehaviour:
     price: 0
     star: 0
     name: 
+    info: 
+    starBonus: 
     multi: 0
     moveSpeed: 0
     sight: 0
@@ -93,6 +96,7 @@ MonoBehaviour:
       sightM: 1
       rangeM: 1
       weightM: 1
+      hpA: 0
       hpM: 1
       regenM: 1
       defenseM: 1
@@ -125,6 +129,10 @@ MonoBehaviour:
   boughtPrice: 0
   dps: 0
   curIndex: 0
+  starSize:
+  - 1
+  - 1.2
+  - 1.45
 --- !u!50 &1869026953702131457
 Rigidbody2D:
   serializedVersion: 4
@@ -269,6 +277,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sr: {fileID: 0}
   parentTF: {fileID: 8476941990247022703}
+  myEntity: {fileID: -3279330866764758709}
   radius: 0.5
   maxColliders: 0
 --- !u!1 &6855629521803006691
