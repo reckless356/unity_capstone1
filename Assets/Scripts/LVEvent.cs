@@ -9,13 +9,9 @@ using System.Dynamic;
 public class LVEvent : MonoBehaviour
 {
     public GameObject canvas;
-    public Button[] button = new Button[3];
-    public Image[] portrait = new Image[3];
-    public TextMeshProUGUI[] relicName = new TextMeshProUGUI[3];
-    public TextMeshProUGUI[] relicGrade = new TextMeshProUGUI[3];
+    public Button[] button = new Button[6];
     private int [] relicIndex = new int[3];
-    public TextMeshProUGUI[] relicInfo = new TextMeshProUGUI[3];
-
+    public SetRelicPanel[] setRelicPanel = new SetRelicPanel[6];
     public Color commonColor, uncommonColor, rareColor, epicColor, legendaryColor;
     public Material commonMaterial, uncommonMaterial, rareMaterial, epicMaterial, legendaryMaterial;
     public PlayerData playerData;
@@ -51,50 +47,22 @@ public class LVEvent : MonoBehaviour
         if((playerData.level-1) % 5  == 0){
             for(int i = 0; i< 3; i++){
                 relicIndex[i] = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare);
-                SetRelic(i);
+                setRelicPanel[i].SetSelf(relicIndex[i]);
             }
             return;
         }else if((playerData.level-1) % 2 == 0){
             for(int i = 0; i< 3; i++){
                 relicIndex[i] = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon);
-                SetRelic(i);
+                setRelicPanel[i].SetSelf(relicIndex[i]);
             }
             return;
         }else{
             for(int i = 0; i< 3; i++){
                 relicIndex[i] = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common);
-                SetRelic(i);
+                setRelicPanel[i].SetSelf(relicIndex[i]);
             }
             return;
         }
-    }
-
-    public void SetRelic(int buttonIndex){
-        portrait[buttonIndex].sprite = relicDropsSpawner.sprites[relicIndex[buttonIndex]];
-        relicName[buttonIndex].text = data.relicDatas[relicIndex[buttonIndex]].name;
-        if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.common){
-            relicGrade[buttonIndex].text = "Common";
-            relicGrade[buttonIndex].color = commonColor;
-            portrait[buttonIndex].material = commonMaterial;
-        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.uncommon){
-            relicGrade[buttonIndex].text = "Uncommon";
-            relicGrade[buttonIndex].color = uncommonColor;
-            portrait[buttonIndex].material = uncommonMaterial;
-        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.rare){
-            relicGrade[buttonIndex].text = "Rare";
-            relicGrade[buttonIndex].color = rareColor;
-            portrait[buttonIndex].material = rareMaterial;
-        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.epic){
-            relicGrade[buttonIndex].text = "Epic";
-            relicGrade[buttonIndex].color = epicColor;
-            portrait[buttonIndex].material = epicMaterial;
-        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.legendary){
-            relicGrade[buttonIndex].text = "Legendary";
-            relicGrade[buttonIndex].color = legendaryColor;
-            portrait[buttonIndex].material = legendaryMaterial;
-        }
-
-        relicInfo[buttonIndex].text = data.relicDatas[relicIndex[buttonIndex]].GetInfo();
     }
 
     public void OnButtonClick(int buttonIndex){
