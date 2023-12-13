@@ -6,7 +6,7 @@ using UnityEngine;
 public class NumberEffectSizing : MonoBehaviour
 {
     public int bestDamage = 0;
-    public float minSize = 0.5f;
+    public float minSize = 0.6f;
 
     public float GetDamageSize(int damage, bool checkMax = true)
     {

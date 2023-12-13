@@ -379,6 +379,9 @@ public class GoogleSheetManager : MonoBehaviour
         t.relicDivide = double.Parse(rows[i++].Split('\t')[1]);
         t.toDPSRatio0m = double.Parse(rows[i++].Split('\t')[1]);
         t.toDPSRatio30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.attackSpdelayPow = double.Parse(rows[i++].Split('\t')[1]);
+        t.bossBerserk = float.Parse(rows[i++].Split('\t')[1]);
+        t.eliteBerserk = float.Parse(rows[i++].Split('\t')[1]);
     }
 }
 

@@ -118,14 +118,12 @@ public class InfoManager : MonoBehaviour
             Image portrait = childTransform.GetComponent<Image>();
             int index = (int)sortedSummons[i].curIndex;
             portrait.sprite = gameManager.shopManager.summonSprite[index];
+
             if(sortedSummons[i].stat.star == 0){
-                //portrait.material = star0;
                 portrait.material = materialStar0[index];
             }else if(sortedSummons[i].stat.star == 1){
-                //portrait.material = star1;
                 portrait.material = materialStar1[index];
             }else if(sortedSummons[i].stat.star == 2){
-                //portrait.material = star2;
                 portrait.material = materialStar2[index];
             }
 

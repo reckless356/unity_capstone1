@@ -45,7 +45,7 @@ public class Enemy : Entity
         base.Update();
 
         // 플레이어에 붙어서 멈춰있을때는 Collision을 감지 못하므로 여기서 공격 실행
-        if (isPlayerTouching && !Util.Cooldown(attackSpeed, ref endAttackCooltime))
+        if (isPlayerTouching && !Util.Cooldown(attackSpeed / berserkSpeed, ref endAttackCooltime))
         {
             StartCoroutine(Attack(damage, power, multi, summonLayer));
         }
@@ -101,18 +101,17 @@ public class Enemy : Entity
                 case SpawnSeedManager.Special.normal:
                     break;
                 case SpawnSeedManager.Special.armor:
-                    defense *= 2;
-                    defense += 2;
-                    maxHp = Mathf.RoundToInt(maxHp * 1.1f);
+                    defense *= 3;
+                    defense += 3;
+                    maxHp = Mathf.RoundToInt(maxHp * 1.2f);
                     break;
                 case SpawnSeedManager.Special.boots:
                     moveSpeed *= 2f;
                     boostDuration = GM.timeDataManager.boostOrigin * 0.5f;
                     break;
                 case SpawnSeedManager.Special.anger:
-                    damage = (int)(damage * 2f);
-                    attackSpeed *= 1.5f;
-                    power *= 1.5f;
+                    damage = (int)(damage * 3f);
+                    power *= 2f;
                     break;
             }
             childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
@@ -241,7 +240,7 @@ public class Enemy : Entity
             isPlayerTouching = true;
 
         // 공격 쿨타임이 끝났다면
-        if (!Util.Cooldown(attackSpeed, ref endAttackCooltime))
+        if (!Util.Cooldown(attackSpeed / berserkSpeed, ref endAttackCooltime))
         {
             StartCoroutine(Attack(damage, power, multi, summonLayer));
         }

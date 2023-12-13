@@ -41,7 +41,7 @@ public class ListControl : MonoBehaviour
     RelicManager relicManager;
     Player player;
 
-    public float sellPercent = 0.5f;
+    public float sellPercent = 0.3f;
     public bool flagUpgrade = false;
     public bool flagThree = false;
     //public bool flagMVU = false;

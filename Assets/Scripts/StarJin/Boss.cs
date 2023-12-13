@@ -58,6 +58,25 @@ public class Boss : Enemy
         if (GM.playerSummon.combatBoss == this && angerTime < angerTimeMax) angerTime += Time.deltaTime;
     }
 
+    const int berserkTime = 50;
+    public IEnumerator StartBerserkTimer()
+    {
+        int sec = 0;
+        TimeDataManager TM = GM.timeDataManager;
+        float myBerserk = isElite ? TM.eliteBerserk : TM.bossBerserk;
+
+        while(GM.playerSummon.combatBoss == this)
+        {
+            berserkSpeed = Mathf.Pow(myBerserk, Mathf.Pow(sec, 2) / berserkTime);
+
+            yield return Util.wait1sec;
+            sec++;
+        }
+
+        // 전투가 취소되면 초기화
+        berserkSpeed = 1;
+    }
+
     public float combatStartedTime = 0;
     public bool IsCombatWithMe()
     {
@@ -68,7 +87,7 @@ public class Boss : Enemy
     public float angerTime = 0;
     const float angerTimeMax = 10;
     const float angerMult = 0.05f;
-    const float touching = 0.001f;
+
     protected override void Move()
     {
         if (isAttacking) rb.velocity = Vector2.zero;
@@ -87,7 +106,7 @@ public class Boss : Enemy
                 if (isPlayerTouching)
                     rb.velocity = Vector2.zero;
                 else
-                    Util.MoveToDirection(rb, direction, moveSpeed * (1 + angerTime * angerMult));
+                    Util.MoveToDirection(rb, direction, moveSpeed * (1 + angerTime * angerMult) * berserkSpeed);
 
             else
                 Util.MoveToDirection(rb, direction, moveSpeed * comebackM);

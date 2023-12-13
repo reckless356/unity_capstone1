@@ -623,7 +623,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Larger:
                 GM.timeDataManager.moreHp += 0.15d * plus;
-                GM.timeDataManager.moreGold += 0.18d * plus;
+                GM.timeDataManager.moreGold += 0.15d * plus;
                 break;
 
             case Data.RelicIndex.More:
@@ -632,7 +632,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Stronger:
                 GM.timeDataManager.moreDMGDEF += 0.5d * plus;
-                GM.timeDataManager.moreGold += 0.55d * plus;
+                GM.timeDataManager.moreGold += 0.5d * plus;
                 break;
 
             case Data.RelicIndex.EndlessTrials:

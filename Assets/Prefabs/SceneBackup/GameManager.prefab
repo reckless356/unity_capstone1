@@ -1746,6 +1746,11 @@ MonoBehaviour:
   attackSpdelayPow: 0.8
   goldPerSec: 0
   goldTotal: 0
+  goldToDPS: 0
+  goldPerOne: 0
+  summonHpPerOne: 0
+  summonHptotal: 0
+  hpBonus: 0
   spDelay: 1
   hp: 0
   damage: 0
@@ -1760,6 +1765,8 @@ MonoBehaviour:
   moreSpawn: 1
   moreGold: 1
   moreDMGDEF: 1
+  bossBerserk: 0
+  eliteBerserk: 0
   sec: 0
 --- !u!1 &5585282345191740802
 GameObject:
@@ -2089,6 +2096,7 @@ MonoBehaviour:
   criticalColor: {r: 0.9339623, g: 0.3039826, b: 0, a: 1}
   attackedColor: {r: 1, g: 0, b: 0, a: 1}
   defensedColor: {r: 0.1273585, g: 0.3353159, b: 1, a: 1}
+  enemyDefensedColor: {r: 0.3443396, g: 0.5808481, b: 1, a: 1}
   healedColor: {r: 0.18138742, g: 0.9339623, b: 0, a: 1}
   goldColor: {r: 0.9622642, g: 0.85039896, b: 0, a: 1}
   bloodyColor: {r: 0.7169812, g: 0.10484158, b: 0.10484158, a: 1}
@@ -2178,7 +2186,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bestDamage: 0
-  minSize: 0.5
+  minSize: 0.6
 --- !u!114 &5463355874927952119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2361,7 +2369,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   summonImage: {fileID: 0}
-  sellPercent: 0.5
+  sellPercent: 0.3
   flagUpgrade: 0
   flagThree: 0
   unitNum: -1
