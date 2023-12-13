@@ -393,7 +393,7 @@ public class ListControl : MonoBehaviour
 
         if (flagUpgrade && j == 1)
         {
-            player.PaybackCoin(Mathf.RoundToInt(data.summonDatas[i].star[1].price * (1 - GM.relicManager.summonDiscount)));
+            player.PaybackCoin(Mathf.RoundToInt(upgradeSummon.boughtPrice * 0.3f));
         }
 
         if (GM.relicManager.rebirthFlag != 0) GM.relicManager.Rebirth((Data.SummonIndex)i, j);

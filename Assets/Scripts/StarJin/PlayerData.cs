@@ -129,10 +129,11 @@ public class PlayerData : MonoBehaviour
         }
     }
 
+    const float piggyM = 1.5f;
     [ContextMenu("PiggyBankDestroy")]
     public void RelicPiggyBankDestroy()
     {
-        GM.player.StartCoroutine(GM.player.DropCoin(savingTotal * 2, 1));
+        GM.player.StartCoroutine(GM.player.DropCoin(savingTotal * piggyM, 1));
         isPiggy = false;
         savingTotal = 0;
 

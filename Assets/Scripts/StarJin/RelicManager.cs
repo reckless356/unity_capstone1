@@ -302,6 +302,9 @@ public partial class RelicManager : MonoBehaviour
                     GM.listControl.KillRandomUnit();
                     GM.listControl.KillRandomUnit();
                     GM.listControl.GetRandom3StarUnit(1);
+
+                    GM.playerData.hpM -= 0.20f * plus;
+                    GM.playerData.RelicRefreshPlayerStat();
                 }
                 break;
 
@@ -361,8 +364,8 @@ public partial class RelicManager : MonoBehaviour
                     GM.player.StartCoroutine(GM.player.DropCoin(gold, 1));
                 }
 
-                GM.timeDataManager.moreGold += 0.5d * plus;
-                bountyHunterM += plus * 3.00f;
+                GM.timeDataManager.moreGold += 0.4d * plus;
+                bountyHunterM += plus * 2.00f;
 
                 if (get)
                 {
@@ -404,7 +407,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     GM.shopManager.isResection = true;
-                    GM.shopManager.resectionPercent = 0.6f;
+                    GM.shopManager.resectionPercent = 0.7f;
                 }
                 break;
 
@@ -418,13 +421,13 @@ public partial class RelicManager : MonoBehaviour
                     isFreeCoupon = true;
                     freeCouponPercent = 0.4f;
                     GM.shopManager.isResection = true;
-                    GM.shopManager.resectionPercent = 0.7f;
+                    GM.shopManager.resectionPercent = 0.8f;
                 }
                 break;
 
             case Data.RelicIndex.SummonDiscount:
                 summonDiscount += 0.1f * plus;
-                relicDiscount -= 0.05f * plus;
+                relicDiscount -= 0.1f * plus;
                 if (get)
                 {
                     isDiscount = true;
@@ -462,7 +465,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Thrifty: // case 49
-                GM.listControl.sellPercent = 0.8f;
+                GM.listControl.sellPercent = 0.7f;
                 break;
 
             case Data.RelicIndex.LoanShark: // case 50
@@ -515,7 +518,7 @@ public partial class RelicManager : MonoBehaviour
                     relicEffect.RefreshEffectInfo((int)(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
-                GM.listControl.sellPercent = 0.9f;
+                GM.listControl.sellPercent = 0.8f;
                 break;
 
             case Data.RelicIndex.HermesGodOfCommerce: // case 53
@@ -550,9 +553,9 @@ public partial class RelicManager : MonoBehaviour
                     isFreeCoupon = true;
                     freeCouponPercent = 0.5f;
                     GM.shopManager.isResection = true;
-                    GM.shopManager.resectionPercent = 0.8f;
+                    GM.shopManager.resectionPercent = 0.9f;
                 }
-                GM.listControl.sellPercent = 0.95f;
+                GM.listControl.sellPercent = 0.90f;
                 break;
 
             case Data.RelicIndex.Voracity:
@@ -609,7 +612,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenMine:
                 if (get)
                 {
-                    if (!isGoldenMining) StartCoroutine(GoldenMine(30, 4));
+                    if (!isGoldenMining) StartCoroutine(GoldenMine(30, 3));
                 }
                 else isGoldenMining = false;
 
@@ -827,7 +830,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.GoldenGoblin:
-                GM.timeDataManager.moreGold += 0.18d * plus;
+                GM.timeDataManager.moreGold += 0.15d * plus;
                 if (get)
                 {
                     GM.playerSummon.AddSummon(Data.SummonIndex.goblin, 2);
@@ -836,12 +839,12 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.BountyHunter:
-                bountyHunterM += plus * 0.80f;
+                bountyHunterM += plus * 0.60f;
                 break;
 
             case Data.RelicIndex.RichTreasureHunter:
-                GM.timeDataManager.moreGold += 0.3d * plus;
-                bountyHunterM += plus * 1.50f;
+                GM.timeDataManager.moreGold += 0.25d * plus;
+                bountyHunterM += plus * 1.0f;
                 break;
 
             case Data.RelicIndex.Payback: // case 81
@@ -860,7 +863,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.TeamUniform: // case 84
                 GM.listControl.flagMHU = get;
-                mhR = 1.0f;
+                mhR = 1.2f;
                 mhUnit = GM.listControl.MostHavingUnit(out int num);
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);
@@ -881,7 +884,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.TribalSociety: // case 86
                 GM.listControl.flagMHU = get;
-                mhR = 1.5f;
+                mhR = 2.0f;
                 mhUnit = GM.listControl.MostHavingUnit(out num);
                 SpecificSummons(mhUnit, damageM, mhR, plus);
                 SpecificSummons(mhUnit, hpM, mhR, plus);
@@ -1021,12 +1024,12 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.ChaosGodOfVoid:
-                GM.data.levelDataBonus.maxSummonA += 20 * (int)plus;
+                GM.data.levelDataBonus.maxSummonA += 24 * (int)plus;
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
 
-                emptyBonus += 0.15f * plus;
+                emptyBonus += 0.18f * plus;
 
                 GM.listControl.flagUpgrade = true;
                 if (get)
