@@ -9,13 +9,10 @@ using System.Dynamic;
 public class LVEvent : MonoBehaviour
 {
     public GameObject canvas;
-    public Button[] button = new Button[3];
-    public Image[] portrait = new Image[3];
-    public TextMeshProUGUI[] relicName = new TextMeshProUGUI[3];
-    public TextMeshProUGUI[] relicGrade = new TextMeshProUGUI[3];
-    private int [] relicIndex = new int[3];
-    public TextMeshProUGUI[] relicInfo = new TextMeshProUGUI[3];
-
+    public Button[] button = new Button[6];
+    public GameObject[] buttonForCompletedRelic = new GameObject[3];
+    private int [] relicIndex = new int[6];
+    public SetRelicPanel[] setRelicPanel = new SetRelicPanel[6];
     public Color commonColor, uncommonColor, rareColor, epicColor, legendaryColor;
     public Material commonMaterial, uncommonMaterial, rareMaterial, epicMaterial, legendaryMaterial;
     public PlayerData playerData;
@@ -46,14 +43,23 @@ public class LVEvent : MonoBehaviour
         GM.gameStopManager.AddStopUI();
         //Time.timeScale = 0.0f;
     }
+    public void ActiveCompletedRelicUI(Data.RelicGrade grade){
+        GM = GameManager.instance;
+        canvas.SetActive(!canvas.activeSelf);
+        RandomizeCompletedRelic(grade);
+        GM.gameStopManager.AddStopUI();
+    }
 
     public void RandomizeEvent(){
+        for(int i = 0; i < 3; i++){
+            buttonForCompletedRelic[i].SetActive(false);
+        }
         if((playerData.level-1) % 5  == 0){
             var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 3);
 
             for (int i = 0; i< 3; i++){
                 relicIndex[i] = relicList[i];
-                SetRelic(i);
+                setRelicPanel[i].SetSelf(relicIndex[i]);
             }
             return;
         }else if((playerData.level-1) % 2 == 0){
@@ -61,7 +67,7 @@ public class LVEvent : MonoBehaviour
 
             for (int i = 0; i< 3; i++){
                 relicIndex[i] = relicList[i];
-                SetRelic(i);
+                setRelicPanel[i].SetSelf(relicIndex[i]);
             }
             return;
         }else{
@@ -69,38 +75,22 @@ public class LVEvent : MonoBehaviour
 
             for (int i = 0; i< 3; i++){
                 relicIndex[i] = relicList[i];
-                SetRelic(i);
+                setRelicPanel[i].SetSelf(relicIndex[i]);
             }
             return;
         }
     }
 
-    public void SetRelic(int buttonIndex){
-        portrait[buttonIndex].sprite = relicDropsSpawner.sprites[relicIndex[buttonIndex]];
-        relicName[buttonIndex].text = data.relicDatas[relicIndex[buttonIndex]].name;
-        if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.common){
-            relicGrade[buttonIndex].text = "Common";
-            relicGrade[buttonIndex].color = commonColor;
-            portrait[buttonIndex].material = commonMaterial;
-        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.uncommon){
-            relicGrade[buttonIndex].text = "Uncommon";
-            relicGrade[buttonIndex].color = uncommonColor;
-            portrait[buttonIndex].material = uncommonMaterial;
-        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.rare){
-            relicGrade[buttonIndex].text = "Rare";
-            relicGrade[buttonIndex].color = rareColor;
-            portrait[buttonIndex].material = rareMaterial;
-        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.epic){
-            relicGrade[buttonIndex].text = "Epic";
-            relicGrade[buttonIndex].color = epicColor;
-            portrait[buttonIndex].material = epicMaterial;
-        }else if(data.relicDatas[relicIndex[buttonIndex]].grade == Data.RelicGrade.legendary){
-            relicGrade[buttonIndex].text = "Legendary";
-            relicGrade[buttonIndex].color = legendaryColor;
-            portrait[buttonIndex].material = legendaryMaterial;
+    public void RandomizeCompletedRelic(Data.RelicGrade grade){
+        for(int i = 0; i < 3; i++){
+            buttonForCompletedRelic[i].SetActive(true);
         }
-
-        relicInfo[buttonIndex].text = data.relicDatas[relicIndex[buttonIndex]].GetInfo();
+        var relicList = relicDropsSpawner.GetRandomRelic(grade, 6);
+        for(int i = 0; i < 6; i++){
+            relicIndex[i] = relicList[i];
+            setRelicPanel[i].SetSelf(relicIndex[i]);
+        }
+        
     }
 
     public void OnButtonClick(int buttonIndex){
