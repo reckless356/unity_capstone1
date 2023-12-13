@@ -196,7 +196,7 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].statOrigin.moveSpeed = rowData.star[nextStar - 1].statOrigin.moveSpeed * 1.1f;
             rowData.star[nextStar].statOrigin.sight = rowData.star[nextStar - 1].statOrigin.sight * 1.05f;
             rowData.star[nextStar].statOrigin.weight = rowData.star[nextStar - 1].statOrigin.weight * 2;
-            rowData.star[nextStar].statOrigin.hp = (int)(rowData.star[nextStar - 1].statOrigin.hp * (nextStar == 1 ? 2.55f : 2.65f));
+            rowData.star[nextStar].statOrigin.hp = (int)(rowData.star[nextStar - 1].statOrigin.hp * (nextStar == 1 ? 2.0f : 2.1f));
             rowData.star[nextStar].statOrigin.regen = rowData.star[nextStar - 1].statOrigin.regen;
             rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense + 1;
             rowData.star[nextStar].statOrigin.damage = (int)(rowData.star[nextStar - 1].statOrigin.damage * (nextStar == 1 ? 4f : 5f));

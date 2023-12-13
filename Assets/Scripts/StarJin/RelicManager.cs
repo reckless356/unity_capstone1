@@ -972,7 +972,7 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Restart: // case 89
                 //if (get) GM.listControl.SellAllUnit(1.5f); 다시시작은 더이상 모든유닛을 팔지 않는다
-                GM.data.levelDataBonus.restartCostM = 3;
+                GM.data.levelDataBonus.restartCostM = 2;
                 GM.data.levelDataBonus.maxSummonA += 15 * (int)plus;
 
                 foreach (var levelData in GM.data.levelDatas)
