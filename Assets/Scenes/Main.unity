@@ -1003,7 +1003,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2601820719232808427, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
   m_PrefabInstance: {fileID: 2408831778124498572}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1402956250}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa78f8279c8124028b0abba8feaeb43d, type: 3}
@@ -1884,6 +1884,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1402956250 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7194018960685157613, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
+  m_PrefabInstance: {fileID: 2408831778124498572}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1404793611 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8328352066402822204, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
@@ -3966,6 +3971,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8698037962485248568, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
+      propertyPath: popUp
+      value: 
+      objectReference: {fileID: 1402956250}
     - target: {fileID: 8698037962485248568, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
       propertyPath: mainCanvas
       value: 
