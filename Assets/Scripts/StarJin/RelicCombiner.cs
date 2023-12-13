@@ -109,8 +109,8 @@ public class RelicCombiner : MonoBehaviour
             relicImages[result].color = Color.clear;
             yield return new WaitForSeconds(lifeTimes[(int)grade] * 0.5f);
 
-            // 임시로 파편 조합시 레벨업 이벤트 출력
-            GM.lvEvent.ActiveLevelUpUI();
+            // 파편 조합시 6개 레벨업 이벤트 출력
+            GM.lvEvent.ActiveCompletedRelicUI(grade);
         }
 
 

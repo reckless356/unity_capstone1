@@ -59,13 +59,15 @@ public class Boss : Enemy
     }
 
     const int berserkTime = 50;
+    public int startBerserkTime;
     public IEnumerator StartBerserkTimer()
     {
         int sec = 0;
         TimeDataManager TM = GM.timeDataManager;
+        startBerserkTime = GM.timerManager.curTime;
         float myBerserk = isElite ? TM.eliteBerserk : TM.bossBerserk;
 
-        while(GM.playerSummon.combatBoss == this)
+        while (GM.playerSummon.combatBoss == this)
         {
             berserkSpeed = Mathf.Pow(myBerserk, Mathf.Pow(sec, 2) / berserkTime);
 
@@ -158,6 +160,18 @@ public class Boss : Enemy
 
     protected override void Die()
     {
+        int killedTime = GM.timerManager.curTime;
+        int combatTime = killedTime - startBerserkTime;
+
+        int namedIndex;
+        if (isElite) namedIndex = enemyStat.index - 9; // 9~19는 엘리트
+        else namedIndex = 11 + GM.endingControl.bossNum;
+
+        int playerHpRatio = (int)(GM.player.curHp / (float)GM.player.maxHp * 100);
+        if (playerHpRatio > 99) playerHpRatio = 99;
+
+        GM.googleSheetPlayLog.namedLog[namedIndex] = killedTime * 10000 + combatTime * 100 + playerHpRatio;
+
         bossCircle.StartCoroutine(bossCircle.Appear(false));
         if (isElite) hpSlider.gameObject.SetActive(false);
         base.Die();

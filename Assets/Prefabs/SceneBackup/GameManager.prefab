@@ -56,6 +56,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6789200466558514803}
   - component: {fileID: 8018228011016385284}
+  - component: {fileID: 2019750964700743754}
   m_Layer: 0
   m_Name: AnalysticManager
   m_TagString: Untagged
@@ -88,6 +89,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c33a0fc856d446f45b26027adb1847bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2019750964700743754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346405106404559835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a9ae6d2b435e144bc05db5a18a07ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1476592927350342055
@@ -2075,6 +2088,8 @@ MonoBehaviour:
   starBonusManager: {fileID: 3398643030478157230}
   valueTester: {fileID: 0}
   analysticManager: {fileID: 8018228011016385284}
+  googleSheetPlayLog: {fileID: 2019750964700743754}
+  loginManager: {fileID: 0}
   shopManager: {fileID: 0}
   listControl: {fileID: 5463355874927952119}
   buttonOver: {fileID: 2165705552076972785}

@@ -25,6 +25,8 @@ public class GameManager : MonoBehaviour
     public StarBonusManager starBonusManager;
     public ValueTester valueTester;
     public AnalysticManager analysticManager;
+    public GoogleSheetPlayLog googleSheetPlayLog;
+    public LoginManager loginManager;
 
     public ShopManager shopManager;
     public ListControl listControl;

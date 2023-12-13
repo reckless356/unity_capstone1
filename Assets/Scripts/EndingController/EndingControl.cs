@@ -213,55 +213,16 @@ public class EndingControl : MonoBehaviour
         if (isWin)
         {
             textInCenter[0].text = "승리";
-            GM.analysticManager.OnGameOver(-10, goldNum);
         }
         else
         {
             textInCenter[0].text = "패배";
-            GM.analysticManager.OnGameOver(GM.timerManager.curTime, goldNum);
         }
+        GM.googleSheetPlayLog.GameOverLog(GM.timerManager.curTime, deadNum, goldNum);
+
         textInCenter[1].text = "LV" + GM.playerData.level;
         textInCenter[2].text = GM.timerManager.minute.ToString("00") + ":" + GM.timerManager.second.ToString("00");
-        // if (summonNum > 999)
-        // {
-        //     textInLeft[1].text = (summonNum / 1000).ToString() + "," + (summonNum % 1000).ToString();
-        // }
-        // else
-        // {
-        //     textInLeft[1].text = summonNum.ToString();
-        // }
-        // if (upgradeNum > 999)
-        // {
-        //     textInLeft[3].text = (upgradeNum / 1000).ToString() + "," + (upgradeNum % 1000).ToString();
-        // }
-        // else
-        // {
-        //     textInLeft[3].text = upgradeNum.ToString();
-        // }
-        // if (sellNum > 999)
-        // {
-        //     textInLeft[5].text = (sellNum / 1000).ToString() + "," + (sellNum % 1000).ToString();
-        // }
-        // else
-        // {
-        //     textInLeft[5].text = sellNum.ToString();
-        // }
-        // if (deadNum > 999)
-        // {
-        //     textInLeft[7].text = (deadNum / 1000).ToString() + "," + (deadNum % 1000).ToString();
-        // }
-        // else
-        // {
-        //     textInLeft[7].text = deadNum.ToString();
-        // }
-        // if (enemyNum > 999)
-        // {
-        //     textInLeft[9].text = (enemyNum / 1000).ToString() + "," + (deadNum % 1000).ToString();
-        // }
-        // else
-        // {
-        //     textInLeft[9].text = enemyNum.ToString();
-        // }
+
         textInLeft[1].text = summonNum.ToString("N0");
         textInLeft[3].text = upgradeNum.ToString("N0");
         textInLeft[5].text = sellNum.ToString("N0");
@@ -270,14 +231,7 @@ public class EndingControl : MonoBehaviour
 
         textInLeft[11].text = eliteNum.ToString();
         textInLeft[13].text = relicNum.ToString();
-        // if (goldNum > 999)
-        // {
-        //     textInLeft[15].text = (goldNum/1000).ToString() + "," + (goldNum%1000).ToString();
-        // }
-        // else
-        // {
-        //     textInLeft[15].text = goldNum.ToString();
-        // }
+
         textInLeft[15].text = goldNum.ToString("N0");
 
         summonContent = GameObject.Find("SummonContent");
@@ -344,18 +298,6 @@ public class EndingControl : MonoBehaviour
                     summonImage[8].fillAmount = (float)(summonList[i, 6] - summonList[i, 5]) / (float)max;
                     summonImage[9].fillAmount = (float)summonList[i, 3] / (float)max;
                 }
-
-                // if (summonList[i, 6] > 1000000)
-                // {
-                //     textInChild[4].text = (summonList[i, 6] / 1000000).ToString() + "." + (summonList[i, 6] % 1000000).ToString() + "M";
-                // }
-                // else if (summonList[i, 6] > 1000)
-                // {
-                //     textInChild[4].text = (summonList[i, 6] / 1000).ToString() + "." + (summonList[i, 6] % 1000).ToString() + "K";
-                // }
-                // else
-                // {
-                //     textInChild[4].text = summonList[i, 6].ToString();
 
                 if (summonList[i, 6] >= 1000000)
                     textInChild[4].text = (summonList[i, 6] / 1000000f).ToString("0.#") + "M";

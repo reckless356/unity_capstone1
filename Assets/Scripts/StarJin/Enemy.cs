@@ -93,6 +93,7 @@ public class Enemy : Entity
 
         boostDuration = GM.timeDataManager.boostOrigin;
         isLeft = false;
+        isPlayerTouching = false;
 
         if (!isNamed)
         {

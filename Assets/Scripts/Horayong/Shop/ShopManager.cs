@@ -337,6 +337,7 @@ public class ShopManager : MonoBehaviour
                 if (summonIndex[buttonIndex] < 21)
                 {
                     Summon buySummon = playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrice[buttonIndex]);
+                    GM.googleSheetPlayLog.summonBuyNum[summonIndex[buttonIndex]]++;
                 }
                 else
                 {
