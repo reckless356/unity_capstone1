@@ -1638,6 +1638,7 @@ MonoBehaviour:
   scrollViewContentDps: {fileID: 6994776522482864467}
   canvas: {fileID: 3932081074474884399}
   mainCanvas: {fileID: 0}
+  popUp: {fileID: 7194018960685157613}
   star0: {fileID: 2100000, guid: 18fc6f86b5e6f6843abacefb557acc70, type: 2}
   star1: {fileID: 2100000, guid: 477327c894c179c40919586897da9474, type: 2}
   star2: {fileID: 2100000, guid: 19f6331afa7951148a6518b64df91d0a, type: 2}
@@ -2856,10 +2857,10 @@ MonoBehaviour:
     m_Bottom: 10
   m_ChildAlignment: 0
   m_Spacing: 0
-  m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
+  m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
@@ -3362,5 +3363,6 @@ MonoBehaviour:
   - {fileID: 4073600984481152}
   combineIndex: 000000000000000000000000
   combineResultSprite: {fileID: 7719066832858309979}
-  combineName: {fileID: 0}
-  combineNamePanel: {fileID: 0}
+  combineName: {fileID: 3750594982246032766}
+  combineNamePanel: {fileID: 2901600114194429219}
+  isInformation: 1
