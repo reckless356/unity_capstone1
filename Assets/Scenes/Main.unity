@@ -3924,6 +3924,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 793124982}
     - target: {fileID: 8712863883573389983, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8712863883573389983, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
       propertyPath: m_PlaneDistance
       value: 100
       objectReference: {fileID: 0}
@@ -4209,6 +4213,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5418445696035876235, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5459140890518106965, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -275.8
@@ -4250,6 +4258,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 793124982}
+    - target: {fileID: 4603485311434968090, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
+      propertyPath: m_SortingOrder
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 5712795150136307479, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
       propertyPath: m_Pivot.x
       value: 0
