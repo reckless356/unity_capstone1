@@ -11,6 +11,7 @@ public class BuyButtonMouseOver : MonoBehaviour, IPointerEnterHandler, IPointerE
     public CanvasGroup curCanvas;
     public SetRelicPanel setRelicPanel;
     public SetSummonPopUp setSummonPopUp;
+    public RectTransform summonPopUpTransform, relicPopUpTransform, shopTransform;
 
     GameManager GM;
     
@@ -29,9 +30,14 @@ public class BuyButtonMouseOver : MonoBehaviour, IPointerEnterHandler, IPointerE
             }
             if(isRerlic == true){
                 relicPopUp.SetActive(true);
+                float temp = relicPopUpTransform.rect.width + (shopTransform.rect.width * shopTransform.localScale.x);
+                relicPopUpTransform.anchoredPosition = new Vector3 (temp/2, 10, 0);
+
                 setRelicPanel.SetSelf(index);
             }else{
                 summonPopUp.SetActive(true);
+                float temp = summonPopUpTransform.rect.width + (shopTransform.rect.width * shopTransform.localScale.x);
+                summonPopUpTransform.anchoredPosition = new Vector3 (temp/2, 10, 0);
                 setSummonPopUp.SetSelf(index);
             }
             //GM.shopPopUp.ShopPopUpRefresh(isRerlic, index);
