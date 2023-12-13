@@ -19,6 +19,7 @@ public class SetRelicPanel : MonoBehaviour
 
     public TextMeshProUGUI combineName;
     public GameObject combineNamePanel;
+    public bool isInformation = false;
 
     GameManager GM;
 
@@ -74,7 +75,13 @@ public class SetRelicPanel : MonoBehaviour
                     combineIngredientSprite[j].sprite = GM.relicDropsSpawner.sprites[combineList[i]];
                     combineIngredientSprite[j].color = Color.gray;
                     if(GM.relicManager.ownedRelic[combineList[i]] != 0){
-                        combineIngredientSprite[j].color = Color.white;
+                        if(isInformation == true){
+                            if(combineList[i] != index){
+                                combineIngredientSprite[j].color = Color.white;
+                            }
+                        }else{
+                            combineIngredientSprite[j].color = Color.white;
+                        }
                     }
                     combineIndex[j] = combineList[i];
                     if(GM.data.relicDatas[combineList[i]].grade == Data.RelicGrade.common){

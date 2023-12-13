@@ -15,6 +15,7 @@ public class LVEvent : MonoBehaviour
     public SetRelicPanel[] setRelicPanel = new SetRelicPanel[6];
     public Color commonColor, uncommonColor, rareColor, epicColor, legendaryColor;
     public Material commonMaterial, uncommonMaterial, rareMaterial, epicMaterial, legendaryMaterial;
+    public GameObject[] allPopUp = new GameObject[6];
     public PlayerData playerData;
     public RelicDropsSpawner relicDropsSpawner;
     public RelicManager relicManager;
@@ -96,6 +97,9 @@ public class LVEvent : MonoBehaviour
     public void OnButtonClick(int buttonIndex){
         relicManager.GetRelic((Data.RelicIndex)relicIndex[buttonIndex]);
         canvas.SetActive(!canvas.activeSelf);
+        for(int i = 0; i < 6; i++){
+            allPopUp[i].SetActive(false);
+        }
         GM.gameStopManager.MinusStopUI();
         //Time.timeScale = 1.0f;
     }
