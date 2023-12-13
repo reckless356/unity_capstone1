@@ -7,8 +7,10 @@ using UnityEngine.UI;
 public class BuyButtonMouseOver : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public int curButton;
-    public GameObject popUp;
+    public GameObject summonPopUp, relicPopUp;
     public CanvasGroup curCanvas;
+    public SetRelicPanel setRelicPanel;
+    public SetSummonPopUp setSummonPopUp;
 
     GameManager GM;
     
@@ -25,13 +27,21 @@ public class BuyButtonMouseOver : MonoBehaviour, IPointerEnterHandler, IPointerE
                 isRerlic = true;
                 index -= 21;
             }
-            popUp.SetActive(true);
-            GM.shopPopUp.ShopPopUpRefresh(isRerlic, index);
+            if(isRerlic == true){
+                relicPopUp.SetActive(true);
+                setRelicPanel.SetSelf(index);
+            }else{
+                summonPopUp.SetActive(true);
+                setSummonPopUp.SetSelf(index);
+            }
+            //GM.shopPopUp.ShopPopUpRefresh(isRerlic, index);
         }
     }
 
     public void OnPointerExit(PointerEventData eventData)
-    {
-        popUp.SetActive(false);
+    {   
+        relicPopUp.SetActive(false);
+        summonPopUp.SetActive(false);
+        //popUp.SetActive(false);
     }
 }
