@@ -101,7 +101,7 @@ public class EndingControl : MonoBehaviour
         endingPortrait[0] = Resources.Load<Sprite>("UI/main/Victory");
         endingPortrait[1] = Resources.Load<Sprite>("UI/main/Defeat");
 
-        commonRelic.Add(3); commonRelic.Add(4); commonRelic.Add(6); commonRelic.Add(10);
+        /*commonRelic.Add(3); commonRelic.Add(4); commonRelic.Add(6); commonRelic.Add(10);
         commonRelic.Add(13); commonRelic.Add(16); commonRelic.Add(20); commonRelic.Add(21);
         commonRelic.Add(23); commonRelic.Add(31); commonRelic.Add(32); commonRelic.Add(38);
         commonRelic.Add(42); commonRelic.Add(45); commonRelic.Add(46); commonRelic.Add(49);
@@ -125,7 +125,28 @@ public class EndingControl : MonoBehaviour
         epicRelic.Add(48); epicRelic.Add(52); epicRelic.Add(62); epicRelic.Add(65);
         epicRelic.Add(68); epicRelic.Add(72); epicRelic.Add(76); epicRelic.Add(80);
         epicRelic.Add(83); epicRelic.Add(86);
-        legendryRelic.Add(19); legendryRelic.Add(53); legendryRelic.Add(69);
+        legendryRelic.Add(19); legendryRelic.Add(53); legendryRelic.Add(69);*/
+        
+        for (i=3;i<113;i++) {
+            switch ((int)GM.data.relicDatas[i].grade)
+            {
+                case 0:
+                    commonRelic.Add(i);
+                    break;
+                case 1:
+                    uncommonRelic.Add(i);
+                    break;
+                case 2:
+                    rearRelic.Add(i);
+                    break;
+                case 3:
+                    epicRelic.Add(i);
+                    break;
+                case 4:
+                    legendryRelic.Add(i);
+                    break;
+            }
+        }
     }
 
     public void PrintEnding()
@@ -311,7 +332,7 @@ public class EndingControl : MonoBehaviour
         GameObject relicObj;
         Image[] relicImage;
 
-        for (i = 3; i < 90; i++)
+        for (i = 3; i < 113; i++)
         {
             if (GM.relicManager.ownedRelic[i] != 0)
             {

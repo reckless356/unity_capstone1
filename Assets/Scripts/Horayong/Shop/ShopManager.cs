@@ -19,6 +19,8 @@ public class ShopManager : MonoBehaviour
     public TextMeshProUGUI[] price = new TextMeshProUGUI[3];
     public TextMeshProUGUI currentGold, numberOfSummon, currentLevel;
     public TextMeshProUGUI rerollPrice, levelUpPrice;
+    public GameObject remainFreeRerollObject;
+    public TextMeshProUGUI remainFreeReroll;
     public TextMeshProUGUI[] percent = new TextMeshProUGUI[5];
     public CanvasGroup[] buyButtonCanvas = new CanvasGroup[3];
     public ParticleSystem sellParticle;
@@ -87,10 +89,13 @@ public class ShopManager : MonoBehaviour
         {
             rerollPrice.text = "0";
             rerollButton.image.material = cost300Material;
+            remainFreeRerollObject.SetActive(true);
+            remainFreeReroll.text = freeReroll.ToString();
 
         }
         else
         {
+            remainFreeRerollObject.SetActive(false);
             rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
             rerollButton.image.material = null;
         }

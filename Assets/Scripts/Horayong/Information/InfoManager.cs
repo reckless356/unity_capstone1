@@ -11,7 +11,7 @@ public class InfoManager : MonoBehaviour
 {
     public GameObject relicPortrait, dpsPanel;
     public Transform scrollViewContent, scrollViewContentDps;
-    public GameObject canvas, mainCanvas;
+    public GameObject canvas, mainCanvas, popUp;
     public Material star0, star1, star2;
     public Material[] materialStar0 = new Material[21];
     public Material[] materialStar1 = new Material[21];
@@ -172,6 +172,7 @@ public class InfoManager : MonoBehaviour
             RemoveImage(scrollViewContentDps);
             //Time.timeScale = 1.0f;
         }
+        popUp.SetActive(false);
     }
 
     public void OnDpsButtonClick(){

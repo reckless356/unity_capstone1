@@ -18,7 +18,7 @@ public class MouseOver : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     void Start()
     {
         GM = GameManager.instance;
-        popUp.SetActive(false);
+        //popUp.SetActive(false);
     }
 
     public void OnPointerEnter(PointerEventData eventData)

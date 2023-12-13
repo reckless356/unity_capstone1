@@ -3,7 +3,21 @@ guid: ee8c8b4c3e777c3459439b63b2b2e38c
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - commonMaterial: {fileID: 2100000, guid: f2bc654230f343749a95dbd98936b507, type: 2}
+  - uncommonMaterial: {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}
+  - rearMaterial: {fileID: 2100000, guid: 1cf7a24db47aa354ab90398a2ffda7de, type: 2}
+  - epicMaterial: {fileID: 2100000, guid: cf6346424d6be0e4990a46a806861c5c, type: 2}
+  - legendryMaterial: {fileID: 2100000, guid: 740b23159c8d9184ea5374a3bec9181f, type: 2}
+  - summonPrefab: {instanceID: 0}
+  - relicPrefab: {instanceID: 0}
+  - blackPanel: {instanceID: 0}
+  - mainPanel: {instanceID: 0}
+  - subPanel: {instanceID: 0}
+  - blackCanvas: {instanceID: 0}
+  - mainCanvas: {instanceID: 0}
+  - subCanvas: {instanceID: 0}
+  - endingScreenImage: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
