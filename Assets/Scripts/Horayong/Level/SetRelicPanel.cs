@@ -72,6 +72,10 @@ public class SetRelicPanel : MonoBehaviour
             for(int i = 0; i < combineList.Count - 1; i++){
                 if(combineList[i] != -1){
                     combineIngredientSprite[j].sprite = GM.relicDropsSpawner.sprites[combineList[i]];
+                    combineIngredientSprite[j].color = Color.gray;
+                    if(GM.relicManager.ownedRelic[combineList[i]] != 0){
+                        combineIngredientSprite[j].color = Color.white;
+                    }
                     combineIndex[j] = combineList[i];
                     if(GM.data.relicDatas[combineList[i]].grade == Data.RelicGrade.common){
                         combineIngredientSprite[j].material = GM.lvEvent.commonMaterial;
