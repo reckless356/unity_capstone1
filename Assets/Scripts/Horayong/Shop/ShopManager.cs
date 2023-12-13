@@ -510,7 +510,6 @@ public class ShopManager : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.R))
             {
                 OnRerollButtonClick();
-                GM.lvEvent.ActiveCompletedRelicUI(Data.RelicGrade.common);
             }
             if (Input.GetKeyDown(KeyCode.F))
             {
