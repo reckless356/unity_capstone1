@@ -419,6 +419,7 @@ public class ShopManager : MonoBehaviour
         {
             playerData.gold -= data.levelDatas[playerData.level].levelUpCost;
             level.LevelUP();
+            //GM.lvEvent.ActiveCompletedRelicUI(Data.RelicGrade.rare);
             GM.audioManager.PlaySfx(AudioManager.Sfx.levelupShop);
             Refresh();
         }
