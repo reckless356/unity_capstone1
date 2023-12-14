@@ -126,8 +126,9 @@ public class EndingControl : MonoBehaviour
         epicRelic.Add(68); epicRelic.Add(72); epicRelic.Add(76); epicRelic.Add(80);
         epicRelic.Add(83); epicRelic.Add(86);
         legendryRelic.Add(19); legendryRelic.Add(53); legendryRelic.Add(69);*/
-        
-        for (i=3;i<113;i++) {
+
+        for (i = 3; i < 113; i++)
+        {
             switch ((int)GM.data.relicDatas[i].grade)
             {
                 case 0:
@@ -239,7 +240,13 @@ public class EndingControl : MonoBehaviour
         {
             textInCenter[0].text = "패배";
         }
-        GM.googleSheetPlayLog.GameOverLog(GM.timerManager.curTime, deadNum, goldNum);
+
+        // 10초이상 플레이된 게임 로그수집
+        if (GM.timerManager.curTime >= 10)
+        {
+            int diedTime = isWin ? 0 : GM.timerManager.curTime;
+            GM.googleSheetPlayLog.GameOverLog(diedTime, deadNum, goldNum);
+        }
 
         textInCenter[1].text = "LV" + GM.playerData.level;
         textInCenter[2].text = GM.timerManager.minute.ToString("00") + ":" + GM.timerManager.second.ToString("00");

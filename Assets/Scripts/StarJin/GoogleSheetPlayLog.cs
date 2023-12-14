@@ -5,7 +5,7 @@ using UnityEngine.Networking;
 
 public class GoogleSheetPlayLog : MonoBehaviour
 {
-    const string URL = "https://script.google.com/macros/s/AKfycbzfpI-jQepYsHw1CBTecwXjGxPX_XkTpFXCam-hbYGbH4DPPTAZwlVFY66gt4kEz4xF/exec";
+    const string URL = "https://script.google.com/macros/s/AKfycbzDukMv3DW8IcYhPjqkcOltlyEHDWNT0sXtuo7BzUHfHnI1tUc4aMGicrHtm-IL3jvb/exec";
 
     GameManager GM;
 
@@ -19,45 +19,52 @@ public class GoogleSheetPlayLog : MonoBehaviour
         WWWForm form = new WWWForm();
         form.AddField("order", "playLog");
         form.AddField("a", GM.loginManager.userName);
-        form.AddField("b", diedTime);
-        form.AddField("c", diedSummon);
-        form.AddField("d", totalGold);
+        AddForm(form, "b", diedTime);
+        AddForm(form, "b", diedTime);
+        AddForm(form, "c", diedSummon);
+        AddForm(form, "d", totalGold);
+
+        CalculateGoldTotal();
+        AddForm(form, "e", summonAndReroll);
+        AddForm(form, "f", rellicAndLevel);
 
         var own = GM.relicManager.ownedRelic;
         int legendaryBinary = own[13] + own[23] * 2 + own[34] * 4 + own[46] * 8
         + own[58] * 16 + own[71] * 32 + own[82] * 64 + own[93] * 128;
+        AddForm(form, "g", legendaryBinary);
 
-        form.AddField("e", legendaryBinary);
 
-
-        form.AddField("a1", GM.loginManager.userName);
-        form.AddField("b1", GetSummonBuyNum(0));
-        form.AddField("c1", GetSummonBuyNum(3));
-        form.AddField("d1", GetSummonBuyNum(6));
-        form.AddField("e1", GetSummonBuyNum(9));
-        form.AddField("f1", GetSummonBuyNum(12));
-        form.AddField("g1", GetSummonBuyNum(15));
-        form.AddField("h1", GetSummonBuyNum(18));
+        AddForm(form, "b1", GetSummonBuyNum(0));
+        AddForm(form, "c1", GetSummonBuyNum(3));
+        AddForm(form, "d1", GetSummonBuyNum(6));
+        AddForm(form, "e1", GetSummonBuyNum(9));
+        AddForm(form, "f1", GetSummonBuyNum(12));
+        AddForm(form, "g1", GetSummonBuyNum(15));
+        AddForm(form, "h1", GetSummonBuyNum(18));
 
 
         int i = 0;
-        form.AddField("a2", GM.loginManager.userName);
-        form.AddField("b2", namedLog[i++]);
-        form.AddField("c2", namedLog[i++]);
-        form.AddField("d2", namedLog[i++]);
-        form.AddField("e2", namedLog[i++]);
-        form.AddField("f2", namedLog[i++]);
-        form.AddField("g2", namedLog[i++]);
-        form.AddField("h2", namedLog[i++]);
-        form.AddField("i2", namedLog[i++]);
-        form.AddField("j2", namedLog[i++]);
-        form.AddField("k2", namedLog[i++]);
-        form.AddField("l2", namedLog[i++]);
-        form.AddField("m2", namedLog[i++]);
-        form.AddField("n2", namedLog[i++]);
-        form.AddField("o2", namedLog[i++]);
+        AddForm(form, "b2", namedLog[i++]);
+        AddForm(form, "c2", namedLog[i++]);
+        AddForm(form, "d2", namedLog[i++]);
+        AddForm(form, "e2", namedLog[i++]);
+        AddForm(form, "f2", namedLog[i++]);
+        AddForm(form, "g2", namedLog[i++]);
+        AddForm(form, "h2", namedLog[i++]);
+        AddForm(form, "i2", namedLog[i++]);
+        AddForm(form, "j2", namedLog[i++]);
+        AddForm(form, "k2", namedLog[i++]);
+        AddForm(form, "l2", namedLog[i++]);
+        AddForm(form, "m2", namedLog[i++]);
+        AddForm(form, "n2", namedLog[i++]);
+        AddForm(form, "o2", namedLog[i++]);
 
         StartCoroutine(PostLog(form));
+    }
+
+    void AddForm(WWWForm form, string key, int value)
+    {
+        form.AddField(key, value.ToString());
     }
 
     public int[] summonBuyNum = new int[21];
@@ -79,6 +86,19 @@ public class GoogleSheetPlayLog : MonoBehaviour
             if (!www.isDone) print("웹 응답없음");
             else print(www.downloadHandler.text);
         }
+    }
+
+    public int summonGoldTotal, rerollGoldTotal, relicGoldTotal, levelGoldTotal;
+    int summonAndReroll, rellicAndLevel;
+    void CalculateGoldTotal()
+    {
+        if (summonGoldTotal > 99999) summonGoldTotal = 99999;
+        if (rerollGoldTotal > 9999) rerollGoldTotal = 9999;
+        if (relicGoldTotal > 99999) relicGoldTotal = 99999;
+        if (levelGoldTotal > 9999) levelGoldTotal = 9999;
+
+        summonAndReroll = summonGoldTotal * 10000 + rerollGoldTotal;
+        rellicAndLevel = relicGoldTotal * 10000 + levelGoldTotal;
     }
 
 }

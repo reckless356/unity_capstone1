@@ -86,7 +86,7 @@ public class LVEvent : MonoBehaviour
         for(int i = 0; i < 3; i++){
             buttonForCompletedRelic[i].SetActive(true);
         }
-        var relicList = relicDropsSpawner.GetRandomRelic(grade, 6);
+        var relicList = relicDropsSpawner.GetRandomRelic(grade, 6, true);
         for(int i = 0; i < 6; i++){
             relicIndex[i] = relicList[i];
             setRelicPanel[i].SetSelf(relicIndex[i]);

@@ -641,6 +641,6 @@ public class Summon : Entity
         damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, textSize);
 
         GM.playerData.gold += gold;
-        GM.endingControl.goldNum += gold;
+        //GM.endingControl.goldNum += gold; 판매할땐 획득골드 누적하면 안되지
     }
 }

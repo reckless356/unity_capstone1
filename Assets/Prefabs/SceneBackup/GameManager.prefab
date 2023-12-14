@@ -103,6 +103,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13a9ae6d2b435e144bc05db5a18a07ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  summonBuyNum: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  namedLog: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  summonGoldTotal: 0
+  rerollGoldTotal: 0
+  relicGoldTotal: 0
+  levelGoldTotal: 0
 --- !u!1 &1476592927350342055
 GameObject:
   m_ObjectHideFlags: 0
@@ -1833,7 +1839,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: aa7242688ff02cd4c8143516bef980fe, type: 3}
   - {fileID: 8300000, guid: aa7242688ff02cd4c8143516bef980fe, type: 3}
   - {fileID: 8300000, guid: 9990917f531fd87468be73bec8b09c96, type: 3}
-  bgmVolume: 0.05
+  bgmVolume: 0.1
   sfxClip:
   - {fileID: 8300000, guid: 0bddcb411d826e14bb26d40ae45d8e22, type: 3}
   - {fileID: 8300000, guid: 8b18798e0f6e89543885beb2aad15e1a, type: 3}
@@ -2188,6 +2194,7 @@ MonoBehaviour:
   fragmentDiscount: 0
   demterGrowM: 1
   isNike: 0
+  isRestart: 0
 --- !u!114 &5106456412280973800
 MonoBehaviour:
   m_ObjectHideFlags: 0

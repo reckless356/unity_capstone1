@@ -62,6 +62,14 @@ public partial class RelicManager : MonoBehaviour
         return combineRet;
     }
 
+    IEnumerator GetRelicAlchemy(Data.RelicIndex index)
+    {
+        GetRelic(index);
+        for (int i = 0; i < 5; i++)
+            yield return null;
+        GetRelic(index);
+    }
+
     public void GetRelic(Data.RelicIndex index, bool get = true)
     {
         if (get)
@@ -159,8 +167,8 @@ public partial class RelicManager : MonoBehaviour
                 TypeSummons(Data.SummonType.melee, defenseA, 3, plus);
                 break;
             case Data.RelicIndex.AresGodOfWar: // case 19
-                AllSummons(damageM, 1.50f, plus);
-                AllSummons(damageA, 500, plus);
+                AllSummons(damageM, 1.25f, plus);
+                AllSummons(damageA, 200, plus);
                 AllSummons(defenseA, 12, plus);
                 TypeSummons(Data.SummonType.melee, defenseA, 5, plus);
                 break;
@@ -274,7 +282,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isSmallFood = true;
-                    SetSmallFood(0.5f, 0.75f, 0.9f, 1);
+                    SetSmallFood(1 - 0.4f, 1 - 0.2f, 1 - 0.1f, 1);
                 }
                 break;
 
@@ -282,14 +290,14 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     isSmallFood = true;
-                    SetSmallFood(0.4f, 0.7f, 0.85f, 1);
+                    SetSmallFood(1 - 0.5f, 1 - 0.25f, 1 - 0.15f, 1);
                 }
-                CostSummons(1, hpM, 0.80f, plus);
-                CostSummons(2, hpM, 0.40f, plus);
-                CostSummons(3, hpM, 0.20f, plus);
-                CostSummons(1, attackSpeedM, 0.80f, plus);
-                CostSummons(2, attackSpeedM, 0.40f, plus);
-                CostSummons(3, attackSpeedM, 0.20f, plus);
+                CostSummons(1, hpM, 0.60f, plus);
+                CostSummons(2, hpM, 0.30f, plus);
+                CostSummons(3, hpM, 0.15f, plus);
+                CostSummons(1, attackSpeedM, 0.60f, plus);
+                CostSummons(2, attackSpeedM, 0.30f, plus);
+                CostSummons(3, attackSpeedM, 0.15f, plus);
                 CostSummons(1, defenseA, 6, plus);
                 CostSummons(2, defenseA, 4, plus);
                 CostSummons(3, defenseA, 2, plus);
@@ -303,7 +311,7 @@ public partial class RelicManager : MonoBehaviour
                     GM.listControl.KillRandomUnit();
                     GM.listControl.GetRandom3StarUnit(1);
 
-                    GM.playerData.hpM -= 0.20f * plus;
+                    GM.playerData.hpM -= 0.30f * plus;
                     GM.playerData.RelicRefreshPlayerStat();
                 }
                 break;
@@ -597,7 +605,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.SilverMine:
                 if (get)
                 {
-                    if (!isSilverMining) StartCoroutine(SilverMine(30, 2));
+                    if (!isSilverMining) StartCoroutine(SilverMine(40, 2));
                 }
                 else isSilverMining = false;
 
@@ -612,7 +620,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GoldenMine:
                 if (get)
                 {
-                    if (!isGoldenMining) StartCoroutine(GoldenMine(30, 3));
+                    if (!isGoldenMining) StartCoroutine(GoldenMine(40, 3));
                 }
                 else isGoldenMining = false;
 
@@ -839,7 +847,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.BountyHunter:
-                bountyHunterM += plus * 0.60f;
+                bountyHunterM += plus * 0.50f;
                 break;
 
             case Data.RelicIndex.RichTreasureHunter:
@@ -912,15 +920,15 @@ public partial class RelicManager : MonoBehaviour
                 allR = 0.7f;
                 AllUnit(plus);
 
-                CostSummons(1, hpM, 1.20f, plus);
-                CostSummons(2, hpM, 0.80f, plus);
+                CostSummons(1, hpM, 1.00f, plus);
+                CostSummons(2, hpM, 0.75f, plus);
                 CostSummons(3, hpM, 0.50f, plus);
-                CostSummons(4, hpM, 0.20f, plus);
-                CostSummons(1, attackSpeedM, 1.20f, plus);
-                CostSummons(2, attackSpeedM, 0.80f, plus);
+                CostSummons(4, hpM, 0.25f, plus);
+                CostSummons(1, attackSpeedM, 1.00f, plus);
+                CostSummons(2, attackSpeedM, 0.75f, plus);
                 CostSummons(3, attackSpeedM, 0.50f, plus);
-                CostSummons(4, attackSpeedM, 0.20f, plus);
-                CostSummons(1, defenseA, 10, plus);
+                CostSummons(4, attackSpeedM, 0.25f, plus);
+                CostSummons(1, defenseA, 8, plus);
                 CostSummons(2, defenseA, 6, plus);
                 CostSummons(3, defenseA, 4, plus);
                 CostSummons(4, defenseA, 2, plus);
@@ -930,14 +938,14 @@ public partial class RelicManager : MonoBehaviour
                 StarSummons(2, hpM, 0.60f, plus);
                 StarSummons(2, defenseM, 0.60f, plus);
                 GM.listControl.flagThree = true;
-                attM = 0.05f;
+                attM = 0.04f;
                 num3star = GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
 
                 if (get)
                 {
                     isSmallFood = true;
-                    SetSmallFood(0.3f, 0.6f, 0.8f, 1);
+                    SetSmallFood(1 - 0.6f, 1 - 0.4f, 1 - 0.2f, 1 - 0.1f);
                 }
 
                 if (get)
@@ -972,8 +980,9 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Restart: // case 89
                 //if (get) GM.listControl.SellAllUnit(1.5f); 다시시작은 더이상 모든유닛을 팔지 않는다
-                GM.data.levelDataBonus.restartCostM = 2;
+                GM.data.levelDataBonus.restartCostM = 2.5f;
                 GM.data.levelDataBonus.maxSummonA += 15 * (int)plus;
+                isRestart = true;
 
                 foreach (var levelData in GM.data.levelDatas)
                     levelData.RefreshBonus();
@@ -988,7 +997,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.EmptyRoom:
-                emptyBonus += 0.015f * plus;
+                emptyBonus += 0.0125f * plus;
                 if (get)
                 {
                     isEmptyRelic = true;
@@ -997,7 +1006,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.AbandonedHouse:
-                emptyBonus += 0.03f * plus;
+                emptyBonus += 0.025f * plus;
                 if (get)
                 {
                     isEmptyRelic = true;
@@ -1006,7 +1015,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.ForgottenRuin:
-                emptyBonus += 0.06f * plus;
+                emptyBonus += 0.05f * plus;
                 if (get)
                 {
                     isEmptyRelic = true;
@@ -1015,7 +1024,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.AbandonedPlanet:
-                emptyBonus += 0.12f * plus;
+                emptyBonus += 0.10f * plus;
                 if (get)
                 {
                     isEmptyRelic = true;
@@ -1029,7 +1038,7 @@ public partial class RelicManager : MonoBehaviour
                     levelData.RefreshBonus();
                 GM.shopManager.Refresh();
 
-                emptyBonus += 0.18f * plus;
+                emptyBonus += 0.15f * plus;
 
                 GM.listControl.flagUpgrade = true;
                 if (get)
@@ -1044,7 +1053,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic(240, 3));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(180, 3));
                     relicEffect.RefreshEffectInfo(3);
                 }
                 break;
@@ -1087,16 +1096,16 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.GreenAlchemy:
                 if (get)
                 {
-                    GetRelic(Data.RelicIndex.SmallRelicFragments);
-                    GetRelic(Data.RelicIndex.SmallRelicFragments);
+                    StartCoroutine(GetRelicAlchemy(Data.RelicIndex.SmallRelicFragments));
+                    GetRelic(index, false);
                 }
                 break;
 
             case Data.RelicIndex.BlueAlchemy:
                 if (get)
                 {
-                    GetRelic(Data.RelicIndex.GreenRelicFragments);
-                    GetRelic(Data.RelicIndex.GreenRelicFragments);
+                    StartCoroutine(GetRelicAlchemy(Data.RelicIndex.GreenRelicFragments));
+                    GetRelic(index, false);
                 }
                 break;
 
