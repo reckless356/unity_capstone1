@@ -9,6 +9,7 @@ public class OptionControl : MonoBehaviour
 {
     GameManager GM;
     public GameObject canvas;
+    public Slider overallVolume, backGroundVolume, effectVolume;
     public Slider scaleSliderShop, scaleSliderList;
     public Slider alphaSliderShop, alphaSliderList;
     public Toggle fullscreenToggle;
@@ -55,6 +56,10 @@ public class OptionControl : MonoBehaviour
         PlayerPrefs.SetFloat("ShopScaleValue", scaleSliderShop.value);
         PlayerPrefs.SetFloat("ListScaleValue", scaleSliderList.value);
 
+        PlayerPrefs.SetFloat("OverallVolumeValue", overallVolume.value);
+        PlayerPrefs.SetFloat("BackGroundVolumeValue", backGroundVolume.value);
+        PlayerPrefs.SetFloat("EffectVolumeValue", effectVolume.value);
+
         PlayerPrefs.SetFloat("ShopAlphaValue", alphaSliderShop.value);
         PlayerPrefs.SetFloat("ListAlphaValue", alphaSliderList.value);
 
@@ -90,6 +95,20 @@ public class OptionControl : MonoBehaviour
         fullscreenToggle.isOn = isFullscreen;
 
         // 슬라이더 값 불러오기 및 설정
+        float overallTmp = PlayerPrefs.GetFloat("OverallVolumeValue", 1.0f);
+        overallVolume.value = overallTmp;
+
+        float backGroundTmp = PlayerPrefs.GetFloat("BackGroundVolumeValue", 1.0f);
+        backGroundVolume.value = backGroundTmp;
+
+    
+
+        float effectTmp = PlayerPrefs.GetFloat("EffectVolumeValue", 1.0f);
+        effectVolume.value = effectTmp;
+
+
+        
+
         float shopScale = PlayerPrefs.GetFloat("ShopScaleValue", 1.0f); // 기본값은 1.0f로 설정
         scaleSliderShop.value = shopScale;
         shopTransform.localScale = new Vector3(shopScale, shopScale, 1);
