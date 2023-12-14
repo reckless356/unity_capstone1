@@ -5,7 +5,7 @@ using UnityEngine.Networking;
 
 public class GoogleSheetPlayLog : MonoBehaviour
 {
-    const string URL = "https://script.google.com/macros/s/AKfycbzDukMv3DW8IcYhPjqkcOltlyEHDWNT0sXtuo7BzUHfHnI1tUc4aMGicrHtm-IL3jvb/exec";
+    const string URL = "https://script.google.com/macros/s/AKfycbyWoKlLYoe32YEGD4oMWNNSVx5hIaf8hsJNd8BPgck900nimUqVKJn1-h3YLhHmVLE_/exec";
 
     GameManager GM;
 
