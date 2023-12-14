@@ -101,10 +101,14 @@ public class OptionControl : MonoBehaviour
         float backGroundTmp = PlayerPrefs.GetFloat("BackGroundVolumeValue", 1.0f);
         backGroundVolume.value = backGroundTmp;
 
+        GM.audioManager.SetBGMVolume(overallTmp * backGroundTmp);
+
     
 
         float effectTmp = PlayerPrefs.GetFloat("EffectVolumeValue", 1.0f);
         effectVolume.value = effectTmp;
+
+        GM.audioManager.SetSFXVolume(overallTmp * effectTmp);
 
 
         
