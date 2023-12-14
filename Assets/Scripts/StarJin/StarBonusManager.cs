@@ -22,7 +22,7 @@ public class StarBonusManager : MonoBehaviour
                 RM.CostSummons(1, RM.attackSpeedM, 0.10f, plus);
                 break;
             case Data.SummonIndex.skeleton:
-                RM.StarSummons(0, RM.hpA, 50, plus);
+                RM.StarSummons(0, RM.hpA, 60, plus);
                 break;
             case Data.SummonIndex.slime:
                 slimeBonus += plus * 5;

@@ -198,12 +198,14 @@ public class Entity : MonoBehaviour
         // 이동 방식
     }
 
+    protected float berserkSpeed = 1;
     protected float prevAttackSpeedM = 1;
     protected float animTimeM = 1;
     const float warningRatio = 0.8f;
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
     protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0, int critDamage = 200)
     {
+        // 소환수는 stat의 공격속도를 참조
         if (!isEnemy)
         {
             // 아직 AnimSpeed에 반영이 안되었다면
@@ -215,6 +217,20 @@ public class Entity : MonoBehaviour
                 animTimeM = 1 / stat.statBonus.attackSpeedM;
             }
         }
+        // 적(네임드)는 berserkSpeed를 참조
+        else
+        {
+            // 아직 AnimSpeed에 반영이 안되었다면
+            if (berserkSpeed != prevAttackSpeedM)
+            {
+                anim.SetFloat("AttackAnimSpeed", berserkSpeed);
+                animShadow.SetFloat("AttackAnimSpeed", berserkSpeed);
+                prevAttackSpeedM = berserkSpeed;
+                animTimeM = 1 / berserkSpeed;
+            }
+        }
+
+
         float attackFinish = attackEndTime * animTimeM;
 
         isAttacking = true;
@@ -328,7 +344,14 @@ public class Entity : MonoBehaviour
         int _defense = isSummon ? stat.defense : defense;
 
         if (isVictoryAttack) damage *= 2;
-        int realDamage = isCrit ? (int)(damage * (critDamage * 0.01f)) - _defense : damage - _defense;
+        int realDamage = isCrit ? (int)(damage * (critDamage * 0.01f)) : damage;
+        int noDefenseDamage = realDamage;
+        bool isDefensed = false;
+
+        realDamage -= _defense;
+        // 데미지가 20% 미만만 적용된다면 방어된 텍스트 출력
+        if (noDefenseDamage >= realDamage * 5) isDefensed = true;
+
         Color color;
 
         realDamage = realDamage < 0 ? 0 : realDamage;
@@ -387,6 +410,11 @@ public class Entity : MonoBehaviour
                 {
                     color = GM.criticalColor;
                     effect = $"{realDamage}!";
+                }
+                else if (isDefensed)
+                {
+                    color = GM.enemyDefensedColor;
+                    effect = $"{realDamage}";
                 }
                 else
                 {

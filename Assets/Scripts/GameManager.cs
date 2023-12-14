@@ -25,6 +25,8 @@ public class GameManager : MonoBehaviour
     public StarBonusManager starBonusManager;
     public ValueTester valueTester;
     public AnalysticManager analysticManager;
+    public GoogleSheetPlayLog googleSheetPlayLog;
+    public LoginManager loginManager;
 
     public ShopManager shopManager;
     public ListControl listControl;
@@ -46,7 +48,7 @@ public class GameManager : MonoBehaviour
     public ShopPopUp shopPopUp;
     public GetRelicEffect getRelicEffect;
 
-    public Color normalColor, criticalColor, attackedColor, defensedColor, healedColor, goldColor, bloodyColor, victoryAttackColor;
+    public Color normalColor, criticalColor, attackedColor, defensedColor, enemyDefensedColor, healedColor, goldColor, bloodyColor, victoryAttackColor;
 
     public Camera cam;
     public float camOriginZ = -6f;

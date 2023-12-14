@@ -318,4 +318,6 @@ public partial class RelicManager : MonoBehaviour
     public float demterGrowM = 1f;
 
     public bool isNike = false;
+
+    public bool isRestart = false;
 }

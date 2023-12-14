@@ -88,7 +88,7 @@ public class RelicDropsSpawner : MonoBehaviour
     List<int> selectedRelics = new List<int>();
     List<int> leftRelics = new List<int>();
     // relicPool에 존재하는 유물중에서 등급에 맞는 랜덤 유물 인덱스 리스트 반환
-    public List<int> GetRandomRelic(Data.RelicGrade grade, int num)
+    public List<int> GetRandomRelic(Data.RelicGrade grade, int num, bool isFragment = false)
     {
         int randomIndex;
         int numCount = 0;
@@ -99,9 +99,13 @@ public class RelicDropsSpawner : MonoBehaviour
             leftRelics.Clear();
             for (int i = 0; i < relicPool[(int)grade].Count; i++)
             {
-                int relicIndex = relicPool[(int)grade][i];
+                Data.RelicIndex relicIndex = (Data.RelicIndex)relicPool[(int)grade][i];
 
-                if (!selectedRelics.Contains(relicIndex)) leftRelics.Add(relicIndex);
+                // 파편 조합시에는 파편과 씨앗 출력 금지
+                bool checkFragments = (relicIndex == Data.RelicIndex.SmallRelicFragments || relicIndex == Data.RelicIndex.GreenRelicFragments 
+                || relicIndex == Data.RelicIndex.BlueRelicsFragments || relicIndex == Data.RelicIndex.StrangeSeeds) && isFragment;
+
+                if (!selectedRelics.Contains((int)relicIndex) && !checkFragments) leftRelics.Add((int)relicIndex);
             }
 
             // leftRelics 리스트에서 하나 랜덤으로 선택

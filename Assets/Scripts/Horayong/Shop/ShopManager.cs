@@ -28,7 +28,8 @@ public class ShopManager : MonoBehaviour
     public bool doingAnimation2 = false;
 
     public int[] summonIndex = new int[3];
-    public int[] summonPrice = new int[3];
+    public int[] summonPrices = new int[3];
+    int[] originPrices = new int[3];
     public int currentRelicPrice = 0;
 
     public Material cost10Material, cost30Material, cost100Material, cost300Material, rerlicMaterial;
@@ -100,7 +101,12 @@ public class ShopManager : MonoBehaviour
             rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
             rerollButton.image.material = null;
         }
-        levelUpPrice.text = data.levelDatas[playerData.level].levelUpCost.ToString();
+        int maxLevel = GM.relicManager.isRestart ? 10 : playerData.maxLevel;
+
+        if(playerData.level < maxLevel)
+            levelUpPrice.text = data.levelDatas[playerData.level].levelUpCost.ToString();
+        else
+            levelUpPrice.text = "Max";
         percent[0].text = data.levelDatas[playerData.level].pCost10.ToString() + "%";
         percent[1].text = data.levelDatas[playerData.level].pCost30.ToString() + "%";
         percent[2].text = data.levelDatas[playerData.level].pCost100.ToString() + "%";
@@ -109,6 +115,7 @@ public class ShopManager : MonoBehaviour
 
 
         int currentPrice;
+        int originPrice;
         for (int i = 0; i < 3; i++)
         {
             if (summonIndex[i] < 21)
@@ -116,6 +123,7 @@ public class ShopManager : MonoBehaviour
                 portrait[i].sprite = summonSprite[summonIndex[i]];
                 portrait[i].material = null;
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
+                originPrice = currentPrice;
                 if (GM.listControl.summonList[summonIndex[i], 0].Count == 2)
                 {
                     if (GM.listControl.summonList[summonIndex[i], 1].Count == 2)
@@ -156,6 +164,7 @@ public class ShopManager : MonoBehaviour
                     currentPrice *= 4;
                     portrait[i].material = GM.lvEvent.rareMaterial;
                 }
+                originPrice = currentPrice;
 
                 Data.RelicIndex relicIndex = (Data.RelicIndex)summonIndex[i] - 21;
 
@@ -187,7 +196,8 @@ public class ShopManager : MonoBehaviour
                     currentPrice = Mathf.RoundToInt(currentPrice * (1 - RM.firstDiscount));
                 }
             }
-            summonPrice[i] = currentPrice;
+            summonPrices[i] = currentPrice;
+            originPrices[i] = originPrice;
             price[i].text = currentPrice.ToString();
             if (playerData.gold < currentPrice)
             {
@@ -335,18 +345,21 @@ public class ShopManager : MonoBehaviour
         if (afterBuy <= data.levelDatas[playerData.level].maxSummon || summonIndex[buttonIndex] >= 21 || upgradeFlag == true)
         {
             // 보유 골드 검사 or 뒷 일은 나중에
-            if (playerData.gold >= summonPrice[buttonIndex]
+            if (playerData.gold >= summonPrices[buttonIndex]
             || isThinkAboutItLater != 0)
             {
                 buyButtonCanvas[buttonIndex].alpha = 0.0f;
-                playerData.gold -= summonPrice[buttonIndex];
+                playerData.gold -= summonPrices[buttonIndex];
                 if (summonIndex[buttonIndex] < 21)
                 {
-                    Summon buySummon = playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrice[buttonIndex]);
+                    Summon buySummon = playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrices[buttonIndex]);
+                    GM.googleSheetPlayLog.summonBuyNum[summonIndex[buttonIndex]]++;
+                    GM.googleSheetPlayLog.summonGoldTotal += originPrices[buttonIndex];
                 }
                 else
                 {
                     GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21));
+                    GM.googleSheetPlayLog.relicGoldTotal += originPrices[buttonIndex];
                 }
                 buyButton[buttonIndex].interactable = false;
                 summonPopUp.SetActive(false);
@@ -363,7 +376,7 @@ public class ShopManager : MonoBehaviour
             }
             else
             {
-                if (playerData.gold < summonPrice[buttonIndex] && doingAnimation1 == false)
+                if (playerData.gold < summonPrices[buttonIndex] && doingAnimation1 == false)
                 {
                     doingAnimation1 = true;
                     StartCoroutine(FailClickButton(goldPanel, currentGold, 1));
@@ -390,6 +403,8 @@ public class ShopManager : MonoBehaviour
                 freeReroll--;
             else
                 playerData.gold -= data.levelDatas[playerData.level].rerollCost;
+
+            GM.googleSheetPlayLog.rerollGoldTotal += data.levelDatas[playerData.level].rerollCostO;
 
             if (isThinkAboutItLater == 0)
                 RandomizeShop();
@@ -423,11 +438,13 @@ public class ShopManager : MonoBehaviour
     }
     public void OnLevelUpButtonClick()
     {
-        if (playerData.gold >= data.levelDatas[playerData.level].levelUpCost && playerData.level < playerData.maxLevel)
+        int maxLevel = GM.relicManager.isRestart ? 10 : playerData.maxLevel;
+        if (playerData.gold >= data.levelDatas[playerData.level].levelUpCost && playerData.level < maxLevel)
         {
             playerData.gold -= data.levelDatas[playerData.level].levelUpCost;
+            GM.googleSheetPlayLog.rerollGoldTotal += data.levelDatas[playerData.level].levelUpCostO;
+
             level.LevelUP();
-            //GM.lvEvent.ActiveCompletedRelicUI(Data.RelicGrade.rare);
             GM.audioManager.PlaySfx(AudioManager.Sfx.levelupShop);
             Refresh();
         }

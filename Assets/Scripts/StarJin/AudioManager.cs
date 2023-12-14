@@ -58,6 +58,23 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    // 0 ~ 1 사이의 volume 필요
+    public void SetBGMVolume(float volume)
+    {
+        float adjust = volume * 0.1f;
+        bgmPlayer.volume = adjust;
+    }
+
+    // 0 ~ 1 사이의 volume 필요
+    public void SetSFXVolume(float volume)
+    {
+        float adjust = volume * 0.1f;
+        for (int i = 0; i < channels; i++)
+        {
+            sfxPlayers[i].volume = adjust;
+        }
+    }
+
     public void PlayBgm(bool isPlay)
     {
         if (isPlay)

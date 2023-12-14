@@ -35,14 +35,15 @@ public class TimeDataManager : MonoBehaviour
 
     public double goldPerSec;
     public double goldTotal;
-    double goldToDPS;
+    public double goldToDPS;
+
     double dpsTotal;
     double dpsPerOne;
     double attackMult;
-    double goldPerOne;
-    double summonHpPerOne;
-    double summonHptotal;
-    double hpBonus;
+    public double goldPerOne;
+    public double summonHpPerOne;
+    public double summonHptotal;
+    public double hpBonus;
     double expectDefense;
     double toDPSRatio;
 
@@ -62,6 +63,9 @@ public class TimeDataManager : MonoBehaviour
     public double moreSpawn = 1;
     public double moreGold = 1;
     public double moreDMGDEF = 1;
+
+    public float bossBerserk;
+    public float eliteBerserk;
 
     public int sec = 0;
 
@@ -156,9 +160,6 @@ public class TimeDataManager : MonoBehaviour
             CalculateValue(sec);
             yield return Util.wait1sec;
             sec++;
-
-            // TimerManager.cs 로 이동
-            //if (sec == 60) GM.bossSpawner.StartCoroutine(GM.bossSpawner.StartEliteRoutine());
         }
     }
 }

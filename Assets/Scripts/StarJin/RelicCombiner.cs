@@ -89,7 +89,15 @@ public class RelicCombiner : MonoBehaviour
 
     IEnumerator FadeResult()
     {
-        if ((Data.RelicIndex)formula[formula.Count - 1] != Data.RelicIndex.CompletedRelic)
+        if ((Data.RelicIndex)formula[formula.Count - 1] == Data.RelicIndex.CompletedRelic)
+        {
+            relicImages[result].color = Color.clear;
+            yield return new WaitForSeconds(lifeTimes[(int)grade] * 0.5f);
+
+            // 파편 조합시 6개 레벨업 이벤트 출력
+            GM.lvEvent.ActiveCompletedRelicUI(grade);
+        }
+        else
         {
             Color color = relicImages[result].color;
 
@@ -103,14 +111,8 @@ public class RelicCombiner : MonoBehaviour
                 relicImages[result].color = color;
                 yield return new WaitForSeconds(0.01f);
             }
-        }
-        else
-        {
-            relicImages[result].color = Color.clear;
-            yield return new WaitForSeconds(lifeTimes[(int)grade] * 0.5f);
-
-            // 임시로 파편 조합시 레벨업 이벤트 출력
-            GM.lvEvent.ActiveLevelUpUI();
+            color.a = 0;
+            relicImages[result].color = color;
         }
 
 

@@ -9,7 +9,6 @@ using System.Text.RegularExpressions;
 using System;
 using TMPro;
 using System.Dynamic;
-using UnityEditor.U2D.Animation;
 
 public class ListControl : MonoBehaviour
 {
@@ -41,7 +40,7 @@ public class ListControl : MonoBehaviour
     RelicManager relicManager;
     Player player;
 
-    public float sellPercent = 0.5f;
+    public float sellPercent = 0.3f;
     public bool flagUpgrade = false;
     public bool flagThree = false;
     //public bool flagMVU = false;
@@ -393,7 +392,7 @@ public class ListControl : MonoBehaviour
 
         if (flagUpgrade && j == 1)
         {
-            player.PaybackCoin(Mathf.RoundToInt(data.summonDatas[i].star[1].price * (1 - GM.relicManager.summonDiscount)));
+            player.PaybackCoin(Mathf.RoundToInt(upgradeSummon.boughtPrice * 0.3f));
         }
 
         if (GM.relicManager.rebirthFlag != 0) GM.relicManager.Rebirth((Data.SummonIndex)i, j);

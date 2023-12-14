@@ -196,10 +196,10 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].statOrigin.moveSpeed = rowData.star[nextStar - 1].statOrigin.moveSpeed * 1.1f;
             rowData.star[nextStar].statOrigin.sight = rowData.star[nextStar - 1].statOrigin.sight * 1.05f;
             rowData.star[nextStar].statOrigin.weight = rowData.star[nextStar - 1].statOrigin.weight * 2;
-            rowData.star[nextStar].statOrigin.hp = (int)(rowData.star[nextStar - 1].statOrigin.hp * (nextStar == 1 ? 2.55f : 2.65f));
+            rowData.star[nextStar].statOrigin.hp = (int)(rowData.star[nextStar - 1].statOrigin.hp * (nextStar == 1 ? 2.5f : 2.0f));
             rowData.star[nextStar].statOrigin.regen = rowData.star[nextStar - 1].statOrigin.regen;
             rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense + 1;
-            rowData.star[nextStar].statOrigin.damage = (int)(rowData.star[nextStar - 1].statOrigin.damage * (nextStar == 1 ? 4f : 5f));
+            rowData.star[nextStar].statOrigin.damage = (int)(rowData.star[nextStar - 1].statOrigin.damage * (nextStar == 1 ? 3.5f : 4f));
             rowData.star[nextStar].statOrigin.attackSpeed = rowData.star[nextStar - 1].statOrigin.attackSpeed / (nextStar == 1 ? 1.05f : 1.1f);
             rowData.star[nextStar].statOrigin.power = rowData.star[nextStar - 1].statOrigin.power * 1.5f;
             rowData.star[nextStar].statOrigin.crit = rowData.star[nextStar - 1].statOrigin.crit;
@@ -379,6 +379,9 @@ public class GoogleSheetManager : MonoBehaviour
         t.relicDivide = double.Parse(rows[i++].Split('\t')[1]);
         t.toDPSRatio0m = double.Parse(rows[i++].Split('\t')[1]);
         t.toDPSRatio30m = double.Parse(rows[i++].Split('\t')[1]);
+        t.attackSpdelayPow = double.Parse(rows[i++].Split('\t')[1]);
+        t.bossBerserk = float.Parse(rows[i++].Split('\t')[1]);
+        t.eliteBerserk = float.Parse(rows[i++].Split('\t')[1]);
     }
 }
 
