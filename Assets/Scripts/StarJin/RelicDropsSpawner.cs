@@ -26,9 +26,11 @@ public class RelicDropsSpawner : MonoBehaviour
     }
 
     const int min = 60;
-    int sec = 0;
+    public int sec = 0;
     public IEnumerator RelicCoditionTimer()
     {
+        int firstRandom = Random.Range(40, 61);
+
         while (sec <= 1800)
         {
             //DisableRelic(Data.RelicIndex.SummoningRitual, 19);
@@ -37,7 +39,6 @@ public class RelicDropsSpawner : MonoBehaviour
             DisableRelic(Data.RelicIndex.BountyHunter, 24);
             DisableRelic(Data.RelicIndex.LoanShark, 24);
 
-            int firstRandom = Random.Range(60, 121);
             if (sec == firstRandom - 10) GM.enemySpawner.isRelicEnemy = true;
             if (sec == 900 - 10) GM.enemySpawner.isRelicEnemy = true;
             if (sec == 1500 - 10) GM.enemySpawner.isRelicEnemy = true;

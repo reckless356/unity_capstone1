@@ -169,10 +169,12 @@ public class ShopManager : MonoBehaviour
                 Data.RelicIndex relicIndex = (Data.RelicIndex)summonIndex[i] - 21;
 
                 // 파편 할인
-                if (GM.relicManager.fragmentDiscount != 0 && (relicIndex == Data.RelicIndex.SmallRelicFragments
-                || relicIndex == Data.RelicIndex.GreenRelicFragments || relicIndex == Data.RelicIndex.BlueRelicsFragments))
+                if (relicIndex == Data.RelicIndex.SmallRelicFragments
+                || relicIndex == Data.RelicIndex.GreenRelicFragments || relicIndex == Data.RelicIndex.BlueRelicsFragments)
                 {
                     currentPrice *= 1 - GM.relicManager.fragmentDiscount;
+                    // 파편은 20% 저렴
+                    currentPrice *= 0.8f;
                 }
             }
 

@@ -187,23 +187,36 @@ public class Boss : Enemy
             else if (enemyStat.index >= 14 && enemyStat.index <= 17) relicGrade = Data.RelicGrade.uncommon; // 6,7,8,9엘
             else if (enemyStat.index >= 18) relicGrade = Data.RelicGrade.rare; // 10, 11엘
 
-        
+
             GM.endingControl.eliteNum++;
 
             randomRelic = GM.relicDropsSpawner.GetRandomRelic(relicGrade, 1, 2).FirstOrDefault();
             GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
 
-            if (enemyStat.index == 13) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 5엘 사무라이
-            if (enemyStat.index == 17) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.GreenRelicFragments, transform.position); // 9엘 고대병기
+            if (enemyStat.index == 11) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 3엘 헌터
+            if (enemyStat.index == 13) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.GreenRelicFragments, transform.position); // 5엘 사무라이
+            if (enemyStat.index == 15) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.BlueRelicsFragments, transform.position); // 7엘 오피서
+            if (enemyStat.index == 17) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 9엘 고대병기
+            if (enemyStat.index == 18) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.GreenRelicFragments, transform.position); // 10엘 1보스
 
-            if (enemyStat.index == 18) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 10엘 1보스
+            if (enemyStat.index == 12)
+            {
+                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon, 1, 2).FirstOrDefault();
+                GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
+            } // 4엘 골렘
+            if (enemyStat.index == 14)
+            {
+                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 1, 2).FirstOrDefault();
+                GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
+            } // 6엘 아라크네
+            if (enemyStat.index == 16)
+            {
+                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 1, 2).FirstOrDefault();
+                GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
+            } // 8엘 트롤
 
             if (enemyStat.index == 19) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 11엘 2보스
             if (enemyStat.index == 19) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.GreenRelicFragments, transform.position); // 11엘 2보스
-
-
-            int randomBlue = Random.Range(11, 17); // 3,4,5,6,7,8엘 중에서 1마리
-            if (enemyStat.index == randomBlue) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.BlueRelicsFragments, transform.position); // 랜덤엘
 
             // Indicator 파괴해주기
             Destroy(indicator.indicator.gameObject);

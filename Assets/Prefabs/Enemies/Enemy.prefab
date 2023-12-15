@@ -134,6 +134,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   childTF: {fileID: 0}
   bodyCollider: {fileID: 0}
+  childSR: {fileID: 0}
   textureOutline: {fileID: 3538446510577887716}
   hpCanvas: {fileID: 0}
   GM: {fileID: 0}
@@ -153,6 +154,9 @@ MonoBehaviour:
     price: 0
     star: 0
     name: 
+    info: 
+    starBonus: 
+    param: []
     multi: 0
     moveSpeed: 0
     sight: 0
@@ -175,6 +179,7 @@ MonoBehaviour:
       sightM: 1
       rangeM: 1
       weightM: 1
+      hpA: 0
       hpM: 1
       regenM: 1
       defenseM: 1
@@ -186,6 +191,10 @@ MonoBehaviour:
       critA: 0
       critDamageA: 0
       lifestealA: 0
+      modifierS: 1
+      modifierA: 0
+      attackAreaM: 1
+      projectileA: 0
   attackAnimTime:
   - 0.1833
   - 0
@@ -206,6 +215,8 @@ MonoBehaviour:
   moveSpeed: 0.6
   multi: 1
   gold: 0
+  relicColor: {r: 0.18867922, g: 0.18867922, b: 0.18867922, a: 1}
+  originOriginColor: {r: 0, g: 0, b: 0, a: 0}
   enemyStat:
     index: 0
     hp: 0

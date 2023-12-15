@@ -2845,15 +2845,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3166095297714444614, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
       propertyPath: specialColor.Array.data[4].b
-      value: 0.7654807
+      value: 3.1072674
       objectReference: {fileID: 0}
     - target: {fileID: 3166095297714444614, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
       propertyPath: specialColor.Array.data[4].g
-      value: 4.231271
+      value: 10.452791
       objectReference: {fileID: 0}
     - target: {fileID: 3166095297714444614, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
       propertyPath: specialColor.Array.data[4].r
-      value: 4.6366262
+      value: 18.546505
       objectReference: {fileID: 0}
     - target: {fileID: 4948975868713669234, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
       propertyPath: m_LocalPosition.x

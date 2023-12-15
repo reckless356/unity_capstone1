@@ -20,6 +20,8 @@ public class Enemy : Entity
     protected Vector3 direction;
     Level level;
     LayerMask summonLayer;
+    public Color relicColor;
+    public Color originOriginColor;
 
     float speedMultiplier = 1;
 
@@ -29,6 +31,7 @@ public class Enemy : Entity
         this.bodyCollider = GetComponent<CircleCollider2D>();
         summonLayer = LayerMask.GetMask("Summon", "Player");
         isEnemy = true;
+        originOriginColor = childSR.color;
 
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
         Enemy enemyScript = this;
@@ -98,6 +101,7 @@ public class Enemy : Entity
         haveRelic = false;
 
         transform.localScale = scale;
+        originColor = originOriginColor;
 
         if (!isNamed)
         {
@@ -120,19 +124,24 @@ public class Enemy : Entity
                     break;
                 case SpawnSeedManager.Special.relic:
                     maxHp = maxHp * 2 + 20;
-                    transform.localScale = scale * 1.5f;
-                    moveSpeed *= 0.6f;
+                    transform.localScale = scale * 2f;
+                    moveSpeed *= 0.7f;
                     float goldM = 1;
                     if (GM.lvEvent.timeFlag == 0) goldM = 10;
                     if (GM.lvEvent.timeFlag == 1) goldM = 40;
                     if (GM.lvEvent.timeFlag == 2) goldM = 160;
 
+                    maxHp = (int)(maxHp * Mathf.Sqrt(goldM * 0.01f) * 4f);
+                    rb.mass = rb.mass * Mathf.Sqrt(goldM * 0.01f) * 8f;
+
                     gold *= goldM;
                     haveRelic = true;
+                    originColor = relicColor;
                     break;
             }
             childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
         }
+        childSR.color = originColor;
 
         if (isGiant > 0)
         {
