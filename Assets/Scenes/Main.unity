@@ -4560,11 +4560,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5329916888436940772, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_Options.m_Options.Array.data[0].m_Text
-      value: 4096 x 2160
+      value: 4096 x 2304
       objectReference: {fileID: 0}
     - target: {fileID: 5329916888436940772, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_Options.m_Options.Array.data[1].m_Text
-      value: 3480 x 2160
+      value: 3840 x 2160
       objectReference: {fileID: 0}
     - target: {fileID: 5329916888436940772, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_Options.m_Options.Array.data[2].m_Text
