@@ -72,8 +72,8 @@ public class OptionControl : MonoBehaviour
         // 예시 해상도 목록
         Resolution[] resolutions = new Resolution[]
         {
-            new Resolution { width = 4096, height = 2160 },
-            new Resolution { width = 3480, height = 2160 },
+            new Resolution { width = 4096, height = 2304 },
+            new Resolution { width = 3840, height = 2160 },
             new Resolution { width = 2560, height = 1440 },
             new Resolution { width = 1920, height = 1080 },
             new Resolution { width = 1600, height = 900 },
