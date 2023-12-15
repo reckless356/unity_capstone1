@@ -19,6 +19,8 @@ public class InfoManager : MonoBehaviour
     public Button dpsButton;
     public TextMeshProUGUI dpsOrTotal;
     public int flag = 0;
+
+    public PopUp popUpScript;
     
     GameManager gameManager;
 
@@ -173,6 +175,8 @@ public class InfoManager : MonoBehaviour
             //Time.timeScale = 1.0f;
         }
         popUp.SetActive(false);
+        popUpScript.lockPopUp = false;
+        
     }
 
     public void OnDpsButtonClick(){
