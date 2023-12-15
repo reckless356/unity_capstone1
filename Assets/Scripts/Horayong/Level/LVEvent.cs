@@ -11,7 +11,7 @@ public class LVEvent : MonoBehaviour
     public GameObject canvas;
     public Button[] button = new Button[6];
     public GameObject[] buttonForCompletedRelic = new GameObject[3];
-    private int [] relicIndex = new int[6];
+    private int[] relicIndex = new int[6];
     public SetRelicPanel[] setRelicPanel = new SetRelicPanel[6];
     public Color commonColor, uncommonColor, rareColor, epicColor, legendaryColor;
     public Material commonMaterial, uncommonMaterial, rareMaterial, epicMaterial, legendaryMaterial;
@@ -21,7 +21,7 @@ public class LVEvent : MonoBehaviour
     public RelicManager relicManager;
     public Data data;
     public GameManager GM;
-    
+
 
     void Start()
     {
@@ -31,50 +31,86 @@ public class LVEvent : MonoBehaviour
         data = GameManager.instance.data;
         relicManager = GameManager.instance.relicManager;
 
-        for (int i = 0; i < button.Length; i++){
+        for (int i = 0; i < button.Length; i++)
+        {
             int index = i; // 로컬 변수에 인덱스 복사 (클로저 문제 방지)
             button[i].onClick.AddListener(() => OnButtonClick(index));
         }
     }
 
-    public void ActiveLevelUpUI(){
+    // 0에서 일반, 1에서 고급, 2에서 레어
+    // 0은 1분, 1은 15분, 2는 25분
+    public int timeFlag = 0;
+    public void ActiveLevelUpUI(int customLevel = 0)
+    {
         GM = GameManager.instance;
         canvas.SetActive(!canvas.activeSelf);
-        RandomizeEvent();
+        RandomizeEvent(customLevel);
         GM.gameStopManager.AddStopUI();
         //Time.timeScale = 0.0f;
     }
-    public void ActiveCompletedRelicUI(Data.RelicGrade grade){
+    public void ActiveCompletedRelicUI(Data.RelicGrade grade)
+    {
         GM = GameManager.instance;
         canvas.SetActive(!canvas.activeSelf);
         RandomizeCompletedRelic(grade);
         GM.gameStopManager.AddStopUI();
     }
 
-    public void RandomizeEvent(){
-        for(int i = 0; i < 3; i++){
+    public void RandomizeEvent(int customLevel = 0)
+    {
+        for (int i = 0; i < 3; i++)
+        {
             buttonForCompletedRelic[i].SetActive(false);
         }
-        if((playerData.level-1) % 5  == 0){
+
+        int level = 1;
+
+        if (customLevel == 0) level = playerData.level;
+        else
+        {
+            switch (timeFlag)
+            {
+                case 0:
+                    level = 2;
+                    break;
+                case 1:
+                    level = 3;
+                    break;
+                case 2:
+                    level = 6;
+                    break;
+            }
+        }
+
+        if ((level - 1) % 5 == 0)
+        {
             var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 3);
 
-            for (int i = 0; i< 3; i++){
+            for (int i = 0; i < 3; i++)
+            {
                 relicIndex[i] = relicList[i];
                 setRelicPanel[i].SetSelf(relicIndex[i]);
             }
             return;
-        }else if((playerData.level-1) % 2 == 0){
+        }
+        else if ((level - 1) % 2 == 0)
+        {
             var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon, 3);
 
-            for (int i = 0; i< 3; i++){
+            for (int i = 0; i < 3; i++)
+            {
                 relicIndex[i] = relicList[i];
                 setRelicPanel[i].SetSelf(relicIndex[i]);
             }
             return;
-        }else{
+        }
+        else
+        {
             var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 3);
 
-            for (int i = 0; i< 3; i++){
+            for (int i = 0; i < 3; i++)
+            {
                 relicIndex[i] = relicList[i];
                 setRelicPanel[i].SetSelf(relicIndex[i]);
             }
@@ -82,22 +118,27 @@ public class LVEvent : MonoBehaviour
         }
     }
 
-    public void RandomizeCompletedRelic(Data.RelicGrade grade){
-        for(int i = 0; i < 3; i++){
+    public void RandomizeCompletedRelic(Data.RelicGrade grade)
+    {
+        for (int i = 0; i < 3; i++)
+        {
             buttonForCompletedRelic[i].SetActive(true);
         }
-        var relicList = relicDropsSpawner.GetRandomRelic(grade, 6, true);
-        for(int i = 0; i < 6; i++){
+        var relicList = relicDropsSpawner.GetRandomRelic(grade, 6, 1);
+        for (int i = 0; i < 6; i++)
+        {
             relicIndex[i] = relicList[i];
             setRelicPanel[i].SetSelf(relicIndex[i]);
         }
-        
+
     }
 
-    public void OnButtonClick(int buttonIndex){
+    public void OnButtonClick(int buttonIndex)
+    {
         relicManager.GetRelic((Data.RelicIndex)relicIndex[buttonIndex]);
         canvas.SetActive(!canvas.activeSelf);
-        for(int i = 0; i < 6; i++){
+        for (int i = 0; i < 6; i++)
+        {
             allPopUp[i].SetActive(false);
         }
         GM.gameStopManager.MinusStopUI();

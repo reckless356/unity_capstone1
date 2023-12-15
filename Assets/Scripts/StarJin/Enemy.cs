@@ -73,6 +73,7 @@ public class Enemy : Entity
     }
 
     public Data.EnemyStat enemyStat;
+    bool haveRelic = false;
     // Stat 초기화
     public void InitiateStat(Data.EnemyIndex index, SpawnSeedManager.Special special, int isGiant = 0)
     {
@@ -94,6 +95,9 @@ public class Enemy : Entity
         boostDuration = GM.timeDataManager.boostOrigin;
         isLeft = false;
         isPlayerTouching = false;
+        haveRelic = false;
+
+        transform.localScale = scale;
 
         if (!isNamed)
         {
@@ -114,6 +118,18 @@ public class Enemy : Entity
                     damage = (int)(damage * 3f);
                     power *= 2f;
                     break;
+                case SpawnSeedManager.Special.relic:
+                    maxHp = maxHp * 2 + 20;
+                    transform.localScale = scale * 1.5f;
+                    moveSpeed *= 0.6f;
+                    float goldM = 1;
+                    if (GM.lvEvent.timeFlag == 0) goldM = 10;
+                    if (GM.lvEvent.timeFlag == 1) goldM = 40;
+                    if (GM.lvEvent.timeFlag == 2) goldM = 160;
+
+                    gold *= goldM;
+                    haveRelic = true;
+                    break;
             }
             childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
         }
@@ -130,7 +146,6 @@ public class Enemy : Entity
             rb.mass *= sqrt;
             transform.localScale = scale * sqrt;
         }
-        else transform.localScale = scale;
 
         curHp = maxHp;
         StartCoroutine(InitBoost());
@@ -317,6 +332,19 @@ public class Enemy : Entity
                 StartCoroutine(DropCoin(gold, 0));
                 if (GM.relicManager.isBloodyCoin) StartCoroutine(DropCoin(gold * 1.5f, 0, 4, true));
             }
+            if (haveRelic)
+            {
+                StartCoroutine(DropRelic());
+            }
         }
     }
+
+    IEnumerator DropRelic()
+    {
+        yield return new WaitForSeconds(1.5f);
+        GM.lvEvent.ActiveLevelUpUI(1);
+        GM.lvEvent.timeFlag++;
+    }
+
+
 }

@@ -7,7 +7,7 @@ public class SpawnSeedManager : MonoBehaviour
 {
     public enum Type { consistent, swarm, hill, giant }
     public enum How { circle, point }
-    public enum Special { normal, armor, boots, anger }
+    public enum Special { normal, armor, boots, anger, relic }
     public enum EnemyType { single, ran1, ran2, ran3, ran6 }
 
     GameManager GM;

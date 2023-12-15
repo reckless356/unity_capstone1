@@ -40,6 +40,7 @@ public class EnemySpawner : MonoBehaviour
     }
 
     public bool isSpawnStop = false;
+    public bool isRelicEnemy = false;
     public void SpawnEnemy(List<Data.EnemyIndex> index, SpawnSeedManager.How how, SpawnSeedManager.Special special, int num = 1, bool isGiant = false)
     {
         // 보스 전투 중에는 생성 안함
@@ -73,6 +74,13 @@ public class EnemySpawner : MonoBehaviour
                 enemy = GameManager.instance.pool.Get(index[indexOrder], randomPos);
                 randomPos.x += 0.001f;
                 enemyScript = enemy.GetComponent<Enemy>();
+
+                if(isRelicEnemy && special == SpawnSeedManager.Special.normal && !isGiant)
+                {
+                    special = SpawnSeedManager.Special.relic;
+                    isRelicEnemy = false;
+                }
+
                 enemyScript.InitiateStat(index[indexOrder], special);
             }
         }

@@ -29,14 +29,18 @@ public class RelicDropsSpawner : MonoBehaviour
     int sec = 0;
     public IEnumerator RelicCoditionTimer()
     {
-
         while (sec <= 1800)
         {
-            DisableRelic(Data.RelicIndex.SummoningRitual, 10);
+            //DisableRelic(Data.RelicIndex.SummoningRitual, 19);
             DisableRelic(Data.RelicIndex.StolenTreasure, 19);
             DisableRelic(Data.RelicIndex.Restart, 19);
-            DisableRelic(Data.RelicIndex.BountyHunter, 21);
+            DisableRelic(Data.RelicIndex.BountyHunter, 24);
             DisableRelic(Data.RelicIndex.LoanShark, 24);
+
+            int firstRandom = Random.Range(60, 121);
+            if (sec == firstRandom - 10) GM.enemySpawner.isRelicEnemy = true;
+            if (sec == 900 - 10) GM.enemySpawner.isRelicEnemy = true;
+            if (sec == 1500 - 10) GM.enemySpawner.isRelicEnemy = true;
 
             yield return Util.wait1sec;
             sec++;
@@ -87,8 +91,11 @@ public class RelicDropsSpawner : MonoBehaviour
 
     List<int> selectedRelics = new List<int>();
     List<int> leftRelics = new List<int>();
-    // relicPool에 존재하는 유물중에서 등급에 맞는 랜덤 유물 인덱스 리스트 반환
-    public List<int> GetRandomRelic(Data.RelicGrade grade, int num, bool isFragment = false)
+    /// <summary>
+    /// relicPool에 존재하는 유물중에서 등급에 맞는 랜덤 유물 인덱스 리스트 반환
+    /// flag = 1, 파편조합, flag = 2, 네임드처치
+    /// </summary>
+    public List<int> GetRandomRelic(Data.RelicGrade grade, int num, int fragmentFlag = 0)
     {
         int randomIndex;
         int numCount = 0;
@@ -100,10 +107,22 @@ public class RelicDropsSpawner : MonoBehaviour
             for (int i = 0; i < relicPool[(int)grade].Count; i++)
             {
                 Data.RelicIndex relicIndex = (Data.RelicIndex)relicPool[(int)grade][i];
+                bool checkFragments = false;
 
-                // 파편 조합시에는 파편과 씨앗 출력 금지
-                bool checkFragments = (relicIndex == Data.RelicIndex.SmallRelicFragments || relicIndex == Data.RelicIndex.GreenRelicFragments 
-                || relicIndex == Data.RelicIndex.BlueRelicsFragments || relicIndex == Data.RelicIndex.StrangeSeeds) && isFragment;
+                switch (fragmentFlag)
+                {
+                    case 1:
+                        // 파편 조합시에는 파편과 씨앗 출력 금지
+                        checkFragments = relicIndex == Data.RelicIndex.SmallRelicFragments || relicIndex == Data.RelicIndex.GreenRelicFragments
+                        || relicIndex == Data.RelicIndex.BlueRelicsFragments || relicIndex == Data.RelicIndex.StrangeSeeds;
+                        break;
+                    case 2:
+                        // 네임드 보상에서는 파편 출력 금지
+                        checkFragments = relicIndex == Data.RelicIndex.SmallRelicFragments || relicIndex == Data.RelicIndex.GreenRelicFragments
+                        || relicIndex == Data.RelicIndex.BlueRelicsFragments;
+                        break;
+                }
+
 
                 if (!selectedRelics.Contains((int)relicIndex) && !checkFragments) leftRelics.Add((int)relicIndex);
             }
@@ -128,7 +147,7 @@ public class RelicDropsSpawner : MonoBehaviour
         var relicData = GM.data.relicDatas[(int)index];
         int grade = (int)relicData.grade;
         relicSR.material = gradeMaterials[grade];
-        
+
         // 먹었다면 드랍 풀에서 1개 제거, 파편 제외
         if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments && index != Data.RelicIndex.BlueRelicsFragments)
             GM.relicDropsSpawner.RemoveToPool(index);

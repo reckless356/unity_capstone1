@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 public class MaterialManager : MonoBehaviour
 {
     const int stars = 3;
-    const int specials = 4;
+    const int specials = 5;
 
     public MaterialPropertyBlock[,] summonMPBs = new MaterialPropertyBlock[Data.summonIndexCount, stars];
     public MaterialPropertyBlock[,] enemyMPBs = new MaterialPropertyBlock[Data.normalEnemyCount, specials];

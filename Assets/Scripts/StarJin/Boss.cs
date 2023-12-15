@@ -190,11 +190,17 @@ public class Boss : Enemy
         
             GM.endingControl.eliteNum++;
 
-            randomRelic = GM.relicDropsSpawner.GetRandomRelic(relicGrade, 1).FirstOrDefault();
+            randomRelic = GM.relicDropsSpawner.GetRandomRelic(relicGrade, 1, 2).FirstOrDefault();
             GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
 
             if (enemyStat.index == 13) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 5엘 사무라이
             if (enemyStat.index == 17) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.GreenRelicFragments, transform.position); // 9엘 고대병기
+
+            if (enemyStat.index == 18) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 10엘 1보스
+
+            if (enemyStat.index == 19) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 11엘 2보스
+            if (enemyStat.index == 19) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.GreenRelicFragments, transform.position); // 11엘 2보스
+
 
             int randomBlue = Random.Range(11, 17); // 3,4,5,6,7,8엘 중에서 1마리
             if (enemyStat.index == randomBlue) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.BlueRelicsFragments, transform.position); // 랜덤엘
@@ -210,14 +216,14 @@ public class Boss : Enemy
             {
                 GM.relicManager.isStolen = false;
                 StartCoroutine(DropCoin(dropGold, 2));
-                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1).FirstOrDefault();
+                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1, 2).FirstOrDefault();
                 GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
                 StartCoroutine(DropCoin(GM.relicManager.stolenGold * 2, 2));
                 GM.relicEffectManager.RemoveRelicEffect(GM.relicManager.ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault());
             }
 
             StartCoroutine(DropCoin(dropGold, 2));
-            randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1).FirstOrDefault();
+            randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1, 2).FirstOrDefault();
             GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
 
             GM.bossSpawner.BossKilled();

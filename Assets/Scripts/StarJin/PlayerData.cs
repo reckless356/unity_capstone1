@@ -115,13 +115,17 @@ public class PlayerData : MonoBehaviour
     {
         isPiggy = true;
         piggyM = _piggyM;
-        
+
         while (isPiggy)
         {
             for (int i = 0; i < delay; i++)
                 yield return Util.wait1sec;
 
             int saving = (int)(gold * _saving);
+
+            // -1씩 저장가능
+            if (saving < 0) saving = -1;
+
             gold -= saving;
             GM.endingControl.goldNum -= saving;
             savingTotal += saving;
