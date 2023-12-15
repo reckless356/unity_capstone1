@@ -721,7 +721,7 @@ public partial class RelicManager : MonoBehaviour
                 {
                     isRevenge = true;
                     revengeCritA = (int)param[0];
-                    revengeMax = (int)param[0];
+                    revengeMax = (int)param[1];
                 }
 
                 if (get)
@@ -1144,7 +1144,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
-                    int bonusAmount = UnityEngine.Random.Range((int)param[0] * 100, (int)param[1] * 100 + 1);
+                    int bonusAmount = UnityEngine.Random.Range((int)(param[0] * 100), (int)(param[1] * 100) + 1);
                     int bonus = UnityEngine.Random.Range(0, 6); // 공격력, 공속, 체력, 방어력, 이속, 치명타
 
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
@@ -1159,7 +1159,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
-                    int bonusAmount = UnityEngine.Random.Range((int)param[0] * 100, (int)param[1] * 100 + 1);
+                    int bonusAmount = UnityEngine.Random.Range((int)(param[0] * 100), (int)(param[1] * 100) + 1);
                     int bonus = UnityEngine.Random.Range(0, 6); // 공격력, 공속, 체력, 방어력, 이속, 치명타
 
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
