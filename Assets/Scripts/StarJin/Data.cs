@@ -89,8 +89,8 @@ public class Data : MonoBehaviour
         RichTreasureHunter,
         ZeusTheKingOfTheGods,
 
-        HalfPriceCoupon,
-        FreeCoupon,
+        HalfFreeCoupon,
+        FreeChances,
         Resection,
         LargeShoppingMall,
         SummonDiscount,
@@ -211,6 +211,7 @@ public class Data : MonoBehaviour
         public string name;
         public string info;
         public string starBonus;
+        public List<float> param;
 
         // 스탯 보너스 적용 가능한 목록
         public int multi;
@@ -245,7 +246,7 @@ public class Data : MonoBehaviour
             hp = (int)Mathf.Round((statOrigin.hp + statBonus.hpA) * statBonus.hpM);
             regen = statOrigin.regen * statBonus.regenM;
             defense = (int)Mathf.Round((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
-            damage = (int)Mathf.Round((statOrigin.damage * statBonus.damageM + statBonus.damageA) * statBonus.modifierM);
+            damage = (int)Mathf.Round((statOrigin.damage * statBonus.damageM + statBonus.damageA) * (statBonus.modifierS + statBonus.modifierA));
             attackSpeed = statOrigin.attackSpeed / statBonus.attackSpeedM;
             power = statOrigin.power * statBonus.powerM;
             crit = statOrigin.crit + statBonus.critA;
@@ -275,7 +276,8 @@ public class Data : MonoBehaviour
         public int critA = 0;
         public int critDamageA = 0;
         public int lifestealA = 0;
-        public float modifierM = 1; // 추가피해
+        public float modifierS = 1; // 추가피해, 빈방시리즈에 의해 값이 설정됨
+        public float modifierA = 0; // 추가피해보너스, S와 더해져서 계산됨
         public float attackAreaM = 1; // 공격범위
         public int projectileA = 0; // 추가투사체
     }
@@ -373,8 +375,8 @@ public class Data : MonoBehaviour
             maxSummon = maxSummonO + GM.data.levelDataBonus.maxSummonA;
             if(GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
 
-            levelUpCost = (int)Mathf.Round(levelUpCostO * GM.data.levelDataBonus.levelUpCostM * GM.data.levelDataBonus.restartCostM);
-            rerollCost = (int)Mathf.Round(rerollCostO * GM.data.levelDataBonus.rerollCostM);
+            levelUpCost = Mathf.RoundToInt(levelUpCostO * GM.data.levelDataBonus.levelUpCostM * GM.data.levelDataBonus.restartCostM);
+            rerollCost = Mathf.RoundToInt(rerollCostO * GM.data.levelDataBonus.rerollCostM);
         }
     }
 
@@ -400,6 +402,7 @@ public class Data : MonoBehaviour
         public List<int> combines = new List<int>();
         public int dropNum;
         public int n;
+        public List<float> param;
 
         public bool isInfoFixed = false;
 

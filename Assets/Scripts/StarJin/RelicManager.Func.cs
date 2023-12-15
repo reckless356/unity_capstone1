@@ -247,7 +247,7 @@ public partial class RelicManager : MonoBehaviour
     {
         int emptyNum = GM.shopManager.GetEmptyNum();
 
-        AllSummons(modifierM, emptyNum * emptyBonus, 1);
+        AllSummons(modifierS, emptyNum * emptyBonus, 1);
     }
 
     public void ExcavatingRelic()
@@ -320,4 +320,5 @@ public partial class RelicManager : MonoBehaviour
     public bool isNike = false;
 
     public bool isRestart = false;
+    public int restartMax = 10;
 }

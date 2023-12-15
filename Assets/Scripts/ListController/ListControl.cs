@@ -41,7 +41,8 @@ public class ListControl : MonoBehaviour
     Player player;
 
     public float sellPercent = 0.3f;
-    public bool flagUpgrade = false;
+    public bool isPayback = false;
+    public float paybackPercent = 0;
     public bool flagThree = false;
     //public bool flagMVU = false;
     public int unitNum = -1;
@@ -390,9 +391,9 @@ public class ListControl : MonoBehaviour
         GM.endingControl.upgradeNum++;
         GM.endingControl.summonList[i, j + 1]++;
 
-        if (flagUpgrade && j == 1)
+        if (isPayback && j == 1)
         {
-            player.PaybackCoin(Mathf.RoundToInt(upgradeSummon.boughtPrice * 0.3f));
+            player.PaybackCoin(Mathf.RoundToInt(upgradeSummon.boughtPrice * paybackPercent));
         }
 
         if (GM.relicManager.rebirthFlag != 0) GM.relicManager.Rebirth((Data.SummonIndex)i, j);

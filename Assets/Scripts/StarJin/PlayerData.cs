@@ -46,7 +46,7 @@ public class PlayerData : MonoBehaviour
 
     // Savings bank	4초마다 보유한 100골드당 1골드를 이자로 받습니다. 이자는 최대 n골드까지만 받을 수 있습니다.
     // type 0 = 저축은행, 1 = 투자의귀재, 2 = 상업의신
-    public IEnumerator RelicInterest(int interestDelay, int type)
+    public IEnumerator RelicInterest(int interestDelay, int goldPer, int type)
     {
         int maxInterest, interest;
         while (true)
@@ -69,7 +69,7 @@ public class PlayerData : MonoBehaviour
             if (relicEffect) relicEffect.RefreshEffectInfo(maxInterest);
             else break;
 
-            interest = gold / 20;
+            interest = gold / goldPer;
             if (interest > maxInterest) interest = maxInterest;
 
             // 유물 능력
@@ -111,9 +111,11 @@ public class PlayerData : MonoBehaviour
     public int savingTotal = 0;
     bool isPiggy = false;
     // piggy bank	3초마다 보유 골드의 5%를 저축합니다. 사용시 이 유물을 파괴하고 저축한 골드를 2배로 돌려 받습니다.
-    public IEnumerator RelicPiggyBank(int delay, float _saving)
+    public IEnumerator RelicPiggyBank(int delay, float _saving, float _piggyM)
     {
         isPiggy = true;
+        piggyM = _piggyM;
+        
         while (isPiggy)
         {
             for (int i = 0; i < delay; i++)
@@ -129,7 +131,7 @@ public class PlayerData : MonoBehaviour
         }
     }
 
-    const float piggyM = 1.5f;
+    float piggyM = 1.5f;
     [ContextMenu("PiggyBankDestroy")]
     public void RelicPiggyBankDestroy()
     {

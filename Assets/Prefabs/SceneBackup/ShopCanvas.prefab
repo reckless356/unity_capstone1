@@ -2684,7 +2684,8 @@ MonoBehaviour:
   thinkDiscount: 0.2
   pRelicM: 1
   isResection: 0
-  resectionPercent: 0.5
+  resectionPercent: 0
+  curResection: 1
 --- !u!114 &4081694467359228419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11988,7 +11989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2859665931864865671, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 10.07901
+      value: 10.0789795
       objectReference: {fileID: 0}
     - target: {fileID: 2859665931864865671, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -12428,7 +12429,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3645760734091215855, guid: d0c90bbcfe6b57a4a86d20dc6e9f9ebe, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 10.07901
+      value: 10.0789795
       objectReference: {fileID: 0}
     - target: {fileID: 4057713198200194992, guid: d0c90bbcfe6b57a4a86d20dc6e9f9ebe, type: 3}
       propertyPath: m_AnchoredPosition.y

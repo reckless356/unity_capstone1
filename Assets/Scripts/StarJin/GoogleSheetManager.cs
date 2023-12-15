@@ -7,10 +7,10 @@ using System.Linq;
 
 public class GoogleSheetManager : MonoBehaviour
 {
-    const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:W22";
+    const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:X22";
     const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:M21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
-    const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1516866314&&range=B2:J112";
+    const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1662099978&&range=B2:K112";
     const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=140524691&&range=A2:B31";
 
     GameManager GM;
@@ -96,6 +96,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "KORNAME", (data, value) => data.star[0].name = value },
             { "INFO", (data, value) => data.star[0].info = value },
             { "STARBONUS", (data, value) => data.star[0].starBonus = value },
+            { "PARAM", (data, value) => data.star[0].param = StringToParam(value) },
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
@@ -303,6 +304,19 @@ public class GoogleSheetManager : MonoBehaviour
         return list;
     }
 
+    List<float> StringToParam(string str)
+    {
+        List<float> param = new List<float>();
+
+        string[] splits = str.Split(',');
+        for (int i = 0; i < splits.Length; i++)
+        {
+            param.Add(float.Parse(splits[i]));
+        }
+
+        return param;
+    }
+
     void SheetToRelicData(string tsv)
     {
         string[] rows = tsv.Split('\n');
@@ -321,6 +335,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "COMBINE", (data, value) => data.combines = StringToCombineFormula(value, data.index) },
             { "DROPNUM", (data, value) => data.dropNum = int.Parse(value)},
             { "N", (data, value) => data.n = int.Parse(value) },
+            { "PARAM", (data, value) => data.param = StringToParam(value) },
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복

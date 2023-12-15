@@ -101,7 +101,7 @@ public class ShopManager : MonoBehaviour
             rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
             rerollButton.image.material = null;
         }
-        int maxLevel = GM.relicManager.isRestart ? 10 : playerData.maxLevel;
+        int maxLevel = GM.relicManager.isRestart ? GM.relicManager.restartMax : playerData.maxLevel;
 
         if(playerData.level < maxLevel)
             levelUpPrice.text = data.levelDatas[playerData.level].levelUpCost.ToString();
@@ -114,7 +114,7 @@ public class ShopManager : MonoBehaviour
         percent[4].text = (data.levelDatas[playerData.level].pRelic * pRelicM).ToString() + "%";
 
 
-        int currentPrice;
+        float currentPrice;
         int originPrice;
         for (int i = 0; i < 3; i++)
         {
@@ -123,7 +123,7 @@ public class ShopManager : MonoBehaviour
                 portrait[i].sprite = summonSprite[summonIndex[i]];
                 portrait[i].material = null;
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
-                originPrice = currentPrice;
+                originPrice = (int)currentPrice;
                 if (GM.listControl.summonList[summonIndex[i], 0].Count == 2)
                 {
                     if (GM.listControl.summonList[summonIndex[i], 1].Count == 2)
@@ -164,7 +164,7 @@ public class ShopManager : MonoBehaviour
                     currentPrice *= 4;
                     portrait[i].material = GM.lvEvent.rareMaterial;
                 }
-                originPrice = currentPrice;
+                originPrice = (int)currentPrice;
 
                 Data.RelicIndex relicIndex = (Data.RelicIndex)summonIndex[i] - 21;
 
@@ -172,31 +172,34 @@ public class ShopManager : MonoBehaviour
                 if (GM.relicManager.fragmentDiscount != 0 && (relicIndex == Data.RelicIndex.SmallRelicFragments
                 || relicIndex == Data.RelicIndex.GreenRelicFragments || relicIndex == Data.RelicIndex.BlueRelicsFragments))
                 {
-                    currentPrice = Mathf.RoundToInt(currentPrice * (1 - GM.relicManager.fragmentDiscount));
+                    currentPrice *= 1 - GM.relicManager.fragmentDiscount;
                 }
             }
+
+            currentPrice *= curResection;
 
             var RM = GM.relicManager;
             if (RM.isDiscount)
             {
-                float temp;
                 if (summonIndex[i] < 21)
                 {
-                    temp = currentPrice * (1 - RM.summonDiscount);
-                    currentPrice = Mathf.RoundToInt(temp);
+                    currentPrice *= 1 - RM.summonDiscount;
                 }
                 else
                 {
-                    temp = currentPrice * (1 - RM.relicDiscount);
-                    currentPrice = Mathf.RoundToInt(temp);
+                    currentPrice *= 1 - RM.relicDiscount;
                 }
 
                 if (buyFlag == 0)
                 {
-                    currentPrice = Mathf.RoundToInt(currentPrice * (1 - RM.firstDiscount));
+                    currentPrice *= 1 - RM.firstDiscount;
                 }
             }
-            summonPrices[i] = currentPrice;
+
+            // 최종 정수 반올림
+            currentPrice = Mathf.RoundToInt(currentPrice);
+
+            summonPrices[i] = (int)currentPrice;
             originPrices[i] = originPrice;
             price[i].text = currentPrice.ToString();
             if (playerData.gold < currentPrice)
@@ -237,6 +240,10 @@ public class ShopManager : MonoBehaviour
 
     public void RandomizeShop()
     {
+        // 절제력 검사
+        if (isResection && buyFlag == 0) curResection = 1 - resectionPercent;
+        else curResection = 1;
+        
         for (int i = 0; i < 3; i++)
         {
             summonIndex[i] = GetRandomIndexByLevel();
@@ -411,11 +418,8 @@ public class ShopManager : MonoBehaviour
             else
                 RelicThinkAboutItLater(true);
 
-            // 절제력 검사
-            if (isResection) RelicResection();
-
             // 무료 쿠폰 검사
-            if (GM.relicManager.isFreeCoupon) GM.relicManager.FreeCoupon();
+            if (GM.relicManager.isFreeCoupon && freeReroll == 0) GM.relicManager.FreeCoupon();
 
             sellParticle.Clear();
             sellParticle.Play();
@@ -438,7 +442,7 @@ public class ShopManager : MonoBehaviour
     }
     public void OnLevelUpButtonClick()
     {
-        int maxLevel = GM.relicManager.isRestart ? 10 : playerData.maxLevel;
+        int maxLevel = GM.relicManager.isRestart ? GM.relicManager.restartMax : playerData.maxLevel;
         if (playerData.gold >= data.levelDatas[playerData.level].levelUpCost && playerData.level < maxLevel)
         {
             playerData.gold -= data.levelDatas[playerData.level].levelUpCost;
@@ -503,26 +507,9 @@ public class ShopManager : MonoBehaviour
     }
 
     public bool isResection = false;
-    public float resectionPercent = 0.5f;
-    float savingResection = 0;
-    // Resection    아무 품목도 사지 않고 리롤을 하면 리롤 비용의 50%를 돌려 받습니다.
-    void RelicResection()
-    {
-        if (buyFlag == 0)
-        {
-            float payback = data.levelDatas[playerData.level].rerollCost * 0.5f;
-            int paybackInt = (int)payback;
-            savingResection += payback - paybackInt;
+    public float resectionPercent = 0;
+    public float curResection = 1;
 
-            if (savingResection >= 1)
-            {
-                paybackInt++;
-                savingResection--;
-            }
-
-            GM.player.StartCoroutine(GM.player.DropCoin(paybackInt, 1));
-        }
-    }
     void Update()
     {
         if (Time.timeScale != 0f)
