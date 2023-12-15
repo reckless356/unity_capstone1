@@ -14,6 +14,7 @@ public class MouseOver : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     public CanvasGroup curCanvas;
     public TextMeshProUGUI nameText;
     public SetRelicPanel setRelicPanel;
+    public float tempY = 50;
     GameManager GM;
     void Start()
     {
@@ -26,11 +27,11 @@ public class MouseOver : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         popUp.SetActive(true);
         nameText.text = GM.data.relicDatas[setRelicPanel.combineIndex[curButton]].name;
         if(curButton == 0){
-            popUpTransform.localPosition = new Vector3 (-10, 50, 0);
+            popUpTransform.localPosition = new Vector3 (-10, tempY, 0);
         }else if(curButton == 1){
-            popUpTransform.localPosition = new Vector3 (30, 50, 0);
+            popUpTransform.localPosition = new Vector3 (30, tempY, 0);
         }else if(curButton == 2){
-            popUpTransform.localPosition = new Vector3 (100, 50, 0);
+            popUpTransform.localPosition = new Vector3 (100, tempY, 0);
         }
     }
 

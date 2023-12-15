@@ -65,6 +65,7 @@ MonoBehaviour:
   curCanvas: {fileID: 0}
   nameText: {fileID: 0}
   setRelicPanel: {fileID: 0}
+  tempY: 50
 --- !u!114 &4817803668622394971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3528,6 +3529,7 @@ MonoBehaviour:
   curCanvas: {fileID: 0}
   nameText: {fileID: 0}
   setRelicPanel: {fileID: 0}
+  tempY: 50
 --- !u!114 &3539066338078876165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11182,6 +11184,7 @@ MonoBehaviour:
   curCanvas: {fileID: 0}
   nameText: {fileID: 0}
   setRelicPanel: {fileID: 0}
+  tempY: 50
 --- !u!114 &8478629039327376485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11988,7 +11991,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2859665931864865671, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 10.07901
+      value: 10.0789795
       objectReference: {fileID: 0}
     - target: {fileID: 2859665931864865671, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -12005,6 +12008,58 @@ PrefabInstance:
     - target: {fileID: 2859665931864865671, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: portrait
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: relicInfo
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: relicName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: relicGrade
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: combineName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: combineResult
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: combineNamePanel
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: combineResultText
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: combineResultSprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: combineIngredient.Array.data[0]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: combineIngredient.Array.data[1]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: combineIngredientSprite.Array.data[0]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4560904909885841180, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: combineIngredientSprite.Array.data[1]
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4704606382009978911, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_AnchorMax.y
@@ -12076,7 +12131,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8040913514304249737, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_Spacing
-      value: 30
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 8040913514304249737, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_Padding.m_Top
@@ -12089,6 +12144,10 @@ PrefabInstance:
     - target: {fileID: 8040913514304249737, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_ChildControlHeight
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8040913514304249737, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: m_ReverseArrangement
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8040913514304249737, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_ChildForceExpandWidth
@@ -12118,8 +12177,12 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -111
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedComponents:
+    - {fileID: 20334833758649858, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 2509768168764756743, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+    - {fileID: 1900792598696437407, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+    - {fileID: 3069274220778066382, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2859665931864865671, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       insertIndex: -1
@@ -12164,6 +12227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   setRelicPanel: {fileID: 2048055497296242557}
+  lockPopUp: 0
 --- !u!114 &5084372782736279286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12428,7 +12492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3645760734091215855, guid: d0c90bbcfe6b57a4a86d20dc6e9f9ebe, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 10.07901
+      value: 10.0789795
       objectReference: {fileID: 0}
     - target: {fileID: 4057713198200194992, guid: d0c90bbcfe6b57a4a86d20dc6e9f9ebe, type: 3}
       propertyPath: m_AnchoredPosition.y
