@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class SetAlphaMouseEventInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class SetAlphaMouseEventInfo : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
 
     GameManager gameManager;
@@ -9,12 +9,25 @@ public class SetAlphaMouseEventInfo : MonoBehaviour, IPointerEnterHandler, IPoin
     void Start(){
         gameManager = GameManager.instance;
     }
+    
 
     public void OnPointerEnter(PointerEventData eventData){
-        gameManager.popUp.ShowPopUp(relicIndex);
+        if(gameManager.popUp.lockPopUp == false){
+            gameManager.popUp.ShowPopUp(relicIndex);
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData){
-         gameManager.popUp.HidePopUp();
+        if(gameManager.popUp.lockPopUp == false){
+            gameManager.popUp.HidePopUp();
+        }
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            gameManager.popUp.lockPopUp = !gameManager.popUp.lockPopUp;
+        }
     }
 }

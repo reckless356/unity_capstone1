@@ -3323,6 +3323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   setRelicPanel: {fileID: 827646241277602084}
+  lockPopUp: 0
 --- !u!114 &2887841243711450272
 MonoBehaviour:
   m_ObjectHideFlags: 0

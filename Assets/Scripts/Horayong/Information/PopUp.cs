@@ -10,6 +10,7 @@ public class PopUp : MonoBehaviour
 {
     GameManager GM;
     public SetRelicPanel setRelicPanel;
+    public bool lockPopUp = false;
 
     void Start(){
         GM = GameManager.instance;
