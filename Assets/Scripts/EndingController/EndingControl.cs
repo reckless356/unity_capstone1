@@ -23,7 +23,7 @@ public class EndingControl : MonoBehaviour
     public int[,] summonList = new int[21, 7];
     public List<int> commonRelic;
     public List<int> uncommonRelic;
-    public List<int> rearRelic;
+    public List<int> rareRelic;
     public List<int> epicRelic;
     public List<int> legendryRelic;
     public int[] relicList = new int[5];
@@ -32,7 +32,7 @@ public class EndingControl : MonoBehaviour
     private Sprite[] endingPortrait = new Sprite[2];
     public Material commonMaterial;
     public Material uncommonMaterial;
-    public Material rearMaterial;
+    public Material rareMaterial;
     public Material epicMaterial;
     public Material legendryMaterial;
     private GameObject summonContent;
@@ -116,10 +116,10 @@ public class EndingControl : MonoBehaviour
         uncommonRelic.Add(60); uncommonRelic.Add(64); uncommonRelic.Add(71);
         uncommonRelic.Add(74); uncommonRelic.Add(75); uncommonRelic.Add(77);
         uncommonRelic.Add(78); uncommonRelic.Add(79); uncommonRelic.Add(85);
-        rearRelic.Add(5); rearRelic.Add(22); rearRelic.Add(25); rearRelic.Add(26);
-        rearRelic.Add(36); rearRelic.Add(40); rearRelic.Add(47); rearRelic.Add(56);
-        rearRelic.Add(58); rearRelic.Add(61); rearRelic.Add(63); rearRelic.Add(67);
-        rearRelic.Add(81); rearRelic.Add(84); rearRelic.Add(88); rearRelic.Add(89);
+        rareRelic.Add(5); rareRelic.Add(22); rareRelic.Add(25); rareRelic.Add(26);
+        rareRelic.Add(36); rareRelic.Add(40); rareRelic.Add(47); rareRelic.Add(56);
+        rareRelic.Add(58); rareRelic.Add(61); rareRelic.Add(63); rareRelic.Add(67);
+        rareRelic.Add(81); rareRelic.Add(84); rareRelic.Add(88); rareRelic.Add(89);
         epicRelic.Add(9); epicRelic.Add(12); epicRelic.Add(15); epicRelic.Add(18);
         epicRelic.Add(29); epicRelic.Add(33); epicRelic.Add(37); epicRelic.Add(44);
         epicRelic.Add(48); epicRelic.Add(52); epicRelic.Add(62); epicRelic.Add(65);
@@ -129,21 +129,21 @@ public class EndingControl : MonoBehaviour
 
         for (i = 3; i < 113; i++)
         {
-            switch ((int)GM.data.relicDatas[i].grade)
+            switch (GM.data.relicDatas[i].grade)
             {
-                case 0:
+                case Data.RelicGrade.common:
                     commonRelic.Add(i);
                     break;
-                case 1:
+                case Data.RelicGrade.uncommon:
                     uncommonRelic.Add(i);
                     break;
-                case 2:
-                    rearRelic.Add(i);
+                case Data.RelicGrade.rare:
+                    rareRelic.Add(i);
                     break;
-                case 3:
+                case Data.RelicGrade.epic:
                     epicRelic.Add(i);
                     break;
-                case 4:
+                case Data.RelicGrade.legendary:
                     legendryRelic.Add(i);
                     break;
             }
@@ -363,9 +363,9 @@ public class EndingControl : MonoBehaviour
                 relicList[1]++;
             }
         }
-        for (i = 0; i < rearRelic.Count; i++)
+        for (i = 0; i < rareRelic.Count; i++)
         {
-            if (GM.relicManager.ownedRelic[rearRelic[i]] != 0)
+            if (GM.relicManager.ownedRelic[rareRelic[i]] != 0)
             {
                 relicList[2]++;
             }
