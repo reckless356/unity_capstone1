@@ -29,9 +29,13 @@ public class TimeDataManager : MonoBehaviour
     public double relicDivide = 30;
     public double toDPSRatio0m = 1;
     public double toDPSRatio30m = 1.2;
+    public double difficultToDPS = 0.3f;
 
     // 구글 시트 미연동 변수
     public double attackSpdelayPow = 0.6;
+
+    public float[] difficulties = { 0.8f, 1f, 1.2f };
+    public int difficultSelect = 1; // 0, 1, 2를 선택하자
 
     public double goldPerSec;
     public double goldTotal;
@@ -133,9 +137,9 @@ public class TimeDataManager : MonoBehaviour
         // Enemy Data 연동 (일반 적만)
         for (int i = 0; i < 6; i++)
         {
-            data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM);
-            data.enemyStats[i].defense = (int)Math.Round(defense * data.enemyStats[i].defenseM);
-            data.enemyStats[i].damage = (int)Math.Round(damage * data.enemyStats[i].damageM);
+            data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM * difficulties[difficultSelect]);
+            data.enemyStats[i].defense = (int)Math.Round(defense * data.enemyStats[i].defenseM * difficulties[difficultSelect]);
+            data.enemyStats[i].damage = (int)Math.Round(damage * data.enemyStats[i].damageM * difficulties[difficultSelect]);
             if (data.enemyStats[i].damage < 1) data.enemyStats[i].damage = 1;
             data.enemyStats[i].gold = (float)dropGold;
 
@@ -149,10 +153,24 @@ public class TimeDataManager : MonoBehaviour
         }
     }
 
+    // 난이도는 적과 보스의 체력, 방어력, 공격력, 무게, 그리고 후반 난이도에 영향을 끼침
+    void SetBossDifficulty()
+    {
+        for (int i = 6; i < Data.enemyIndexCount; i++)
+        {
+            data.enemyStats[i].originHp = Mathf.RoundToInt(data.enemyStats[i].originHp * difficulties[difficultSelect]);
+            data.enemyStats[i].defense = Mathf.RoundToInt(data.enemyStats[i].defense * difficulties[difficultSelect]);
+            data.enemyStats[i].damage = Mathf.RoundToInt(data.enemyStats[i].damage * difficulties[difficultSelect]);
+            data.enemyStats[i].weightM = data.enemyStats[i].weightM * difficulties[difficultSelect];
+        }
+        goldToDPS30m *= Math.Pow(difficulties[difficultSelect], difficultToDPS);
+    }
+
     public IEnumerator DataCaluateTimer()
     {
         GM.playerData.gold = initGold;
         GM.shopManager.Refresh();
+        SetBossDifficulty();
 
         // 최대 40분까지
         while (sec < 2400)
