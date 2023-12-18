@@ -399,6 +399,9 @@ public partial class RelicManager : MonoBehaviour
                     int star = mvUnit % 3 + 1;
                     mvStr += $" {star}성";
                     relicEffect.RefreshEffectString(mvStr.Replace("\r", ""));
+
+                    // 빼앗긴 보물 중지
+                    GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)Data.RelicIndex.StolenTreasure][0]);
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;

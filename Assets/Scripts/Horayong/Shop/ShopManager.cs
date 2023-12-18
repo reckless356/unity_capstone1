@@ -69,6 +69,8 @@ public class ShopManager : MonoBehaviour
         Refresh();
     }
 
+    int[] relicBuyCount = { 0, 0, 0 };
+    const float relicCountM = 1.05f; // 한번 살수록 비싸지는 배율
     public void Refresh()
     {
         float summonCount = playerSummon.GetSummonCount();
@@ -103,7 +105,7 @@ public class ShopManager : MonoBehaviour
         }
         int maxLevel = GM.relicManager.isRestart ? GM.relicManager.restartMax : playerData.maxLevel;
 
-        if(playerData.level < maxLevel)
+        if (playerData.level < maxLevel)
             levelUpPrice.text = data.levelDatas[playerData.level].levelUpCost.ToString();
         else
             levelUpPrice.text = "Max";
@@ -153,15 +155,18 @@ public class ShopManager : MonoBehaviour
                 if (GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.common)
                 {
                     portrait[i].material = GM.lvEvent.commonMaterial;
+                    currentPrice *= Mathf.Pow(relicCountM, relicBuyCount[0]);
                 }
                 else if (GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.uncommon)
                 {
-                    currentPrice *= 2;
+                    currentPrice *= 1.9f;
+                    currentPrice *= Mathf.Pow(relicCountM, relicBuyCount[1]);
                     portrait[i].material = GM.lvEvent.uncommonMaterial;
                 }
                 else if (GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.rare)
                 {
-                    currentPrice *= 4;
+                    currentPrice *= 3.6f;
+                    currentPrice *= Mathf.Pow(relicCountM, relicBuyCount[2]);
                     portrait[i].material = GM.lvEvent.rareMaterial;
                 }
                 originPrice = (int)currentPrice;
@@ -245,7 +250,7 @@ public class ShopManager : MonoBehaviour
         // 절제력 검사
         if (isResection && buyFlag == 0) curResection = 1 - resectionPercent;
         else curResection = 1;
-        
+
         for (int i = 0; i < 3; i++)
         {
             summonIndex[i] = GetRandomIndexByLevel();
@@ -368,6 +373,9 @@ public class ShopManager : MonoBehaviour
                 else
                 {
                     GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21));
+                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.common) relicBuyCount[0]++;
+                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.uncommon) relicBuyCount[1]++;
+                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.rare) relicBuyCount[2]++;
                     GM.googleSheetPlayLog.relicGoldTotal += originPrices[buttonIndex];
                 }
                 buyButton[buttonIndex].interactable = false;

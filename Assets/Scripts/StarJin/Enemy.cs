@@ -330,7 +330,7 @@ public class Enemy : Entity
         {
             GM.endingControl.enemyNum++;
             // Stolen Treasure
-            if (GM.relicManager.isStolen)
+            if (GM.relicManager.isStolen && !GM.relicManager.isZeus)
             {
                 GM.relicManager.stolenGold += gold;
                 GM.relicManager.ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault().RefreshEffectGold((int)GM.relicManager.stolenGold);

@@ -95,11 +95,6 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 1f;
             print(Time.timeScale);
         }
-
-        if(Input.GetKeyDown(KeyCode.P))
-        {
-            print(Dictionaries.colliderEnemyDict.Count);
-        }
 #endif
 
         // if (Input.GetKeyDown(KeyCode.C))

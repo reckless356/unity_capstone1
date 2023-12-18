@@ -88,8 +88,8 @@ public class InfoManager : MonoBehaviour
             TextMeshProUGUI damageText = childTransform3.GetComponent<TextMeshProUGUI>();
             
             float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
-            float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
-            sortedSummons[i].dps = dps;
+            //float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+            //sortedSummons[i].dps = dps;
             damageText.text = $"총 {summonTime.ToString("F2")} 초 동안\n{sortedSummons[i].totalDamage} 데미지";
     
             if (sortedSummons[0].totalDamage != 0){
