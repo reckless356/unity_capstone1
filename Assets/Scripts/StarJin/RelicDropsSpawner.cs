@@ -52,8 +52,7 @@ public class RelicDropsSpawner : MonoBehaviour
     {
         if (sec == min * 60)
         {
-            var relicData = GM.data.relicDatas[(int)relicIndex];
-            relicData.dropNum = 0;
+            RemoveToPool(relicIndex);
         }
     }
 
@@ -118,9 +117,11 @@ public class RelicDropsSpawner : MonoBehaviour
                         || relicIndex == Data.RelicIndex.BlueRelicsFragments || relicIndex == Data.RelicIndex.StrangeSeeds;
                         break;
                     case 2:
-                        // 네임드 보상에서는 파편과 연금술 출력 금지
+                        // 네임드 보상 금지 목록
+                        // 파편, 씨앗, 연금술, 빼앗긴보물
                         checkFragments = relicIndex == Data.RelicIndex.SmallRelicFragments || relicIndex == Data.RelicIndex.GreenRelicFragments
-                        || relicIndex == Data.RelicIndex.BlueRelicsFragments || relicIndex == Data.RelicIndex.BlueAlchemy || relicIndex == Data.RelicIndex.GreenAlchemy;
+                        || relicIndex == Data.RelicIndex.BlueRelicsFragments || relicIndex == Data.RelicIndex.BlueAlchemy || relicIndex == Data.RelicIndex.GreenAlchemy
+                        || relicIndex == Data.RelicIndex.StolenTreasure;
                         break;
                 }
 
