@@ -190,14 +190,6 @@ public class InfoManager : MonoBehaviour
         {
             ToggleUI();
         }
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (canvas.activeSelf == true && GM.optionControl.canvas.activeSelf == false)
-                ToggleUI();
-            else
-                GM.optionControl.ControlOption();
-        }
     }
     public void ToggleUI(){
         if(canvas.activeSelf == false && mainCanvas.activeSelf == false && optionCanvas.activeSelf == false){
