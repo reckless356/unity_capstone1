@@ -2826,7 +2826,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1325976259547982783, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1422224087998356888, guid: c358af544429b5240bec68e46e2bf84b, type: 3}
       propertyPath: difficultPanel
@@ -5004,22 +5004,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1023460145118768064, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_Elasticity
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1023460145118768064, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_ScrollSensitivity
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4603485311434968090, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 793124982}
-    - target: {fileID: 4603485311434968090, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_SortingOrder
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 5712795150136307479, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -5103,14 +5091,6 @@ PrefabInstance:
     - target: {fileID: 5725711757101332590, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
       propertyPath: m_Name
       value: EndingCanvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 5907052693904651781, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_Elasticity
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5907052693904651781, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_ScrollSensitivity
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6389,6 +6369,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 881051140396869731, guid: 3a276f70d19df744f940cf39ba9e67b4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 63.999847
+      objectReference: {fileID: 0}
     - target: {fileID: 3680779384732969522, guid: 3a276f70d19df744f940cf39ba9e67b4, type: 3}
       propertyPath: m_Name
       value: TimerCanvas
@@ -6472,6 +6456,10 @@ PrefabInstance:
     - target: {fileID: 3931926990125599154, guid: 3a276f70d19df744f940cf39ba9e67b4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8468494785695901650, guid: 3a276f70d19df744f940cf39ba9e67b4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -32.10324
       objectReference: {fileID: 0}
     - target: {fileID: 8988626048782807323, guid: 3a276f70d19df744f940cf39ba9e67b4, type: 3}
       propertyPath: m_Camera

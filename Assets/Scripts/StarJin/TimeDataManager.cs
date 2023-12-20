@@ -29,12 +29,15 @@ public class TimeDataManager : MonoBehaviour
     public double relicDivide = 30;
     public double toDPSRatio0m = 1;
     public double toDPSRatio30m = 1.2;
+    public double attackSpdelayPow = 0.6;
+    public float bossBerserk;
+    public float eliteBerserk;
+    public float enemyBerserk;
     public double difficultToDPS = 0.3f;
+    public float[] difficulties = { 0.8f, 1f, 1.2f };
 
     // 구글 시트 미연동 변수
-    public double attackSpdelayPow = 0.6;
 
-    public float[] difficulties = { 0.8f, 1f, 1.2f };
     public int difficultSelect = 1; // 0, 1, 2를 선택하자
 
     public double goldPerSec;
@@ -68,8 +71,7 @@ public class TimeDataManager : MonoBehaviour
     public double moreGold = 1;
     public double moreDMGDEF = 1;
 
-    public float bossBerserk;
-    public float eliteBerserk;
+
 
     public int sec = 0;
 

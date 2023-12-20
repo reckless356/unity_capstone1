@@ -158,6 +158,30 @@ public class Enemy : Entity
 
         curHp = maxHp;
         StartCoroutine(InitBoost());
+        if (!isNamed) StartCoroutine(StartBerserkTimer());
+    }
+
+    protected const int berserkTime = 50;
+    protected int startBerserkTime;
+    public virtual IEnumerator StartBerserkTimer()
+    {
+        int sec = 0;
+        TimeDataManager TM = GM.timeDataManager;
+        //startBerserkTime = GM.timerManager.curTime;
+        float myBerserk;
+        if (!isNamed) myBerserk = TM.enemyBerserk;
+        else yield break;
+
+        while (!isDied)
+        {
+            berserkSpeed = Mathf.Pow(myBerserk, Mathf.Pow(sec, 2) / berserkTime);
+
+            yield return Util.wait1sec;
+            sec++;
+        }
+
+        // 사망시 초기화
+        berserkSpeed = 1;
     }
 
     protected override void Move()
@@ -172,7 +196,7 @@ public class Enemy : Entity
             {
                 if (!isMoving)
                     SetIsMoving(true);
-                Util.MoveToDirection(rb, direction, moveSpeed * speedMultiplier);
+                Util.MoveToDirection(rb, direction, moveSpeed * speedMultiplier * berserkSpeed);
             }
 
             else
@@ -255,27 +279,17 @@ public class Enemy : Entity
     }
 
     public bool isPlayerTouching = false;
-    // 충돌시 공격
-    private void OnCollisionStay2D(Collision2D other)
+
+    // 플레이어나 소환수가 호출하게
+    public void StartAttack()
     {
-        // 소환수와의 충돌만 감지
-        if (!(other.gameObject.CompareTag("Summon") || other.gameObject.CompareTag("Player"))) return;
-
-        if (other.gameObject.CompareTag("Player"))
-            isPlayerTouching = true;
-
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackSpeed / berserkSpeed, ref endAttackCooltime))
         {
-            StartCoroutine(Attack(damage, power, multi, summonLayer));
+            int berserkDamage = damage;
+            if (!isNamed) berserkDamage = Mathf.RoundToInt(damage * berserkSpeed);
+            StartCoroutine(Attack(berserkDamage, power, multi, summonLayer));
         }
-    }
-
-    // 플레이어와 떨어지면 호출
-    private void OnCollisionExit2D(Collision2D other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-            isPlayerTouching = false;
     }
 
     // 피격 (외부에서 호출)

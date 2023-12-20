@@ -90,6 +90,7 @@ MonoBehaviour:
   myIndex: 0
   relicImage: {fileID: 7025736423137129325}
   shadowImage: {fileID: 8987752623821856067}
+  loopCount: 0
 --- !u!1 &1721595676889597972
 GameObject:
   m_ObjectHideFlags: 0

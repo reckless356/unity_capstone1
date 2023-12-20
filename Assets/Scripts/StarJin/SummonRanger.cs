@@ -50,6 +50,15 @@ public class SummonRanger : Summon
         if (!bodyCollider.isTrigger) bodyCollider.isTrigger = true;
     }
 
+    private void OnCollisionStay2D(Collision2D other)
+    {
+        // 적과의 충돌만 감지
+        if (!other.gameObject.CompareTag("Enemy")) return;
+
+        Enemy enemy = Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D];
+        enemy.StartAttack();
+    }
+
     /// <summary> 사거리 내에 있다면 발사 </summary>
     void CheckingDistanceAndShooting()
     {

@@ -188,10 +188,10 @@ public class EndingControl : MonoBehaviour
 
         while (flag < 4)
         {
-            yield return new WaitForSecondsRealtime(0.01f);
+            yield return new WaitForSecondsRealtime(0.05f);
             if (flag < 2)
             {
-                mainAlpha += 0.005f;
+                mainAlpha += 0.025f;
                 blackCanvas.alpha = mainAlpha;
             }
             else if (flag < 3)
@@ -200,12 +200,12 @@ public class EndingControl : MonoBehaviour
             }
             else
             {
-                mainAlpha -= 0.007f;
-                subAlpha += 0.01f;
+                mainAlpha -= 0.035f;
+                subAlpha += 0.05f;
                 subCanvas.alpha = subAlpha;
             }
             mainCanvas.alpha = mainAlpha;
-            flag += 0.01f;
+            flag += 0.05f;
         }
     }
 
@@ -403,10 +403,5 @@ public class EndingControl : MonoBehaviour
             PrintEnding();
         }
 #endif
-
-        if ((blackPanel.activeSelf == true) && Input.GetKeyDown(KeyCode.Escape))
-        {
-            UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);
-        }
     }
 }

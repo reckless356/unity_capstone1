@@ -11,7 +11,7 @@ public class GoogleSheetManager : MonoBehaviour
     const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:M21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
     const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1662099978&&range=B2:K112";
-    const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=140524691&&range=A2:B31";
+    const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=140524691&&range=A2:B60";
 
     GameManager GM;
 
@@ -397,6 +397,7 @@ public class GoogleSheetManager : MonoBehaviour
         t.attackSpdelayPow = double.Parse(rows[i++].Split('\t')[1]);
         t.bossBerserk = float.Parse(rows[i++].Split('\t')[1]);
         t.eliteBerserk = float.Parse(rows[i++].Split('\t')[1]);
+        t.enemyBerserk = float.Parse(rows[i++].Split('\t')[1]);
         t.difficultToDPS = double.Parse(rows[i++].Split('\t')[1]);
         t.difficulties[0] = float.Parse(rows[i++].Split('\t')[1]);
         t.difficulties[1] = float.Parse(rows[i++].Split('\t')[1]);

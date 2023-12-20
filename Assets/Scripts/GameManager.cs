@@ -97,11 +97,5 @@ public class GameManager : MonoBehaviour
         }
 #endif
 
-        // if (Input.GetKeyDown(KeyCode.C))
-        // {
-        //     Vector2 mousePosition = Input.mousePosition;
-        //     Vector2 worldMousePosition = cam.ScreenToWorldPoint(mousePosition);
-        //     pool.Get(PoolManager.PoolIndex.coin, worldMousePosition);
-        // }
     }
 }

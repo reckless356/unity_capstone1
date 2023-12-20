@@ -74,8 +74,6 @@ public class MainScreen : MonoBehaviour
     public void OnStartButtonClick()
     {
         startButton.interactable = false;
-        optionButton.interactable = false;
-        exitButton.interactable = false;
         difficultPanel.SetActive(true);
     }
     public void OnOptionButtonClick(){

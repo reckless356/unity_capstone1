@@ -24,13 +24,6 @@ public class OptionControl : MonoBehaviour
         UpdateOption();
     }
 
-    void Update() {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            ControlOption();
-        }
-    }
-
     public void ControlOption()
     {
         if (canvas != null) {

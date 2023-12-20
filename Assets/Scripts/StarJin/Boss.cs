@@ -58,9 +58,7 @@ public class Boss : Enemy
         if (GM.playerSummon.combatBoss == this && angerTime < angerTimeMax) angerTime += Time.deltaTime;
     }
 
-    const int berserkTime = 50;
-    public int startBerserkTime;
-    public IEnumerator StartBerserkTimer()
+    public override IEnumerator StartBerserkTimer()
     {
         int sec = 0;
         TimeDataManager TM = GM.timeDataManager;

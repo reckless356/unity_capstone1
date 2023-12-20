@@ -54,6 +54,25 @@ public class Player : Entity
         }
     }
 
+    private void OnCollisionStay2D(Collision2D other)
+    {
+        // 적과의 충돌만 감지
+        if (!other.gameObject.CompareTag("Enemy")) return;
+
+        Enemy enemy = Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D];
+        enemy.isPlayerTouching = true;
+    }
+
+    // 플레이어와 떨어지면 호출
+    private void OnCollisionExit2D(Collision2D other)
+    {
+        // 적과의 충돌만 감지
+        if (!other.gameObject.CompareTag("Enemy")) return;
+
+        Enemy enemy = Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D];
+        enemy.isPlayerTouching = false;
+    }
+
     // 소수점 gold만큼을 더하고 1원을 넘는다면 true
     public bool AddGold(float gold)
     {
@@ -108,12 +127,12 @@ public class Player : Entity
     protected override IEnumerator Dying()
     {
         bodyCollider.enabled = false;
-        for (float f = 1.0f; f > 0; f -= 0.01f)
+        for (float f = 1.0f; f > 0; f -= 0.05f)
         {
             Color fadeColor = childSR.color;
             fadeColor.a = f;
             childSR.color = fadeColor;
-            yield return new WaitForSeconds(0.02f);
+            yield return new WaitForSeconds(0.1f);
         }
         //gameObject.SetActive(false);
         GM.endingControl.PrintEnding();
