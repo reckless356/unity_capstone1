@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class OptionControl : MonoBehaviour
 {
     GameManager GM;
-    public GameObject canvas;
+    public GameObject canvas, infoCanvas, mainCanvas,mainScreenButton;
     public Slider overallVolume, backGroundVolume, effectVolume;
     public Slider scaleSliderShop, scaleSliderList;
     public Slider alphaSliderShop, alphaSliderList;
@@ -25,9 +25,14 @@ public class OptionControl : MonoBehaviour
     }
 
     void Update() {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            ControlOption();
+        if (Input.GetKeyDown(KeyCode.Escape) && (Time.timeScale == 1.0f||canvas.activeSelf == true||infoCanvas.activeSelf == true||mainCanvas.activeSelf == true))
+        {   
+            if(infoCanvas.activeSelf == true){
+                GM.infoManager.ToggleUI();
+            }else{
+                ControlOption();
+            }
+            
         }
     }
 
@@ -38,6 +43,11 @@ public class OptionControl : MonoBehaviour
         }
         if (canvas.activeSelf == true) {
             UpdateOption();
+            if(mainCanvas.activeSelf == true){
+                mainScreenButton.SetActive(false);
+            }else{
+                mainScreenButton.SetActive(true);
+            }
             GM.gameStopManager.AddStopUI();
         }
         else {

@@ -47,6 +47,7 @@ public class GameManager : MonoBehaviour
     public PopUp popUp;
     public ShopPopUp shopPopUp;
     public GetRelicEffect getRelicEffect;
+    public InfoManager infoManager;
 
     public Color normalColor, criticalColor, attackedColor, defensedColor, enemyDefensedColor, healedColor, goldColor, bloodyColor, victoryAttackColor;
 

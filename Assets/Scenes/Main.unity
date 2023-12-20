@@ -879,6 +879,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &589713277 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8948619426494451554, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+  m_PrefabInstance: {fileID: 6213223143634568605}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &590516959 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5673775460761098163, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
@@ -1590,6 +1595,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1198678044 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3932081074474884399, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
+  m_PrefabInstance: {fileID: 2408831778124498572}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1201452242
 GameObject:
   m_ObjectHideFlags: 0
@@ -2662,6 +2672,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8064444873134071727, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
   m_PrefabInstance: {fileID: 3901659523133826374}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2034637113 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8698037962485248568, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
+  m_PrefabInstance: {fileID: 2408831778124498572}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dbdfaa88d5e15b4ba3abb74b92a3492, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &2036583799 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7321943492857581868, guid: 5627e7365563ce547925f3a51bd4e81b, type: 3}
@@ -2783,6 +2804,10 @@ PrefabInstance:
       propertyPath: playerData
       value: 
       objectReference: {fileID: 448327942}
+    - target: {fileID: 2075303080887247810, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
+      propertyPath: infoManager
+      value: 
+      objectReference: {fileID: 2034637113}
     - target: {fileID: 2075303080887247810, guid: 3f947fc3501783d4f9ba25173c28e3d7, type: 3}
       propertyPath: shopManager
       value: 
@@ -3854,6 +3879,10 @@ PrefabInstance:
       propertyPath: mainCanvas
       value: 
       objectReference: {fileID: 1173543672}
+    - target: {fileID: 8698037962485248568, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
+      propertyPath: optionCanvas
+      value: 
+      objectReference: {fileID: 239195979}
     - target: {fileID: 8712863883573389983, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
       propertyPath: m_Camera
       value: 
@@ -4342,6 +4371,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2513511886267599798, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 2513511886267599798, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 293
+      objectReference: {fileID: 0}
     - target: {fileID: 2590973979439049390, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -4395,9 +4432,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3339787643167258225, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: infoCanvas
+      value: 
+      objectReference: {fileID: 1198678044}
+    - target: {fileID: 3339787643167258225, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: listCanvas
       value: 
       objectReference: {fileID: 1245752403}
+    - target: {fileID: 3339787643167258225, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: mainCanvas
+      value: 
+      objectReference: {fileID: 1173543672}
     - target: {fileID: 3339787643167258225, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: shopCanvas
       value: 
@@ -4426,6 +4471,10 @@ PrefabInstance:
       propertyPath: backGroundVolume
       value: 
       objectReference: {fileID: 1182764993}
+    - target: {fileID: 3339787643167258225, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
+      propertyPath: mainScreenButton
+      value: 
+      objectReference: {fileID: 589713277}
     - target: {fileID: 3404316016567027624, guid: 313b826985b817948a6e14e2e1d55392, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
