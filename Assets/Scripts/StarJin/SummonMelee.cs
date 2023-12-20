@@ -49,6 +49,9 @@ public class SummonMelee : Summon
 
             StartCoroutine(Attack(stat.damage, stat.power, stat.multi, enemyLayer, stat.crit, stat.critDamage));
         }
+
+        Enemy enemy = Dictionaries.colliderEnemyDict[other.collider as CircleCollider2D];
+        enemy.StartAttack();
     }
 
     protected override IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0, int critDamage = 200)

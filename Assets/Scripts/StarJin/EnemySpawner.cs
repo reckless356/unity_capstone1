@@ -75,7 +75,7 @@ public class EnemySpawner : MonoBehaviour
                 randomPos.x += 0.001f;
                 enemyScript = enemy.GetComponent<Enemy>();
 
-                if(isRelicEnemy && special == SpawnSeedManager.Special.normal && !isGiant)
+                if (isRelicEnemy && special == SpawnSeedManager.Special.normal && i == num - 1)
                 {
                     special = SpawnSeedManager.Special.relic;
                     isRelicEnemy = false;

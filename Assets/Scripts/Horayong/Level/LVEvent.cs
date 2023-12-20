@@ -75,15 +75,15 @@ public class LVEvent : MonoBehaviour
                     level = 2;
                     break;
                 case 1:
-                    level = 3;
+                    level = 5;
                     break;
                 case 2:
-                    level = 6;
+                    level = 1;
                     break;
             }
         }
 
-        if ((level - 1) % 5 == 0)
+        if (level % 5 == 0) // 도착레벨이 5의 배수
         {
             var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 3);
 
@@ -94,7 +94,7 @@ public class LVEvent : MonoBehaviour
             }
             return;
         }
-        else if ((level - 1) % 2 == 0)
+        else if (level % 2 == 1) // 홀수
         {
             var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon, 3);
 
@@ -105,7 +105,7 @@ public class LVEvent : MonoBehaviour
             }
             return;
         }
-        else
+        else // 짝수
         {
             var relicList = relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 3);
 

@@ -96,18 +96,7 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 1f;
             print(Time.timeScale);
         }
-
-        if(Input.GetKeyDown(KeyCode.P))
-        {
-            print(Dictionaries.colliderEnemyDict.Count);
-        }
 #endif
 
-        // if (Input.GetKeyDown(KeyCode.C))
-        // {
-        //     Vector2 mousePosition = Input.mousePosition;
-        //     Vector2 worldMousePosition = cam.ScreenToWorldPoint(mousePosition);
-        //     pool.Get(PoolManager.PoolIndex.coin, worldMousePosition);
-        // }
     }
 }

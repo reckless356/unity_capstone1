@@ -10,6 +10,8 @@ public class MainScreen : MonoBehaviour
     public GameObject canvas;
     public CanvasGroup blackScreen;
     public Button startButton, optionButton, exitButton;
+    public Button[] difficultButton = new Button[3];
+    public GameObject difficultPanel;
     GameManager GM;
     public float flag = 0;
 
@@ -25,6 +27,12 @@ public class MainScreen : MonoBehaviour
         startButton.interactable = false;
         optionButton.interactable = false;
         exitButton.interactable = false;
+
+        for (int i = 0; i < 3; i++)
+        {
+            int index = i; 
+            difficultButton[i].onClick.AddListener(() => OnDifficultButtonClick(index));
+        }
     }
 
     public IEnumerator FadeOut1(){
@@ -66,9 +74,7 @@ public class MainScreen : MonoBehaviour
     public void OnStartButtonClick()
     {
         startButton.interactable = false;
-        optionButton.interactable = false;
-        exitButton.interactable = false;
-        StartCoroutine(FadeOut2());
+        difficultPanel.SetActive(true);
     }
     public void OnOptionButtonClick(){
         GM.optionControl.ControlOption();
@@ -76,6 +82,12 @@ public class MainScreen : MonoBehaviour
 
     public void OnExitButtonClick(){
         Application.Quit();
+    }
+
+    public void OnDifficultButtonClick(int difficult)
+    {
+        GM.timeDataManager.difficultSelect = difficult;
+        StartCoroutine(FadeOut2());
     }
 
 }

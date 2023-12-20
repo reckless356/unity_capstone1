@@ -259,7 +259,7 @@ public class PlayerSummon : MonoBehaviour
         foreach (var _summon in summons)
             _summon.RePosition(summon.stat.type);
         startValue = camTransform.position.z;
-        endValue = camVar - Mathf.Pow(GetSummonCount(), camPow) * camMul;
+        endValue = camVar - Mathf.Pow(summons.Count, camPow) * camMul;
         currentTime = 0;
     }
 

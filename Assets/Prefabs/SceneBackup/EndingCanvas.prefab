@@ -1383,7 +1383,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uBA54\uC778\uBA54\uB274(Esc)"
+  m_text: "\uBA54\uC778\uBA54\uB274"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0d5730069af824516aedba7350399bcf, type: 2}
   m_sharedMaterial: {fileID: 5831983706700048559, guid: 0d5730069af824516aedba7350399bcf, type: 2}
@@ -2607,7 +2607,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 20
+  m_ScrollSensitivity: 1
   m_Viewport: {fileID: 2795283325726727901}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 0}
@@ -3677,7 +3677,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 681375291
-  m_SortingOrder: 3
+  m_SortingOrder: 4
   m_TargetDisplay: 0
 --- !u!114 &7827216415967709967
 MonoBehaviour:
@@ -3743,7 +3743,7 @@ MonoBehaviour:
   goldNum: 0
   commonRelic: 
   uncommonRelic: 
-  rearRelic: 
+  rareRelic: 
   epicRelic: 
   legendryRelic: 
   relicList: 0000000000000000000000000000000000000000
@@ -3771,7 +3771,7 @@ MonoBehaviour:
   - {fileID: 0}
   commonMaterial: {fileID: 2100000, guid: f2bc654230f343749a95dbd98936b507, type: 2}
   uncommonMaterial: {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}
-  rearMaterial: {fileID: 2100000, guid: 1cf7a24db47aa354ab90398a2ffda7de, type: 2}
+  rareMaterial: {fileID: 0}
   epicMaterial: {fileID: 2100000, guid: cf6346424d6be0e4990a46a806861c5c, type: 2}
   legendryMaterial: {fileID: 2100000, guid: 740b23159c8d9184ea5374a3bec9181f, type: 2}
   summonPrefab: {fileID: 0}
@@ -5723,7 +5723,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5414361472859017307, guid: a62ceb65e22166f4a94515f5fd92a1b8, type: 3}
       propertyPath: m_ScrollSensitivity
-      value: 20
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7017761829126240771, guid: a62ceb65e22166f4a94515f5fd92a1b8, type: 3}
       propertyPath: m_Pivot.x

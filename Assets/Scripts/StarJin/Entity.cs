@@ -218,7 +218,7 @@ public class Entity : MonoBehaviour
             }
         }
         // 적(네임드)는 berserkSpeed를 참조
-        else
+        else if(isNamed)
         {
             // 아직 AnimSpeed에 반영이 안되었다면
             if (berserkSpeed != prevAttackSpeedM)

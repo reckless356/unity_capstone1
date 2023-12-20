@@ -142,7 +142,7 @@ public partial class RelicManager : MonoBehaviour
 
     public int mvUnit = -1;
     public float mvR = 0.0f;
-    bool isZeus = false;
+    public bool isZeus = false;
     const float godSizeM = 1.3f;
     public void UpdateMVUnit(int unitIndex)
     {
@@ -190,6 +190,7 @@ public partial class RelicManager : MonoBehaviour
         var relicEffect = ownedEffect[(int)Data.RelicIndex.Guv].FirstOrDefault();
         if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.LegendarySummon].FirstOrDefault();
         if (!relicEffect) relicEffect = ownedEffect[(int)Data.RelicIndex.ZeusTheKingOfTheGods].FirstOrDefault();
+        if (!relicEffect) return;
 
         string mvStr = GM.data.summonDatas[mvUnit / 3].star[0].name;
         int star = mvUnit % 3 + 1;

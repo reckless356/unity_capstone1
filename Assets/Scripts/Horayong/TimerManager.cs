@@ -12,6 +12,7 @@ public class TimerManager : MonoBehaviour
     public Image timerEye;
     public Material eyeEffect;
     public TextMeshProUGUI timerText;
+    public Animator appearAnim;
 
     public int curTime = 0;
     public bool isBossOn = false;
@@ -24,10 +25,12 @@ public class TimerManager : MonoBehaviour
         GM = GameManager.instance;
     }
 
-    public void RefreshBossHp(int curHp, int maxHp){
+    public void RefreshBossHp(int curHp, int maxHp)
+    {
         bossHp.fillAmount = (float)curHp / maxHp;
     }
 
+    bool isColorGray = false;
     public IEnumerator StartTimer()
     {
         while (curTime <= 1800)
@@ -38,6 +41,12 @@ public class TimerManager : MonoBehaviour
             {
                 GM.bossSpawner.SpawnBoss(curTime / 600 - 1);
                 isBossOn = true;
+                if (isColorGray)
+                {
+                    bossHp.color = Color.white;
+                    isColorGray = false;
+                }
+                appearAnim.SetTrigger("Appear");
             }
 
             minute = (int)curTime / 60;
@@ -48,6 +57,11 @@ public class TimerManager : MonoBehaviour
                 timerEye.material = null;
                 temp = (float)curTime % 600.0f / 600.0f;
                 bossHp.fillAmount = temp;
+                if (!isColorGray)
+                {
+                    bossHp.color = Color.gray;
+                    isColorGray = true;
+                }
             }
             else
             {

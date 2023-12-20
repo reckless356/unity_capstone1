@@ -314,38 +314,17 @@ public class ListControl : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(2);
-            /*List<Summon> sortedSummons = GM.playerSummon.summons;
-            float curTime = Time.time;
-            for (int i = 0; i < sortedSummons.Count; i++){
-                float summonTime = curTime - sortedSummons[i].summonedTime;
-                float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0;
-            }
 
-            sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
-
-            if (GM.relicManager.mvUnit != (int)sortedSummons[0].stat.index)
-            {
-                GM.relicManager.UpdateMVUnit((int)sortedSummons[0].stat.index);
-            }
-            Debug.Log((int)sortedSummons[0].stat.index);*/
             if (GM.playerSummon.summons.Count == 0) continue;
             List<Summon> sortedSummons = GM.playerSummon.summons;
 
             float curTime = Time.time;
             for (int i = 0; i < sortedSummons.Count; i++)
             {
-                float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
-                float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
+                sortedSummons[i].dps = sortedSummons[i].CalculateDPS();
             }
 
             sortedSummons = sortedSummons.OrderByDescending(s => s.dps).ToList();
-
-            for (int i = 0; i < sortedSummons.Count; i++)
-            {
-                float summonTime = curTime - sortedSummons[i].summonedTime; // Calculate the time the summon has been active
-                float dps = (summonTime > 0) ? sortedSummons[i].totalDamage / summonTime : 0; // Calculate DPS
-                sortedSummons[i].dps = dps;
-            }
 
             int mvIndex = (int)sortedSummons[0].stat.index * 3 + sortedSummons[0].stat.star;
             if (GM.relicManager.mvUnit != mvIndex)

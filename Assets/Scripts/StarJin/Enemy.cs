@@ -20,6 +20,8 @@ public class Enemy : Entity
     protected Vector3 direction;
     Level level;
     LayerMask summonLayer;
+    public Color relicColor;
+    public Color originOriginColor;
 
     float speedMultiplier = 1;
 
@@ -29,6 +31,7 @@ public class Enemy : Entity
         this.bodyCollider = GetComponent<CircleCollider2D>();
         summonLayer = LayerMask.GetMask("Summon", "Player");
         isEnemy = true;
+        originOriginColor = childSR.color;
 
         // 콜라이더 사전을 만든다 (Summon의 시야 감지에서 사용)
         Enemy enemyScript = this;
@@ -98,6 +101,7 @@ public class Enemy : Entity
         haveRelic = false;
 
         transform.localScale = scale;
+        originColor = originOriginColor;
 
         if (!isNamed)
         {
@@ -120,19 +124,24 @@ public class Enemy : Entity
                     break;
                 case SpawnSeedManager.Special.relic:
                     maxHp = maxHp * 2 + 20;
-                    transform.localScale = scale * 1.5f;
-                    moveSpeed *= 0.6f;
+                    transform.localScale = scale * 2f;
+                    moveSpeed *= 0.7f;
                     float goldM = 1;
                     if (GM.lvEvent.timeFlag == 0) goldM = 10;
                     if (GM.lvEvent.timeFlag == 1) goldM = 40;
                     if (GM.lvEvent.timeFlag == 2) goldM = 160;
 
+                    maxHp = (int)(maxHp * Mathf.Sqrt(goldM * 0.01f) * 4f);
+                    rb.mass = rb.mass * Mathf.Sqrt(goldM * 0.01f) * 8f;
+
                     gold *= goldM;
                     haveRelic = true;
+                    originColor = relicColor;
                     break;
             }
             childSR.SetPropertyBlock(textureOutline.SetMyMPB(index, (int)special));
         }
+        childSR.color = originColor;
 
         if (isGiant > 0)
         {
@@ -149,6 +158,30 @@ public class Enemy : Entity
 
         curHp = maxHp;
         StartCoroutine(InitBoost());
+        if (!isNamed) StartCoroutine(StartBerserkTimer());
+    }
+
+    protected const int berserkTime = 50;
+    protected int startBerserkTime;
+    public virtual IEnumerator StartBerserkTimer()
+    {
+        int sec = 0;
+        TimeDataManager TM = GM.timeDataManager;
+        //startBerserkTime = GM.timerManager.curTime;
+        float myBerserk;
+        if (!isNamed) myBerserk = TM.enemyBerserk;
+        else yield break;
+
+        while (!isDied)
+        {
+            berserkSpeed = Mathf.Pow(myBerserk, Mathf.Pow(sec, 2) / berserkTime);
+
+            yield return Util.wait1sec;
+            sec++;
+        }
+
+        // 사망시 초기화
+        berserkSpeed = 1;
     }
 
     protected override void Move()
@@ -163,7 +196,7 @@ public class Enemy : Entity
             {
                 if (!isMoving)
                     SetIsMoving(true);
-                Util.MoveToDirection(rb, direction, moveSpeed * speedMultiplier);
+                Util.MoveToDirection(rb, direction, moveSpeed * speedMultiplier * berserkSpeed);
             }
 
             else
@@ -246,27 +279,17 @@ public class Enemy : Entity
     }
 
     public bool isPlayerTouching = false;
-    // 충돌시 공격
-    private void OnCollisionStay2D(Collision2D other)
+
+    // 플레이어나 소환수가 호출하게
+    public void StartAttack()
     {
-        // 소환수와의 충돌만 감지
-        if (!(other.gameObject.CompareTag("Summon") || other.gameObject.CompareTag("Player"))) return;
-
-        if (other.gameObject.CompareTag("Player"))
-            isPlayerTouching = true;
-
         // 공격 쿨타임이 끝났다면
         if (!Util.Cooldown(attackSpeed / berserkSpeed, ref endAttackCooltime))
         {
-            StartCoroutine(Attack(damage, power, multi, summonLayer));
+            int berserkDamage = damage;
+            if (!isNamed) berserkDamage = Mathf.RoundToInt(damage * berserkSpeed);
+            StartCoroutine(Attack(berserkDamage, power, multi, summonLayer));
         }
-    }
-
-    // 플레이어와 떨어지면 호출
-    private void OnCollisionExit2D(Collision2D other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-            isPlayerTouching = false;
     }
 
     // 피격 (외부에서 호출)
@@ -321,7 +344,7 @@ public class Enemy : Entity
         {
             GM.endingControl.enemyNum++;
             // Stolen Treasure
-            if (GM.relicManager.isStolen)
+            if (GM.relicManager.isStolen && !GM.relicManager.isZeus)
             {
                 GM.relicManager.stolenGold += gold;
                 GM.relicManager.ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault().RefreshEffectGold((int)GM.relicManager.stolenGold);
