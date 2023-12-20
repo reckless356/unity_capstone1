@@ -249,7 +249,12 @@ public class EndingControl : MonoBehaviour
         }
 
         textInCenter[1].text = "LV" + GM.playerData.level;
-        textInCenter[2].text = GM.timerManager.minute.ToString("00") + ":" + GM.timerManager.second.ToString("00");
+        string difficult = "";
+        if(GM.timeDataManager.difficultSelect == 0) difficult = "쉬움";
+        if (GM.timeDataManager.difficultSelect == 1) difficult = "보통";
+        if (GM.timeDataManager.difficultSelect == 2) difficult = "어려움";
+
+        textInCenter[2].text = GM.timerManager.minute.ToString("00") + ":" + GM.timerManager.second.ToString("00") + "  " + difficult;
 
         textInLeft[1].text = summonNum.ToString("N0");
         textInLeft[3].text = upgradeNum.ToString("N0");

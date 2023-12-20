@@ -199,6 +199,7 @@ public class InfoManager : MonoBehaviour
                 GM.optionControl.ControlOption();
         }
     }
+    
     public void ToggleUI()
     {
         if (canvas.activeSelf == false && mainCanvas.activeSelf == false)

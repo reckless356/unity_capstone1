@@ -49,7 +49,7 @@ public class GoogleSheetManager : MonoBehaviour
         tsv = www.downloadHandler.text;
         SheetToTimeData(tsv);
 
-        Debug.Log("Load Finish");
+        //Debug.Log("Load Finish");
         GM.spawnSeedManager.StartCoroutine(GM.spawnSeedManager.PlayGame());
 
         shopManager.RandomizeShop();
