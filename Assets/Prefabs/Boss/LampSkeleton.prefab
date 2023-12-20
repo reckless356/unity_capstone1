@@ -21,6 +21,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2637074725301474481, guid: 3243a69b5a35344469455d58d17facbd, type: 3}
+      propertyPath: attackAreaMArray.Array.data[1]
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2637074725301474481, guid: 3243a69b5a35344469455d58d17facbd, type: 3}
       propertyPath: attackEndTimeArray.Array.data[0]
       value: 1.75
       objectReference: {fileID: 0}
@@ -162,7 +166,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8330459450137015674, guid: 3243a69b5a35344469455d58d17facbd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.13
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

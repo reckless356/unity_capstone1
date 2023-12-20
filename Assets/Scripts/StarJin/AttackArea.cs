@@ -23,6 +23,7 @@ public class AttackArea : MonoBehaviour
     {
         radius = GetComponent<CircleCollider2D>().radius;
         transform.localScale = Vector3.one * radius * 2;
+        scaleOrigin = transform.localScale;
 
         float areaSize = radius * radius * 3.14f;
         // radius = 1을 기준으로 areaSize = 3.14, 이 때 최대 감지 개수를 40 으로 정하자
@@ -36,12 +37,14 @@ public class AttackArea : MonoBehaviour
         GM = GameManager.instance;
     }
 
+    Vector3 scaleOrigin;
     const float maxAlpha = 0.8f;
-    public IEnumerator AreaWarning(float duration)
+    public IEnumerator AreaWarning(float duration, float attackAreaM = 1)
     {
         float currentTime = 0f;
         Color currentColor = sr.color;
         Color newColor = currentColor;
+        transform.localScale = scaleOrigin * attackAreaM;
 
         while (currentTime < duration)
         {

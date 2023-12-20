@@ -24,6 +24,8 @@ public class Boss : Enemy
     float[] attackAnimTimeArray = new float[4];
     [SerializeField]
     float[] attackEndTimeArray = new float[4];
+    [SerializeField]
+    float[] attackAreaMArray = new float[4];
 
     protected override void Awake()
     {
@@ -137,6 +139,7 @@ public class Boss : Enemy
             anim.SetInteger("AttackIndex", attackIndex);
             attackAnimTime[0] = attackAnimTimeArray[attackIndex];
             attackEndTime = attackEndTimeArray[attackIndex];
+            attackAreaM = attackAreaMArray[attackIndex];
         }
         return base.Attack(_damage, _power, multi, opponentLayer, crit, critDamage);
     }
@@ -196,6 +199,10 @@ public class Boss : Enemy
             if (enemyStat.index == 15) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.BlueRelicsFragments, transform.position); // 7엘 오피서
             if (enemyStat.index == 17) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 9엘 고대병기
             if (enemyStat.index == 18) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.GreenRelicFragments, transform.position); // 10엘 1보스
+            if (enemyStat.index == 19) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 11엘 2보스
+            if (enemyStat.index == 19) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.GreenRelicFragments, transform.position); // 11엘 2보스
+            if (enemyStat.index == 19) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.BlueRelicsFragments, transform.position); // 11엘 2보스
+
 
             if (enemyStat.index == 12)
             {
@@ -212,9 +219,17 @@ public class Boss : Enemy
                 randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 1, 2).FirstOrDefault();
                 GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
             } // 8엘 트롤
+            if (enemyStat.index == 18)
+            {
+                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 1, 2).FirstOrDefault();
+                GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
+            } // 10엘 1보스
+            if (enemyStat.index == 19)
+            {
+                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon, 1, 2).FirstOrDefault();
+                GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
+            } // 11엘 2보스
 
-            if (enemyStat.index == 19) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments, transform.position); // 11엘 2보스
-            if (enemyStat.index == 19) GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.GreenRelicFragments, transform.position); // 11엘 2보스
 
             // Indicator 파괴해주기
             Destroy(indicator.indicator.gameObject);

@@ -11,41 +11,44 @@ public class GetRelicAnimation : MonoBehaviour
     GameManager GM;
 
     void Start()
-    {   
-        GM = GameManager.instance;    
+    {
+        GM = GameManager.instance;
     }
 
+    const int tick = 2;
     public IEnumerator Animation()
     {
         int flag = 0;
         int flag2 = 0;
-       
 
-        while (flag < 200)
+
+        while (flag < 200 / tick)
         {
-            yield return new WaitForSeconds(0.01f);
-            
-            if (flag < 100)
+            yield return new WaitForSeconds(0.01f * tick);
+
+            if (flag < 100 / tick)
             {
                 // 왼쪽으로 이동
-                curImage.anchoredPosition -= new Vector2(3.2f, 0f);
+                curImage.anchoredPosition -= new Vector2(3.2f * tick, 0f);
             }
-            else if(flag == 100){
-                while(flag2 < time){
+            else if (flag == 100 / tick)
+            {
+                while (flag2 < time)
+                {
                     yield return new WaitForSeconds(1.0f);
                     flag2++;
                 }
             }
-            else if(flag < 200)
+            else if (flag < 200 / tick)
             {
                 // 오른쪽으로 이동
-                curImage.anchoredPosition += new Vector2(3.2f, 0f);
+                curImage.anchoredPosition += new Vector2(3.2f * tick, 0f);
             }
             flag++;
         }
-       
+
         Destroy(gameObject);
         GM.getRelicEffect.DequeueItem();
-        GM.getRelicEffect.StartFirstAnimation();       
+        GM.getRelicEffect.StartFirstAnimation();
     }
 }

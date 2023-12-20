@@ -101,6 +101,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2207667428898384584, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
+      propertyPath: attackAreaMArray.Array.data[1]
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2207667428898384584, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: attackEndTimeArray.Array.data[0]
       value: 1.75
       objectReference: {fileID: 0}
@@ -134,7 +138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2528986590929164739, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_Radius
-      value: 9.99
+      value: 6.65
       objectReference: {fileID: 0}
     - target: {fileID: 3214993119219456449, guid: 686eb6fa2ed248b46b1272477eb34166, type: 3}
       propertyPath: m_text

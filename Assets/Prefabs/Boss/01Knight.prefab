@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 1226426284846174319}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.459, y: 0.414, z: 0}
+  m_LocalPosition: {x: 0.459, y: 0, z: 0}
   m_LocalScale: {x: 3.6, y: 3.6, z: 3.6}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -82,6 +82,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sr: {fileID: 4895495604165629675}
+  parentTF: {fileID: 0}
   radius: 0.5
   maxColliders: 0
 --- !u!212 &4895495604165629675
@@ -402,6 +403,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   childTF: {fileID: 0}
   bodyCollider: {fileID: 0}
+  childSR: {fileID: 0}
   textureOutline: {fileID: 0}
   hpCanvas: {fileID: 4908471602553706504}
   GM: {fileID: 0}
@@ -421,6 +423,9 @@ MonoBehaviour:
     price: 0
     star: 0
     name: 
+    info: 
+    starBonus: 
+    param: []
     multi: 0
     moveSpeed: 0
     sight: 0
@@ -443,6 +448,7 @@ MonoBehaviour:
       sightM: 1
       rangeM: 1
       weightM: 1
+      hpA: 0
       hpM: 1
       regenM: 1
       defenseM: 1
@@ -454,6 +460,10 @@ MonoBehaviour:
       critA: 0
       critDamageA: 0
       lifestealA: 0
+      modifierS: 1
+      modifierA: 0
+      attackAreaM: 1
+      projectileA: 0
   attackAnimTime:
   - 0.2667
   - 0
@@ -474,6 +484,8 @@ MonoBehaviour:
   moveSpeed: 1
   multi: 1
   gold: 0
+  relicColor: {r: 0, g: 0, b: 0, a: 0}
+  originOriginColor: {r: 0, g: 0, b: 0, a: 0}
   enemyStat:
     index: 0
     hp: 0
@@ -483,6 +495,7 @@ MonoBehaviour:
     hpM: 0
     defenseM: 0
     moveSpeedM: 0
+    weightM: 0
     scale: 1
     damage: 0
     attackSpeed: 0
@@ -491,6 +504,7 @@ MonoBehaviour:
     moveSpeed: 0
     weight: 0
     gold: 0
+  isPlayerTouching: 0
   bossOriginPos: {x: 0, y: 0, z: 0}
   bossCircle: {fileID: 0}
   bossRadius: 15
@@ -508,6 +522,12 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  attackAreaMArray:
+  - 1
+  - 1
+  - 1
+  - 1
+  combatStartedTime: 0
   angerTime: 0
 --- !u!114 &3701119411746356885
 MonoBehaviour:

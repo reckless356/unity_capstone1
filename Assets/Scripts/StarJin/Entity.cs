@@ -201,6 +201,7 @@ public class Entity : MonoBehaviour
     protected float berserkSpeed = 1;
     protected float prevAttackSpeedM = 1;
     protected float animTimeM = 1;
+    protected float attackAreaM = 1;
     const float warningRatio = 0.8f;
     // 공격 애니메이션이 진행되고 일정 시간 후 공격 적용
     protected virtual IEnumerator Attack(int _damage, float _power, int multi, LayerMask opponentLayer, int crit = 0, int critDamage = 200)
@@ -240,7 +241,7 @@ public class Entity : MonoBehaviour
         for (int ac = 0; ac < 3; ac++)
         {
             if (attackAnimTime[ac] == 0) break;
-            if (isNamed) StartCoroutine(attackArea.AreaWarning(attackAnimTime[ac] * animTimeM * warningRatio));
+            if (isNamed) StartCoroutine(attackArea.AreaWarning(attackAnimTime[ac] * animTimeM * warningRatio, attackAreaM));
             yield return new WaitForSeconds(attackAnimTime[ac] * animTimeM);
 
             // 공격 도중 죽었다면 break
@@ -248,7 +249,6 @@ public class Entity : MonoBehaviour
 
             attackFinish -= attackAnimTime[ac] * animTimeM;
 
-            float attackAreaM = 1;
             // 소환수는 공격범위 보너스 가능
             if (!isEnemy) attackAreaM = stat.statBonus.attackAreaM;
             List<Entity> opponents = attackArea.AttackedEntities(this.transform, multi, opponentLayer, attackAreaM);
