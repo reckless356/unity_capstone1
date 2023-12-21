@@ -187,21 +187,20 @@ public class ShopManager : MonoBehaviour
             currentPrice *= curResection;
 
             var RM = GM.relicManager;
-            if (RM.isDiscount)
+            if (summonIndex[i] < 21)
             {
-                if (summonIndex[i] < 21)
-                {
-                    currentPrice *= 1 - RM.summonDiscount;
-                }
-                else
-                {
-                    currentPrice *= (1 - RM.relicDiscount) * (1 - relicDiscount2);
-                }
+                currentPrice *= 1 - RM.summonDiscount;
+            }
+            else
+            {
+                currentPrice *= 1 - RM.relicDiscount;
+                currentPrice *= 1 - relicDiscount2;
+                if (currentPrice < 0) currentPrice = 0;
+            }
 
-                if (buyFlag == 0)
-                {
-                    currentPrice *= 1 - RM.firstDiscount;
-                }
+            if (buyFlag == 0)
+            {
+                currentPrice *= 1 - RM.firstDiscount;
             }
 
             // 최종 정수 반올림
@@ -452,7 +451,7 @@ public class ShopManager : MonoBehaviour
         sellParticle.Stop();
     }
     public void OnLevelUpButtonClick()
-    {   
+    {
         int maxLevel = GM.relicManager.isRestart ? GM.relicManager.restartMax : playerData.maxLevel;
         if (playerData.gold >= data.levelDatas[playerData.level].levelUpCost && playerData.level < maxLevel)
         {
@@ -516,18 +515,22 @@ public class ShopManager : MonoBehaviour
             doingAnimation2 = false;
         }
     }
-    public void SetAllButtonDefault(){
+    public void SetAllButtonDefault()
+    {
         rerollButton.interactable = false;
         levelUpButton.interactable = false;
-        for(int i = 0; i < 3; i++){
+        for (int i = 0; i < 3; i++)
+        {
             buyButton[i].interactable = false;
         }
     }
 
-    public void SetAllButtonInteractable(){
+    public void SetAllButtonInteractable()
+    {
         rerollButton.interactable = true;
         levelUpButton.interactable = true;
-        for(int i = 0; i < 3; i++){
+        for (int i = 0; i < 3; i++)
+        {
             buyButton[i].interactable = true;
         }
     }
