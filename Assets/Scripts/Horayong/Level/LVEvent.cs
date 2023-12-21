@@ -8,8 +8,9 @@ using System.Dynamic;
 
 public class LVEvent : MonoBehaviour
 {
-    public GameObject canvas;
+    public GameObject canvas, buttonCanvas;
     public Button[] button = new Button[6];
+    public Button hideButton;
     public GameObject[] buttonForCompletedRelic = new GameObject[3];
     private int[] relicIndex = new int[6];
     public SetRelicPanel[] setRelicPanel = new SetRelicPanel[6];
@@ -36,6 +37,7 @@ public class LVEvent : MonoBehaviour
             int index = i; // 로컬 변수에 인덱스 복사 (클로저 문제 방지)
             button[i].onClick.AddListener(() => OnButtonClick(index));
         }
+        hideButton.onClick.AddListener(() => OnHideButtonClick());
     }
 
     // 0에서 일반, 1에서 고급, 2에서 레어
@@ -143,5 +145,9 @@ public class LVEvent : MonoBehaviour
         }
         GM.gameStopManager.MinusStopUI();
         //Time.timeScale = 1.0f;
+    }
+    public void OnHideButtonClick()
+    {
+        buttonCanvas.SetActive(!buttonCanvas.activeSelf);
     }
 }

@@ -12,7 +12,7 @@ public class InfoManager : MonoBehaviour
 {
     public GameObject relicPortrait, dpsPanel;
     public Transform scrollViewContent, scrollViewContentDps;
-    public GameObject canvas, mainCanvas, popUp;
+    public GameObject canvas, mainCanvas, popUp, optionCanvas;
     public Material star0, star1, star2;
     public Material[] materialStar0 = new Material[21];
     public Material[] materialStar1 = new Material[21];
@@ -190,20 +190,9 @@ public class InfoManager : MonoBehaviour
         {
             ToggleUI();
         }
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (canvas.activeSelf == true && GM.optionControl.canvas.activeSelf == false)
-                ToggleUI();
-            else
-                GM.optionControl.ControlOption();
-        }
     }
-    
-    public void ToggleUI()
-    {
-        if (canvas.activeSelf == false && mainCanvas.activeSelf == false)
-        {
+    public void ToggleUI(){
+        if(canvas.activeSelf == false && mainCanvas.activeSelf == false && optionCanvas.activeSelf == false){
             canvas.SetActive(true);
             GM.gameStopManager.AddStopUI();
             SetImage();
