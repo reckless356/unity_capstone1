@@ -147,7 +147,12 @@ public class LVEvent : MonoBehaviour
         //Time.timeScale = 1.0f;
     }
     public void OnHideButtonClick()
-    {
+    {   
         buttonCanvas.SetActive(!buttonCanvas.activeSelf);
+        if(buttonCanvas.activeSelf == true){
+            GM.shopManager.SetAllButtonInteractable();
+        }else{
+            GM.shopManager.SetAllButtonDefault();
+        }
     }
 }
