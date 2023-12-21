@@ -452,7 +452,7 @@ public class ShopManager : MonoBehaviour
         sellParticle.Stop();
     }
     public void OnLevelUpButtonClick()
-    {
+    {   
         int maxLevel = GM.relicManager.isRestart ? GM.relicManager.restartMax : playerData.maxLevel;
         if (playerData.gold >= data.levelDatas[playerData.level].levelUpCost && playerData.level < maxLevel)
         {
@@ -514,6 +514,21 @@ public class ShopManager : MonoBehaviour
         else if (idx == 2)
         {
             doingAnimation2 = false;
+        }
+    }
+    public void SetAllButtonDefault(){
+        rerollButton.interactable = false;
+        levelUpButton.interactable = false;
+        for(int i = 0; i < 3; i++){
+            buyButton[i].interactable = false;
+        }
+    }
+
+    public void SetAllButtonInteractable(){
+        rerollButton.interactable = true;
+        levelUpButton.interactable = true;
+        for(int i = 0; i < 3; i++){
+            buyButton[i].interactable = true;
         }
     }
 
