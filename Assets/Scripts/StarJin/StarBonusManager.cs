@@ -51,7 +51,10 @@ public class StarBonusManager : MonoBehaviour
                 RM.SpecificSummons((int)Data.SummonIndex.darkKnight, RM.critDamageA, param[0], plus);
                 break;
             case Data.SummonIndex.groundFrog:
-                RM.TypeSummons(Data.SummonType.melee, RM.attackSpeedM, param[0], plus);
+                GM.data.levelDataBonus.maxSummonA += (int)param[0] * plus;
+                foreach (var levelData in GM.data.levelDatas)
+                    levelData.RefreshBonus();
+                GM.shopManager.Refresh();
                 break;
             case Data.SummonIndex.golem:
                 RM.AllSummons(RM.defenseA, param[0], plus);
@@ -70,7 +73,7 @@ public class StarBonusManager : MonoBehaviour
                 break;
 
             case Data.SummonIndex.arachne:
-                RM.CostSummons(3, RM.critA, param[0], plus);
+                GM.shopManager.relicDiscount2 += param[0] * plus;
                 break;
             case Data.SummonIndex.darkKnight:
                 RM.bountyHunterM += plus * param[0];

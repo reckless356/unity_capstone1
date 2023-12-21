@@ -71,6 +71,7 @@ public class ShopManager : MonoBehaviour
 
     int[] relicBuyCount = { 0, 0, 0 };
     const float relicCountM = 1.05f; // 한번 살수록 비싸지는 배율
+    public float relicDiscount2 = 0;
     public void Refresh()
     {
         float summonCount = playerSummon.GetSummonCount();
@@ -194,7 +195,7 @@ public class ShopManager : MonoBehaviour
                 }
                 else
                 {
-                    currentPrice *= 1 - RM.relicDiscount;
+                    currentPrice *= (1 - RM.relicDiscount) * (1 - relicDiscount2);
                 }
 
                 if (buyFlag == 0)

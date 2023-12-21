@@ -34,7 +34,7 @@ public class Drops : MonoBehaviour
     float bouncingPowerOrigin = 1.2f;
     float gravity = 0.5f;
 
-    float limitTime = 10f;
+    float limitTime = 5f;
 
     bool isBoucing = false;
 

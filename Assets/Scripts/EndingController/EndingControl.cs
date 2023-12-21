@@ -21,11 +21,11 @@ public class EndingControl : MonoBehaviour
     public int relicNum = 0;
     public int goldNum = 0;
     public int[,] summonList = new int[21, 7];
-    public List<int> commonRelic;
-    public List<int> uncommonRelic;
-    public List<int> rareRelic;
-    public List<int> epicRelic;
-    public List<int> legendryRelic;
+    public List<int> commonRelic = new List<int>();
+    public List<int> uncommonRelic = new List<int>();
+    public List<int> rareRelic = new List<int>();
+    public List<int> epicRelic = new List<int>();
+    public List<int> legendryRelic = new List<int>();
     public int[] relicList = new int[5];
     public Sprite[] summonPortrait = new Sprite[21];
     private Sprite[] enemyPortrait = new Sprite[3];
@@ -67,7 +67,7 @@ public class EndingControl : MonoBehaviour
         }
         for (i = 0; i < 5; i++)
         {
-            relicList[0] = 0;
+            relicList[i] = 0;
         }
         summonPrefab = Resources.Load<GameObject>("SummonListPanel");
         relicPrefab = Resources.Load<GameObject>("RelicPanel");
@@ -100,34 +100,11 @@ public class EndingControl : MonoBehaviour
 
         endingPortrait[0] = Resources.Load<Sprite>("UI/main/Victory");
         endingPortrait[1] = Resources.Load<Sprite>("UI/main/Defeat");
+    }
 
-        /*commonRelic.Add(3); commonRelic.Add(4); commonRelic.Add(6); commonRelic.Add(10);
-        commonRelic.Add(13); commonRelic.Add(16); commonRelic.Add(20); commonRelic.Add(21);
-        commonRelic.Add(23); commonRelic.Add(31); commonRelic.Add(32); commonRelic.Add(38);
-        commonRelic.Add(42); commonRelic.Add(45); commonRelic.Add(46); commonRelic.Add(49);
-        commonRelic.Add(54); commonRelic.Add(59); commonRelic.Add(66); commonRelic.Add(70);
-        commonRelic.Add(73); commonRelic.Add(82); commonRelic.Add(87);
-        uncommonRelic.Add(7); uncommonRelic.Add(8); uncommonRelic.Add(11);
-        uncommonRelic.Add(14); uncommonRelic.Add(17); uncommonRelic.Add(24);
-        uncommonRelic.Add(27); uncommonRelic.Add(28); uncommonRelic.Add(30);
-        uncommonRelic.Add(34); uncommonRelic.Add(35); uncommonRelic.Add(39);
-        uncommonRelic.Add(41); uncommonRelic.Add(43); uncommonRelic.Add(50);
-        uncommonRelic.Add(51); uncommonRelic.Add(55); uncommonRelic.Add(57);
-        uncommonRelic.Add(60); uncommonRelic.Add(64); uncommonRelic.Add(71);
-        uncommonRelic.Add(74); uncommonRelic.Add(75); uncommonRelic.Add(77);
-        uncommonRelic.Add(78); uncommonRelic.Add(79); uncommonRelic.Add(85);
-        rareRelic.Add(5); rareRelic.Add(22); rareRelic.Add(25); rareRelic.Add(26);
-        rareRelic.Add(36); rareRelic.Add(40); rareRelic.Add(47); rareRelic.Add(56);
-        rareRelic.Add(58); rareRelic.Add(61); rareRelic.Add(63); rareRelic.Add(67);
-        rareRelic.Add(81); rareRelic.Add(84); rareRelic.Add(88); rareRelic.Add(89);
-        epicRelic.Add(9); epicRelic.Add(12); epicRelic.Add(15); epicRelic.Add(18);
-        epicRelic.Add(29); epicRelic.Add(33); epicRelic.Add(37); epicRelic.Add(44);
-        epicRelic.Add(48); epicRelic.Add(52); epicRelic.Add(62); epicRelic.Add(65);
-        epicRelic.Add(68); epicRelic.Add(72); epicRelic.Add(76); epicRelic.Add(80);
-        epicRelic.Add(83); epicRelic.Add(86);
-        legendryRelic.Add(19); legendryRelic.Add(53); legendryRelic.Add(69);*/
-
-        for (i = 3; i < 113; i++)
+    public void InitiateRelicList()
+    {
+        for (int i = 3; i < 113; i++)
         {
             switch (GM.data.relicDatas[i].grade)
             {
@@ -354,6 +331,7 @@ public class EndingControl : MonoBehaviour
             }
         }
 
+        if(commonRelic.Count == 0) InitiateRelicList();
         for (i = 0; i < commonRelic.Count; i++)
         {
             if (GM.relicManager.ownedRelic[commonRelic[i]] != 0)
@@ -389,15 +367,19 @@ public class EndingControl : MonoBehaviour
                 relicList[4]++;
             }
         }
+        // print(commonRelic[0]);
+        // print(uncommonRelic[0]);
+        // print(rareRelic[0]);
+
+        // print(relicList[0]);
+        // print(relicList[1]);
+        // print(relicList[2]);
+
         textInRight[1].text = "일반 " + relicList[0].ToString();
         textInRight[2].text = "고급 " + relicList[1].ToString();
         textInRight[3].text = "레어 " + relicList[2].ToString();
         textInRight[4].text = "영웅 " + relicList[3].ToString();
         textInRight[5].text = "전설 " + relicList[4].ToString();
-        for (i = 0; i < 5; i++)
-        {
-            relicList[i] = 0;
-        }
     }
 
     void Update()

@@ -129,9 +129,26 @@ public class RelicDropsSpawner : MonoBehaviour
                 if (!selectedRelics.Contains((int)relicIndex) && !checkFragments) leftRelics.Add((int)relicIndex);
             }
 
-            // leftRelics 리스트에서 하나 랜덤으로 선택
-            randomIndex = Random.Range(0, leftRelics.Count);
-            int randomRelic = leftRelics[randomIndex];
+            int randomRelic = 3;
+            // 만약 풀에 더이상 남아있는 유물이 없다면
+            if (leftRelics.Count == 0)
+            {
+                switch (grade)
+                {
+                    // 일반 유물은 씨앗
+                    case Data.RelicGrade.common: randomRelic = (int)Data.RelicIndex.StrangeSeeds; break;
+                    // 고급 유물은 초록 연금술
+                    case Data.RelicGrade.uncommon: randomRelic = (int)Data.RelicIndex.GreenAlchemy; break;
+                    // 레어 유물은 푸른 연금술
+                    case Data.RelicGrade.rare: randomRelic = (int)Data.RelicIndex.BlueAlchemy; break;
+                }
+            }
+            else
+            {
+                // leftRelics 리스트에서 하나 랜덤으로 선택
+                randomIndex = Random.Range(0, leftRelics.Count);
+                randomRelic = leftRelics[randomIndex];
+            }
 
             selectedRelics.Add(randomRelic);
             numCount++;

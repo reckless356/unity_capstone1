@@ -513,6 +513,7 @@ MonoBehaviour:
   canvas: {fileID: 3932081074474884399}
   mainCanvas: {fileID: 0}
   popUp: {fileID: 7194018960685157613}
+  optionCanvas: {fileID: 0}
   star0: {fileID: 2100000, guid: 18fc6f86b5e6f6843abacefb557acc70, type: 2}
   star1: {fileID: 2100000, guid: 477327c894c179c40919586897da9474, type: 2}
   star2: {fileID: 2100000, guid: 19f6331afa7951148a6518b64df91d0a, type: 2}
@@ -1549,6 +1550,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3240160183969637966}
     m_Modifications:
+    - target: {fileID: 957369428658894868, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: tempY
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2395478127882463985, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: tempY
+      value: -15
+      objectReference: {fileID: 0}
     - target: {fileID: 2859665931864865671, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1635,7 +1644,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8040913514304249737, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_Spacing
-      value: 15
+      value: 7.5
       objectReference: {fileID: 0}
     - target: {fileID: 8040913514304249737, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_Padding.m_Bottom
@@ -1644,6 +1653,10 @@ PrefabInstance:
     - target: {fileID: 8040913514304249737, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
       propertyPath: m_ReverseArrangement
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8838155679514303270, guid: c1835f5319cb84e4bb0e12fd5aae60df, type: 3}
+      propertyPath: tempY
+      value: -15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

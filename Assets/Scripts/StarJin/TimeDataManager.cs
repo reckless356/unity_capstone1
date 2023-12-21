@@ -141,7 +141,7 @@ public class TimeDataManager : MonoBehaviour
         {
             data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM * difficulties[difficultSelect]);
             data.enemyStats[i].defense = (int)Math.Round(defense * data.enemyStats[i].defenseM * difficulties[difficultSelect]);
-            data.enemyStats[i].damage = (int)Math.Round(damage * data.enemyStats[i].damageM * difficulties[difficultSelect]);
+            data.enemyStats[i].damage = (int)Math.Round(damage * data.enemyStats[i].damageM);
             if (data.enemyStats[i].damage < 1) data.enemyStats[i].damage = 1;
             data.enemyStats[i].gold = (float)dropGold;
 
@@ -162,10 +162,23 @@ public class TimeDataManager : MonoBehaviour
         {
             data.enemyStats[i].originHp = Mathf.RoundToInt(data.enemyStats[i].originHp * difficulties[difficultSelect]);
             data.enemyStats[i].defense = Mathf.RoundToInt(data.enemyStats[i].defense * difficulties[difficultSelect]);
-            data.enemyStats[i].damage = Mathf.RoundToInt(data.enemyStats[i].damage * difficulties[difficultSelect]);
             data.enemyStats[i].weightM = data.enemyStats[i].weightM * difficulties[difficultSelect];
         }
         goldToDPS30m *= Math.Pow(difficulties[difficultSelect], difficultToDPS);
+    }
+
+    // 적의 공격력은 그대로지만 플레이어, 소환수의 체력이 줄어들음
+    void SetHpDifficulty()
+    {
+        GM.playerData.RelicRefreshPlayerStat();
+        for (int i = 0; i < Data.summonIndexCount; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                data.summonDatas[i].star[j].statOrigin.hp = Mathf.RoundToInt(data.summonDatas[i].star[j].statOrigin.hp / difficulties[difficultSelect]);
+                data.summonDatas[i].star[j].ReFreshStat();
+            }
+        }
     }
 
     public IEnumerator DataCaluateTimer()
@@ -173,6 +186,7 @@ public class TimeDataManager : MonoBehaviour
         GM.playerData.gold = initGold;
         GM.shopManager.Refresh();
         SetBossDifficulty();
+        SetHpDifficulty();
 
         // 최대 40분까지
         while (sec < 2400)

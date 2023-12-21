@@ -3829,25 +3829,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1030583770007580103, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
-      propertyPath: tempY
-      value: -15
-      objectReference: {fileID: 0}
-    - target: {fileID: 2466405502208933666, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
-      propertyPath: tempY
-      value: -15
-      objectReference: {fileID: 0}
     - target: {fileID: 2925076485039092892, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
       propertyPath: m_Name
       value: InfoCanvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 7823610360004577882, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
-      propertyPath: m_Spacing
-      value: 7.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7823610360004577882, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
-      propertyPath: m_ReverseArrangement
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8152668547609660567, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
       propertyPath: m_Pivot.x
@@ -3941,10 +3925,6 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 793124982}
-    - target: {fileID: 8764976659994545909, guid: e4b6ec62204f74c44a6d0b314913c4af, type: 3}
-      propertyPath: tempY
-      value: -15
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4421,10 +4401,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2157352993776263600, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 80
-      objectReference: {fileID: 0}
     - target: {fileID: 4603485311434968090, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
       propertyPath: m_Camera
       value: 
@@ -4512,22 +4488,6 @@ PrefabInstance:
     - target: {fileID: 5725711757101332590, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
       propertyPath: m_Name
       value: EndingCanvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 7151594001504454764, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_fontSize
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 7151594001504454764, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 7151594001504454764, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_enableWordWrapping
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8065663776547067931, guid: 9e74b455a6da7344f8c4ee37dbf942f9, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

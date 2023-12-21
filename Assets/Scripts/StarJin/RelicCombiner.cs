@@ -104,12 +104,12 @@ public class RelicCombiner : MonoBehaviour
             yield return new WaitForSeconds(lifeTimes[(int)grade] * 0.5f);
 
             float fadeDuration = lifeTimes[(int)grade] * 0.5f;
-            float fadeTick = 0.01f / fadeDuration;
+            float fadeTick = 0.02f / fadeDuration;
             for (float f = 1; f >= 0; f -= fadeTick)
             {
                 color.a = f;
                 relicImages[result].color = color;
-                yield return new WaitForSeconds(0.01f);
+                yield return new WaitForSeconds(0.02f);
             }
             color.a = 0;
             relicImages[result].color = color;
