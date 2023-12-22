@@ -177,7 +177,8 @@ public class Enemy : Entity
             berserkSpeed = Mathf.Pow(myBerserk, Mathf.Pow(sec, 2) / berserkTime);
 
             yield return Util.wait1sec;
-            sec++;
+            if (GM.playerSummon.combatBoss == null)
+                sec++;
         }
 
         // 사망시 초기화
@@ -210,7 +211,7 @@ public class Enemy : Entity
         {
             if (!isMoving)
                 SetIsMoving(true);
-            Util.MoveToDirection(rb, direction, moveSpeed * speedMultiplier);
+            Util.MoveToDirection(rb, direction, moveSpeed * speedMultiplier * berserkSpeed);
         }
     }
 

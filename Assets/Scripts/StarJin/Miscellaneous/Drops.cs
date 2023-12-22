@@ -136,6 +136,7 @@ public class Drops : MonoBehaviour
         targetMagnet = _transform;
     }
 
+    const float coinLimitTime = 5;
     public void InitiateCoin(float _groundDistance, int gold, float radiusX, float radiusY)
     {
         GM = GameManager.instance;
@@ -153,7 +154,7 @@ public class Drops : MonoBehaviour
         rb.velocity = new Vector2(randomX, randomY);
 
         groundPos = transform.position.y - _groundDistance;
-        limitTime = Time.time + 10f;
+        limitTime = Time.time + coinLimitTime;
     }
 
     public void InitiateRelic(float _groundDistance, int index, float radiusX, float radiusY)
@@ -166,6 +167,6 @@ public class Drops : MonoBehaviour
         rb.velocity = new Vector2(randomX, randomY);
 
         groundPos = transform.position.y - _groundDistance;
-        limitTime = Time.time + 10f;
+        limitTime = Time.time + coinLimitTime;
     }
 }
