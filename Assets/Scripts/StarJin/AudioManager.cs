@@ -4,10 +4,13 @@ using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
+    public int isPlaying = -1;
+
     [Header("#BGM")]
     public AudioClip[] bgmClip;
     public float bgmVolume;
-    AudioSource bgmPlayer;
+    public int bgmchannels;
+    AudioSource[] bgmPlayers;
     AudioHighPassFilter bgmFilter;
 
     [Header("#SFX")]
@@ -36,20 +39,24 @@ public class AudioManager : MonoBehaviour
 
     void Initiate()
     {
+        int i;
         GameObject bgmObject = new GameObject("BgmPlayer");
         bgmObject.transform.SetParent(this.transform);
-        bgmPlayer = bgmObject.AddComponent<AudioSource>();
-        bgmPlayer.playOnAwake = false;
-        bgmPlayer.loop = true;
-        bgmPlayer.volume = bgmVolume;
-        //bgmPlayer.clip = bgmClip[0];
+        bgmPlayers = new AudioSource[bgmchannels];
+        for(i=0;i<bgmchannels;i++) {
+            bgmPlayers[i] = bgmObject.AddComponent<AudioSource>();
+            bgmPlayers[i].playOnAwake = false;
+            bgmPlayers[i].loop = true;
+            bgmPlayers[i].volume = bgmVolume;
+            bgmPlayers[i].clip = bgmClip[i];
+        }
         bgmFilter = Camera.main.GetComponent<AudioHighPassFilter>();
 
         GameObject sfxObject = new GameObject("SfxPlayer");
         sfxObject.transform.SetParent(this.transform);
         sfxPlayers = new AudioSource[channels];
 
-        for (int i = 0; i < channels; i++)
+        for (i = 0; i < channels; i++)
         {
             sfxPlayers[i] = sfxObject.AddComponent<AudioSource>();
             sfxPlayers[i].playOnAwake = false;
@@ -62,7 +69,10 @@ public class AudioManager : MonoBehaviour
     public void SetBGMVolume(float volume)
     {
         float adjust = volume * 0.1f;
-        bgmPlayer.volume = adjust;
+        for (int i = 0; i < bgmchannels; i++)
+        {
+            bgmPlayers[i].volume = adjust;
+        }
     }
 
     // 0 ~ 1 사이의 volume 필요
@@ -75,12 +85,18 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void PlayBgm(bool isPlay)
+    public void PlayBgm(BGM bgm)
     {
-        if (isPlay)
-            bgmPlayer.Play();
-        else
-            bgmPlayer.Stop();
+        Debug.Log(isPlaying);
+        Debug.Log((int)bgm);
+        if (isPlaying < 0) {
+            bgmPlayers[(int)bgm].Play();
+        }
+        else {
+            bgmPlayers[isPlaying].Stop();
+            bgmPlayers[(int)bgm].Play();
+        }
+        isPlaying = (int)bgm;
     }
 
     public void FilterBgm(bool isFilter)

@@ -147,7 +147,7 @@ public class EndingControl : MonoBehaviour
             {
                 endingScreenImage.sprite = endingPortrait[1];
             }
-
+            GM.audioManager.PlayBgm(AudioManager.BGM.endingScreenBGM);
             StartCoroutine(EndingScreenOpen());
             SetEnding();
         }
