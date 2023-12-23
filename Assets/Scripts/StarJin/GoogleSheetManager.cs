@@ -370,6 +370,7 @@ public class GoogleSheetManager : MonoBehaviour
     {
         TimeDataManager t = GM.timeDataManager;
         PlayerData p = GM.playerData;
+        ShopManager s = GM.shopManager;
         string[] rows = tsv.Split('\n');
 
         int i = 0;
@@ -403,6 +404,7 @@ public class GoogleSheetManager : MonoBehaviour
         t.difficulties[0] = float.Parse(rows[i++].Split('\t')[1]);
         t.difficulties[1] = float.Parse(rows[i++].Split('\t')[1]);
         t.difficulties[2] = float.Parse(rows[i++].Split('\t')[1]);
+        s.relicCountM = float.Parse(rows[i++].Split('\t')[1]);
     }
 }
 

@@ -9,7 +9,8 @@ public class MainScreen : MonoBehaviour
     public CanvasGroup mainCanvas;
     public GameObject canvas;
     public CanvasGroup blackScreen;
-    public Button startButton, optionButton, exitButton;
+    public Button startButton, optionButton, patchNoteButton, exitButton;
+    public GameObject patchNotePanel;
     public Button[] difficultButton = new Button[3];
     public GameObject difficultPanel;
     GameManager GM;
@@ -23,9 +24,11 @@ public class MainScreen : MonoBehaviour
         GM.gameStopManager.AddStopUI();
         startButton.onClick.AddListener(() => OnStartButtonClick());
         optionButton.onClick.AddListener(() => OnOptionButtonClick());
+        patchNoteButton.onClick.AddListener(() => OnPatchNoteButtonClick());
         exitButton.onClick.AddListener(() => OnExitButtonClick());
         startButton.interactable = false;
         optionButton.interactable = false;
+        patchNoteButton.interactable = false;
         exitButton.interactable = false;
 
         for (int i = 0; i < 3; i++)
@@ -47,6 +50,7 @@ public class MainScreen : MonoBehaviour
         }
         startButton.interactable = true;
         optionButton.interactable = true;
+        patchNoteButton.interactable = true;
         exitButton.interactable = true;
         flag = 0;
     }
@@ -90,4 +94,8 @@ public class MainScreen : MonoBehaviour
         StartCoroutine(FadeOut2());
     }
 
+    public void OnPatchNoteButtonClick()
+    {
+        patchNotePanel.SetActive(true);
+    }
 }

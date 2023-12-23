@@ -32,7 +32,7 @@ public class ListControl : MonoBehaviour
     public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[8];
     public Image summonImage;
 
-    public StarBonusDisplay starBonusDisplay;
+    public StarBonusDisplay[] starBonusDisplay;
 
     GameManager GM;
     PlayerData playerData;
@@ -388,11 +388,11 @@ public class ListControl : MonoBehaviour
     public void DisplayStarBonus(int index)
     {
         Vector3 buttonWorldPos = listPanel[index].transform.position;
-        if (starBonusDisplay.isDisplaying)
+        if (starBonusDisplay[index].isDisplaying)
         {
-            starBonusDisplay.StopAllCoroutines();
+            starBonusDisplay[index].StopAllCoroutines();
         }
-        starBonusDisplay.StartCoroutine(starBonusDisplay.DisplayStarBonus(buttonWorldPos, index, summonList[index, 2].Count));
+        starBonusDisplay[index].StartCoroutine(starBonusDisplay[index].DisplayStarBonus(buttonWorldPos, index, summonList[index, 2].Count));
     }
 
     public void SellUnit(int i, int j)

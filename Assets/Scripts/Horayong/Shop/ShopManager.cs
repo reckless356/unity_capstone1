@@ -70,7 +70,7 @@ public class ShopManager : MonoBehaviour
     }
 
     int[] relicBuyCount = { 0, 0, 0 };
-    const float relicCountM = 1.05f; // 한번 살수록 비싸지는 배율
+    public float relicCountM = 1.05f; // 한번 살수록 비싸지는 배율
     public float relicDiscount2 = 0;
     public void Refresh()
     {

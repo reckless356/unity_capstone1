@@ -14,10 +14,10 @@ public class StarBonusDisplay : MonoBehaviour
         GM = GameManager.instance;
     }
 
-    const float fadeTick = 0.02f;
-    const float displayDuration = 1;
     const float startAlpha = 1;
-    float fadeDuration = 1;
+    const float fadeTick = 0.04f;
+    const float displayDuration = 2;
+    const float fadeDuration = 2;
     public bool isDisplaying = false;
     public IEnumerator DisplayStarBonus(Vector3 listPos, int summonIndex, int _starNum)
     {
