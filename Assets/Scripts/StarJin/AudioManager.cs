@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,19 +6,20 @@ using UnityEngine;
 public class AudioManager : MonoBehaviour
 {
     public int isPlaying = -1;
+    public int optionSelect = 0;
 
     [Header("#BGM")]
     public AudioClip[] bgmClip;
     public float bgmVolume;
     public int bgmchannels;
-    AudioSource[] bgmPlayers;
+    public AudioSource[] bgmPlayers;
     AudioHighPassFilter bgmFilter;
 
     [Header("#SFX")]
     public AudioClip[] sfxClip;
     public float sfxVolume;
     public int channels;
-    AudioSource[] sfxPlayers;
+    public AudioSource[] sfxPlayers;
     int channelIndex;
 
     public enum BGM
@@ -43,7 +45,8 @@ public class AudioManager : MonoBehaviour
         GameObject bgmObject = new GameObject("BgmPlayer");
         bgmObject.transform.SetParent(this.transform);
         bgmPlayers = new AudioSource[bgmchannels];
-        for(i=0;i<bgmchannels;i++) {
+        for (i = 0; i < bgmchannels; i++)
+        {
             bgmPlayers[i] = bgmObject.AddComponent<AudioSource>();
             bgmPlayers[i].playOnAwake = false;
             bgmPlayers[i].loop = true;
@@ -87,14 +90,17 @@ public class AudioManager : MonoBehaviour
 
     public void PlayBgm(BGM bgm)
     {
-        Debug.Log(isPlaying);
-        Debug.Log((int)bgm);
-        if (isPlaying < 0) {
-            bgmPlayers[(int)bgm].Play();
-        }
-        else {
-            bgmPlayers[isPlaying].Stop();
-            bgmPlayers[(int)bgm].Play();
+        if (optionSelect == 0)
+        {
+            if (isPlaying < 0)
+            {
+                bgmPlayers[(int)bgm].Play();
+            }
+            else
+            {
+                bgmPlayers[isPlaying].Stop();
+                bgmPlayers[(int)bgm].Play();
+            }
         }
         isPlaying = (int)bgm;
     }
