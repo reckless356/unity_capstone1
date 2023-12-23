@@ -219,7 +219,7 @@ public class Entity : MonoBehaviour
             }
         }
         // 적(네임드)는 berserkSpeed를 참조
-        else if(isNamed)
+        else if (isNamed)
         {
             // 아직 AnimSpeed에 반영이 안되었다면
             if (berserkSpeed != prevAttackSpeedM)
@@ -365,6 +365,13 @@ public class Entity : MonoBehaviour
             float resist = -0.5f * (x - 1) * (x - 1) + 1;
             realDamage = Mathf.RoundToInt(realDamage * resist);
             if (realDamage < 1) realDamage = 1;
+
+            // 실제 데미지가 플레이어의 체력 50%보다 강한 적에게 한방 컷 방지, 단 체력이 40% 이하면 발동하지 않고 사망
+            if (realDamage > maxHp * 0.5f && realDamage >= curHp && ((float)curHp / maxHp) > 0.4f)
+            {
+                // 체력이 최소 10%가 남게
+                realDamage = (int)Mathf.Round(curHp * 0.9f);
+            }
         }
 
         curHp -= realDamage;

@@ -32,6 +32,8 @@ public class ListControl : MonoBehaviour
     public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[8];
     public Image summonImage;
 
+    public StarBonusDisplay starBonusDisplay;
+
     GameManager GM;
     PlayerData playerData;
     PlayerSummon playerSummon;
@@ -350,7 +352,7 @@ public class ListControl : MonoBehaviour
 
     public void UpgradeUnit(int i, int j)
     {
-        if (buttonX == i && buttonY == j && summonList[i, j].Count == 3)
+        if (buttonX == i && buttonY == j && summonList[i, j].Count >= 3)
         {
             buttonX = -1;
             buttonY = -1;
@@ -370,17 +372,27 @@ public class ListControl : MonoBehaviour
         GM.endingControl.upgradeNum++;
         GM.endingControl.summonList[i, j + 1]++;
 
-        if (isPayback && j == 1)
-        {
-            player.PaybackCoin(Mathf.RoundToInt(upgradeSummon.boughtPrice * paybackPercent));
-        }
-
         if (GM.relicManager.rebirthFlag != 0) GM.relicManager.Rebirth((Data.SummonIndex)i, j);
 
-        if (flagThree && j == 1)
+        // 3성이 조합 되었다면
+        if (j == 1)
         {
-            UpdateThree();
+            if (flagThree) UpdateThree();
+
+            if (isPayback) player.PaybackCoin(Mathf.RoundToInt(upgradeSummon.boughtPrice * paybackPercent));
+
+            DisplayStarBonus(i);
         }
+    }
+
+    public void DisplayStarBonus(int index)
+    {
+        Vector3 buttonWorldPos = listPanel[index].transform.position;
+        if (starBonusDisplay.isDisplaying)
+        {
+            starBonusDisplay.StopAllCoroutines();
+        }
+        starBonusDisplay.StartCoroutine(starBonusDisplay.DisplayStarBonus(buttonWorldPos, index, summonList[index, 2].Count));
     }
 
     public void SellUnit(int i, int j)
@@ -394,7 +406,7 @@ public class ListControl : MonoBehaviour
     {
         summonList[i, j].Add(summon);
         GM.endingControl.summonList[i, j]++;
-        if (summonList[i, j].Count == 3 && j == 0)
+        if (summonList[i, j].Count >= 3 && j == 0)
         {
             UpgradeUnit(i, j);
         }

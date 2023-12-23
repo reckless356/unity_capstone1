@@ -20,12 +20,14 @@ public class SetSummonPopUp : MonoBehaviour
         portrait.sprite = GM.shopManager.summonSprite[index];
         summonName.text = GM.data.summonDatas[index].star[0].name;
         summonInfo.text = GM.data.summonDatas[index].star[0].info.Replace("\\n", "\n");
-        summonInfo2.text = GM.data.summonDatas[index].star[0].starBonus;
+        summonInfo2.text = GM.data.summonDatas[index].star[0].starBonus.Replace("\\n", "\n");
         hp.text = GM.data.summonDatas[index].star[0].hp.ToString();
         defense.text = GM.data.summonDatas[index].star[0].defense.ToString();
         attack.text = GM.data.summonDatas[index].star[0].damage.ToString();
         atkSpeed.text = attackSpeedF.ToString();
         speed.text = GM.data.summonDatas[index].star[0].moveSpeed.ToString("F2");
-        critical.text = GM.data.summonDatas[index].star[0].crit.ToString();
+        var _crit = GM.data.summonDatas[index].star[0].crit;
+        if (_crit < 0) _crit = 0;
+        critical.text = _crit.ToString();
     }
 }

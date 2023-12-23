@@ -234,7 +234,7 @@ public class PlayerSummon : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
-        if (listControl.summonList[(int)index, nextStar].Count == 3 && nextStar == 1)
+        if (listControl.summonList[(int)index, nextStar].Count >= 3 && nextStar == 1)
         {
             listControl.UpgradeUnit((int)index, nextStar);
             listControl.AddButton((int)index);

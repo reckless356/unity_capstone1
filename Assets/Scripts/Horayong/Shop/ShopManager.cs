@@ -372,7 +372,7 @@ public class ShopManager : MonoBehaviour
                 }
                 else
                 {
-                    GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21));
+                    GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21), true);
                     if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.common) relicBuyCount[0]++;
                     if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.uncommon) relicBuyCount[1]++;
                     if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.rare) relicBuyCount[2]++;

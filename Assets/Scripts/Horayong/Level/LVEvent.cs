@@ -137,7 +137,7 @@ public class LVEvent : MonoBehaviour
 
     public void OnButtonClick(int buttonIndex)
     {
-        relicManager.GetRelic((Data.RelicIndex)relicIndex[buttonIndex]);
+        relicManager.GetRelic((Data.RelicIndex)relicIndex[buttonIndex], true);
         canvas.SetActive(!canvas.activeSelf);
         for (int i = 0; i < 6; i++)
         {

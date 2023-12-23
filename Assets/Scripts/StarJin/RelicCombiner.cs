@@ -52,7 +52,7 @@ public class RelicCombiner : MonoBehaviour
 
         // 조합 유물을 얻는다, 파편 조합시에는 패스
         if ((Data.RelicIndex)formula[formula.Count - 1] != Data.RelicIndex.CompletedRelic)
-            GM.relicManager.GetRelic((Data.RelicIndex)formula[formula.Count - 1], true);
+            GM.relicManager.GetRelic((Data.RelicIndex)formula[formula.Count - 1], true, true);
         else
             grade = GM.data.relicDatas[indexes[0]].grade;
     }

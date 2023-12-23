@@ -19,7 +19,7 @@ public class ContextTester : MonoBehaviour
     [ContextMenu("GetRelic")]
     public void GetRelic()
     {
-        GM.relicManager.GetRelic(relicIndex);
+        GM.relicManager.GetRelic(relicIndex, true);
     }
 
     public int showMeTheMoney;

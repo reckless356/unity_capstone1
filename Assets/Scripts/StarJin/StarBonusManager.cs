@@ -43,18 +43,16 @@ public class StarBonusManager : MonoBehaviour
                 break;
 
             case Data.SummonIndex.ghostWolf:
-                RM.SpecificSummons((int)Data.SummonIndex.goblin, RM.critDamageA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.slime, RM.critDamageA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.bat, RM.critDamageA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.ghostWolf, RM.critDamageA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.huntress, RM.critDamageA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.darkKnight, RM.critDamageA, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.goblin, RM.damageM, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.slime, RM.damageM, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.bat, RM.damageM, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.ghostWolf, RM.damageM, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.huntress, RM.damageM, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.darkKnight, RM.damageM, param[0], plus);
                 break;
             case Data.SummonIndex.groundFrog:
-                GM.data.levelDataBonus.maxSummonA += (int)param[0] * plus;
-                foreach (var levelData in GM.data.levelDatas)
-                    levelData.RefreshBonus();
-                GM.shopManager.Refresh();
+                RM.AllSummons(RM.critA, param[0], -plus);
+                RM.AllSummons(RM.critDamageA, param[1], plus);
                 break;
             case Data.SummonIndex.golem:
                 RM.AllSummons(RM.defenseA, param[0], plus);
@@ -93,7 +91,7 @@ public class StarBonusManager : MonoBehaviour
                 break;
 
             case Data.SummonIndex.rhinoTroll:
-                RM.TypeSummons(Data.SummonType.melee, RM.critDamageA, param[0], plus);
+                RM.TypeSummons(Data.SummonType.melee, RM.attackSpeedM, param[0], plus);
                 break;
             case Data.SummonIndex.mage:
                 RM.SpecificSummons((int)Data.SummonIndex.mage, RM.prjoectileA, param[0], plus);

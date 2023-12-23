@@ -64,18 +64,19 @@ public partial class RelicManager : MonoBehaviour
 
     IEnumerator GetRelicAlchemy(Data.RelicIndex index)
     {
-        GetRelic(index);
+        GetRelic(index, true);
         for (int i = 0; i < 5; i++)
             yield return null;
-        GetRelic(index);
+        GetRelic(index, true);
     }
 
-    public void GetRelic(Data.RelicIndex index, bool get = true)
+    public void GetRelic(Data.RelicIndex index, bool get, bool isCombined = false)
     {
         if (get)
         {
-            // 먹었다면 드랍 풀에서 1개 제거, 파편 제외
-            if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments && index != Data.RelicIndex.BlueRelicsFragments)
+            // 먹었다면 드랍 풀에서 1개 제거, 파편 제외, 조합으로 얻어진 유물 제외
+            if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments 
+            && index != Data.RelicIndex.BlueRelicsFragments && !isCombined)
                 GM.relicDropsSpawner.RemoveToPool(index);
 
             ownedRelic[(int)index] += 1;
@@ -769,7 +770,7 @@ public partial class RelicManager : MonoBehaviour
                 GM.timeDataManager.moreHp += param[8] * plus;
                 GM.timeDataManager.moreSpawn += param[9] * plus;
                 GM.timeDataManager.moreDMGDEF += param[10] * plus;
-                // GM.enemyDataManager.moreGold += 1d * plus; 대신 피묻은 동전
+                GM.timeDataManager.moreGold += param[11] * plus;
 
                 if (get)
                 {

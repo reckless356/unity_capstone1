@@ -211,6 +211,7 @@ public class Data : MonoBehaviour
         public string name;
         public string info;
         public string starBonus;
+        public string starBonus2;
         public List<float> param;
 
         // 스탯 보너스 적용 가능한 목록

@@ -105,9 +105,11 @@ public class ButtonOver : MonoBehaviour
             listControl.textInChild[4].text = data.summonDatas[index].star[star].damage.ToString();
             listControl.textInChild[5].text = attackSpeedF.ToString();
             listControl.textInChild[6].text = data.summonDatas[index].star[star].moveSpeed.ToString("F2");
-            listControl.textInChild[7].text = data.summonDatas[index].star[star].crit.ToString();
+            var _crit = data.summonDatas[index].star[star].crit;
+            if (_crit < 0) _crit = 0;
+            listControl.textInChild[7].text = _crit.ToString();
             listControl.textInChild[8].text = data.summonDatas[index].star[star].info.Replace("\\n", "\n");
-            listControl.textInChild[9].text = data.summonDatas[index].star[star].starBonus;
+            listControl.textInChild[9].text = data.summonDatas[index].star[star].starBonus.Replace("\\n", "\n");
             if (star == 2) listControl.SetStarBonus(true);
             else listControl.SetStarBonus(false);
 
@@ -131,6 +133,9 @@ public class ButtonOver : MonoBehaviour
 
             var sellSummon = listControl.summonList[index, star][0];
             listControl.DisplaySellIcon(true, Mathf.RoundToInt(sellSummon.boughtPrice * listControl.sellPercent), buttonWorldPos);
+
+            if (star == 2)
+                listControl.DisplayStarBonus(index);
         }
     }
     const float infoDistance = 5;
