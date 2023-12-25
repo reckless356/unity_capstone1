@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     public ListControl listControl;
     public ButtonOver buttonOver;
     public ButtonClicked buttonClicked;
+    public SoundButtonClicked soundButtonClicked;
     public OptionControl optionControl;
     public OptionSoundControl optionSControl;
     public TimerManager timerManager;

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class GetRelicAnimation : MonoBehaviour
@@ -13,7 +14,26 @@ public class GetRelicAnimation : MonoBehaviour
     void Start()
     {
         GM = GameManager.instance;
+        RegisterClickEvent();
     }
+
+    private void RegisterClickEvent()
+    {
+        EventTrigger trigger = gameObject.AddComponent<EventTrigger>();
+
+        EventTrigger.Entry clickEntry = new EventTrigger.Entry();
+        clickEntry.eventID = EventTriggerType.PointerClick;
+        clickEntry.callback.AddListener((data) => { OnClick((PointerEventData)data); });
+
+        trigger.triggers.Add(clickEntry);
+    }
+
+    public void OnClick(PointerEventData data)
+    {
+        GM.getRelicEffect.destroyFlag = true;
+    }
+
+    
 
     const int tick = 2;
     public IEnumerator Animation()
@@ -32,10 +52,15 @@ public class GetRelicAnimation : MonoBehaviour
                 curImage.anchoredPosition -= new Vector2(3.2f * tick, 0f);
             }
             else if (flag == 100 / tick)
-            {
+            {   
+                GM.getRelicEffect.destroyFlag = false;
                 while (flag2 < time)
                 {
-                    yield return new WaitForSeconds(1.0f);
+                    if(GM.getRelicEffect.destroyFlag == true){
+                        GM.getRelicEffect.destroyFlag = false;
+                        break;
+                    }
+                    yield return new WaitForSeconds(0.5f);
                     flag2++;
                 }
             }

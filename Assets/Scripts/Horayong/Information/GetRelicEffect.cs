@@ -11,6 +11,7 @@ public class GetRelicEffect : MonoBehaviour
     public Transform parent;
     public GameObject relicpanel;
     public Queue<GetRelicAnimation> myQueue = new Queue<GetRelicAnimation>();
+    public bool destroyFlag = false;
 
     GameManager GM;
     void Start()

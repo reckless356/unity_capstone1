@@ -39,6 +39,7 @@ public class MainScreen : MonoBehaviour
     }
 
     public IEnumerator FadeOut1(){
+        GM.audioManager.PlayBgm(AudioManager.BGM.mainScreenBGM);
         float screenAlpha = 1.0f;
         while (flag < 1){
             yield return new WaitForSecondsRealtime(0.01f);
@@ -90,6 +91,7 @@ public class MainScreen : MonoBehaviour
 
     public void OnDifficultButtonClick(int difficult)
     {
+        GM.audioManager.PlayBgm(AudioManager.BGM.ingameBGM);
         GM.timeDataManager.difficultSelect = difficult;
         StartCoroutine(FadeOut2());
     }

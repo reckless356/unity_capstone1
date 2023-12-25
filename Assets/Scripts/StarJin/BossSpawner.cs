@@ -34,6 +34,7 @@ public class BossSpawner : MonoBehaviour
 
     public void EliteKilled()
     {
+        GM.audioManager.PlayBgm(AudioManager.BGM.ingameBGM);
         curElites--;
         leftTime /= 2;
 
@@ -43,6 +44,7 @@ public class BossSpawner : MonoBehaviour
 
     public void BossKilled()
     {
+        GM.audioManager.PlayBgm(AudioManager.BGM.ingameBGM);
         GM.timerManager.isBossOn = false;
     }
 
@@ -92,6 +94,8 @@ public class BossSpawner : MonoBehaviour
         Vector3 spawnPos = GM.playerPos;
         spawnPos.y += GM.enemySpawner.spawnRadius * GM.camMultiplier * 0.4f;
 
+        GM.audioManager.PlayBgm((AudioManager.BGM) bossIndex+4);
+
         SpawnBossElite(bossIndex, spawnPos);
     }
 
@@ -134,6 +138,10 @@ public class BossSpawner : MonoBehaviour
                 if (dot < dotThreshold && newSqrD * 0.8f > lastSqrD) break;
             }
             // if (count > 40) print("Too many Elite ReCaculate");
+        }
+
+        if (GM.audioManager.isPlaying != (int)AudioManager.BGM.eliteBGM) {
+            GM.audioManager.PlayBgm(AudioManager.BGM.eliteBGM);
         }
 
         SpawnBossElite(eliteIndex + Data.bossIndexCount, spawnPos);
