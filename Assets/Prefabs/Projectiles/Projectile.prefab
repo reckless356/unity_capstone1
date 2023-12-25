@@ -49,8 +49,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attackArea: {fileID: 2344012661393553708}
   anim: {fileID: 1359954530059691406}
+  childSprite: {fileID: 1374538568823335211}
+  circleCollider2D: {fileID: 5656002821839383745}
+  summon: {fileID: 0}
+  summonIndex: 0
   damage: 1
   power: 0.5
+  crit: 0
+  critDamage: 200
 --- !u!58 &5656002821839383745
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -272,5 +278,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b77bcb9d6e79aa4f967ef5d92419de4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sr: {fileID: 0}
+  parentTF: {fileID: 0}
   radius: 0.5
   maxColliders: 0

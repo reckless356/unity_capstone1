@@ -252,6 +252,7 @@ public class PlayerSummon : MonoBehaviour
     public float camVar = -6;
     public float camMul = 1.5f;
     public float camPow = 0.3f;
+    const float timeMax = 1.5f;
     void RefreshInfos(Summon summon)
     {
         CalculateSummonRadius();
@@ -259,7 +260,10 @@ public class PlayerSummon : MonoBehaviour
         foreach (var _summon in summons)
             _summon.RePosition(summon.stat.type);
         startValue = camTransform.position.z;
-        endValue = camVar - Mathf.Pow(summons.Count, camPow) * camMul;
+
+        // 시간에 따라 카메라 거리 멀어짐
+        float timeDistance = (float)GM.timerManager.curTime / 1800 * timeMax;
+        endValue = camVar - Mathf.Pow(summons.Count, camPow) * camMul - timeDistance;
         currentTime = 0;
     }
 

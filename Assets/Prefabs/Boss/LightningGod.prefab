@@ -142,7 +142,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 5794445a5ae72694fb085b7287233339, type: 3}
     - target: {fileID: 5498368795899887213, guid: 3243a69b5a35344469455d58d17facbd, type: 3}
       propertyPath: m_Radius
-      value: 6.2
+      value: 5.7
       objectReference: {fileID: 0}
     - target: {fileID: 6328632329600112931, guid: 3243a69b5a35344469455d58d17facbd, type: 3}
       propertyPath: m_LocalScale.x

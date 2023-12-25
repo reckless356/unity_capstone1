@@ -10,9 +10,12 @@ public class Projectile : MonoBehaviour
         arrow, bubble, demonBall, fireBall, magic1, magic2, spore
     }
 
+    GameManager GM;
+
     public AttackArea attackArea;
     public Animator anim;
-    Transform childSprite;
+    public Transform childSprite;
+    public CircleCollider2D circleCollider2D;
 
     public Summon summon; // 이 투사체를 발사한 소환수
     public Data.SummonIndex summonIndex; // 이 투사체를 발사한 소환수 인덱스
@@ -24,10 +27,7 @@ public class Projectile : MonoBehaviour
     Vector3 direction;
     float initialTime;
 
-    bool isExploded = false;
-
     // 폭발 투사체
-    float explosionRadius;
     int multi;
     LayerMask enemyLayer;
 
@@ -37,33 +37,44 @@ public class Projectile : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
-        childSprite = transform.Find("Sprite");
+        GM = GameManager.instance;
         enemyLayer = LayerMask.GetMask("Enemy");
     }
 
-    // Update is called once per frame
+    const float deleteTime = 8;
     void Update()
     {
         // 주어진 방향과 속도로 등속 운동
         transform.Translate(speed * Time.deltaTime * direction);
 
-        // 10초 동안 유지되면 삭제
-        if (Time.time - initialTime > 10f)
+        // 8초 동안 유지되면 삭제
+        if (Time.time - initialTime > deleteTime)
         {
             gameObject.SetActive(false);
         }
     }
-    
-    private void OnEnable() {
-        anim.Play("Move");
-        isExploded = false;
+
+    bool animOptimized = false;
+    private void OnEnable()
+    {
+        // 25분부터 투사체 애니메이션은 중지
+        if (!animOptimized && GM.timerManager.curTime > 1500)
+        {
+            animOptimized = true;
+            anim.enabled = false;
+        }
+
+        if (!animOptimized) anim.Play("Move");
+
+        circleCollider2D.enabled = true;
     }
 
     // 적에게 부딪혔을 때
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Enemy") || isExploded) return;
+        if (!other.CompareTag("Enemy")) return;
 
+        circleCollider2D.enabled = false;
         switch (projectileType)
         {
             case ProjectileType.normal:
@@ -86,13 +97,16 @@ public class Projectile : MonoBehaviour
 
     IEnumerator Explode()
     {
-        anim.SetTrigger("Explosion");
         direction = Vector3.zero;
-        isExploded = true;
-        while (!anim.GetCurrentAnimatorStateInfo(0).IsName("Explo")
-            || (anim.GetCurrentAnimatorStateInfo(0).normalizedTime < 1.0f)
-            && anim.GetCurrentAnimatorStateInfo(0).IsName("Explo"))
-            yield return null;
+
+        if (!animOptimized)
+        {
+            anim.SetTrigger("Explosion");
+            while (!anim.GetCurrentAnimatorStateInfo(0).IsName("Explo")
+                || (anim.GetCurrentAnimatorStateInfo(0).normalizedTime < 1.0f)
+                && anim.GetCurrentAnimatorStateInfo(0).IsName("Explo"))
+                yield return null;
+        }
         gameObject.SetActive(false);
     }
 
@@ -118,7 +132,6 @@ public class Projectile : MonoBehaviour
     public void InitiateExplosion(Vector3 _direction, float speed, int damage, float force, float explosionRadius, int multi, Data.SummonIndex _summonIndex, Summon _summon, int crit = 0, int critDamage = 200)
     {
         InitiateNormal(_direction, speed, damage, force, _summonIndex, _summon, crit, critDamage);
-        this.explosionRadius = explosionRadius;
         this.multi = multi;
         projectileType = ProjectileType.explosion;
     }

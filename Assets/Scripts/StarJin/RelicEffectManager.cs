@@ -45,17 +45,23 @@ public class RelicEffectManager : MonoBehaviour
     public void ActivateRelicEffect(Data.RelicIndex relicIndex, int limit)
     {
         var relicEffect = GM.relicManager.ownedEffect[(int)relicIndex].FirstOrDefault();
-        relicEffect.gameObject.SetActive(true);
 
-        relicEffect.StartCoroutine(relicEffect.TimeLimitRelic(limit));
+        if (relicEffect)
+        {
+            relicEffect.gameObject.SetActive(true);
+            relicEffect.StartCoroutine(relicEffect.TimeLimitRelic(limit));
+        }
     }
 
     public void ReActivateRelicEffect(Data.RelicIndex relicIndex, int limit)
     {
         var relicEffect = GM.relicManager.ownedEffect[(int)relicIndex].FirstOrDefault();
-        relicEffect.gameObject.SetActive(true);
 
-        relicEffect.StopAllCoroutines();
-        relicEffect.StartCoroutine(relicEffect.TimeLimitRelic(limit));
+        if (relicEffect)
+        {
+            relicEffect.gameObject.SetActive(true);
+            relicEffect.StopAllCoroutines();
+            relicEffect.StartCoroutine(relicEffect.TimeLimitRelic(limit));
+        }
     }
 }

@@ -75,7 +75,7 @@ public partial class RelicManager : MonoBehaviour
         if (get)
         {
             // 먹었다면 드랍 풀에서 1개 제거, 파편 제외, 조합으로 얻어진 유물 제외
-            if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments 
+            if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments
             && index != Data.RelicIndex.BlueRelicsFragments && !isCombined)
                 GM.relicDropsSpawner.RemoveToPool(index);
 
@@ -402,7 +402,9 @@ public partial class RelicManager : MonoBehaviour
                     relicEffect.RefreshEffectString(mvStr.Replace("\r", ""));
 
                     // 빼앗긴 보물 중지
-                    GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)Data.RelicIndex.StolenTreasure][0]);
+                    var lastEffect = ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault();
+                    if (lastEffect)
+                        GM.relicEffectManager.RemoveRelicEffect(lastEffect);
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                 break;
