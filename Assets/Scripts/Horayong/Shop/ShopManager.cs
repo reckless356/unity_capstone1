@@ -36,7 +36,7 @@ public class ShopManager : MonoBehaviour
     private int buyFlag = 0;
     public int freeReroll = 0;
     public bool flagPurchase = false;
-    public GameObject summonPopUp, relicPopUp;
+    public CanvasGroup summonPopUp, relicPopUp;
 
     GameManager GM;
     Data data;
@@ -379,8 +379,11 @@ public class ShopManager : MonoBehaviour
                     GM.googleSheetPlayLog.relicGoldTotal += originPrices[buttonIndex];
                 }
                 buyButton[buttonIndex].interactable = false;
-                summonPopUp.SetActive(false);
-                relicPopUp.SetActive(false);
+                //summonPopUp.SetActive(false);
+                //relicPopUp.SetActive(false);
+                summonPopUp.alpha = 0;
+                relicPopUp.alpha = 0;
+
                 GM.audioManager.PlaySfx(AudioManager.Sfx.purchaseSummon);
                 buyFlag++;
                 if (buyFlag == 3)

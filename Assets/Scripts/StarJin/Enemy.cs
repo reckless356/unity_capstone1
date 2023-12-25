@@ -76,9 +76,11 @@ public class Enemy : Entity
     }
 
     public Data.EnemyStat enemyStat;
+    public bool isGiant;
+    const float giantAttackArea = 0.8f;
     bool haveRelic = false;
     // Stat 초기화
-    public void InitiateStat(Data.EnemyIndex index, SpawnSeedManager.Special special, int isGiant = 0)
+    public void InitiateStat(Data.EnemyIndex index, SpawnSeedManager.Special special, int _isGiant = 0)
     {
         if (!GM) GM = GameManager.instance;
         enemyStat = GM.data.enemyStats[(int)index];
@@ -143,17 +145,25 @@ public class Enemy : Entity
         }
         childSR.color = originColor;
 
-        if (isGiant > 0)
+        if (_isGiant > 0)
         {
-            int n = isGiant;
-            float sqrt = Mathf.Sqrt(isGiant);
+            isGiant = true;
+            attackAreaM = giantAttackArea; // 거인은 사거리 감소
+
+            int n = _isGiant;
+            float sqrt = Mathf.Sqrt(_isGiant);
             maxHp *= n;
             defense += 2;
             gold *= n;
             damage = (int)Mathf.Round(damage * sqrt);
             power *= sqrt;
-            rb.mass *= sqrt;
+            rb.mass *= n;
             transform.localScale = scale * sqrt;
+        }
+        else
+        {
+            isGiant = false;
+            attackAreaM = 1;
         }
 
         curHp = maxHp;
@@ -174,10 +184,16 @@ public class Enemy : Entity
 
         while (!isDied)
         {
-            berserkSpeed = Mathf.Pow(myBerserk, Mathf.Pow(sec, 2) / berserkTime);
+            // 거인은 광폭화 필요시간 3배
+            if (isGiant)
+                berserkSpeed = Mathf.Pow(myBerserk, Mathf.Pow(sec / 3, 2) / berserkTime);
+            else
+                berserkSpeed = Mathf.Pow(myBerserk, Mathf.Pow(sec, 2) / berserkTime);
 
             yield return Util.wait1sec;
-            if (GM.playerSummon.combatBoss == null)
+
+            // 네임드 전투, 혹은 끝난 후 복귀 부스터중에는 광폭 일시정지
+            if (GM.playerSummon.combatBoss == null && !isAwayBoost)
                 sec++;
         }
 
@@ -258,14 +274,17 @@ public class Enemy : Entity
     }
 
     float awayBoostDuration = 5f;
+    bool isAwayBoost = false;
     IEnumerator AwayBoost()
     {
+        isAwayBoost = true;
         float randomBoost = Random.Range(1, 2f);
         moveSpeed *= randomBoost;
 
         yield return new WaitForSeconds(awayBoostDuration);
 
         moveSpeed /= randomBoost;
+        isAwayBoost = false;
     }
 
     float boostDuration = 3f;

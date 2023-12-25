@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class BuyButtonMouseOver : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public int curButton;
-    public GameObject summonPopUp, relicPopUp;
+    public CanvasGroup summonPopUp, relicPopUp;
     public CanvasGroup curCanvas;
     public SetRelicPanel setRelicPanel;
     public SetSummonPopUp setSummonPopUp;
@@ -29,13 +29,17 @@ public class BuyButtonMouseOver : MonoBehaviour, IPointerEnterHandler, IPointerE
                 index -= 21;
             }
             if(isRerlic == true){
-                relicPopUp.SetActive(true);
+                //relicPopUp.SetActive(true);
+                relicPopUp.alpha = 1;
+
                 float temp = relicPopUpTransform.rect.width + (shopTransform.rect.width * shopTransform.localScale.x);
                 relicPopUpTransform.anchoredPosition = new Vector3 (temp/2, 10, 0);
 
                 setRelicPanel.SetSelf(index);
             }else{
-                summonPopUp.SetActive(true);
+                //summonPopUp.SetActive(true);
+                summonPopUp.alpha = 1;
+
                 float temp = summonPopUpTransform.rect.width + (shopTransform.rect.width * shopTransform.localScale.x);
                 summonPopUpTransform.anchoredPosition = new Vector3 (temp/2, 10, 0);
                 setSummonPopUp.SetSelf(index);
@@ -46,8 +50,11 @@ public class BuyButtonMouseOver : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public void OnPointerExit(PointerEventData eventData)
     {   
-        relicPopUp.SetActive(false);
-        summonPopUp.SetActive(false);
+        //relicPopUp.SetActive(false);
+        //summonPopUp.SetActive(false);
+        relicPopUp.alpha = 0;
+        summonPopUp.alpha = 0;
+
         //popUp.SetActive(false);
     }
 }
