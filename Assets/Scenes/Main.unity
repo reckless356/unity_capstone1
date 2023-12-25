@@ -1169,6 +1169,70 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 970204067233917062, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 970204067233917062, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 970204067233917062, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 970204067233917062, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1833191256455457013, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1833191256455457013, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1833191256455457013, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1833191256455457013, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2741245941862244807, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2741245941862244807, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2741245941862244807, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2741245941862244807, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2973829103492879163, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2973829103492879163, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2973829103492879163, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2973829103492879163, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4440176382103568588, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1552,6 +1616,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8326519222839756413, guid: dd957200b2b2c0442bfaacd23e7e4493, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 793124982}
     - target: {fileID: 8792471956218967126, guid: dd957200b2b2c0442bfaacd23e7e4493, type: 3}
       propertyPath: m_Name
       value: ListCanvas
