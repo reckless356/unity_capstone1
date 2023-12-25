@@ -124,8 +124,8 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(attackSpeedM, param[0], plus);
                 break;
             case Data.RelicIndex.ProtectionOfWind: // case 5
-                AllSummons(moveSpeedM, param[0], plus);
                 AllSummons(attackSpeedM, param[0], plus);
+                AllSummons(moveSpeedM, param[1], plus);
                 break;
             case Data.RelicIndex.HeartJelly: // case 6
                 AllSummons(hpM, param[0], plus);
@@ -591,22 +591,22 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.DemterGoddessOfEarth:
-                AllSummons(moveSpeedM, param[0], plus);
                 AllSummons(attackSpeedM, param[0], plus);
-                AllSummons(hpM, param[1], plus);
-                AllSummons(regenM, param[1], plus);
+                AllSummons(moveSpeedM, param[1], plus);
+                AllSummons(hpM, param[2], plus);
+                AllSummons(regenM, param[2], plus);
 
-                GM.playerData.hpM += param[2] * plus;
-                GM.playerData.moveSpeedM += param[3] * plus;
+                GM.playerData.hpM += param[3] * plus;
+                GM.playerData.moveSpeedM += param[4] * plus;
                 GM.playerData.RelicRefreshPlayerStat();
 
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic((int)param[4], 99));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic((int)param[5], 99));
                     relicEffect.RefreshEffectInfo(0);
 
-                    demterGrowM = 1 / param[5];
+                    demterGrowM = 1 / param[6];
                 }
                 break;
 

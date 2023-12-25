@@ -76,7 +76,7 @@ public class Summon : Entity
         randomOriginX = UnityEngine.Random.Range(-randomRange, randomRange);
         randomOriginY = UnityEngine.Random.Range(-randomRange, randomRange);
         comebackSpeed = 1.4f + UnityEngine.Random.Range(0f, 0.2f);
-        isHpSliderShow = false;
+        HideHpSlider();
 
         StartCoroutine(RegenerateHP());
     }
