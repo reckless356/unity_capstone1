@@ -1929,15 +1929,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20eaaf504d0dc2c49b0960f5889d8f17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isPlaying: -1
+  optionSelect: 0
   bgmClip:
-  - {fileID: 8300000, guid: a8bad3a055c883648995aead621558bc, type: 3}
   - {fileID: 8300000, guid: 1cb5cf3853266334295ee3b16a2b4d92, type: 3}
+  - {fileID: 8300000, guid: 515d55095a576834e95622ce9ac6082b, type: 3}
   - {fileID: 8300000, guid: ecf2b2a9ba6b1bd4ea73aee15cebd1a5, type: 3}
   - {fileID: 8300000, guid: d1a9060f87805d34a822153be39d381a, type: 3}
   - {fileID: 8300000, guid: aa7242688ff02cd4c8143516bef980fe, type: 3}
   - {fileID: 8300000, guid: aa7242688ff02cd4c8143516bef980fe, type: 3}
   - {fileID: 8300000, guid: 9990917f531fd87468be73bec8b09c96, type: 3}
   bgmVolume: 0.1
+  bgmchannels: 7
+  bgmPlayers: []
   sfxClip:
   - {fileID: 8300000, guid: 0bddcb411d826e14bb26d40ae45d8e22, type: 3}
   - {fileID: 8300000, guid: 8b18798e0f6e89543885beb2aad15e1a, type: 3}
@@ -1949,7 +1953,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: b29faaec64cccfd4e80340140ab0a9c1, type: 3}
   - {fileID: 8300000, guid: c593dfe39986c5847b5d61adbfcdeae9, type: 3}
   sfxVolume: 0.1
-  channels: 16
+  channels: 9
+  sfxPlayers: []
 --- !u!1 &6424806200684629286
 GameObject:
   m_ObjectHideFlags: 0
@@ -2129,10 +2134,8 @@ GameObject:
   - component: {fileID: 3444408517371614149}
   - component: {fileID: 6979735206037258010}
   - component: {fileID: 5106456412280973800}
-  - component: {fileID: 5463355874927952119}
-  - component: {fileID: 8562065846748609565}
-  - component: {fileID: 2165705552076972785}
   - component: {fileID: 3398643030478157230}
+  - component: {fileID: 5772757136414658285}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -2196,9 +2199,10 @@ MonoBehaviour:
   googleSheetPlayLog: {fileID: 2019750964700743754}
   loginManager: {fileID: 0}
   shopManager: {fileID: 0}
-  listControl: {fileID: 5463355874927952119}
-  buttonOver: {fileID: 2165705552076972785}
-  buttonClicked: {fileID: 8562065846748609565}
+  listControl: {fileID: 0}
+  buttonOver: {fileID: 0}
+  buttonClicked: {fileID: 0}
+  soundButtonClicked: {fileID: 5772757136414658285}
   optionControl: {fileID: 0}
   optionSControl: {fileID: 0}
   timerManager: {fileID: 0}
@@ -2311,245 +2315,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bestDamage: 0
   minSize: 0.6
---- !u!114 &5463355874927952119
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6917952606301211313}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c6c52e655c0e8140ba2394a25126149, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  unitFlag: 000000000000000000000000000000000000000000
-  listPanel:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  listOneStarText:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  listTwoStarText:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  listThreeStarText:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  listOneStarImage:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  listTwoStarImage:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  listThreeStarImage:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  ifPanel: {fileID: 0}
-  listPanelRect: {fileID: 0}
-  canvasPanel: {fileID: 0}
-  textInChild:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  summonImage: {fileID: 0}
-  starBonusDisplay: {fileID: 0}
-  sellPercent: 0.3
-  isPayback: 0
-  paybackPercent: 0
-  flagThree: 0
-  unitNum: -1
-  mostUnit: -1
-  mostPrice: -1
-  flagMHU: 0
-  starBonusText:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  starBonusStar: {fileID: 0}
-  activeText: {r: 1, g: 0.9529412, b: 0, a: 1}
-  disableStar: {r: 0.7372549, g: 0.7372549, b: 0.7372549, a: 0.12156863}
-  disableText: {r: 0.48235294, g: 0.48235294, b: 0.48235294, a: 1}
-  sellIcon: {fileID: 0}
-  sellRect: {fileID: 0}
-  sellText: {fileID: 0}
---- !u!114 &8562065846748609565
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6917952606301211313}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b396f2a02f04e1342a7b6492aff80d9e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &2165705552076972785
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6917952606301211313}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d04f3efd40ab4042950de9d1a784be9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ifPanel: {fileID: 0}
-  canvasPanel: {fileID: 0}
-  textInChild:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  summonImage: {fileID: 0}
-  panelRect: {fileID: 0}
 --- !u!114 &3398643030478157230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2560,6 +2325,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98ed1e222a02cfd43b766a6dd46126ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5772757136414658285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6917952606301211313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb3fcdc446476a54ea6f13478d399559, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &7826553978218672637
