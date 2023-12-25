@@ -29,6 +29,7 @@ public class BossCircle : MonoBehaviour
             {
                 GM.playerSummon.combatBoss = boss;
                 boss.StartCoroutine(boss.StartBerserkTimer());
+
                 if (!boss.bodyCollider.enabled)
                 {
                     boss.bodyCollider.enabled = true;

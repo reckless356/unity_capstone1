@@ -68,8 +68,11 @@ public class LVEvent : MonoBehaviour
 
         int level = 1;
 
+        // 일반 레벨업 이벤트
         if (customLevel == 0) level = playerData.level;
-        else
+
+        // 유물을 드랍하는 적 처치
+        else if(customLevel == -1)
         {
             switch (timeFlag)
             {
@@ -84,6 +87,9 @@ public class LVEvent : MonoBehaviour
                     break;
             }
         }
+
+        // 그것도 아니면 매개변수를 레벨로 설정
+        else level = customLevel;
 
         if (level % 5 == 0) // 도착레벨이 5의 배수
         {

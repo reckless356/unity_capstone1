@@ -1066,7 +1066,7 @@ public partial class RelicManager : MonoBehaviour
                 }
                 break;
 
-            case Data.RelicIndex.ExcavatingRelics:
+            case Data.RelicIndex.ExcavatingFragments:
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
@@ -1075,7 +1075,7 @@ public partial class RelicManager : MonoBehaviour
                 }
                 break;
 
-            case Data.RelicIndex.FragmentDiscount:
+            case Data.RelicIndex.BrokenFragments:
                 if (get)
                 {
                     GM.data.relicDatas[(int)Data.RelicIndex.SmallRelicFragments].dropNum *= (int)param[0];
@@ -1085,7 +1085,7 @@ public partial class RelicManager : MonoBehaviour
                 }
                 break;
 
-            case Data.RelicIndex.FragmentShop:
+            case Data.RelicIndex.RelicShop:
                 if (get)
                 {
                     GM.shopManager.pRelicM = (int)param[0];

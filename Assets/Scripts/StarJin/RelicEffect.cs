@@ -141,7 +141,7 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             {
                 anim.SetTrigger("Activate");
 
-                if (myIndex == Data.RelicIndex.ExcavatingRelics)
+                if (myIndex == Data.RelicIndex.ExcavatingFragments)
                 {
                     RM.ExcavatingRelic();
                     RefreshEffectInfo(loopLimit - loopCount - 1);

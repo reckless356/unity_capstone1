@@ -129,9 +129,9 @@ public class Data : MonoBehaviour
 
         SilverMine,
         GoldenMine,
-        ExcavatingRelics,
-        FragmentDiscount,
-        FragmentShop,
+        ExcavatingFragments,
+        BrokenFragments,
+        RelicShop,
         RelicExpert,
 
         PiggyBank,

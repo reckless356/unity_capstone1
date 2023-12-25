@@ -385,7 +385,7 @@ public class Enemy : Entity
     IEnumerator DropRelic()
     {
         yield return new WaitForSeconds(1.5f);
-        GM.lvEvent.ActiveLevelUpUI(1);
+        GM.lvEvent.ActiveLevelUpUI(-1);
         GM.lvEvent.timeFlag++;
     }
 
