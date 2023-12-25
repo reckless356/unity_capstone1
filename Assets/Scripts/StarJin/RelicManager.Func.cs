@@ -251,10 +251,20 @@ public partial class RelicManager : MonoBehaviour
         AllSummons(modifierS, emptyNum * emptyBonus, 1);
     }
 
+    List<int> excavateList = new List<int>();
     public void ExcavatingRelic()
     {
+        if (excavateList.Count == 0)
+        {
+            excavateList.Add(0);
+            excavateList.Add(1);
+            excavateList.Add(2);
+            Util.Shuffle(excavateList);
+        }
+
         // 랜덤 파편 얻기
-        int randomFragment = Util.RandomSelect3(1, 1, 1);
+        int randomFragment = excavateList[0];
+        excavateList.RemoveAt(0);
 
         GM.relicDropsSpawner.SpawnRelic(Data.RelicIndex.SmallRelicFragments + randomFragment, GM.playerPos);
     }

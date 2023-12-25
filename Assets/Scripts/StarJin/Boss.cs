@@ -67,6 +67,11 @@ public class Boss : Enemy
         startBerserkTime = GM.timerManager.curTime;
         float myBerserk = isElite ? TM.eliteBerserk : TM.bossBerserk;
 
+        if (GM.audioManager.isPlaying != (int)AudioManager.BGM.eliteBGM)
+        {
+            GM.audioManager.PlayBgm(AudioManager.BGM.eliteBGM);
+        }
+
         while (GM.playerSummon.combatBoss == this)
         {
             berserkSpeed = Mathf.Pow(myBerserk, Mathf.Pow(sec, 2) / berserkTime);
@@ -77,6 +82,10 @@ public class Boss : Enemy
 
         // 전투가 취소되면 초기화
         berserkSpeed = 1;
+        if (GM.audioManager.isPlaying != (int)AudioManager.BGM.ingameBGM)
+        {
+            GM.audioManager.PlayBgm(AudioManager.BGM.ingameBGM);
+        }
     }
 
     public float combatStartedTime = 0;
@@ -179,6 +188,7 @@ public class Boss : Enemy
 
         int randomRelic;
         float dropGold = gold * GM.relicManager.bountyHunterM;
+
         if (isElite)
         {
             StartCoroutine(DropCoin(dropGold, 2));
@@ -238,19 +248,31 @@ public class Boss : Enemy
         }
         else
         {
+            bool isSelect;
+            // 2번째 보스는 선택 레어
+            if (enemyStat.index == 7)
+            {
+                isSelect = true;
+                StartCoroutine(RelicDelay());
+            }
+            else
+            {
+                isSelect = false;
+                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1, 2).FirstOrDefault();
+                GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
+            }
+
+            // 골드 보상 드랍
+            StartCoroutine(DropCoin(dropGold, 2));
             if (GM.relicManager.isStolen)
             {
                 GM.relicManager.isStolen = false;
                 StartCoroutine(DropCoin(dropGold, 2));
-                randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1, 2).FirstOrDefault();
-                GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
                 StartCoroutine(DropCoin(GM.relicManager.stolenGold * 2, 2));
                 GM.relicEffectManager.RemoveRelicEffect(GM.relicManager.ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault());
-            }
 
-            StartCoroutine(DropCoin(dropGold, 2));
-            randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1, 2).FirstOrDefault();
-            GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
+                StartCoroutine(StolenRelic(Data.RelicGrade.rare, isSelect));
+            }
 
             GM.bossSpawner.BossKilled();
             GM.playerSummon.combatBoss = null;
@@ -261,6 +283,29 @@ public class Boss : Enemy
                 GM.endingControl.isWin = true;
                 GM.endingControl.StartCoroutine(EndingDelay(5));
             }
+        }
+    }
+
+    const float relicDelay = 1;
+    IEnumerator RelicDelay()
+    {
+        yield return new WaitForSeconds(relicDelay);
+        GM.lvEvent.ActiveLevelUpUI(5);
+    }
+
+    const float stolenDelay = 1;
+    IEnumerator StolenRelic(Data.RelicGrade grade, bool isSelect)
+    {
+        if (isSelect)
+        {
+            yield return new WaitForSeconds(stolenDelay);
+            // 레어 유물 선택창 띄우기
+            StartCoroutine(RelicDelay());
+        }
+        else
+        {
+            var randomRelic = GM.relicDropsSpawner.GetRandomRelic(grade, 1, 2).FirstOrDefault();
+            GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
         }
     }
 

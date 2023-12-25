@@ -17,7 +17,7 @@ public class StarBonusDisplay : MonoBehaviour
     const float startAlpha = 1;
     const float fadeTick = 0.04f;
     const float displayDuration = 2;
-    const float fadeDuration = 2;
+    const float fadeDuration = 1;
     public bool isDisplaying = false;
     public IEnumerator DisplayStarBonus(Vector3 listPos, int summonIndex, int _starNum)
     {
@@ -37,11 +37,11 @@ public class StarBonusDisplay : MonoBehaviour
 
         // 1초동안 보여줬다가 1초동안 사라지기
         canvasGroup.alpha = startAlpha;
-        yield return new WaitForSeconds(displayDuration);
+        yield return new WaitForSecondsRealtime(displayDuration);
         for (float f = startAlpha; f > 0; f -= fadeTick)
         {
             canvasGroup.alpha = f;
-            yield return new WaitForSeconds(fadeTick * fadeDuration);
+            yield return new WaitForSecondsRealtime(fadeTick * fadeDuration);
         }
         canvasGroup.alpha = 0;
         isDisplaying = false;
