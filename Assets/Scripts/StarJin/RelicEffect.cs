@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class RelicEffect : MonoBehaviour
 {
     GameManager GM;
 
@@ -29,7 +29,7 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         button.onClick.AddListener(() => ClickRelic());
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
+    public void DisplayRelicInfo()
     {
         if (myIndex == Data.RelicIndex.SilverMine) RefreshEffectInfo(GM.listControl.GetTwoStarNum());
         else if (myIndex == Data.RelicIndex.GoldenMine) RefreshEffectInfo(GM.listControl.GetThreeStarNum());
@@ -37,7 +37,7 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         infoPanel.SetActive(true);
     }
 
-    public void OnPointerExit(PointerEventData eventData)
+    public void HideRelicInfo()
     {
         infoPanel.SetActive(false);
     }

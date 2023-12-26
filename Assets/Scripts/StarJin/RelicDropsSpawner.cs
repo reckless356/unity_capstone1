@@ -76,6 +76,7 @@ public class RelicDropsSpawner : MonoBehaviour
     {
         int grade = (int)GM.data.relicDatas[(int)index].grade;
         relicPool[grade].Remove((int)index);
+        print($"Remove To Pool : {index}");
     }
 
     // 풀에 해당 유물을 다시 추가 (돼지저금통이나 파편 or 구매하지 않았을때)
@@ -83,6 +84,7 @@ public class RelicDropsSpawner : MonoBehaviour
     {
         int grade = (int)GM.data.relicDatas[(int)index].grade;
         relicPool[grade].Add((int)index);
+        print($"Add To Pool : {index}");
     }
 
     /// <summary>
@@ -166,7 +168,7 @@ public class RelicDropsSpawner : MonoBehaviour
         int grade = (int)relicData.grade;
         relicSR.material = gradeMaterials[grade];
 
-        // 먹었다면 드랍 풀에서 1개 제거, 파편 제외
+        // 생성할 때 드랍 풀에서 1개 제거, 파편 제외
         if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments && index != Data.RelicIndex.BlueRelicsFragments)
             GM.relicDropsSpawner.RemoveToPool(index);
 

@@ -85,7 +85,8 @@ public class Drops : MonoBehaviour
 
                 else if (dropsType == DropsType.relic)
                 {
-                    GM.relicManager.GetRelic((Data.RelicIndex)relicIndex, true);
+                    // 드랍될 때 이미 풀에서 제거 되었으므로 먹을 땐 제거하지 말자
+                    GM.relicManager.GetRelic((Data.RelicIndex)relicIndex, true, true);
                     Destroy(gameObject);
                 }
 
