@@ -254,6 +254,7 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             case 3: color = new Color(0 / 255f, 102 / 255f, 204 / 255f); break;
             case 4: color = new Color(0 / 255f, 220 / 255f, 220 / 255f); break;
             case 5: color = new Color(255 / 255f, 128 / 255f, 0 / 255f); break;
+            case 6: color = new Color(200 / 255f, 0 / 255f, 200 / 255f); break;
         }
 
         GM.player.StartCoroutine(GM.player.DropCoin(gold, 1));
@@ -276,6 +277,7 @@ public class RelicEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             case 3: return GM.relicManager.defenseM;
             case 4: return GM.relicManager.moveSpeedM;
             case 5: return GM.relicManager.critA;
+            case 6: return GM.relicManager.modifierA;
         }
         return GM.relicManager.damageM;
     }

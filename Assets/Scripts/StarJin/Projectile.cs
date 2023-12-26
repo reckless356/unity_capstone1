@@ -16,6 +16,7 @@ public class Projectile : MonoBehaviour
     public Animator anim;
     public Transform childSprite;
     public CircleCollider2D circleCollider2D;
+    public Rigidbody2D rb;
 
     public Summon summon; // 이 투사체를 발사한 소환수
     public Data.SummonIndex summonIndex; // 이 투사체를 발사한 소환수 인덱스
@@ -24,7 +25,7 @@ public class Projectile : MonoBehaviour
     public int crit = 0;
     public int critDamage = 200;
     float speed = 10f;
-    Vector3 direction;
+    Vector2 direction;
     float initialTime;
 
     // 폭발 투사체
@@ -34,7 +35,8 @@ public class Projectile : MonoBehaviour
     public enum ProjectileType { normal, explosion };
     ProjectileType projectileType;
 
-    // Start is called before the first frame update
+    public Sprite originSprite;
+    public SpriteRenderer SR;
     void Awake()
     {
         GM = GameManager.instance;
@@ -42,19 +44,21 @@ public class Projectile : MonoBehaviour
     }
 
     const float deleteTime = 8;
-    void Update()
+    private void FixedUpdate()
     {
-        // 주어진 방향과 속도로 등속 운동
-        transform.Translate(speed * Time.deltaTime * direction);
-
         // 8초 동안 유지되면 삭제
         if (Time.time - initialTime > deleteTime)
         {
             gameObject.SetActive(false);
         }
+
+        if (!isExploded)
+            // 주어진 방향과 속도로 등속 운동
+            rb.MovePosition(rb.position + speed * Time.deltaTime * direction);
     }
 
     bool animOptimized = false;
+    bool isExploded = false;
     private void OnEnable()
     {
         // 25분부터 투사체 애니메이션은 중지
@@ -62,11 +66,13 @@ public class Projectile : MonoBehaviour
         {
             animOptimized = true;
             anim.enabled = false;
+            SR.sprite = originSprite;
         }
 
         if (!animOptimized) anim.Play("Move");
 
         circleCollider2D.enabled = true;
+        isExploded = false;
     }
 
     // 적에게 부딪혔을 때
@@ -80,7 +86,6 @@ public class Projectile : MonoBehaviour
             case ProjectileType.normal:
                 Entity enemy = Dictionaries.colliderEnemyDict[other as CircleCollider2D];
                 enemy.Shooted(this);
-                gameObject.SetActive(false);
                 break;
 
             case ProjectileType.explosion:
@@ -90,25 +95,13 @@ public class Projectile : MonoBehaviour
                 {
                     e.Shooted(this);
                 }
-                StartCoroutine(Explode());
                 break;
         }
+        isExploded = true;
+        if (!animOptimized) anim.SetTrigger("Explosion");
+        else gameObject.SetActive(false);
     }
 
-    IEnumerator Explode()
-    {
-        direction = Vector3.zero;
-
-        if (!animOptimized)
-        {
-            anim.SetTrigger("Explosion");
-            while (!anim.GetCurrentAnimatorStateInfo(0).IsName("Explo")
-                || (anim.GetCurrentAnimatorStateInfo(0).normalizedTime < 1.0f)
-                && anim.GetCurrentAnimatorStateInfo(0).IsName("Explo"))
-                yield return null;
-        }
-        gameObject.SetActive(false);
-    }
 
     // 일반 투사체
     public void InitiateNormal(Vector3 _direction, float speed, int damage, float force, Data.SummonIndex _summonIndex, Summon _summon, int crit = 0, int critDamage = 200)

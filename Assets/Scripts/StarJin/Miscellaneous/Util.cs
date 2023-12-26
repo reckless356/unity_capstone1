@@ -129,6 +129,7 @@ public static class Util
             case 3: return "방어력";
             case 4: return "이동속도";
             case 5: return "치명타율";
+            case 6: return "추가피해";
         }
         return "";
     }

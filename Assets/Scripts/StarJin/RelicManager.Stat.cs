@@ -212,6 +212,7 @@ public partial class RelicManager : MonoBehaviour
         stat.statBonus.lifestealA += (int)bonus;
     }
 
+    // 빈 방 시리즈 전용
     public void ModifierSBonus(Data.SummonStat stat, float bonus)
     {
         stat.statBonus.modifierS = 1 + bonus;

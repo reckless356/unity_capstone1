@@ -132,9 +132,10 @@ public class SummonRanger : Summon
                 break;
             case ShootType.spread:
                 var pNum = stat.projectileNum + stat.statBonus.projectileA;
-                float angle = 360 / pNum;
+                float angle = (float)360 / pNum;
 
-                int a = 1;
+                int a = 0;
+                Projectile.ProjIndex colorIndex = projIndex + a;
                 for (int i = 0; i < pNum; i++)
                 {
                     Quaternion rotation = Quaternion.Euler(0, 0, angle * i);
@@ -142,10 +143,10 @@ public class SummonRanger : Summon
 
                     if (stat.index == Data.SummonIndex.mage)
                     {
-                        projIndex += a;
-                        a *= -1;
+                        colorIndex = projIndex + a;
+                        a = 1 - a;
                     }
-                    projectile = GameManager.instance.pool.Get(projIndex, muzzle.position);
+                    projectile = GameManager.instance.pool.Get(colorIndex, muzzle.position);
                     if (stat.projectileExplosion == 0)
                         projectile.GetComponent<Projectile>().InitiateNormal(rotatedAttackDir, stat.projectileSpeed, stat.damage, stat.power, stat.index, this, stat.crit, stat.critDamage);
                     else

@@ -24,11 +24,6 @@ public class UpgradeSoul : MonoBehaviour
         GM = GameManager.instance;
     }
 
-    private void OnEnable()
-    {
-
-    }
-
     float moveTime = 0;
     float arrivalTime = 0.5f;   // Desired arrival time (adjust as needed)
     float maxSpeed;              // Maximum speed to be calculated
@@ -58,8 +53,6 @@ public class UpgradeSoul : MonoBehaviour
 
         start = transform.position;
         target = _target;
-        // Vector2 targetDir = (target.position - transform.position).normalized;
-        // rb.AddForce(-targetDir * GM.vTester.soulSpeed * GM.vTester.startSoulSpeed, ForceMode2D.Impulse);
         isMoving = true;
         moveTime = 0;
 

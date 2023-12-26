@@ -33,11 +33,7 @@ public class RelicDropsSpawner : MonoBehaviour
 
         while (sec <= 1800)
         {
-            //DisableRelic(Data.RelicIndex.SummoningRitual, 19);
-            DisableRelic(Data.RelicIndex.StolenTreasure, 19);
-            DisableRelic(Data.RelicIndex.Restart, 19);
-            DisableRelic(Data.RelicIndex.BountyHunter, 24);
-            DisableRelic(Data.RelicIndex.LoanShark, 24);
+            DisableRelic(Data.RelicIndex.Restart, 20);
 
             if (sec == firstRandom - 10) GM.enemySpawner.isRelicEnemy = true;
             if (sec == 900 - 10) GM.enemySpawner.isRelicEnemy = true;

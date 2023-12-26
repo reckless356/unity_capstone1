@@ -18,6 +18,9 @@ public partial class RelicManager : MonoBehaviour
         List<int> formula = GetCombineFormula(index);
         if (formula == null) yield break;
 
+        // 0.1초 딜레이를 줘서 get과 loss가 겹치지 않게
+        yield return Util.wait01Sec;
+
         for (int i = 0; i < formula.Count - 1; i++)
         {
             // 이번 재료가 몇개 필요한지
@@ -26,9 +29,6 @@ public partial class RelicManager : MonoBehaviour
             // 재료가 충분하지 않으면 실패
             if (ownedRelic[formula[i]] < cur.Count) yield break;
         }
-
-        // 1 프레임 딜레이를 줘서 get과 loss가 겹치지 않게
-        yield return null;
 
         // 조합 성공
         for (int i = 0; i < formula.Count - 1; i++)
@@ -40,11 +40,11 @@ public partial class RelicManager : MonoBehaviour
         GM.relicCombiner.CombineRelics(formula);
     }
 
-    List<int> combineRet = new List<int>();
     /// <summary> 해당 유물의 조합식, 조합결과를 담은 리스트를 반환 </summary>
     public List<int> GetCombineFormula(Data.RelicIndex index)
     {
         List<int> formula = GM.data.relicDatas[(int)index].combines;
+        List<int> combineRet = new List<int>();
 
         if (formula.Count == 0) return null;
         else if (formula.Count == 1) return GetCombineFormula((Data.RelicIndex)formula[0]);
@@ -65,13 +65,14 @@ public partial class RelicManager : MonoBehaviour
     IEnumerator GetRelicAlchemy(Data.RelicIndex index)
     {
         GetRelic(index, true);
-        for (int i = 0; i < 5; i++)
-            yield return null;
+        yield return Util.wait01Sec;
         GetRelic(index, true);
     }
 
     public void GetRelic(Data.RelicIndex index, bool get, bool isCombined = false)
     {
+        if ((int)index < 0 || (int)index > 112) print(index);
+
         if (get)
         {
             // 먹었다면 드랍 풀에서 1개 제거, 파편 제외, 조합으로 얻어진 유물 제외
@@ -1151,10 +1152,10 @@ public partial class RelicManager : MonoBehaviour
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
                     int bonusAmount = UnityEngine.Random.Range((int)(param[0] * 100), (int)(param[1] * 100) + 1);
-                    int bonus = UnityEngine.Random.Range(0, 6); // 공격력, 공속, 체력, 방어력, 이속, 치명타
+                    int bonus = UnityEngine.Random.Range(0, fruitStats);
 
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.WaitingRelic((int)(240 * demterGrowM)));
+                    relicEffect.StartCoroutine(relicEffect.WaitingRelic((int)(param[2] * demterGrowM)));
                     string str = Util.IntToBonus(bonus) + $" {bonusAmount}%\n";
                     relicEffect.RefreshEffectInfo(str, true, gold);
                     relicEffect.MemorizeFruit(gold, bonusAmount, bonus);
@@ -1166,7 +1167,7 @@ public partial class RelicManager : MonoBehaviour
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
                     int bonusAmount = UnityEngine.Random.Range((int)(param[0] * 100), (int)(param[1] * 100) + 1);
-                    int bonus = UnityEngine.Random.Range(0, 6); // 공격력, 공속, 체력, 방어력, 이속, 치명타
+                    int bonus = UnityEngine.Random.Range(0, fruitStats);
 
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
                     relicEffect.StartCoroutine(relicEffect.LoopInfinite(2));
@@ -1179,4 +1180,5 @@ public partial class RelicManager : MonoBehaviour
                 break;
         }
     }
+    const int fruitStats = 7; // 공격력, 공속, 체력, 방어력, 이속, 치명타, 추가피해
 }
