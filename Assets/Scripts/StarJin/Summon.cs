@@ -166,7 +166,7 @@ public class Summon : Entity
 
             elapsedTime += Time.deltaTime;
 
-            yield return null;
+            yield return new WaitForSeconds(Time.deltaTime);
         }
 
         transform.localScale = endSize;
@@ -188,7 +188,7 @@ public class Summon : Entity
 
             elapsedTime += Time.deltaTime;
 
-            yield return null;
+            yield return new WaitForSeconds(Time.deltaTime);
         }
 
         transform.localScale = endSize;

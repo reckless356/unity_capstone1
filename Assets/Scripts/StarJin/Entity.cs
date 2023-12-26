@@ -590,11 +590,11 @@ public class Entity : MonoBehaviour
 
 
             if (type != 2)
-                yield return null;
+                yield return new WaitForSeconds(Time.deltaTime);
             else if (frameCoin >= bossFrameCoin)
             {
                 frameCoin = 0;
-                yield return null;
+                yield return new WaitForSeconds(Time.deltaTime);
             }
             else frameCoin++;
 

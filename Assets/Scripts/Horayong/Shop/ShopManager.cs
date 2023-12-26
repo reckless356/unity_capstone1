@@ -179,8 +179,8 @@ public class ShopManager : MonoBehaviour
                 || relicIndex == Data.RelicIndex.GreenRelicFragments || relicIndex == Data.RelicIndex.BlueRelicsFragments)
                 {
                     currentPrice *= 1 - GM.relicManager.fragmentDiscount;
-                    // 파편은 20% 저렴
-                    currentPrice *= 0.8f;
+                    // 파편은 30% 저렴
+                    currentPrice *= 0.7f;
                 }
             }
 
@@ -253,6 +253,10 @@ public class ShopManager : MonoBehaviour
 
         for (int i = 0; i < 3; i++)
         {
+            // 유물을 구매하지 않고 리롤했다면 다시 풀에 넣자
+            if (summonIndex[i] >= 21 && buyButton[i].interactable == true)
+                GM.relicDropsSpawner.AddToPool((Data.RelicIndex)(summonIndex[i] - 21));
+
             summonIndex[i] = GetRandomIndexByLevel();
             currentRelicPrice = GM.timeDataManager.relicPrice;
             buyButton[i].interactable = true;
@@ -272,9 +276,9 @@ public class ShopManager : MonoBehaviour
         {
             isThinkAboutItLater = 1;
             freeReroll++;
-            relics[0] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 2).ToList();
-            relics[1] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon, 2).ToList();
-            relics[2] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 2).ToList();
+            relics[0] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 2, 3).ToList();
+            relics[1] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon, 2, 3).ToList();
+            relics[2] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 2, 3).ToList();
         }
         else isThinkAboutItLater++;
 
@@ -284,6 +288,15 @@ public class ShopManager : MonoBehaviour
             isThinkAboutItLater = 0;
             RandomizeShop();
             return;
+        }
+        else if (isThinkAboutItLater == 2)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                // 유물을 구매하지 않고 리롤했다면 다시 풀에 넣자
+                if (summonIndex[i] >= 21 && buyButton[i].interactable == true)
+                    GM.relicDropsSpawner.AddToPool((Data.RelicIndex)(summonIndex[i] - 21));
+            }
         }
 
         for (int i = 0; i < 3; i++)
@@ -321,7 +334,7 @@ public class ShopManager : MonoBehaviour
             case 3:
                 return Random.Range(18, 21);
             case 4:
-                return GM.relicDropsSpawner.GetRandomRelic((Data.RelicGrade)Util.RandomSelect3(4, 3, 1), 1).FirstOrDefault() + 21;
+                return GM.relicDropsSpawner.GetRandomRelic((Data.RelicGrade)Util.RandomSelect3(37, 31, 19), 1, 3).FirstOrDefault() + 21;
         }
 
         return 0;
@@ -372,7 +385,7 @@ public class ShopManager : MonoBehaviour
                 }
                 else
                 {
-                    GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21), true);
+                    GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21), true, true);
                     if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.common) relicBuyCount[0]++;
                     if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.uncommon) relicBuyCount[1]++;
                     if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.rare) relicBuyCount[2]++;

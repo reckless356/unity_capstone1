@@ -69,15 +69,15 @@ public partial class RelicManager : MonoBehaviour
         GetRelic(index, true);
     }
 
-    public void GetRelic(Data.RelicIndex index, bool get, bool isCombined = false)
+    public void GetRelic(Data.RelicIndex index, bool get, bool dontRemove = false)
     {
-        if ((int)index < 0 || (int)index > 112) print(index);
+        if ((int)index < 0 || (int)index > 112) print($"Get Range Over : {index}");
 
         if (get)
         {
             // 먹었다면 드랍 풀에서 1개 제거, 파편 제외, 조합으로 얻어진 유물 제외
             if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments
-            && index != Data.RelicIndex.BlueRelicsFragments && !isCombined)
+            && index != Data.RelicIndex.BlueRelicsFragments && !dontRemove)
                 GM.relicDropsSpawner.RemoveToPool(index);
 
             ownedRelic[(int)index] += 1;
@@ -442,6 +442,7 @@ public partial class RelicManager : MonoBehaviour
                     GM.shopManager.isResection = true;
                     GM.shopManager.resectionPercent = param[1];
                     GM.shopManager.freeReroll += (int)param[2];
+                    GM.shopManager.Refresh();
                 }
                 break;
 

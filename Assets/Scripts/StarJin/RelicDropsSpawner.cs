@@ -71,41 +71,41 @@ public class RelicDropsSpawner : MonoBehaviour
         }
     }
 
-    // 풀에서 해당 유물을 제거 (획득 했을때)
+    // 풀에서 해당 유물을 제거 (획득 했을때 or 상점에 등장 했을때)
     public void RemoveToPool(Data.RelicIndex index)
     {
         int grade = (int)GM.data.relicDatas[(int)index].grade;
         relicPool[grade].Remove((int)index);
     }
 
-    // 풀에 해당 유물을 추가 (돼지저금통이나 파편)
+    // 풀에 해당 유물을 다시 추가 (돼지저금통이나 파편 or 구매하지 않았을때)
     public void AddToPool(Data.RelicIndex index)
     {
         int grade = (int)GM.data.relicDatas[(int)index].grade;
         relicPool[grade].Add((int)index);
     }
 
-    List<int> selectedRelics = new List<int>();
-    List<int> leftRelics = new List<int>();
     /// <summary>
     /// relicPool에 존재하는 유물중에서 등급에 맞는 랜덤 유물 인덱스 리스트 반환
-    /// flag = 1, 파편조합, flag = 2, 네임드처치
+    /// flag 1 = 파편조합, flag 2 = 네임드처치, flag 3 = 상점구매
     /// </summary>
-    public List<int> GetRandomRelic(Data.RelicGrade grade, int num, int fragmentFlag = 0)
+    public List<int> GetRandomRelic(Data.RelicGrade grade, int num, int flag = 0)
     {
+        List<int> selectedRelics = new List<int>();
+        List<int> leftRelics = new List<int>();
         int randomIndex;
         int numCount = 0;
-        selectedRelics.Clear();
+
         while (numCount < num)
         {
-            // 골라진 유물을 제외하고 leftRelics 리스트를 채우자
             leftRelics.Clear();
+            // 골라진 유물을 제외하고 leftRelics 리스트를 채우자
             for (int i = 0; i < relicPool[(int)grade].Count; i++)
             {
                 Data.RelicIndex relicIndex = (Data.RelicIndex)relicPool[(int)grade][i];
                 bool checkFragments = false;
 
-                switch (fragmentFlag)
+                switch (flag)
                 {
                     case 1:
                         // 파편 조합시에는 파편과 씨앗 출력 금지
@@ -125,7 +125,7 @@ public class RelicDropsSpawner : MonoBehaviour
                 if (!selectedRelics.Contains((int)relicIndex) && !checkFragments) leftRelics.Add((int)relicIndex);
             }
 
-            int randomRelic = 3;
+            int randomRelic = (int)Data.RelicIndex.StrangeSeeds;
             // 만약 풀에 더이상 남아있는 유물이 없다면
             if (leftRelics.Count == 0)
             {
@@ -147,6 +147,9 @@ public class RelicDropsSpawner : MonoBehaviour
             }
 
             selectedRelics.Add(randomRelic);
+            // 상점에 등장하는 유물은 잠시 풀에서 제거, 이 함수를 호출한 함수에서 AddToPool 함수를 꼭 호출해줘야한다.
+            if (flag == 3) RemoveToPool((Data.RelicIndex)randomRelic);
+
             numCount++;
         }
 
@@ -171,54 +174,4 @@ public class RelicDropsSpawner : MonoBehaviour
 
         relic.GetComponent<Drops>().InitiateRelic(groundDistance, (int)index, 1, 2f);
     }
-
-    // // 유물 등장 순서를 정하는 함수
-    // public int SetRandomSeed(Data.RelicGrade grade)
-    // {
-    //     List<int> all = new List<int>();
-    //     for (int i = 3; i < Data.relicIndexCount; i++)
-    //     {
-    //         var relicData = GM.data.relicDatas[i];
-    //         if (relicData.grade == grade)
-    //         {
-    //             // 드랍 가능 개수만큼 집어넣고
-    //             for (int j = 0; j < relicData.dropNum; j++)
-    //                 all.Add(i);
-    //         }
-    //     }
-    //     relicSeeds[(int)grade].Clear();
-
-    //     int shuffles = 1;
-    //     Util.Shuffle(all);
-    //     // 유효한 시드가 나올때까지 반복
-    //     while (!IsValidSeed(all))
-    //     {
-    //         Util.Shuffle(all);
-    //         shuffles++;
-
-    //         if (shuffles > 100)
-    //         {
-    //             print("100번 넘게 시드 섞임");
-    //             break;
-    //         }
-    //     }
-    //     relicSeeds[(int)grade] = all;
-
-    //     // 총 몇번 섞었는지 궁금하니깐
-    //     return shuffles;
-    // }
-
-
-    // // 인접한 2칸 이내에 동일한 유물이 있으면 안됨
-    // bool IsValidSeed(List<int> list)
-    // {
-    //     for (int i = 2; i < list.Count; i++)
-    //     {
-    //         if (list[i] == list[i - 1] || list[i] == list[i - 2])
-    //         {
-    //             return false;
-    //         }
-    //     }
-    //     return true;
-    // }
 }

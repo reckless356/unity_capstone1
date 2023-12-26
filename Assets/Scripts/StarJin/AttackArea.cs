@@ -52,7 +52,7 @@ public class AttackArea : MonoBehaviour
             newColor.a = alpha * maxAlpha;
             sr.color = newColor;
             currentTime += Time.deltaTime;
-            yield return null;
+            yield return new WaitForSeconds(Time.deltaTime);
         }
 
         // 다시 투명해지기

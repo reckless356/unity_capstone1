@@ -162,7 +162,7 @@ public partial class RelicManager : MonoBehaviour
             for (int i = 0; i < summons.Count; i++)
             {
                 summons[i].childSR.SetPropertyBlock(summons[i].textureOutline.SetMyMPB((Data.SummonIndex)index, s));
-                summons[i].StartCoroutine(summons[i].RevertSize(s));
+                //summons[i].StartCoroutine(summons[i].RevertSize(s));
             }
         }
 
@@ -183,7 +183,7 @@ public partial class RelicManager : MonoBehaviour
             for (int i = 0; i < summons.Count; i++)
             {
                 summons[i].childSR.SetPropertyBlock(summons[i].textureOutline.SetMyMPB((Data.SummonIndex)index, s));
-                summons[i].StartCoroutine(summons[i].ChangingSize(godSizeM));
+                //summons[i].StartCoroutine(summons[i].ChangingSize(godSizeM));
             }
         }
 

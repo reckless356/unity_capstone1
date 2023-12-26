@@ -54,8 +54,6 @@ public class GoogleSheetManager : MonoBehaviour
 
         shopManager.RandomizeShop();
         StartCoroutine(GM.mainScreen.FadeOut1());
-        //shopController.RandomizeShop();
-        //shopController.Refresh();
     }
 
     private void Update()
