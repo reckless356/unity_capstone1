@@ -12,10 +12,18 @@ public class SetSummonPopUp : MonoBehaviour
 {
     public TextMeshProUGUI summonName, summonInfo, summonInfo2;
     public TextMeshProUGUI hp, defense, attack, atkSpeed, speed, critical;
-    public Image portrait;
+    public Image portrait, typeImage;
+    public Sprite typeMelee, typeRanger, typeFlight;
     GameManager GM;
     public void SetSelf(int index){
         GM = GameManager.instance;
+        if(GM.data.summonDatas[index].star[0].type == Data.SummonType.melee){
+            typeImage.sprite = typeMelee;
+        }else if(GM.data.summonDatas[index].star[0].type == Data.SummonType.ranger){
+            typeImage.sprite = typeRanger;
+        }else{
+            typeImage.sprite = typeFlight;
+        }
         double attackSpeedF = Math.Round(GM.data.summonDatas[index].star[0].attackSpeed, 2);
         portrait.sprite = GM.shopManager.summonSprite[index];
         summonName.text = GM.data.summonDatas[index].star[0].name;
