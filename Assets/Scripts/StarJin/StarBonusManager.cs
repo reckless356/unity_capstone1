@@ -78,7 +78,7 @@ public class StarBonusManager : MonoBehaviour
                 RM.bountyHunterM += plus * param[0];
                 break;
             case Data.SummonIndex.minotaur:
-                RM.SpecificSummons((int)Data.SummonIndex.minotaur, RM.damageM, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.minotaur, RM.damageMM, param[0], plus);
                 break;
             case Data.SummonIndex.fireDemon:
                 RM.SpecificSummons((int)Data.SummonIndex.fireDemon, RM.critDamageA, param[0], plus);

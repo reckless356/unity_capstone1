@@ -244,10 +244,11 @@ public class Data : MonoBehaviour
             sight = statOrigin.sight * statBonus.sightM;
             range = statOrigin.range * statBonus.rangeM;
             weight = statOrigin.weight * statBonus.weightM;
-            hp = (int)Mathf.Round((statOrigin.hp + statBonus.hpA) * statBonus.hpM);
+            hp = Mathf.RoundToInt((statOrigin.hp + statBonus.hpA) * statBonus.hpM);
             regen = statOrigin.regen * statBonus.regenM;
-            defense = (int)Mathf.Round((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
-            damage = (int)Mathf.Round((statOrigin.damage * statBonus.damageM + statBonus.damageA) * (statBonus.modifierS + statBonus.modifierA));
+            defense = Mathf.RoundToInt((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
+            float _damageM = (statBonus.damageM - 1) * statBonus.damageMM + 1;
+            damage = Mathf.RoundToInt((statOrigin.damage * _damageM + statBonus.damageA) * (statBonus.modifierS + statBonus.modifierA));
             attackSpeed = statOrigin.attackSpeed / statBonus.attackSpeedM;
             power = statOrigin.power * statBonus.powerM;
             crit = statOrigin.crit + statBonus.critA;
@@ -258,7 +259,7 @@ public class Data : MonoBehaviour
     }
 
     [Serializable]
-    // M은 multipiler, A는 adder
+    // M은 multipiler, A는 adder, MM은 증가 효과 배율
     public class StatBonus
     {
         public float moveSpeedM = 1;
@@ -271,6 +272,7 @@ public class Data : MonoBehaviour
         public float defenseM = 1;
         public int defenseA = 0;
         public float damageM = 1;
+        public float damageMM = 1;
         public int damageA = 0;
         public float attackSpeedM = 1;
         public float powerM = 1;
