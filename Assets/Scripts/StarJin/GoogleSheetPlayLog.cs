@@ -63,8 +63,7 @@ public class GoogleSheetPlayLog : MonoBehaviour
 
     void AddForm(WWWForm form, string key, int value)
     {
-        //form.AddField(key, value.ToString());
-        form.AddField(key, "3");
+        form.AddField(key, value.ToString());
     }
 
     public int[] summonBuyNum = new int[21];
