@@ -23,7 +23,14 @@ public class StarBonusDisplay : MonoBehaviour
     {
         isDisplaying = true;
         var summonData = GM.data.summonDatas[summonIndex].star[0];
-        string statValue1 = ParamToString(summonData.param[0], _starNum);
+        string statValue1;
+
+        // 미노타우르스만 소수점 허용
+        if ((Data.SummonIndex)summonIndex == Data.SummonIndex.minotaur)
+            statValue1 = ParamToFloatString(summonData.param[0], _starNum);
+        else
+            statValue1 = ParamToString(summonData.param[0], _starNum);
+
         var bonusTemp = summonData.starBonus2.Replace("{n}", statValue1);
         if (summonData.param.Count == 2)
         {
@@ -45,6 +52,18 @@ public class StarBonusDisplay : MonoBehaviour
         }
         canvasGroup.alpha = 0;
         isDisplaying = false;
+    }
+
+    string ParamToFloatString(float value, int _starNum)
+    {
+        int intValue = Mathf.RoundToInt(value * 100); // 0.6이 60으로
+        intValue *= _starNum; // 60 5마리가 300으로
+        intValue += 100; // 300% 증가했으니 400%로
+        float floatValue = intValue / 100f; // 400%는 4배
+
+        Mathf.RoundToInt(intValue);
+        string statValue = "<color=yellow>" + floatValue.ToString("F1") + "</color>";
+        return statValue;
     }
 
     string ParamToString(float value, int _starNum)

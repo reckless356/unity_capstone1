@@ -624,10 +624,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 801347412082466632, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 970204067233917062, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -692,9 +688,24 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4054393480275794819, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+    - target: {fileID: 3400290706956693167, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_text
+      value: "<size=50><color=#00ffffff>1.72 \uD328\uCE58\uB178\uD2B8</color></size>\n-
+        \uBBF8\uB178\uD0C0\uC6B0\uB974\uC2A4 3\uC131\uD6A8\uACFC \uB9AC\uBA54\uC774\uD06C\n(\uAE30\uC874
+        - \uBBF8\uB178\uD0C0\uC6B0\uB974\uC2A4\uC758 \uACF5\uACA9\uB825 40%\uC774
+        \uC99D\uAC00\uD569\uB2C8\uB2E4.)\n(\uD328\uCE58 - \uBBF8\uB178\uD0C0\uC6B0\uB974\uC2A4\uAC00
+        \uACF5\uACA9\uB825 \uC99D\uAC00 \uD6A8\uACFC\uB97C 1.6\uBC30\uB85C \uBC1B\uC2B5\uB2C8\uB2E4.)\n-
+        \uD574\uCE28\uB9C1 3\uC131\uD6A8\uACFC \uBC84\uD504 (25->30%)\n- \uD2B8\uB864
+        3\uC131\uD6A8\uACFC \uBC84\uD504 (40->50%)\n- \uC774\uC81C \uCD08\uBC18 \uC720\uBB3C\uC120\uD0DD\uC5D0\uC11C
+        \uC720\uBB3C \uD30C\uD3B8\uC774\uB098 \uC5F0\uAE08\uC220\uC774 \uB4F1\uC7A5\uD558\uC9C0
+        \uC54A\uC2B5\uB2C8\uB2E4\n(\uD6C4\uBC18\uC73C\uB85C \uAC08\uC218\uB85D \uB4F1\uC7A5\uD655\uB960
+        \uC99D\uAC00)\n\n- \uC774\uC81C \uC18C\uD658\uC218 \uC0AC\uB9DD\uC2DC \uC0AC\uB9DD
+        \uC544\uC774\uCF58\uC774 \uD45C\uC2DC\uB429\uB2C8\uB2E4\n- \uC5F4\uB9E4 \uC218\uCE58
+        \uBC84\uADF8 \uC218\uC815\n- \uC720\uBB3C \uC870\uD569\uC2DD \uBBF8\uBCF4\uC720
+        \uC544\uC774\uCF58 \uC880\uB354 \uC5B4\uB461\uAC8C\n- 3\uC131 \uD6A8\uACFC
+        \uC548\uB0B4\uCC3D\uC774 \uBCF4\uC720 \uC18C\uD658\uC218 \uC22B\uC790\uB97C
+        \uAC00\uB9AC\uC9C0 \uC54A\uAC8C\n- \uC18C\uD658\uC218 \uC5B4\uC0C9\uD558\uB358
+        \uD14C\uB450\uB9AC \uC218\uC815\n\n"
       objectReference: {fileID: 0}
     - target: {fileID: 4440176382103568588, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
       propertyPath: m_AnchorMax.y
@@ -713,6 +724,26 @@ PrefabInstance:
       value: 430
       objectReference: {fileID: 0}
     - target: {fileID: 4440176382103568588, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394899541480999847, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394899541480999847, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394899541480999847, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394899541480999847, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 430
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394899541480999847, guid: aed3602c90f508847868ed5f06ec0db0, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
