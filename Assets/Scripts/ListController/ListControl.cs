@@ -31,6 +31,8 @@ public class ListControl : MonoBehaviour
     public CanvasGroup canvasPanel;
     public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[8];
     public Image summonImage;
+    public Image typeImage;
+    public Sprite typeMelee, typeRanger, typeFlight;
 
     public StarBonusDisplay[] starBonusDisplay;
     public DeadIconDisplay[] deadIconDisplays;

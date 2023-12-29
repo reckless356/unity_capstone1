@@ -114,17 +114,19 @@ public class ButtonOver : MonoBehaviour
             else listControl.SetStarBonus(false);
 
             listControl.summonImage.sprite = summonPortrait[index];
+            if (data.summonDatas[index].star[0].type == Data.SummonType.melee)
+            {
+                listControl.typeImage.sprite = listControl.typeMelee;
+            }
+            else if (data.summonDatas[index].star[0].type == Data.SummonType.ranger)
+            {
+                listControl.typeImage.sprite = listControl.typeRanger;
+            }
+            else
+            {
+                listControl.typeImage.sprite = listControl.typeFlight;
+            }
 
-            // if (mousePos.y > Screen.height * 0.3)
-            // {
-            //     if (button) panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y - buttonRect.rect.height*1.5f, 0);
-            //     else panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*4.0f, buttonPosition.y - buttonRect.rect.height*2.5f, 0);
-            // }
-            // else
-            // {
-            //     if (button) panelRect.GetComponent<RectTransform>().anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*1.8f, buttonPosition.y + buttonRect.rect.height*1.5f, 0);
-            //     else panelRect.anchoredPosition = new Vector3(buttonPosition.x + buttonRect.rect.width*4.2f, buttonPosition.y + buttonRect.rect.height*4.8f, 0);
-            // }
             float panelX = listControl.listPanelRect.localScale.x;
             float posX = listControl.listPanelRect.rect.width * panelX + panelRect.rect.width * 0.5f + infoDistance * panelX;
             float posY = Mathf.Clamp(buttonPosition.y, -280, 280);
