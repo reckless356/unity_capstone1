@@ -536,7 +536,9 @@ public class Summon : Entity
         if (GM.relicManager.isRevenge) GM.relicManager.Revenge();
         GM.endingControl.deadNum++;
         GM.endingControl.summonList[(int)stat.index, stat.star + 3] += totalDamage;
-        GM.playerSummon.DeleteSummon(this);
+
+        GM.playerSummon.DeleteSummon(this, true);
+        GM.listControl.DisplayDeadIcon((int)stat.index, stat.star);
     }
 
     // 슬라임은 죽으면 낮은 성 2마리로 분열

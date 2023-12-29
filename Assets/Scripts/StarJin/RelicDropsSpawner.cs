@@ -35,6 +35,21 @@ public class RelicDropsSpawner : MonoBehaviour
         {
             DisableRelic(Data.RelicIndex.Restart, 20);
 
+            PlusRelic(Data.RelicIndex.SmallRelicFragments, 11);
+            PlusRelic(Data.RelicIndex.SmallRelicFragments, 16);
+            PlusRelic(Data.RelicIndex.SmallRelicFragments, 21);
+
+            PlusRelic(Data.RelicIndex.GreenRelicFragments, 11);
+            PlusRelic(Data.RelicIndex.GreenRelicFragments, 21);
+
+            PlusRelic(Data.RelicIndex.BlueRelicsFragments, 11);
+            PlusRelic(Data.RelicIndex.BlueRelicsFragments, 21);
+
+            PlusRelic(Data.RelicIndex.GreenAlchemy, 11);
+            PlusRelic(Data.RelicIndex.GreenAlchemy, 21);
+
+            PlusRelic(Data.RelicIndex.BlueAlchemy, 16);
+
             if (sec == firstRandom - 10) GM.enemySpawner.isRelicEnemy = true;
             if (sec == 900 - 10) GM.enemySpawner.isRelicEnemy = true;
             if (sec == 1500 - 10) GM.enemySpawner.isRelicEnemy = true;
@@ -49,6 +64,14 @@ public class RelicDropsSpawner : MonoBehaviour
         if (sec == min * 60)
         {
             RemoveToPool(relicIndex);
+        }
+    }
+
+    void PlusRelic(Data.RelicIndex relicIndex, int min)
+    {
+        if (sec == min * 60)
+        {
+            AddToPool(relicIndex);
         }
     }
 

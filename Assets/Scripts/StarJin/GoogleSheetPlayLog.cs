@@ -5,7 +5,7 @@ using UnityEngine.Networking;
 
 public class GoogleSheetPlayLog : MonoBehaviour
 {
-    const string URL = "https://script.google.com/macros/s/AKfycbwIFNp0oM4KYFLCaELCkGnub_LVmru4E_xaLKnEctNJRmO0kiK72okRz5Z8dPZ8wxZ0/exec";
+    const string URL = "https://script.google.com/macros/s/AKfycbyoz0rnFain0yGldqZCNtBYEjfhqk2MNntbBbkmGv8jc67P7riJjPRu3MsHIKQV0g0Z/exec";
 
     GameManager GM;
 
@@ -20,8 +20,7 @@ public class GoogleSheetPlayLog : MonoBehaviour
         form.AddField("order", "playLog");
         form.AddField("a", GM.loginManager.userName);
         AddForm(form, "b", diedTime);
-        AddForm(form, "b", diedTime);
-        AddForm(form, "c", diedSummon);
+        AddForm(form, "c0", diedSummon);
         AddForm(form, "d", totalGold);
 
         CalculateGoldTotal();
@@ -64,7 +63,8 @@ public class GoogleSheetPlayLog : MonoBehaviour
 
     void AddForm(WWWForm form, string key, int value)
     {
-        form.AddField(key, value.ToString());
+        //form.AddField(key, value.ToString());
+        form.AddField(key, "3");
     }
 
     public int[] summonBuyNum = new int[21];

@@ -39,7 +39,7 @@ PrefabInstance:
     - target: {fileID: 2044531305335204813, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1556952978, guid: 4a5ad21123d478b40b0840a151eb95e5, type: 3}
+      objectReference: {fileID: 1760360451, guid: c6d0aca46ee83954ca96e3215d422e68, type: 3}
     - target: {fileID: 2121355987561234113, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -75,7 +75,7 @@ PrefabInstance:
     - target: {fileID: 4447958184297534293, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1556952978, guid: 4a5ad21123d478b40b0840a151eb95e5, type: 3}
+      objectReference: {fileID: 1760360451, guid: c6d0aca46ee83954ca96e3215d422e68, type: 3}
     - target: {fileID: 5794334100860528066, guid: b729fc47700c9184baaed01a2ad85724, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.365

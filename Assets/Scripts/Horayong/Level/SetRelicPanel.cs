@@ -73,7 +73,7 @@ public class SetRelicPanel : MonoBehaviour
             for(int i = 0; i < combineList.Count - 1; i++){
                 if(combineList[i] != -1){
                     combineIngredientSprite[j].sprite = GM.relicDropsSpawner.sprites[combineList[i]];
-                    combineIngredientSprite[j].color = Color.gray;
+                    combineIngredientSprite[j].color = new Color(0.4f, 0.4f, 0.4f, 1);
                     if(GM.relicManager.ownedRelic[combineList[i]] != 0){
                         if(isInformation == true){
                             if(combineList[i] != index){

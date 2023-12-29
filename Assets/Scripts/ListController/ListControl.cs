@@ -33,6 +33,7 @@ public class ListControl : MonoBehaviour
     public Image summonImage;
 
     public StarBonusDisplay[] starBonusDisplay;
+    public DeadIconDisplay[] deadIconDisplays;
 
     GameManager GM;
     PlayerData playerData;
@@ -395,6 +396,20 @@ public class ListControl : MonoBehaviour
         starBonusDisplay[index].StartCoroutine(starBonusDisplay[index].DisplayStarBonus(buttonWorldPos, index, summonList[index, 2].Count));
     }
 
+    // 최대 10개의 사망 아이콘 표시 가능
+    const int deadIconNum = 10;
+    public void DisplayDeadIcon(int index, int star)
+    {
+        for (int i = 0; i < deadIconNum; i++)
+        {
+            // 재생중인 아이콘은 넘어가고
+            if (deadIconDisplays[i].isDisplaying) continue;
+
+            deadIconDisplays[i].StartCoroutine(deadIconDisplays[i].DisplayDeadIcon(listImage[star, index].transform));
+            break;
+        }
+    }
+
     public void SellUnit(int i, int j)
     {
         Summon cur = summonList[i, j][0];
@@ -406,7 +421,7 @@ public class ListControl : MonoBehaviour
     {
         summonList[i, j].Add(summon);
         GM.endingControl.summonList[i, j]++;
-        if (summonList[i, j].Count >= 3 && j == 0)
+        if (summonList[i, j].Count >= 3 && (j == 0 || j == 1))
         {
             UpgradeUnit(i, j);
         }
@@ -415,25 +430,7 @@ public class ListControl : MonoBehaviour
             unitFlag[i] = true;
             relicManager.UpdateSpecificUnit(i, 1);
         }
-        /*if (flagMVU)
-        {
-            int unitPrice = data.summonDatas[i].star[j].price;
-            if (unitPrice > mostPrice)
-            {
-                relicManager.UpdateMVUnit(i * 3 + j);
-            }
-            else if (unitPrice == mostPrice)
-            {
-                if (summonList[i, j].Count > unitNum)
-                {
-                    relicManager.UpdateMVUnit(i * 3 + j);
-                }
-                else if (summonList[i, j].Count == unitNum && j < mostUnit % 3)
-                {
-                    relicManager.UpdateMVUnit(i * 3 + j);
-                }
-            }
-        }*/
+
         if (flagMHU)
         {
             int unitNum = MostHavingUnit(out int num);
@@ -446,7 +443,7 @@ public class ListControl : MonoBehaviour
         AddButton(i);
     }
 
-    public void DeathUnit(Summon summon)
+    public void DeathUnit(Summon summon, bool isDead = false)
     {
         int i, j, k;
         for (i = 0; i < 21; i++)
@@ -464,7 +461,7 @@ public class ListControl : MonoBehaviour
                                 summonList[i, j][k + 1].liststate = 1;
                             }
                             summonList[i, j].RemoveAt(k);
-                            RemoveButton(i, j);
+                            RemoveButton(i, j, isDead);
                             if (summonList[i, 0].Count * summonList[i, 1].Count * summonList[i, 2].Count == 0 && unitFlag[i])
                             {
                                 unitFlag[i] = false;
@@ -561,7 +558,7 @@ public class ListControl : MonoBehaviour
         }
     }
 
-    public void RemoveButton(int index, int star)
+    public void RemoveButton(int index, int star, bool isDead = false)
     {
         Color color;
         listPanelText[star, index].text = summonList[index, star].Count.ToString();
@@ -573,8 +570,18 @@ public class ListControl : MonoBehaviour
         }
         if (summonList[index, 0].Count + summonList[index, 1].Count + summonList[index, 2].Count == 0)
         {
-            listPanel[index].SetActive(false);
+            if (isDead) StartCoroutine(DelayedDeadList(index));
+            else listPanel[index].SetActive(false);
         }
+    }
+
+    IEnumerator DelayedDeadList(int index)
+    {
+        float delay = (DeadIconDisplay.displayDuration + DeadIconDisplay.fadeDuration) * 1.1f;
+        yield return new WaitForSecondsRealtime(delay);
+
+        if (summonList[index, 0].Count + summonList[index, 1].Count + summonList[index, 2].Count == 0)
+            listPanel[index].SetActive(false);
     }
 
     public TextMeshProUGUI[] starBonusText = new TextMeshProUGUI[3];

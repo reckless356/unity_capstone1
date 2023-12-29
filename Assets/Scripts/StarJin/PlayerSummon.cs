@@ -196,12 +196,12 @@ public class PlayerSummon : MonoBehaviour
     /// 특정 소환수를 리스트에서 제거하는 함수, 소환수가 죽거나 합쳐지거나, 팔릴 때 호출
     /// </summary>
     /// <param name="summon">소환수 스크립트</param>
-    public void DeleteSummon(Summon summon)
+    public void DeleteSummon(Summon summon, bool isDead = false)
     {
         var index = summon.stat.index;
         var star = summon.stat.star;
         summons.Remove(summon);
-        listControl.DeathUnit(summon);
+        listControl.DeathUnit(summon, isDead);
 
         switch (summon.stat.type)
         {

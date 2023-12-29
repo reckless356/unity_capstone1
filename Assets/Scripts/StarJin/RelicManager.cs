@@ -1130,7 +1130,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.WaitingRelic((int)(param[0] * demterGrowM)));
+                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(Mathf.RoundToInt(param[0] * demterGrowM)));
                     relicEffect.RefreshEffectInfo();
                 }
                 break;
@@ -1139,7 +1139,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic((int)(param[0] * demterGrowM), (int)param[1]));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(Mathf.RoundToInt(param[0] * demterGrowM), (int)param[1]));
                     relicEffect.RefreshEffectInfo((int)param[1]);
                 }
                 break;
@@ -1148,11 +1148,11 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
-                    int bonusAmount = UnityEngine.Random.Range((int)(param[0] * 100), (int)(param[1] * 100) + 1);
+                    int bonusAmount = UnityEngine.Random.Range(Mathf.RoundToInt(param[0] * 100), Mathf.RoundToInt(param[1] * 100) + 1);
                     int bonus = UnityEngine.Random.Range(0, fruitStats);
 
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.WaitingRelic((int)(param[2] * demterGrowM)));
+                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(Mathf.RoundToInt(param[2] * demterGrowM)));
                     string str = Util.IntToBonus(bonus) + $" {bonusAmount}%\n";
                     relicEffect.RefreshEffectInfo(str, true, gold);
                     relicEffect.MemorizeFruit(gold, bonusAmount, bonus);
@@ -1163,7 +1163,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
-                    int bonusAmount = UnityEngine.Random.Range((int)(param[0] * 100), (int)(param[1] * 100) + 1);
+                    int bonusAmount = UnityEngine.Random.Range(Mathf.RoundToInt(param[0] * 100), Mathf.RoundToInt(param[1] * 100) + 1);
                     int bonus = UnityEngine.Random.Range(0, fruitStats);
 
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
