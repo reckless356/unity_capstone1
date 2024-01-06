@@ -531,12 +531,15 @@ public class ShopManager : MonoBehaviour
             doingAnimation2 = false;
         }
     }
+
+    bool[] buyButtonSave = new bool[3];
     public void SetAllButtonDefault()
     {
         rerollButton.interactable = false;
         levelUpButton.interactable = false;
         for (int i = 0; i < 3; i++)
         {
+            buyButtonSave[i] = buyButton[i].interactable;
             buyButton[i].interactable = false;
         }
     }
@@ -547,7 +550,7 @@ public class ShopManager : MonoBehaviour
         levelUpButton.interactable = true;
         for (int i = 0; i < 3; i++)
         {
-            buyButton[i].interactable = true;
+            buyButton[i].interactable = buyButtonSave[i];
         }
     }
 

@@ -50,7 +50,7 @@ Material:
     - _Thickness: 0.001
     m_Colors:
     - _Color: {r: 0, g: 1.7207954, b: 0.04337165, a: 1}
-    - _FixedOffset: {r: 15.625, g: 15.625, b: 0, a: 0}
+    - _FixedOffset: {r: 31.25, g: 31.25, b: 0, a: 0}
     - _WidthHeight: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &6307311472095070679
