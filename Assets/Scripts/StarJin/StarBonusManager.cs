@@ -71,8 +71,8 @@ public class StarBonusManager : MonoBehaviour
                 break;
 
             case Data.SummonIndex.arachne:
-                GM.shopManager.relicDiscount2 += param[0] * plus;
-                GM.shopManager.Refresh();
+                // GM.shopManager.relicDiscount2 += param[0] * plus;
+                // GM.shopManager.Refresh();
                 break;
             case Data.SummonIndex.darkKnight:
                 RM.bountyHunterM += plus * param[0];

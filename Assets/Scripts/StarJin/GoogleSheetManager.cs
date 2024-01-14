@@ -10,7 +10,7 @@ public class GoogleSheetManager : MonoBehaviour
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=0&range=A1:Y22";
     const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:M21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
-    const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1662099978&&range=B2:K112";
+    const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1662099978&&range=B2:K137";
     const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=140524691&&range=A2:B60";
 
     GameManager GM;
@@ -327,7 +327,7 @@ public class GoogleSheetManager : MonoBehaviour
         // 헤더 이름을 기반으로 해당 데이터 필드에 값을 할당하는 딕셔너리
         var dataMappings = new Dictionary<string, Action<Data.RelicData, string>>
         {
-            { "NAME", (data, value) => data.name = value },
+            { "NAME", (data, value) => data.Name = value },
             { "INFO", (data, value) => data.info = value },
             { "EFFINFO", (data, value) => data.effectInfo = value },
             { "GRADE", (data, value) => data.grade = StringToGrade(value) },

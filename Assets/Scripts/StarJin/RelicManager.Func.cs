@@ -142,16 +142,28 @@ public partial class RelicManager : MonoBehaviour
 
     public int mvUnit = -1;
     public float mvR = 0.0f;
+    public int zeusCritDamageA = 0;
+    public float zeusModifierA = 0;
+    public float zeusAtkM = 0;
     public bool isZeus = false;
     const float godSizeM = 1.3f;
+    void SetZeusStats(int plus)
+    {
+        IndexSummons(mvUnit, damageM, mvR, plus);
+        IndexSummons(mvUnit, attackSpeedM, mvR, plus);
+        IndexSummons(mvUnit, hpM, mvR, plus);
+        IndexSummons(mvUnit, defenseM, mvR, plus);
+        IndexSummons(mvUnit, critA, mvR * 100, plus);
+        IndexSummons(mvUnit, moveSpeedM, mvR, plus);
+
+        IndexSummons(mvUnit, critDamageA, zeusCritDamageA, plus);
+        IndexSummons(mvUnit, modifierA, zeusModifierA, plus);
+        IndexSummons(mvUnit, atk2M, zeusAtkM, plus);
+    }
+
     public void UpdateMVUnit(int unitIndex)
     {
-        IndexSummons(mvUnit, damageM, mvR, -1);
-        IndexSummons(mvUnit, attackSpeedM, mvR, -1);
-        IndexSummons(mvUnit, hpM, mvR, -1);
-        IndexSummons(mvUnit, defenseM, mvR, -1);
-        IndexSummons(mvUnit, critA, mvR * 100, -1);
-        IndexSummons(mvUnit, moveSpeedM, mvR, -1);
+        SetZeusStats(-1);
         if (isZeus)
         {
             int index = mvUnit / 3;
@@ -167,12 +179,8 @@ public partial class RelicManager : MonoBehaviour
         }
 
         mvUnit = unitIndex;
-        IndexSummons(mvUnit, damageM, mvR, 1);
-        IndexSummons(mvUnit, attackSpeedM, mvR, 1);
-        IndexSummons(mvUnit, hpM, mvR, 1);
-        IndexSummons(mvUnit, defenseM, mvR, 1);
-        IndexSummons(mvUnit, critA, mvR * 100, 1);
-        IndexSummons(mvUnit, moveSpeedM, mvR, 1);
+        SetZeusStats(1);
+
         if (isZeus)
         {
             int index = mvUnit / 3;
@@ -332,4 +340,9 @@ public partial class RelicManager : MonoBehaviour
 
     public bool isRestart = false;
     public int restartMax = 10;
+
+    public float relicDiscount2 = 0;
+    public float summonDiscount2 = 0;
+    public float forthDiscount = 0;
+    public float secondDiscount = 0;
 }

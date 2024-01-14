@@ -71,26 +71,19 @@ public partial class RelicManager : MonoBehaviour
 
     public void GetRelic(Data.RelicIndex index, bool get, bool dontRemove = false)
     {
-        if ((int)index < 0 || (int)index > 112) print($"Get Range Over : {index}");
+        if ((int)index < 0 || (int)index >= Data.relicIndexCount) print($"Get Range Over : {index}");
 
         if (get)
         {
-            // 먹었다면 드랍 풀에서 1개 제거, 파편 제외, 조합으로 얻어진 유물 제외
+            // 먹었다면 드랍 풀에서 1개 제거, 파편 제외, 조합으로 얻어진 유물 제외, 축복 제외
             if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments
-            && index != Data.RelicIndex.BlueRelicsFragments && !dontRemove)
+            && index != Data.RelicIndex.BlueRelicsFragments && !dontRemove && !GM.data.relicDatas[(int)index].IsGodsBless())
                 GM.relicDropsSpawner.RemoveToPool(index);
 
             ownedRelic[(int)index] += 1;
             GM.endingControl.relicNum++;
         }
         else ownedRelic[(int)index] -= 1;
-
-        if (get)
-        {
-            //print($"Get Relic {index}");
-            GM.getRelicEffect.AddRelic((int)index);
-        }
-        //else print($"Loss Relic {index}");
 
         StartCoroutine(CheckCombineFormula(index));
 
@@ -101,12 +94,33 @@ public partial class RelicManager : MonoBehaviour
             relicData.RefreshInfo();
         }
 
+        if (get)
+        {
+            //print($"Get Relic {index}");
+            GM.getRelicEffect.AddRelic((int)index);
+        }
+        //else print($"Loss Relic {index}");
+
         GM.shopManager.Refresh();
     }
 
     public void ApplyRelic(Data.RelicIndex index, bool get)
     {
         List<float> param = GM.data.relicDatas[(int)index].param;
+        List<float> param2 = GM.data.relicDatas[(int)index].param2;
+        List<float> param3 = GM.data.relicDatas[(int)index].param3;
+        if (param2 == null)
+        {
+            GM.data.relicDatas[(int)index].param2 = param.ToList();
+            param2 = GM.data.relicDatas[(int)index].param2;
+        }
+        if (param3 == null)
+        {
+            GM.data.relicDatas[(int)index].param3 = param.ToList();
+            param3 = GM.data.relicDatas[(int)index].param3;
+        }
+
+        int ownedNum = ownedRelic[(int)index];
 
         // 두번째 매개변수가 false라면 유물을 잃는 것
         // ex) 정보를 갱신해야 할때, 조합 재료로 쓰여서 조합되었을때
@@ -604,7 +618,7 @@ public partial class RelicManager : MonoBehaviour
                     relicEffect.StartCoroutine(relicEffect.LoopRelic((int)param[5], 99));
                     relicEffect.RefreshEffectInfo(0);
 
-                    demterGrowM = 1 / param[6];
+                    demterGrowM = param[6];
                 }
                 break;
 
@@ -1130,7 +1144,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(Mathf.RoundToInt(param[0] * demterGrowM)));
+                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(Mathf.RoundToInt(param[0] / demterGrowM)));
                     relicEffect.RefreshEffectInfo();
                 }
                 break;
@@ -1139,7 +1153,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.LoopRelic(Mathf.RoundToInt(param[0] * demterGrowM), (int)param[1]));
+                    relicEffect.StartCoroutine(relicEffect.LoopRelic(Mathf.RoundToInt(param[0] / demterGrowM), (int)param[1]));
                     relicEffect.RefreshEffectInfo((int)param[1]);
                 }
                 break;
@@ -1152,7 +1166,7 @@ public partial class RelicManager : MonoBehaviour
                     int bonus = UnityEngine.Random.Range(0, fruitStats);
 
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
-                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(Mathf.RoundToInt(param[2] * demterGrowM)));
+                    relicEffect.StartCoroutine(relicEffect.WaitingRelic(Mathf.RoundToInt(param[2] / demterGrowM)));
                     string str = Util.IntToBonus(bonus) + $" {bonusAmount}%\n";
                     relicEffect.RefreshEffectInfo(str, true, gold);
                     relicEffect.MemorizeFruit(gold, bonusAmount, bonus);
@@ -1175,7 +1189,302 @@ public partial class RelicManager : MonoBehaviour
                     relicEffect.MemorizeFruit(gold, bonusAmount, bonus);
                 }
                 break;
+
+            case Data.RelicIndex.DemtersGrowth:
+                if (get)
+                {
+                    float more = param[0] - 2;
+                    demterGrowM += more;
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + more;
+
+                    GetRelic(Data.RelicIndex.StrangeSeeds, true);
+                }
+                break;
+
+            case Data.RelicIndex.DemtersWind:
+                if (get)
+                {
+                    float more = param[0] - 1;
+                    AllSummons(attackSpeedMM, more, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + more;
+                }
+                break;
+
+            case Data.RelicIndex.DemtersFlow:
+                if (get)
+                {
+                    float discount = param3[0] * 0.01f; // ex) 0.1f
+                    relicDiscount2 = discount;
+                    param2[0] = param3[0];
+                    param3[0] = CalculateParamM(param[0], param2[0]);
+
+                    GM.lvEvent.ActiveLevelUpUI(5);
+                }
+                break;
+
+            case Data.RelicIndex.AressLoot:
+                if (get)
+                {
+                    GM.timeDataManager.moreGold += param[0] * 0.01f;
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+                }
+                break;
+
+            case Data.RelicIndex.AressSword:
+                if (get)
+                {
+                    float more = param[0] - 1;
+                    AllSummons(damageMM, more, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + more;
+                }
+                break;
+
+            case Data.RelicIndex.AressNegotiation:
+                if (get)
+                {
+                    float discount = param3[0] * 0.01f; // ex) 0.1f
+                    forthDiscount = discount;
+                    param2[0] = param3[0];
+                    param3[0] = CalculateParamM(param[0], param2[0]);
+                }
+                break;
+
+            case Data.RelicIndex.NikesReward:
+                if (get)
+                {
+                    bountyHunterM += param[0] * 0.01f;
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+                }
+                break;
+
+            case Data.RelicIndex.NikesTraning:
+                if (get)
+                {
+                    float more = param[0] - 1;
+                    AllSummons(critDamageAM, more, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + more;
+                }
+                break;
+
+            case Data.RelicIndex.NikesCelebration:
+                if (get)
+                {
+                    float discount = param3[0] * 0.01f; // ex) 0.1f
+                    secondDiscount = discount;
+                    param2[0] = param3[0];
+                    param3[0] = CalculateParamM(param[0], param2[0]);
+
+                    GM.shopManager.Refresh();
+                }
+                break;
+
+            case Data.RelicIndex.KratossUnderdog:
+                if (get)
+                {
+                    float more = param[0] - 1;
+                    CostSummons(1, atk1M, more, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + more;
+                }
+                break;
+
+            case Data.RelicIndex.KratossMediator:
+                if (get)
+                {
+                    float more = param[0] - 1;
+                    CostSummons(2, atk1M, more, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + more;
+                }
+                break;
+
+            case Data.RelicIndex.KratossPrice:
+                if (get)
+                {
+                    summonDiscount2 -= param[0] * 0.01f;
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+
+                    AllSummons(modifierA, param[1] * 0.01f, plus);
+                    param2[1] = param3[1];
+                    param3[1] = param2[1] + param[1];
+
+                    GM.shopManager.Refresh();
+                }
+                break;
+
+            case Data.RelicIndex.ZeussMajesty:
+                if (get)
+                {
+                    zeusCritDamageA += (int)param[0];
+                    IndexSummons(mvUnit, critDamageA, param[0], plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+
+                    zeusModifierA += param[1] * 0.01f;
+                    IndexSummons(mvUnit, modifierA, param[1] * 0.01f, plus);
+                    param2[1] = param3[1];
+                    param3[1] = param2[1] + param[1];
+
+                    GM.shopManager.Refresh();
+                }
+                break;
+
+            case Data.RelicIndex.ZeussPower:
+                if (get)
+                {
+                    float more = param[0] - 1;
+                    zeusAtkM += more;
+                    IndexSummons(mvUnit, atk2M, more, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + more;
+                }
+                break;
+
+            case Data.RelicIndex.ZeussPeek:
+                if (get)
+                {
+                    float attackDelay = 1 / param3[0];
+                    attackDelay += 1 / param[0] - 1;
+                    param2[0] = param3[0];
+                    param3[0] = 1 / attackDelay;
+                    AllSummons(attackSpeedBuff, param2[0], plus);
+
+                    if (ownedNum > 1)
+                        AllSummons(atk3M, param2[1] - 1, -plus);
+                    AllSummons(atk3M, param3[1] - 1, plus);
+                    float totalDPSM = (param[2] - 1) * ownedNum + 1; // 총 데미지 상승 기대율
+                    float totalDPS2M = (param[2] - 1) * (ownedNum + 1) + 1;
+                    param2[1] = totalDPSM / param2[0];
+                    param3[1] = totalDPS2M / param3[0];
+                }
+                break;
+
+            case Data.RelicIndex.HermessMercenaries:
+                if (get)
+                {
+                    AllSummons(damageM, param[0] * 0.01f, plus);
+                    AllSummons(attackSpeedM, param[0] * 0.01f, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+                }
+                break;
+
+            case Data.RelicIndex.HermessArmor:
+                if (get)
+                {
+                    AllSummons(hpM, param[0] * 0.01f, plus);
+                    AllSummons(defenseM, param[0] * 0.01f, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+                }
+                break;
+
+            case Data.RelicIndex.HermessWeapons:
+                if (get)
+                {
+                    AllSummons(critA, param[0], plus);
+                    AllSummons(critDamageA, param[0], plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+                }
+                break;
+
+            case Data.RelicIndex.HermessTactics:
+                if (get)
+                {
+                    AllSummons(modifierA, param[0] * 0.01f, plus);
+                    AllSummons(moveSpeedM, param[0] * 0.01f, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+                }
+                break;
+
+            case Data.RelicIndex.NemesissSacrifice:
+                if (get)
+                {
+                    AllSummons(critBuffA, param[0], -plus);
+                    AllSummons(damageM, param[1] * 0.01f, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+                    param2[1] = param3[1];
+                    param3[1] = param2[1] + param[1];
+                }
+                break;
+
+            case Data.RelicIndex.NemesissBerserk:
+                if (get)
+                {
+                    float discount = param3[0] * 0.01f;
+                    AllSummons(hpBuff, 1 - discount, plus);
+                    AllSummons(damageM, param[1] * 0.01f, plus);
+                    param2[0] = param3[0];
+                    param3[0] = CalculateParamM(param[0], param2[0]);
+                    param2[1] = param3[1];
+                    param3[1] = param2[1] + param[1];
+
+                }
+                break;
+
+            case Data.RelicIndex.NemesissRage:
+                if (get)
+                {
+                    float more = param[0] - 1;
+                    AllSummons(critAM, more, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + more;
+                }
+                break;
+
+            case Data.RelicIndex.ChaossSpace:
+                if (get)
+                {
+                    GM.data.levelDataBonus.maxSummonA += (int)param[0] * (int)plus;
+                    foreach (var levelData in GM.data.levelDatas)
+                        levelData.RefreshBonus();
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+
+                    GM.shopManager.Refresh();
+                }
+                break;
+
+            case Data.RelicIndex.ChaossIllusion:
+                if (get)
+                {
+                    float more = param[0] - 1;
+                    AllSummons(modifierMM, more, plus);
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + more;
+                }
+                break;
+
+            case Data.RelicIndex.ChaossEternity:
+                if (get)
+                {
+                    GM.playerData.hpM += param[0] * 0.01f * plus;
+                    GM.playerData.RelicRefreshPlayerStat();
+
+                    param2[0] = param3[0];
+                    param3[0] = param2[0] + param[0];
+
+                    GM.shopManager.Refresh();
+                }
+                break;
         }
     }
     const int fruitStats = 7; // 공격력, 공속, 체력, 방어력, 이속, 치명타, 추가피해
+
+    // 할인 배율 등을 계산하는 함수
+    float CalculateParamM(float param, float param2)
+    {
+        // ex) (1 - 0.9f * 0.9f) * 100 = 19%
+        return (1 - (1 - param2 * 0.01f) * (1 - param * 0.01f)) * 100;
+    }
 }

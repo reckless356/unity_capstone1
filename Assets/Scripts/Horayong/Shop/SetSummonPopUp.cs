@@ -24,7 +24,6 @@ public class SetSummonPopUp : MonoBehaviour
         }else{
             typeImage.sprite = typeFlight;
         }
-        double attackSpeedF = Math.Round(GM.data.summonDatas[index].star[0].attackSpeed, 2);
         portrait.sprite = GM.shopManager.summonSprite[index];
         summonName.text = GM.data.summonDatas[index].star[0].name;
         summonInfo.text = GM.data.summonDatas[index].star[0].info.Replace("\\n", "\n");
@@ -32,7 +31,8 @@ public class SetSummonPopUp : MonoBehaviour
         hp.text = GM.data.summonDatas[index].star[0].hp.ToString();
         defense.text = GM.data.summonDatas[index].star[0].defense.ToString();
         attack.text = GM.data.summonDatas[index].star[0].damage.ToString();
-        atkSpeed.text = attackSpeedF.ToString();
+        float _attackSpeed = 1 / GM.data.summonDatas[index].star[0].attackSpeed;
+        atkSpeed.text = _attackSpeed.ToString("F2");
         speed.text = GM.data.summonDatas[index].star[0].moveSpeed.ToString("F2");
         var _crit = GM.data.summonDatas[index].star[0].crit;
         if (_crit < 0) _crit = 0;

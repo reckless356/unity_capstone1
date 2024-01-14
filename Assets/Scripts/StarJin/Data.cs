@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using UnityEngine;
 
@@ -148,6 +149,33 @@ public class Data : MonoBehaviour
         UnripenedFruit,
         WellRipenedFruit,
         CompletedRelic,
+
+        DemtersGrowth,
+        DemtersWind,
+        DemtersFlow,
+        AressLoot,
+        AressSword,
+        AressNegotiation,
+        NikesReward,
+        NikesTraning,
+        NikesCelebration,
+        KratossUnderdog,
+        KratossMediator,
+        KratossPrice,
+        ZeussMajesty,
+        ZeussPower,
+        ZeussPeek,
+        HermessMercenaries,
+        HermessArmor,
+        HermessWeapons,
+        HermessTactics,
+        NemesissSacrifice,
+        NemesissBerserk,
+        NemesissRage,
+        ChaossSpace,
+        ChaossIllusion,
+        ChaossEternity
+
     }
 
     public enum RelicGrade
@@ -164,7 +192,11 @@ public class Data : MonoBehaviour
     public const int bossIndexCount = 3;
     public const int eliteIndexCount = 11;
 
-    public const int relicIndexCount = 113;
+    // 마지막 인덱스 + 1
+    /// <summary> 113 ~ 137은 신의 축복 </summary>
+    public const int relicIndexCount = 138;
+    /// <summary> 축복을 제외한 인덱스의 끝 </summary>
+    //public const int dropRelicIndex = 113;
 
     public GameObject[] summonPrefabs = new GameObject[summonIndexCount];
 
@@ -244,15 +276,18 @@ public class Data : MonoBehaviour
             sight = statOrigin.sight * statBonus.sightM;
             range = statOrigin.range * statBonus.rangeM;
             weight = statOrigin.weight * statBonus.weightM;
-            hp = Mathf.RoundToInt((statOrigin.hp + statBonus.hpA) * statBonus.hpM);
+            hp = Mathf.RoundToInt((statOrigin.hp + statBonus.hpA) * statBonus.hpM * statBonus.hpBuff);
             regen = statOrigin.regen * statBonus.regenM;
             defense = Mathf.RoundToInt((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
             float _damageM = (statBonus.damageM - 1) * statBonus.damageMM + 1;
-            damage = Mathf.RoundToInt((statOrigin.damage * _damageM + statBonus.damageA) * (statBonus.modifierS + statBonus.modifierA));
-            attackSpeed = statOrigin.attackSpeed / statBonus.attackSpeedM;
+            float _modifierM = (statBonus.modifierS + statBonus.modifierA - 1) * statBonus.modifierMM + 1;
+            damage = Mathf.RoundToInt((statOrigin.damage * _damageM + statBonus.damageA) 
+            * _modifierM * statBonus.atk1M * statBonus.atk2M * statBonus.atk3M);
+            float _attackSpeedM = (statBonus.attackSpeedM - 1) * statBonus.attackSpeedMM + 1;
+            attackSpeed = statOrigin.attackSpeed / _attackSpeedM / statBonus.attackSpeedBuff;
             power = statOrigin.power * statBonus.powerM;
-            crit = statOrigin.crit + statBonus.critA;
-            critDamage = 200 + statBonus.critDamageA;
+            crit = statOrigin.crit + Mathf.RoundToInt(statBonus.critA * statBonus.critAM) + statBonus.critBuffA;
+            critDamage = 200 + Mathf.RoundToInt(statBonus.critDamageA * statBonus.critDamageAM);
             lifesteal = statOrigin.lifesteal + statBonus.lifestealA;
             range = statOrigin.range * statBonus.rangeM;
         }
@@ -271,18 +306,39 @@ public class Data : MonoBehaviour
         public float regenM = 1;
         public float defenseM = 1;
         public int defenseA = 0;
+
         public float damageM = 1;
-        public float damageMM = 1;
         public int damageA = 0;
+        public float damageMM = 1;
+
         public float attackSpeedM = 1;
+        public float attackSpeedMM = 1;
+
         public float powerM = 1;
         public int critA = 0;
+        public float critAM = 1;
+
         public int critDamageA = 0;
+        public float critDamageAM = 1;
+
         public int lifestealA = 0;
         public float modifierS = 1; // 추가피해, 빈방시리즈에 의해 값이 설정됨
         public float modifierA = 0; // 추가피해보너스, S와 더해져서 계산됨
+        public float modifierMM = 1;
+
         public float attackAreaM = 1; // 공격범위
         public int projectileA = 0; // 추가투사체
+
+        /// <summary> 가하는 피해량 배율 (10코, 30코 전용) </summary>
+        public float atk1M = 1; 
+        /// <summary> 가하는 피해량 배율 (신 전용) </summary>
+        public float atk2M = 1; 
+        /// <summary> 가하는 피해량 배율 (모든 소환수 전용) </summary>
+        public float atk3M = 1; 
+
+        public float attackSpeedBuff = 1; // 최종 공격속도 배율
+        public float hpBuff = 1; // 최종 체력 배율
+        public int critBuffA = 0; // 최종 치명타 추가량
     }
 
     // 본래의 스탯 값
@@ -376,7 +432,7 @@ public class Data : MonoBehaviour
             GameManager GM = GameManager.instance;
 
             maxSummon = maxSummonO + GM.data.levelDataBonus.maxSummonA;
-            if(GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
+            if (GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
 
             levelUpCost = Mathf.RoundToInt(levelUpCostO * GM.data.levelDataBonus.levelUpCostM * GM.data.levelDataBonus.restartCostM);
             rerollCost = Mathf.RoundToInt(rerollCostO * GM.data.levelDataBonus.rerollCostM);
@@ -399,6 +455,25 @@ public class Data : MonoBehaviour
     {
         public int index;
         public string name;
+
+        public string Name
+        {
+            get
+            {
+                if (IsGodsBless())
+                {
+                    var RM = GameManager.instance.relicManager;
+                    int ownedNum = RM.ownedRelic[index];
+
+                    string _name = name + $" {ownedNum + 1}"; // 다음 개수
+                    return _name;
+                }
+                else return name;
+            }
+
+            set { name = value; }
+        }
+
         public string info;
         public string effectInfo;
         public RelicGrade grade;
@@ -406,8 +481,56 @@ public class Data : MonoBehaviour
         public int dropNum;
         public int n;
         public List<float> param;
+        public List<float> param2; // 보유중인 효과 (ex 1레벨 효과)
+        public List<float> param3; // 다음 효과 (ex 2레벨 효과)
 
         public bool isInfoFixed = false;
+
+        public bool IsGodsBless()
+        {
+            return index > (int)RelicIndex.CompletedRelic;
+        }
+
+        public string OwnedName()
+        {
+            if (IsGodsBless())
+            {
+                var RM = GameManager.instance.relicManager;
+                int ownedNum = RM.ownedRelic[index];
+
+                string _name = name + $" {ownedNum}"; // 보유중인 개수
+                return _name;
+            }
+            else return name;
+        }
+
+        public string GetNextBlessInfo()
+        {
+            if (param3 == null)
+            {
+                param3 = param.ToList();
+            }
+            float p3 = param3[0] * 10;
+            string temp = info.Replace("{a}", param3[0].ToString("0.##"));
+
+            if (param3.Count > 1)
+                temp = temp.Replace("{b}", param3[1].ToString("0.##"));
+            return temp;
+        }
+
+        public string GetOwnedBlessInfo()
+        {
+            if (param2 == null)
+            {
+                param2 = param.ToList();
+            }
+            string temp = info.Replace("{a}", param2[0].ToString("0.##"));
+
+            if (param2.Count > 1)
+                temp = temp.Replace("{b}", param2[1].ToString("0.##"));
+            return temp;
+        }
+
 
         /// <summary> {n} 으로 된 정보를 실제 값으로 치환해서 결정지음, 유물을 획득했을 때 </summary>
         public void RefreshInfo()
@@ -418,10 +541,16 @@ public class Data : MonoBehaviour
             isInfoFixed = true;
         }
 
-        /// <summary> {n} 으로 된 정보를 매개변수로 치환한 정보를 반환, 실제로 치환해서 결정짓지 않음 </summary>
-        public string GetInfo()
+        /// <summary> {n} 으로 된 정보를 매개변수로 치환한 정보를 반환, 실제로 치환해서 결정짓지 않음, owned가 1이면 ownedInfo </summary>
+        public string GetInfo(int owned = 0)
         {
-            if (n == 0 || isInfoFixed) return info;
+            if (IsGodsBless())
+            {
+                if (owned == 0) return GetNextBlessInfo();
+                else if (owned == 1) return GetOwnedBlessInfo();
+            }
+            else if (n == 0 || isInfoFixed) return info;
+
             int gold = (int)Math.Round(n * GameManager.instance.timeDataManager.goldPerSec);
             return info.Replace("{n}", gold.ToString());
         }

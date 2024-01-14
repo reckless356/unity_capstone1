@@ -99,7 +99,7 @@ public class RelicDropsSpawner : MonoBehaviour
     {
         int grade = (int)GM.data.relicDatas[(int)index].grade;
         relicPool[grade].Remove((int)index);
-        print($"RemoveToPool : {index}");
+        //print($"RemoveToPool : {index}");
     }
 
     // 풀에 해당 유물을 다시 추가 (돼지저금통이나 파편 or 구매하지 않았을때)
@@ -107,7 +107,7 @@ public class RelicDropsSpawner : MonoBehaviour
     {
         int grade = (int)GM.data.relicDatas[(int)index].grade;
         relicPool[grade].Add((int)index);
-        print($"AddToPool : {index}");
+        //print($"AddToPool : {index}");
     }
 
     /// <summary>

@@ -39,6 +39,9 @@ public class InfoManager : MonoBehaviour
         {
             for (int j = 0; j < GM.relicManager.ownedRelic[i]; j++)
             {
+                // 축복은 1개만 표시
+                if (j > 0 && GM.data.relicDatas[i].IsGodsBless()) continue;
+                
                 GameObject newImage = Instantiate(relicPortrait, scrollViewContent);
                 Transform childTransform = newImage.transform.Find("Image");
                 Image portrait = childTransform.GetComponent<Image>();
@@ -191,8 +194,10 @@ public class InfoManager : MonoBehaviour
             ToggleUI();
         }
     }
-    public void ToggleUI(){
-        if(canvas.activeSelf == false && mainCanvas.activeSelf == false && optionCanvas.activeSelf == false){
+    public void ToggleUI()
+    {
+        if (canvas.activeSelf == false && mainCanvas.activeSelf == false && optionCanvas.activeSelf == false)
+        {
             canvas.SetActive(true);
             GM.gameStopManager.AddStopUI();
             SetImage();

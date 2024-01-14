@@ -25,7 +25,7 @@ public class ShopPopUp : MonoBehaviour
             summonInfoPanel.SetActive(false);
             }
            
-            relicName.text = GM.data.relicDatas[index].name;
+            relicName.text = GM.data.relicDatas[index].Name;
             if(GM.data.relicDatas[index].grade == Data.RelicGrade.common){
                 relicGrade.text = "Common";
                 relicGrade.color = GM.lvEvent.commonColor;
@@ -45,11 +45,11 @@ public class ShopPopUp : MonoBehaviour
             info.text = GM.data.relicDatas[index].GetInfo();
             var combineList = GM.relicManager.GetCombineFormula((Data.RelicIndex)index);
             if(combineList != null){
-                combineText.text = GM.data.relicDatas[combineList[0]].name;
+                combineText.text = GM.data.relicDatas[combineList[0]].Name;
                 for(int i = 1; i < combineList.Count - 1; i++){
-                    combineText.text += "+" + GM.data.relicDatas[combineList[i]].name;
+                    combineText.text += "+" + GM.data.relicDatas[combineList[i]].Name;
                 }
-                combineText.text += " = " + GM.data.relicDatas[combineList[combineList.Count-1]].name;
+                combineText.text += " = " + GM.data.relicDatas[combineList[combineList.Count-1]].Name;
             }else{
                 combineText.text = "";
             }
@@ -84,7 +84,8 @@ public class ShopPopUp : MonoBehaviour
             hp.text = GM.data.summonDatas[index].star[0].hp.ToString();
             defense.text = GM.data.summonDatas[index].star[0].defense.ToString();
             atk.text = GM.data.summonDatas[index].star[0].damage.ToString();
-            atkSpeed.text = GM.data.summonDatas[index].star[0].attackSpeed.ToString("F2");
+            float _attackSpeed = 1 / GM.data.summonDatas[index].star[0].attackSpeed;
+            atkSpeed.text = _attackSpeed.ToString("F2");
             range.text = GM.data.summonDatas[index].star[0].range.ToString("F2");
             crit.text = GM.data.summonDatas[index].star[0].crit.ToString();
         }

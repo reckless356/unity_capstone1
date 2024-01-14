@@ -33,7 +33,8 @@ public class ShopManager : MonoBehaviour
     public int currentRelicPrice = 0;
 
     public Material cost10Material, cost30Material, cost100Material, cost300Material, rerlicMaterial;
-    private int buyFlag = 0;
+    int buyFlag = 0;
+    int forthBuyCount = 1;
     public int freeReroll = 0;
     public bool flagPurchase = false;
     public CanvasGroup summonPopUp, relicPopUp;
@@ -71,7 +72,6 @@ public class ShopManager : MonoBehaviour
 
     int[] relicBuyCount = { 0, 0, 0 };
     public float relicCountM = 1.05f; // 한번 살수록 비싸지는 배율
-    public float relicDiscount2 = 0;
     public void Refresh()
     {
         float summonCount = playerSummon.GetSummonCount();
@@ -152,7 +152,7 @@ public class ShopManager : MonoBehaviour
                 buyButton[i].image.material = null;
                 portrait[i].sprite = GM.relicDropsSpawner.sprites[summonIndex[i] - 21];
                 currentPrice = currentRelicPrice;
-                summonName[i].text = GM.data.relicDatas[summonIndex[i] - 21].name;
+                summonName[i].text = GM.data.relicDatas[summonIndex[i] - 21].Name;
                 if (GM.data.relicDatas[summonIndex[i] - 21].grade == Data.RelicGrade.common)
                 {
                     portrait[i].material = GM.lvEvent.commonMaterial;
@@ -190,18 +190,22 @@ public class ShopManager : MonoBehaviour
             if (summonIndex[i] < 21)
             {
                 currentPrice *= 1 - RM.summonDiscount;
+                currentPrice *= 1 - RM.summonDiscount2;
             }
             else
             {
                 currentPrice *= 1 - RM.relicDiscount;
-                currentPrice *= 1 - relicDiscount2;
+                currentPrice *= 1 - RM.relicDiscount2;
                 if (currentPrice < 0) currentPrice = 0;
             }
 
             if (buyFlag == 0)
-            {
                 currentPrice *= 1 - RM.firstDiscount;
-            }
+            else if (buyFlag == 1)
+                currentPrice *= 1 - RM.secondDiscount;
+
+            if (forthBuyCount == 0)
+                currentPrice *= 1 - RM.forthDiscount;
 
             // 최종 정수 반올림
             currentPrice = Mathf.RoundToInt(currentPrice);
@@ -399,6 +403,8 @@ public class ShopManager : MonoBehaviour
 
                 GM.audioManager.PlaySfx(AudioManager.Sfx.purchaseSummon);
                 buyFlag++;
+                if (GM.relicManager.forthDiscount != 0)
+                    forthBuyCount = (forthBuyCount + 1) % 4;
                 if (buyFlag == 3)
                 {
                     if (isThinkAboutItLater == 0)

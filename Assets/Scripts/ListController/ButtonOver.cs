@@ -97,13 +97,13 @@ public class ButtonOver : MonoBehaviour
 
         if (listControl.summonList[index, star].Count > 0)
         {
-            double attackSpeedF = Math.Round(data.summonDatas[index].star[star].attackSpeed, 2);
             listControl.textInChild[0].text = (star + 1).ToString();
             listControl.textInChild[1].text = data.summonDatas[index].star[star].name;
             listControl.textInChild[2].text = data.summonDatas[index].star[star].hp.ToString();
             listControl.textInChild[3].text = data.summonDatas[index].star[star].defense.ToString();
             listControl.textInChild[4].text = data.summonDatas[index].star[star].damage.ToString();
-            listControl.textInChild[5].text = attackSpeedF.ToString();
+            float _attackSpeed = 1 / data.summonDatas[index].star[0].attackSpeed;
+            listControl.textInChild[5].text = _attackSpeed.ToString("F2");
             listControl.textInChild[6].text = data.summonDatas[index].star[star].moveSpeed.ToString("F2");
             var _crit = data.summonDatas[index].star[star].crit;
             if (_crit < 0) _crit = 0;

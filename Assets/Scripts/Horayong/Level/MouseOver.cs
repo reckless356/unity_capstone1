@@ -25,7 +25,7 @@ public class MouseOver : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     public void OnPointerEnter(PointerEventData eventData)
     {
         popUp.SetActive(true);
-        nameText.text = GM.data.relicDatas[setRelicPanel.combineIndex[curButton]].name;
+        nameText.text = GM.data.relicDatas[setRelicPanel.combineIndex[curButton]].Name;
         if(curButton == 0){
             popUpTransform.localPosition = new Vector3 (-10, tempY, 0);
         }else if(curButton == 1){

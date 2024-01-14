@@ -7,7 +7,8 @@ public partial class RelicManager : MonoBehaviour
 {
     GameManager GM;
     public StatBonusDelegate moveSpeedM, hpM, hpA, regenM, defenseM, defenseA, attackAreaM,
-        damageM, damageMM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA, modifierS, modifierA, prjoectileA;
+        damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA, modifierS, modifierA, prjoectileA,
+        damageMM, attackSpeedMM, critAM, critDamageAM, modifierMM, atk1M, atk2M, atk3M, attackSpeedBuff, hpBuff, critBuffA;
 
     void Start()
     {
@@ -20,7 +21,6 @@ public partial class RelicManager : MonoBehaviour
         defenseM = new StatBonusDelegate(DefenseMBonus);
         defenseA = new StatBonusDelegate(DefenseABonus);
         damageM = new StatBonusDelegate(DamageMBonus);
-        damageMM = new StatBonusDelegate(DamageMMBonus);
         damageA = new StatBonusDelegate(DamageABonus);
         attackSpeedM = new StatBonusDelegate(AttackSpeedMBonus);
         powerM = new StatBonusDelegate(PowerMBonus);
@@ -31,6 +31,17 @@ public partial class RelicManager : MonoBehaviour
         modifierA = new StatBonusDelegate(ModifierABonus);
         attackAreaM = new StatBonusDelegate(AttackAreaMBonus);
         prjoectileA = new StatBonusDelegate(ProjectileABonus);
+        damageMM = new StatBonusDelegate(DamageMMBonus);
+        attackSpeedMM = new StatBonusDelegate(AttackSpeedMMBonus);
+        critAM = new StatBonusDelegate(CritAMBonus);
+        critDamageAM = new StatBonusDelegate(CritDamageAMBonus);
+        modifierMM = new StatBonusDelegate(ModifierMMBonus);
+        atk1M = new StatBonusDelegate(Atk1MBonus);
+        atk2M = new StatBonusDelegate(Atk2MBonus);
+        atk3M = new StatBonusDelegate(Atk3MBonus);
+        attackSpeedBuff = new StatBonusDelegate(AttackSpeedBuffBonus);
+        hpBuff = new StatBonusDelegate(HPBuffBonus);
+        critBuffA = new StatBonusDelegate(CritBuffABonus);
 
         ownedRelic = new int[Data.relicIndexCount];
         ownedEffect = new List<RelicEffect>[Data.relicIndexCount];
@@ -86,7 +97,7 @@ public partial class RelicManager : MonoBehaviour
         }
     }
 
-    // 1/2/3성 소환수 (_star 는 0/1/2)
+    /// <summary> 1/2/3성 소환수 (_star 는 0/1/2) </summary>
     public void StarSummons(int _star, StatBonusDelegate sbDelegate, float bonus, float plus)
     {
         var summonDatas = GM.data.summonDatas;
@@ -100,7 +111,7 @@ public partial class RelicManager : MonoBehaviour
         }
     }
 
-    // 1/2/3/4코 소환수
+    /// <summary> 1/2/3/4코 소환수 </summary>
     public void CostSummons(int _cost, StatBonusDelegate sbDelegate, float bonus, float plus)
     {
         var summonDatas = GM.data.summonDatas;
@@ -183,11 +194,6 @@ public partial class RelicManager : MonoBehaviour
         stat.statBonus.damageM += bonus;
     }
 
-    public void DamageMMBonus(Data.SummonStat stat, float bonus)
-    {
-        stat.statBonus.damageMM += bonus;
-    }
-
     public void DamageABonus(Data.SummonStat stat, float bonus)
     {
         stat.statBonus.damageA += (int)bonus;
@@ -237,5 +243,62 @@ public partial class RelicManager : MonoBehaviour
     public void ProjectileABonus(Data.SummonStat stat, float bonus)
     {
         stat.statBonus.projectileA += (int)bonus;
+    }
+
+    public void DamageMMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.damageMM += bonus;
+    }
+
+    public void AttackSpeedMMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.attackSpeedMM += bonus;
+    }
+
+    public void CritAMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.critAM += bonus;
+    }
+
+    public void CritDamageAMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.critDamageAM += bonus;
+    }
+
+    public void ModifierMMBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.modifierMM += bonus;
+    }
+
+    public void Atk1MBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.atk1M += bonus;
+    }
+
+    public void Atk2MBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.atk2M += bonus;
+    }
+
+    public void Atk3MBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.atk3M += bonus;
+    }
+
+    // 제우스의 정점 전용 Setter
+    public void AttackSpeedBuffBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.attackSpeedBuff = bonus;
+    }
+
+    // 네메시스의 광폭 전용 Setter
+    public void HPBuffBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.hpBuff = bonus;
+    }
+
+    public void CritBuffABonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.critBuffA += (int)bonus;
     }
 }
