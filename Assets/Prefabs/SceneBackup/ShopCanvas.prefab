@@ -1608,7 +1608,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 67.5, y: -26}
-  m_SizeDelta: {x: 135, y: 50}
+  m_SizeDelta: {x: 110, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1143441280890640514
 CanvasRenderer:
@@ -1638,7 +1638,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC544\uB77C\uD06C\uB124"
+  m_text: "\uD06C\uB77C\uD1A0\uC2A4\uC758 '\uC911\uC7AC\uC790' 22"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0d5730069af824516aedba7350399bcf, type: 2}
   m_sharedMaterial: {fileID: 5831983706700048559, guid: 0d5730069af824516aedba7350399bcf, type: 2}
@@ -1665,12 +1665,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 21
+  m_fontSize: 14.8
   m_fontSizeBase: 21
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 14
+  m_fontSizeMax: 21
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -2219,7 +2219,6 @@ MonoBehaviour:
   summonPopUp: {fileID: 417548582444202139}
   relicPopUp: {fileID: 1230162132720427810}
   relicCountM: 1.05
-  relicDiscount2: 0
   thinkDiscount: 0.2
   pRelicM: 1
   isResection: 0
@@ -2797,10 +2796,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25
+  m_fontSize: 30
   m_fontSizeBase: 25
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -3518,7 +3517,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 67.5, y: -26}
-  m_SizeDelta: {x: 135, y: 50}
+  m_SizeDelta: {x: 110, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5566025585842002855
 CanvasRenderer:
@@ -3548,7 +3547,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uBBF8\uB178\uD0C0\uC6B0\uB974\uC2A4"
+  m_text: "\uD06C\uB77C\uD1A0\uC2A4\uC758 '\uC911\uC7AC\uC790' 22"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0d5730069af824516aedba7350399bcf, type: 2}
   m_sharedMaterial: {fileID: 5831983706700048559, guid: 0d5730069af824516aedba7350399bcf, type: 2}
@@ -3575,12 +3574,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
+  m_fontSize: 14.8
   m_fontSizeBase: 18
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 14
+  m_fontSizeMax: 21
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -7218,7 +7217,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 67.5, y: -26}
-  m_SizeDelta: {x: 135, y: 50}
+  m_SizeDelta: {x: 110, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2757044512781657734
 CanvasRenderer:
@@ -7248,7 +7247,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC544\uB77C\uD06C\uB124"
+  m_text: "\uD06C\uB77C\uD1A0\uC2A4\uC758 '\uC911\uC7AC\uC790' 22"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0d5730069af824516aedba7350399bcf, type: 2}
   m_sharedMaterial: {fileID: 5831983706700048559, guid: 0d5730069af824516aedba7350399bcf, type: 2}
@@ -7275,12 +7274,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 21
+  m_fontSize: 14.8
   m_fontSizeBase: 21
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 14
+  m_fontSizeMax: 21
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -8529,6 +8528,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3645760734091215855, guid: d0c90bbcfe6b57a4a86d20dc6e9f9ebe, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6779480547605950783, guid: d0c90bbcfe6b57a4a86d20dc6e9f9ebe, type: 3}
+      propertyPath: m_Alpha
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

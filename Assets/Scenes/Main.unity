@@ -3643,10 +3643,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 417548582444202139, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
-      propertyPath: m_Alpha
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1613584946145790444, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
       propertyPath: m_Name
       value: ShopCanvas
@@ -3967,14 +3963,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5002412327960468932, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
-      propertyPath: m_fontSize
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 5002412327960468932, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
-      propertyPath: m_enableAutoSizing
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5033436504691242412, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4014,10 +4002,6 @@ PrefabInstance:
     - target: {fileID: 5448205274569154613, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5464638718536364065, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5470101843629878278, guid: 1d7c2ef77fc9b9b499f67afa24e05ec2, type: 3}
       propertyPath: m_AnchorMax.y

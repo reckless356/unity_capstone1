@@ -70,7 +70,7 @@ public class ShopManager : MonoBehaviour
         Refresh();
     }
 
-    int[] relicBuyCount = { 0, 0, 0 };
+    float[] relicBuyCount = { 0, 0, 0 };
     public float relicCountM = 1.05f; // 한번 살수록 비싸지는 배율
     public void Refresh()
     {
@@ -185,6 +185,7 @@ public class ShopManager : MonoBehaviour
             }
 
             currentPrice *= curResection;
+            currentPrice *= GM.starBonusManager.shopPriceM;
 
             var RM = GM.relicManager;
             if (summonIndex[i] < 21)
@@ -390,9 +391,15 @@ public class ShopManager : MonoBehaviour
                 else
                 {
                     GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21), true, true);
-                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.common) relicBuyCount[0]++;
-                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.uncommon) relicBuyCount[1]++;
-                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.rare) relicBuyCount[2]++;
+                    float buyCountAdd = 1;
+
+                    // 파편은 유물을 절반만 비싸지게 함
+                    if (Util.IsFragment((Data.RelicIndex)summonIndex[buttonIndex] - 21)) buyCountAdd = 0.5f;
+
+                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.common) relicBuyCount[0] += buyCountAdd;
+                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.uncommon) relicBuyCount[1] += buyCountAdd;
+                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.rare) relicBuyCount[2] += buyCountAdd;
+
                     GM.googleSheetPlayLog.relicGoldTotal += originPrices[buttonIndex];
                 }
                 buyButton[buttonIndex].interactable = false;

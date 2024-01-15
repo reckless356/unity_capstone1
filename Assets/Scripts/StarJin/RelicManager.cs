@@ -76,8 +76,11 @@ public partial class RelicManager : MonoBehaviour
         if (get)
         {
             // 먹었다면 드랍 풀에서 1개 제거, 파편 제외, 조합으로 얻어진 유물 제외, 축복 제외
-            if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments
-            && index != Data.RelicIndex.BlueRelicsFragments && !dontRemove && !GM.data.relicDatas[(int)index].IsGodsBless())
+            // if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments
+            // && index != Data.RelicIndex.BlueRelicsFragments && !dontRemove && !GM.data.relicDatas[(int)index].IsGodsBless())
+            //     GM.relicDropsSpawner.RemoveToPool(index);
+
+            if (!dontRemove)
                 GM.relicDropsSpawner.RemoveToPool(index);
 
             ownedRelic[(int)index] += 1;
@@ -185,6 +188,10 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(damageA, param[1], plus);
                 AllSummons(defenseA, param[2], plus);
                 TypeSummons(Data.SummonType.melee, defenseA, param[3], plus);
+
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressLoot, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressSword, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressNegotiation, 2);
                 break;
             case Data.RelicIndex.RubberHammer: // case 20
                 TypeSummons(Data.SummonType.melee, powerM, param[0], plus);
@@ -281,6 +288,10 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(critA, param[4], plus);
 
                 isNike = true;
+
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NikesReward, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NikesTraning, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NikesCelebration, 2);
                 break;
 
             case Data.RelicIndex.SmallGiant: // case 34
@@ -418,6 +429,10 @@ public partial class RelicManager : MonoBehaviour
                         GM.relicEffectManager.RemoveRelicEffect(lastEffect);
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
+
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ZeussMajesty, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ZeussPower, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ZeussPeek, 2);
                 break;
 
             case Data.RelicIndex.HalfFreeCoupon:
@@ -583,6 +598,11 @@ public partial class RelicManager : MonoBehaviour
                     relicEffect.RefreshEffectInfo((int)(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec));
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
+
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessMercenaries, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessArmor, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessWeapons, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessTactics, 2);
                 break;
 
             case Data.RelicIndex.Voracity:
@@ -619,6 +639,10 @@ public partial class RelicManager : MonoBehaviour
                     relicEffect.RefreshEffectInfo(0);
 
                     demterGrowM = param[6];
+
+                    GM.relicDropsSpawner.AddToPool(Data.RelicIndex.DemtersGrowth, 2);
+                    GM.relicDropsSpawner.AddToPool(Data.RelicIndex.DemtersWind, 2);
+                    GM.relicDropsSpawner.AddToPool(Data.RelicIndex.DemtersFlow, 2);
                 }
                 break;
 
@@ -796,6 +820,10 @@ public partial class RelicManager : MonoBehaviour
                     GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
                     FinishBloodRage();
                 }
+
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NemesissSacrifice, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NemesissBerserk, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NemesissRage, 2);
                 break;
 
             case Data.RelicIndex.Hut:
@@ -975,7 +1003,6 @@ public partial class RelicManager : MonoBehaviour
                 num3star = GetCurrentThree();
                 StarSummons(2, damageM, attM_three, plus);
 
-
                 if (get)
                 {
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
@@ -986,6 +1013,10 @@ public partial class RelicManager : MonoBehaviour
                     relicEffect_.RefreshEffectPercent(attM_three, num3star);
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
+
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossUnderdog, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossMediator, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossPrice, 2);
                 break;
 
             case Data.RelicIndex.PiggyBank:
@@ -1078,6 +1109,10 @@ public partial class RelicManager : MonoBehaviour
                     isEmptyRelic = true;
                     UpdateEmptyPopulation();
                 }
+
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ChaossSpace, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ChaossIllusion, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ChaossEternity, 2);
                 break;
 
             case Data.RelicIndex.ExcavatingFragments:

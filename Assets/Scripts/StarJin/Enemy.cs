@@ -128,13 +128,10 @@ public class Enemy : Entity
                     maxHp = maxHp * 2 + 20;
                     transform.localScale = scale * 2f;
                     moveSpeed *= 0.7f;
-                    float goldM = 1;
-                    if (GM.lvEvent.timeFlag == 0) goldM = 10;
-                    if (GM.lvEvent.timeFlag == 1) goldM = 40;
-                    if (GM.lvEvent.timeFlag == 2) goldM = 160;
+                    float goldM = GM.timerManager.minute + 1;
 
-                    maxHp = (int)(maxHp * Mathf.Sqrt(goldM * 0.01f) * 4f);
-                    rb.mass = rb.mass * Mathf.Sqrt(goldM * 0.01f) * 8f;
+                    maxHp = (int)(maxHp * Mathf.Sqrt(goldM * 0.05f) * 4f);
+                    rb.mass = rb.mass * Mathf.Sqrt(goldM * 0.05f) * 8f;
 
                     gold *= goldM;
                     haveRelic = true;

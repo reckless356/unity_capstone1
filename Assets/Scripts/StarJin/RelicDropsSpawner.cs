@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,30 +30,30 @@ public class RelicDropsSpawner : MonoBehaviour
     public int sec = 0;
     public IEnumerator RelicCoditionTimer()
     {
-        int firstRandom = Random.Range(40, 61);
-
         while (sec <= 1800)
         {
             DisableRelic(Data.RelicIndex.Restart, 20);
 
-            PlusRelic(Data.RelicIndex.SmallRelicFragments, 11);
-            PlusRelic(Data.RelicIndex.SmallRelicFragments, 16);
-            PlusRelic(Data.RelicIndex.SmallRelicFragments, 21);
+            PlusRelic(Data.RelicIndex.SmallRelicFragments, 11, 1);
+            PlusRelic(Data.RelicIndex.SmallRelicFragments, 16, 1);
+            PlusRelic(Data.RelicIndex.SmallRelicFragments, 21, 1);
 
-            PlusRelic(Data.RelicIndex.GreenRelicFragments, 11);
-            PlusRelic(Data.RelicIndex.GreenRelicFragments, 21);
+            PlusRelic(Data.RelicIndex.GreenRelicFragments, 11, 1);
+            PlusRelic(Data.RelicIndex.GreenRelicFragments, 21, 1);
 
-            PlusRelic(Data.RelicIndex.BlueRelicsFragments, 11);
-            PlusRelic(Data.RelicIndex.BlueRelicsFragments, 21);
+            PlusRelic(Data.RelicIndex.BlueRelicsFragments, 11, 1);
+            PlusRelic(Data.RelicIndex.BlueRelicsFragments, 21, 1);
 
             PlusRelic(Data.RelicIndex.GreenAlchemy, 11);
             PlusRelic(Data.RelicIndex.GreenAlchemy, 21);
 
             PlusRelic(Data.RelicIndex.BlueAlchemy, 16);
 
-            if (sec == firstRandom - 10) GM.enemySpawner.isRelicEnemy = true;
-            if (sec == 900 - 10) GM.enemySpawner.isRelicEnemy = true;
-            if (sec == 1500 - 10) GM.enemySpawner.isRelicEnemy = true;
+            if (sec == 1 * 60 - 10) GM.enemySpawner.isRelicEnemy = true;
+            if (sec == 7 * 60 - 10) GM.enemySpawner.isRelicEnemy = true;
+            if (sec == 14 * 60 - 10) GM.enemySpawner.isRelicEnemy = true;
+            if (sec == 22 * 60 - 10) GM.enemySpawner.isRelicEnemy = true;
+            if (sec == 26 * 60 - 10) GM.enemySpawner.isRelicEnemy = true;
 
             yield return Util.wait1sec;
             sec++;
@@ -67,11 +68,11 @@ public class RelicDropsSpawner : MonoBehaviour
         }
     }
 
-    void PlusRelic(Data.RelicIndex relicIndex, int min)
+    void PlusRelic(Data.RelicIndex relicIndex, int min, int flag = 0)
     {
         if (sec == min * 60)
         {
-            AddToPool(relicIndex);
+            AddToPool(relicIndex, flag);
         }
     }
 
@@ -94,18 +95,35 @@ public class RelicDropsSpawner : MonoBehaviour
         }
     }
 
-    // 풀에서 해당 유물을 제거 (획득 했을때 or 상점에 등장 했을때)
-    public void RemoveToPool(Data.RelicIndex index)
+    // 풀에서 해당 유물을 제거 (획득 했을때 or 상점에 등장 했을때), 1 = 파편 전용, 2 = 축복 전용
+    public void RemoveToPool(Data.RelicIndex index, int flag = 0)
     {
         int grade = (int)GM.data.relicDatas[(int)index].grade;
+
+        // 파편 전용 유물 추가
+        if (flag == 0 && Util.IsFragment(index))
+            return;
+        // 축복 전용 유물 추가
+        else if (flag == 0 && GM.data.relicDatas[(int)index].IsGodsBless())
+            return;
+
         relicPool[grade].Remove((int)index);
         //print($"RemoveToPool : {index}");
     }
 
-    // 풀에 해당 유물을 다시 추가 (돼지저금통이나 파편 or 구매하지 않았을때)
-    public void AddToPool(Data.RelicIndex index)
+    // 풀에 해당 유물을 다시 추가 (돼지저금통이나 파편 or 구매하지 않았을때), 1 = 파편 전용, 2 = 축복 전용
+    public void AddToPool(Data.RelicIndex index, int flag = 0)
     {
         int grade = (int)GM.data.relicDatas[(int)index].grade;
+
+        // 파편 전용 유물 추가
+        if (flag == 0 && (index == Data.RelicIndex.SmallRelicFragments || index == Data.RelicIndex.GreenRelicFragments
+        || index == Data.RelicIndex.BlueRelicsFragments))
+            return;
+        // 축복 전용 유물 추가
+        else if (flag == 0 && GM.data.relicDatas[(int)index].IsGodsBless())
+            return;
+
         relicPool[grade].Add((int)index);
         //print($"AddToPool : {index}");
     }
@@ -167,7 +185,7 @@ public class RelicDropsSpawner : MonoBehaviour
             else
             {
                 // leftRelics 리스트에서 하나 랜덤으로 선택
-                randomIndex = Random.Range(0, leftRelics.Count);
+                randomIndex = UnityEngine.Random.Range(0, leftRelics.Count);
                 randomRelic = leftRelics[randomIndex];
             }
 
@@ -195,7 +213,7 @@ public class RelicDropsSpawner : MonoBehaviour
         if (index != Data.RelicIndex.SmallRelicFragments && index != Data.RelicIndex.GreenRelicFragments && index != Data.RelicIndex.BlueRelicsFragments)
             GM.relicDropsSpawner.RemoveToPool(index);
 
-        float groundDistance = 0.3f + Random.Range(0, 0.3f);
+        float groundDistance = 0.3f + UnityEngine.Random.Range(0, 0.3f);
 
         relic.GetComponent<Drops>().InitiateRelic(groundDistance, (int)index, 1, 2f);
     }

@@ -40,7 +40,7 @@ public class LVEvent : MonoBehaviour
         hideButton.onClick.AddListener(() => OnHideButtonClick());
     }
 
-    // 0에서 일반, 1에서 고급, 2에서 레어
+    // 0에서 일반, 1에서 고급, 2에서 레어, 3에서 고급, 4에서 레어
     // 0은 1분, 1은 15분, 2는 25분
     public int timeFlag = 0;
     public void ActiveLevelUpUI(int customLevel = 0)
@@ -77,14 +77,15 @@ public class LVEvent : MonoBehaviour
             switch (timeFlag)
             {
                 case 0:
-                    level = 2;
-                    break;
+                    level = 2; break;
                 case 1:
-                    level = 5;
-                    break;
+                    level = 1; break;
                 case 2:
-                    level = 1;
-                    break;
+                    level = 5; break;
+                case 3:
+                    level = 1; break;
+                case 4:
+                    level = 5; break;
             }
         }
 

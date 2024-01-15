@@ -23,10 +23,11 @@ public class StarBonusManager : MonoBehaviour
                 RM.CostSummons(1, RM.attackSpeedM, param[0], plus);
                 break;
             case Data.SummonIndex.skeleton:
-                RM.StarSummons(0, RM.hpA, param[0], plus);
+                RM.AllSummons(RM.hpA, param[0], plus);
                 break;
             case Data.SummonIndex.slime:
-                slimeBonus += plus * param[0];
+                slimeGold += plus * (int)param[1];
+                if (!slimeCorutine) StartCoroutine(SlimeStarBonus((int)param[0]));
                 break;
             case Data.SummonIndex.crab:
                 RM.SpecificSummons((int)Data.SummonIndex.crab, RM.critA, param[0], plus);
@@ -39,40 +40,43 @@ public class StarBonusManager : MonoBehaviour
 
                 break;
             case Data.SummonIndex.bat:
-                RM.TypeSummons(Data.SummonType.flight, RM.moveSpeedM, param[0], plus);
+                GM.playerData.moveSpeedM += param[0] * plus;
+                GM.playerData.RelicRefreshPlayerStat();
                 break;
 
             case Data.SummonIndex.ghostWolf:
-                RM.SpecificSummons((int)Data.SummonIndex.goblin, RM.damageM, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.slime, RM.damageM, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.bat, RM.damageM, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.ghostWolf, RM.damageM, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.huntress, RM.damageM, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.darkKnight, RM.damageM, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.goblin, RM.modifierA, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.slime, RM.modifierA, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.bat, RM.modifierA, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.ghostWolf, RM.modifierA, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.huntress, RM.modifierA, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.darkKnight, RM.modifierA, param[0], plus);
                 break;
             case Data.SummonIndex.groundFrog:
-                RM.AllSummons(RM.critA, param[0], -plus);
+                RM.AllSummons(RM.critBuffA, param[0], -plus);
                 RM.AllSummons(RM.critDamageA, param[1], plus);
                 break;
             case Data.SummonIndex.golem:
                 RM.AllSummons(RM.defenseA, param[0], plus);
                 break;
             case Data.SummonIndex.fireWorm:
-                RM.SpecificSummons((int)Data.SummonIndex.fireWorm, RM.attackSpeedM, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.fireDemon, RM.attackSpeedM, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.fireWorm, RM.critA, param[0], plus);
+                RM.SpecificSummons((int)Data.SummonIndex.fireDemon, RM.critA, param[0], plus);
                 break;
             case Data.SummonIndex.huntress:
-                GM.timeDataManager.moreGold += param[0] * plus;
+                RM.CostSummons(2, RM.attackSpeedM, param[0], plus);
                 break;
             case Data.SummonIndex.demon:
-                RM.SpecificSummons((int)Data.SummonIndex.demon, RM.critA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.fireDemon, RM.critA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.demonMage, RM.critA, param[0], plus);
+                GM.timeDataManager.moreGold += param[0] * plus;
                 break;
 
             case Data.SummonIndex.arachne:
-                // GM.shopManager.relicDiscount2 += param[0] * plus;
-                // GM.shopManager.Refresh();
+                float minus = 1f - param[0]; // ex) 1 - 0.08 = 0.92
+                if(plus == 1)
+                    shopPriceM *= minus;
+                else
+                    shopPriceM /= minus;
+                GM.shopManager.Refresh();
                 break;
             case Data.SummonIndex.darkKnight:
                 RM.bountyHunterM += plus * param[0];
@@ -84,7 +88,7 @@ public class StarBonusManager : MonoBehaviour
                 RM.SpecificSummons((int)Data.SummonIndex.fireDemon, RM.critDamageA, param[0], plus);
                 break;
             case Data.SummonIndex.demonMage:
-                RM.AllSummons(RM.modifierA, param[0], plus);
+                RM.TypeSummons(Data.SummonType.flight, RM.modifierA, param[0], plus);
                 break;
             case Data.SummonIndex.babyDragon:
                 RM.TypeSummons(Data.SummonType.flight, RM.attackSpeedM, param[0], plus);
@@ -103,10 +107,37 @@ public class StarBonusManager : MonoBehaviour
         }
     }
 
-    float slimeBonus = 0;
-    public void SlimeStarBonus()
+    public float shopPriceM = 1;
+    int slimeGold = 0;
+    bool slimeCorutine = false;
+
+    IEnumerator SlimeStarBonus(int gainDelay)
     {
-        if (slimeBonus != 0)
-            GM.player.StartCoroutine(GM.player.DropCoin(slimeBonus, 1, 3));
+        slimeCorutine = true;
+        int sec = 0;
+        while (true)
+        {
+            yield return Util.wait1sec;
+            sec++;
+
+            if (sec == gainDelay)
+            {
+                sec = 0;
+
+                var summonList = GM.listControl.summonList;
+                int index = (int)Data.SummonIndex.slime;
+
+                // 모든 슬라임에서 골드 얻기
+                for (int star = 0; star < 3; star++)
+                {
+                    foreach (Summon s in summonList[index, star])
+                    {
+                        s.GainGold(slimeGold, 0.8f, 1);
+                    }
+                }
+
+                GM.shopManager.Refresh();
+            }
+        }
     }
 }

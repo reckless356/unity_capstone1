@@ -629,8 +629,8 @@ public class Summon : Entity
         gameObject.SetActive(false);
     }
 
-    // 골드 습득 후 텍스트 띄우기 (소환수 판매 버전)
-    public void GainGold(int gold, float textSize)
+    // 골드 습득 후 텍스트 띄우기 (소환수 판매 버전), 0 = 판매, 1 = 슬라임 효과
+    public void GainGold(int gold, float textSize, int flag = 0)
     {
         Color color = GM.goldColor;
         string effect = $"+{gold}G";
@@ -643,6 +643,7 @@ public class Summon : Entity
         damageEffect.GetComponent<NumberEffect>().Initiate(effect, color, textSize);
 
         GM.playerData.gold += gold;
-        //GM.endingControl.goldNum += gold; 판매할땐 획득골드 누적하면 안되지
+        if (flag == 1)
+            GM.endingControl.goldNum += gold; //판매할땐 획득골드 누적하면 안되지
     }
 }

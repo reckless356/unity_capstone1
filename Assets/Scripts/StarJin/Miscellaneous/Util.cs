@@ -133,4 +133,10 @@ public static class Util
         }
         return "";
     }
+
+    public static bool IsFragment(Data.RelicIndex index)
+    {
+        return index == Data.RelicIndex.SmallRelicFragments || index == Data.RelicIndex.GreenRelicFragments
+        || index == Data.RelicIndex.BlueRelicsFragments;
+    }
 }

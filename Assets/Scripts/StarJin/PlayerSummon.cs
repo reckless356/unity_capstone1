@@ -246,7 +246,6 @@ public class PlayerSummon : MonoBehaviour
         {
             GM.starBonusManager.UpdateStarBonus(index, 1);
         }
-        GM.starBonusManager.SlimeStarBonus();
     }
 
     public float camVar = -6;
