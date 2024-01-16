@@ -1457,7 +1457,7 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     float discount = param3[0] * 0.01f;
-                    AllSummons(hpBuff, 1 - discount, plus);
+                    AllSummons(hpBuff1, 1 - discount, plus);
                     AllSummons(damageM, param[1] * 0.01f, plus);
                     param2[0] = param3[0];
                     param3[0] = CalculateParamM(param[0], param2[0]);

@@ -23,12 +23,12 @@ public class StarBonusDisplay : MonoBehaviour
     {
         isDisplaying = true;
         var summonData = GM.data.summonDatas[summonIndex].star[0];
-        string statValue1;
+        string statValue1, statValue2;
 
         // 미노타우르스는 소수점 허용
         if ((Data.SummonIndex)summonIndex == Data.SummonIndex.minotaur)
             statValue1 = ParamToFloatString(summonData.param[0], _starNum);
-        // 아라크네는 할인 공식 필요
+        // 아라크네는 곱연산 공식 필요
         else if ((Data.SummonIndex)summonIndex == Data.SummonIndex.arachne)
             statValue1 = ParamToDiscountString(summonData.param[0], _starNum);
         else
@@ -37,7 +37,10 @@ public class StarBonusDisplay : MonoBehaviour
         var bonusTemp = summonData.starBonus2.Replace("{n}", statValue1);
         if (summonData.param.Count == 2)
         {
-            string statValue2 = ParamToString(summonData.param[1], _starNum);
+            if ((Data.SummonIndex)summonIndex == Data.SummonIndex.arachne)
+                statValue2 = ParamToFloatString(summonData.param[1], _starNum);
+            else
+                statValue2 = ParamToString(summonData.param[1], _starNum);
             bonusTemp = bonusTemp.Replace("{m}", statValue2);
         }
         bonusText.text = bonusTemp;
@@ -80,7 +83,7 @@ public class StarBonusDisplay : MonoBehaviour
     string ParamToDiscountString(float value, int _starNum)
     {
         float minusValue = 1 - value; // 1 - 0.08 = 0.92
-        minusValue = Mathf.Pow(minusValue , _starNum); // 0.92의 제곱 -> ex 0.8464
+        minusValue = Mathf.Pow(minusValue, _starNum); // 0.92의 제곱 -> ex 0.8464
         minusValue = 1 - minusValue; // ex 0.1546
         minusValue *= 100; // ex 15.46
         string statValue = "<color=yellow>" + minusValue.ToString("0.#") + "</color>";

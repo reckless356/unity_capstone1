@@ -276,13 +276,13 @@ public class Data : MonoBehaviour
             sight = statOrigin.sight * statBonus.sightM;
             range = statOrigin.range * statBonus.rangeM;
             weight = statOrigin.weight * statBonus.weightM;
-            hp = Mathf.RoundToInt((statOrigin.hp + statBonus.hpA) * statBonus.hpM * statBonus.hpBuff);
+            hp = Mathf.RoundToInt((statOrigin.hp + statBonus.hpA) * statBonus.hpM * statBonus.hpBuff1 * statBonus.hpBuff2);
             regen = statOrigin.regen * statBonus.regenM;
             defense = Mathf.RoundToInt((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
             float _damageM = (statBonus.damageM - 1) * statBonus.damageMM + 1;
             float _modifierM = (statBonus.modifierS + statBonus.modifierA - 1) * statBonus.modifierMM + 1;
             damage = Mathf.RoundToInt((statOrigin.damage * _damageM + statBonus.damageA) 
-            * _modifierM * statBonus.atk1M * statBonus.atk2M * statBonus.atk3M);
+            * _modifierM * statBonus.atk1M * statBonus.atk2M * statBonus.atk3M * statBonus.atk4M);
             float _attackSpeedM = (statBonus.attackSpeedM - 1) * statBonus.attackSpeedMM + 1;
             attackSpeed = statOrigin.attackSpeed / _attackSpeedM / statBonus.attackSpeedBuff;
             power = statOrigin.power * statBonus.powerM;
@@ -332,12 +332,15 @@ public class Data : MonoBehaviour
         /// <summary> 가하는 피해량 배율 (10코, 30코 전용) </summary>
         public float atk1M = 1; 
         /// <summary> 가하는 피해량 배율 (신 전용) </summary>
-        public float atk2M = 1; 
+        public float atk2M = 1;
         /// <summary> 가하는 피해량 배율 (모든 소환수 전용) </summary>
-        public float atk3M = 1; 
+        public float atk3M = 1;
+        /// <summary> 가하는 피해량 배율 (아라크네 효과 전용) </summary>
+        public float atk4M = 1;
 
         public float attackSpeedBuff = 1; // 최종 공격속도 배율
-        public float hpBuff = 1; // 최종 체력 배율
+        public float hpBuff1 = 1; // 최종 체력 배율, Setter로 조절
+        public float hpBuff2 = 1; // 최종 체력 배율, M으로 조절
         public int critBuffA = 0; // 최종 치명타 추가량
     }
 

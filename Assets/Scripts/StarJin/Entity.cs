@@ -272,7 +272,7 @@ public class Entity : MonoBehaviour
         int realDamage = Damaged(_damage, crit, critDamage);
         if (isEnemy)
         {
-            opponent.LifeStealing(realDamage);
+            opponent.LifeStealing();
             opponent.totalDamage += realDamage;
             opponent.RecordDamage(realDamage);
         }
@@ -285,7 +285,7 @@ public class Entity : MonoBehaviour
         int realDamage = Damaged(projectile.damage, projectile.crit, projectile.critDamage);
         if (isEnemy)
         {
-            projectile.summon.LifeStealing(realDamage);
+            projectile.summon.LifeStealing();
             projectile.summon.totalDamage += realDamage;
             projectile.summon.RecordDamage(realDamage);
         }
@@ -293,9 +293,9 @@ public class Entity : MonoBehaviour
         if (gameObject.activeSelf) StartCoroutine(HitColorChange());
     }
 
-    public void LifeStealing(int realDamage)
+    public void LifeStealing()
     {
-        int heal = (int)Mathf.Round(realDamage * stat.lifesteal * 0.01f);
+        int heal = stat.lifesteal;
         if (heal > 0)
             Heal(heal);
     }

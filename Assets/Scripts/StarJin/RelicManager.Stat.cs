@@ -8,7 +8,7 @@ public partial class RelicManager : MonoBehaviour
     GameManager GM;
     public StatBonusDelegate moveSpeedM, hpM, hpA, regenM, defenseM, defenseA, attackAreaM,
         damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA, modifierS, modifierA, prjoectileA,
-        damageMM, attackSpeedMM, critAM, critDamageAM, modifierMM, atk1M, atk2M, atk3M, attackSpeedBuff, hpBuff, critBuffA;
+        damageMM, attackSpeedMM, critAM, critDamageAM, modifierMM, atk1M, atk2M, atk3M, atk4M, attackSpeedBuff, hpBuff1, hpBuff2, critBuffA;
 
     void Start()
     {
@@ -39,8 +39,10 @@ public partial class RelicManager : MonoBehaviour
         atk1M = new StatBonusDelegate(Atk1MBonus);
         atk2M = new StatBonusDelegate(Atk2MBonus);
         atk3M = new StatBonusDelegate(Atk3MBonus);
+        atk4M = new StatBonusDelegate(Atk4MBonus);
         attackSpeedBuff = new StatBonusDelegate(AttackSpeedBuffBonus);
-        hpBuff = new StatBonusDelegate(HPBuffBonus);
+        hpBuff1 = new StatBonusDelegate(HPBuff1Bonus);
+        hpBuff2 = new StatBonusDelegate(HPBuff2Bonus);
         critBuffA = new StatBonusDelegate(CritBuffABonus);
 
         ownedRelic = new int[Data.relicIndexCount];
@@ -285,6 +287,11 @@ public partial class RelicManager : MonoBehaviour
         stat.statBonus.atk3M += bonus;
     }
 
+    public void Atk4MBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.atk4M += bonus;
+    }
+
     // 제우스의 정점 전용 Setter
     public void AttackSpeedBuffBonus(Data.SummonStat stat, float bonus)
     {
@@ -292,9 +299,15 @@ public partial class RelicManager : MonoBehaviour
     }
 
     // 네메시스의 광폭 전용 Setter
-    public void HPBuffBonus(Data.SummonStat stat, float bonus)
+    public void HPBuff1Bonus(Data.SummonStat stat, float bonus)
     {
-        stat.statBonus.hpBuff = bonus;
+        stat.statBonus.hpBuff1 = bonus;
+    }
+
+    // 아라크네의 체력 감소 전용 곱연산
+    public void HPBuff2Bonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.hpBuff2 *= bonus;
     }
 
     public void CritBuffABonus(Data.SummonStat stat, float bonus)

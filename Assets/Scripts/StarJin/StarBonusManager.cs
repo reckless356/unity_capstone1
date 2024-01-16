@@ -72,11 +72,9 @@ public class StarBonusManager : MonoBehaviour
 
             case Data.SummonIndex.arachne:
                 float minus = 1f - param[0]; // ex) 1 - 0.08 = 0.92
-                if(plus == 1)
-                    shopPriceM *= minus;
-                else
-                    shopPriceM /= minus;
-                GM.shopManager.Refresh();
+                if (plus == -1) minus = 1 / minus;
+                RM.AllSummons(RM.hpBuff2, minus, 1);
+                RM.AllSummons(RM.atk4M, param[1], plus);
                 break;
             case Data.SummonIndex.darkKnight:
                 RM.bountyHunterM += plus * param[0];

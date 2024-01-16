@@ -297,6 +297,7 @@ public class Summon : Entity
     }
 
     const float slowComeback = 0.3f;
+    const float bossComback = 0.5f; // 보스 전투중에 다른 적을 추격하지 않게 복귀 거리를 좁히자
     float comebackSpeed = 1.4f;
     float wallX = 9f;
     float wallY = 5f;
@@ -327,16 +328,22 @@ public class Summon : Entity
                     StartComeback();
                 }
 
+                float comebackM = 1;
+                if (GM.playerSummon.combatBoss) comebackM *= bossComback * bossComback;
+
                 // (자신의 원점+시야)의 1.1배를 벗어나면 복귀
-                if (playerSummonSqrD > (originRadius + stat.sight) * (originRadius + stat.sight) * 1.21f)
+                if (playerSummonSqrD > (originRadius + stat.sight) * (originRadius + stat.sight) * 1.21f * comebackM)
                 {
                     StartComeback();
                 }
             }
             else
             {
+                float comebackM = 1;
+                if (GM.playerSummon.combatBoss) comebackM *= bossComback * bossComback;
+
                 // (자신의 원점+시야)의 1.1배를 벗어나면 복귀
-                if (playerSummonSqrD > (originRadius + stat.sight) * (originRadius + stat.sight) * 1.21f)
+                if (playerSummonSqrD > (originRadius + stat.sight) * (originRadius + stat.sight) * 1.21f * comebackM)
                 {
                     StartComeback();
                 }

@@ -185,7 +185,6 @@ public class ShopManager : MonoBehaviour
             }
 
             currentPrice *= curResection;
-            currentPrice *= GM.starBonusManager.shopPriceM;
 
             var RM = GM.relicManager;
             if (summonIndex[i] < 21)

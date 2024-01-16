@@ -30,7 +30,7 @@ public class RelicDropsSpawner : MonoBehaviour
     public int sec = 0;
     public IEnumerator RelicCoditionTimer()
     {
-        while (sec <= 1800)
+        while (sec <= 2400)
         {
             DisableRelic(Data.RelicIndex.Restart, 20);
 

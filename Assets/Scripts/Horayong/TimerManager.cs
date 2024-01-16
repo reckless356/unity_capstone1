@@ -33,7 +33,7 @@ public class TimerManager : MonoBehaviour
     bool isColorGray = false;
     public IEnumerator StartTimer()
     {
-        while (curTime <= 1800)
+        while (curTime <= 2400)
         {
             if (curTime == 0) GM.bossSpawner.StartCoroutine(GM.bossSpawner.StartEliteRoutine());
 
