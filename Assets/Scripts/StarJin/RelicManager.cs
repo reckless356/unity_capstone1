@@ -94,7 +94,8 @@ public partial class RelicManager : MonoBehaviour
         if (get)
         {
             var relicData = GM.data.relicDatas[(int)index];
-            relicData.RefreshInfo();
+
+            relicData.RefreshInfoN();
         }
 
         if (get)
@@ -189,6 +190,9 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(defenseA, param[2], plus);
                 TypeSummons(Data.SummonType.melee, defenseA, param[3], plus);
 
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressLoot, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressSword, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressNegotiation, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressLoot, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressSword, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressNegotiation, 2);
@@ -289,6 +293,9 @@ public partial class RelicManager : MonoBehaviour
 
                 isNike = true;
 
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NikesReward, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NikesTraning, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NikesCelebration, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NikesReward, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NikesTraning, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NikesCelebration, 2);
@@ -430,6 +437,9 @@ public partial class RelicManager : MonoBehaviour
                 }
                 else GM.relicEffectManager.RemoveRelicEffect(ownedEffect[(int)index][0]);
 
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ZeussMajesty, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ZeussPower, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ZeussPeek, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ZeussMajesty, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ZeussPower, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ZeussPeek, 2);
@@ -603,6 +613,10 @@ public partial class RelicManager : MonoBehaviour
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessArmor, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessWeapons, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessTactics, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessMercenaries, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessArmor, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessWeapons, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.HermessTactics, 2);
                 break;
 
             case Data.RelicIndex.Voracity:
@@ -643,6 +657,8 @@ public partial class RelicManager : MonoBehaviour
                     GM.relicDropsSpawner.AddToPool(Data.RelicIndex.DemtersGrowth, 2);
                     GM.relicDropsSpawner.AddToPool(Data.RelicIndex.DemtersWind, 2);
                     GM.relicDropsSpawner.AddToPool(Data.RelicIndex.DemtersFlow, 2);
+                    GM.relicDropsSpawner.AddToPool(Data.RelicIndex.DemtersGrowth, 2);
+                    GM.relicDropsSpawner.AddToPool(Data.RelicIndex.DemtersWind, 2);
                 }
                 break;
 
@@ -824,6 +840,9 @@ public partial class RelicManager : MonoBehaviour
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NemesissSacrifice, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NemesissBerserk, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NemesissRage, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NemesissSacrifice, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NemesissBerserk, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.NemesissRage, 2);
                 break;
 
             case Data.RelicIndex.Hut:
@@ -885,6 +904,7 @@ public partial class RelicManager : MonoBehaviour
                     isStolen = true;
                     var relicEffect = GM.relicEffectManager.AddRelicEffect(index, ref ownedEffect);
                     relicEffect.RefreshEffectGold(0);
+                    relicEffect.RefreshEffectInfo(GM.bossSpawner.eliteIndex + 2);
                 }
                 break;
 
@@ -1017,6 +1037,9 @@ public partial class RelicManager : MonoBehaviour
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossUnderdog, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossMediator, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossPrice, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossUnderdog, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossMediator, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossPrice, 2);
                 break;
 
             case Data.RelicIndex.PiggyBank:
@@ -1110,6 +1133,9 @@ public partial class RelicManager : MonoBehaviour
                     UpdateEmptyPopulation();
                 }
 
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ChaossSpace, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ChaossIllusion, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ChaossEternity, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ChaossSpace, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ChaossIllusion, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.ChaossEternity, 2);

@@ -153,7 +153,7 @@ public class GoogleSheetManager : MonoBehaviour
             { "HP", (data, value) => data.originHp = int.Parse(value) } ,
             { "DEF", (data, value) => data.defense = int.Parse(value) },
             { "ATK", (data, value) => data.damage = int.Parse(value) },
-            { "ATKSPD", (data, value) => data.attackSpeed = float.Parse(value) },
+            { "ATKSPD", (data, value) => data.attackSpeedO = float.Parse(value) },
             { "POWER", (data, value) => data.power = float.Parse(value) },
             { "GOLD", (data, value) => data.gold = float.Parse(value) },
             { "ATKMULT", (data, value) => data.damageM = float.Parse(value) },
@@ -202,7 +202,7 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].statOrigin.moveSpeed = rowData.star[nextStar - 1].statOrigin.moveSpeed * 1.1f;
             rowData.star[nextStar].statOrigin.sight = rowData.star[nextStar - 1].statOrigin.sight * 1.05f;
             rowData.star[nextStar].statOrigin.weight = rowData.star[nextStar - 1].statOrigin.weight * 2.5f;
-            rowData.star[nextStar].statOrigin.hp = (int)(rowData.star[nextStar - 1].statOrigin.hp * (nextStar == 1 ? 2.5f : 2.0f));
+            rowData.star[nextStar].statOrigin.hp = (int)(rowData.star[nextStar - 1].statOrigin.hp * (nextStar == 1 ? 2f : 1.5f));
             rowData.star[nextStar].statOrigin.regen = rowData.star[nextStar - 1].statOrigin.regen;
             rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense + 1;
             rowData.star[nextStar].statOrigin.damage = (int)(rowData.star[nextStar - 1].statOrigin.damage * (nextStar == 1 ? 3.5f : 4f));

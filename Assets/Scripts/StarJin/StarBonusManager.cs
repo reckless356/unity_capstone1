@@ -26,7 +26,7 @@ public class StarBonusManager : MonoBehaviour
                 RM.AllSummons(RM.hpA, param[0], plus);
                 break;
             case Data.SummonIndex.slime:
-                slimeGold += plus * (int)param[1];
+                slimeGold = (int)param[1];
                 if (!slimeCorutine) StartCoroutine(SlimeStarBonus((int)param[0]));
                 break;
             case Data.SummonIndex.crab:
@@ -45,12 +45,11 @@ public class StarBonusManager : MonoBehaviour
                 break;
 
             case Data.SummonIndex.ghostWolf:
-                RM.SpecificSummons((int)Data.SummonIndex.goblin, RM.modifierA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.slime, RM.modifierA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.bat, RM.modifierA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.ghostWolf, RM.modifierA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.huntress, RM.modifierA, param[0], plus);
-                RM.SpecificSummons((int)Data.SummonIndex.darkKnight, RM.modifierA, param[0], plus);
+                for (int i = 0; i < Data.summonIndexCount; i++)
+                {
+                    if (GM.data.summonDatas[i].star[0].multi == 1 && GM.data.summonDatas[i].star[0].projectileNum == 1)
+                        RM.SpecificSummons(i, RM.modifierA, param[0], plus);
+                }
                 break;
             case Data.SummonIndex.groundFrog:
                 RM.AllSummons(RM.critBuffA, param[0], -plus);
@@ -125,13 +124,10 @@ public class StarBonusManager : MonoBehaviour
                 var summonList = GM.listControl.summonList;
                 int index = (int)Data.SummonIndex.slime;
 
-                // 모든 슬라임에서 골드 얻기
-                for (int star = 0; star < 3; star++)
+                // 3성 슬라임에서 골드 얻기
+                foreach (Summon s in summonList[index, 2])
                 {
-                    foreach (Summon s in summonList[index, star])
-                    {
-                        s.GainGold(slimeGold, 0.8f, 1);
-                    }
+                    s.GainGold(slimeGold, 1f, 1);
                 }
 
                 GM.shopManager.Refresh();

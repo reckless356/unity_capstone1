@@ -109,7 +109,9 @@ public class SummonMelee : Summon
             float enemyPlayerDistance = Vector2.Distance(enemy.transform.position, GameManager.instance.playerPos);
             float enemySummonDistance = Vector2.Distance(enemy.transform.position, transform.position);
             int targetNum = enemy.GetTargetNum();
-            if (chasingEnemy == GM.playerSummon.combatBoss) targetNum = 0;
+
+            // 보스는 무조건 타겟 우선
+            if (enemy.isNamed) targetNum = -99;
 
             // 적과 플레이어 거리(가중치2배) + 적과 소환수 거리, 그리고 적을 노리는 소환수가 적을수록 우선
             float score = (enemyPlayerDistance * 2 + enemySummonDistance) * (targetNum + 1 + targetMult);

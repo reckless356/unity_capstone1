@@ -58,8 +58,23 @@ public class SummonFlight : Summon
         if (hitColliders.Length == 0) return false;
 
         // 비행 소환수는 랜덤한 적을 타겟
-        Collider2D random = hitColliders[Random.Range(0, hitColliders.Length)];
-        Enemy enemy = Dictionaries.colliderEnemyDict[random as CircleCollider2D];
+        Collider2D random;
+        Enemy enemy = null;
+
+        // 보스전 중에는 보스만 타겟
+        if (GM.playerSummon.combatBoss)
+            for (int i = 0; i < hitColliders.Length; i++)
+            {
+                enemy = Dictionaries.colliderEnemyDict[hitColliders[i] as CircleCollider2D];
+                if (enemy.isNamed) break;
+                else enemy = null;
+            }
+        else
+        {
+            random = hitColliders[Random.Range(0, hitColliders.Length)];
+            enemy = Dictionaries.colliderEnemyDict[random as CircleCollider2D];
+        }
+
         StartChasing(enemy);
 
         return true;
@@ -84,6 +99,8 @@ public class SummonFlight : Summon
     // 추격
     public override void StartChasing(Enemy chasing)
     {
+        if (chasing == null) return;
+        
         // 현재 추격중인 적이 아닌 새로운 적이라면
         if (chasingEnemy != chasing)
         {

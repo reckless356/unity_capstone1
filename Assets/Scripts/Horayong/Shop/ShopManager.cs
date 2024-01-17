@@ -392,12 +392,30 @@ public class ShopManager : MonoBehaviour
                     GM.relicManager.GetRelic((Data.RelicIndex)(summonIndex[buttonIndex] - 21), true, true);
                     float buyCountAdd = 1;
 
-                    // 파편은 유물을 절반만 비싸지게 함
-                    if (Util.IsFragment((Data.RelicIndex)summonIndex[buttonIndex] - 21)) buyCountAdd = 0.5f;
+                    // 파편은 유물을 40%만 비싸지게 함
+                    if (Util.IsFragment((Data.RelicIndex)summonIndex[buttonIndex] - 21)) buyCountAdd = 0.4f;
 
-                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.common) relicBuyCount[0] += buyCountAdd;
-                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.uncommon) relicBuyCount[1] += buyCountAdd;
-                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.rare) relicBuyCount[2] += buyCountAdd;
+                    // 다른 등급의 유물도 비싸지게 함 (일반10%, 고급20%, 레어30%)
+                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.common)
+                    {
+                        relicBuyCount[0] += buyCountAdd;
+                        relicBuyCount[1] += buyCountAdd * 0.2f;
+                        relicBuyCount[2] += buyCountAdd * 0.3f;
+                    }
+
+                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.uncommon)
+                    {
+                        relicBuyCount[0] += buyCountAdd * 0.1f;
+                        relicBuyCount[1] += buyCountAdd;
+                        relicBuyCount[2] += buyCountAdd * 0.3f;
+                    }
+
+                    if (GM.data.relicDatas[summonIndex[buttonIndex] - 21].grade == Data.RelicGrade.rare)
+                    {
+                        relicBuyCount[0] += buyCountAdd * 0.1f;
+                        relicBuyCount[1] += buyCountAdd * 0.2f;
+                        relicBuyCount[2] += buyCountAdd;
+                    }
 
                     GM.googleSheetPlayLog.relicGoldTotal += originPrices[buttonIndex];
                 }

@@ -480,6 +480,9 @@ public class Entity : MonoBehaviour
     {
         // 넉백 시간은 넉백 파워의 20% / 자신의 무게
         float knockbackTime = power * knockbackMult;
+        // 넉백 시간은 최대 2초
+        if (knockbackTime > 2) knockbackTime = 2;
+        
         endStunTime = Time.time + knockbackTime;
         endImmuneTime = Time.time + knockbackTime * 0.5f;
         isStun = true;

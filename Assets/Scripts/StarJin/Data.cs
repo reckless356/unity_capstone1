@@ -383,7 +383,8 @@ public class Data : MonoBehaviour
         public float scale = 1;
 
         public int damage;
-        public float attackSpeed;
+        public float attackSpeedO; // 0분 시점 공격속도
+        public float attackSpeed = 0; // 실제 적용 공격속도 (일반 적 전용)
         public float power;
         public int multi;
 
@@ -455,7 +456,7 @@ public class Data : MonoBehaviour
 
         public float restartCostM = 1;
     }
-    
+
     [System.Serializable]
     public class AcsensionData
     {
@@ -493,6 +494,7 @@ public class Data : MonoBehaviour
         public List<int> combines = new List<int>();
         public int dropNum;
         public int n;
+        public int infoI; // i의 값을 설정
         public List<float> param;
         public List<float> param2; // 보유중인 효과 (ex 1레벨 효과)
         public List<float> param3; // 다음 효과 (ex 2레벨 효과)
@@ -546,17 +548,23 @@ public class Data : MonoBehaviour
 
 
         /// <summary> {n} 으로 된 정보를 실제 값으로 치환해서 결정지음, 유물을 획득했을 때 </summary>
-        public void RefreshInfo()
+        public void RefreshInfoN()
         {
-            if (n == 0) return;
-            int gold = (int)Math.Round(n * GameManager.instance.timeDataManager.goldPerSec);
-            info = info.Replace("{n}", gold.ToString());
-            isInfoFixed = true;
+            if (index == (int)RelicIndex.StolenTreasure) RefreshInfoI();
+            else
+            {
+                if (n == 0) return;
+                int gold = (int)Math.Round(n * GameManager.instance.timeDataManager.goldPerSec);
+                info = info.Replace("{n}", gold.ToString());
+                isInfoFixed = true;
+            }
         }
 
         /// <summary> {n} 으로 된 정보를 매개변수로 치환한 정보를 반환, 실제로 치환해서 결정짓지 않음, owned가 1이면 ownedInfo </summary>
-        public string GetInfo(int owned = 0)
+        public string GetInfoN(int owned = 0)
         {
+            if (index == (int)RelicIndex.StolenTreasure) return GetInfoI();
+
             if (IsGodsBless())
             {
                 if (owned == 0) return GetNextBlessInfo();
@@ -566,6 +574,32 @@ public class Data : MonoBehaviour
 
             int gold = (int)Math.Round(n * GameManager.instance.timeDataManager.goldPerSec);
             return info.Replace("{n}", gold.ToString());
+        }
+
+        public void RefreshInfoI()
+        {
+            if (index == (int)RelicIndex.StolenTreasure)
+            {
+                int stolenElite = GameManager.instance.bossSpawner.eliteIndex + 2;
+                if (stolenElite > eliteIndexCount) stolenElite = eliteIndexCount;
+                info = info.Replace("{i}", stolenElite.ToString());
+                infoI = stolenElite;
+            }
+            isInfoFixed = true;
+        }
+
+        public string GetInfoI()
+        {
+            if (isInfoFixed) return info;
+
+            if (index == (int)RelicIndex.StolenTreasure)
+            // 다다음 엘리트 번호
+            {
+                int stolenElite = GameManager.instance.bossSpawner.eliteIndex + 2;
+                if (stolenElite > eliteIndexCount) stolenElite = eliteIndexCount;
+                return info.Replace("{i}", stolenElite.ToString());
+            }
+            else return null;
         }
 
         /// <summary> {m} 으로 된 이펙트 정보를 매개변수로 치환한 정보를 반환 </summary>

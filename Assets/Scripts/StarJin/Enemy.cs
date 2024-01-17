@@ -88,7 +88,10 @@ public class Enemy : Entity
         if (maxHp == 0) maxHp = enemyStat.originHp;
         defense = enemyStat.defense;
         damage = enemyStat.damage;
+
+        if (enemyStat.attackSpeed == 0) enemyStat.attackSpeed = enemyStat.attackSpeedO;
         attackSpeed = enemyStat.attackSpeed;
+
         power = enemyStat.power;
         moveSpeed = enemyStat.moveSpeed;
         multi = enemyStat.multi;
@@ -146,6 +149,7 @@ public class Enemy : Entity
         {
             isGiant = true;
             attackAreaM = giantAttackArea; // 거인은 사거리 감소
+            attackSpeed = enemyStat.attackSpeedO; // 거인은 원래의 공격속도로
 
             int n = _isGiant;
             float sqrt = Mathf.Sqrt(_isGiant);

@@ -62,12 +62,12 @@ public class SetRelicPanel : MonoBehaviour
         if (isInformation)
         {
             relicName.text = GM.data.relicDatas[index].OwnedName();
-            relicInfo.text = GM.data.relicDatas[index].GetInfo(1);
+            relicInfo.text = GM.data.relicDatas[index].GetInfoN(1);
         }
         else
         {
             relicName.text = GM.data.relicDatas[index].Name;
-            relicInfo.text = GM.data.relicDatas[index].GetInfo();
+            relicInfo.text = GM.data.relicDatas[index].GetInfoN();
         }
 
         var combineList = GM.relicManager.GetCombineFormula((Data.RelicIndex)index);

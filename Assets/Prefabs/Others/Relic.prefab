@@ -58,15 +58,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7103543179033558064, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7103543179033558064, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7103543179033558064, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7103543179033558064, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -99,6 +99,10 @@ PrefabInstance:
     - target: {fileID: 8832036437856694632, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_SortingLayerID
       value: -1093493701
+      objectReference: {fileID: 0}
+    - target: {fileID: 8832036437856694632, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8832036437856694632, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_Materials.Array.data[0]

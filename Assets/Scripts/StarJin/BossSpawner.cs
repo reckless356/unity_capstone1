@@ -13,7 +13,7 @@ public class BossSpawner : MonoBehaviour
 
     public int spawnIndex = 0;
     public int curElites = 0;
-    int eliteIndex = 0;
+    public int eliteIndex = 0;
 
     public Boss curBoss;
     public Boss lastElite;

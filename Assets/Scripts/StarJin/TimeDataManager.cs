@@ -143,6 +143,8 @@ public class TimeDataManager : MonoBehaviour
             data.enemyStats[i].gold = (float)dropGold;
 
             data.enemyStats[i].scale = scale;
+            // 공격속도는 1배 ~ 최대 3배 (30분)
+            data.enemyStats[i].attackSpeed = data.enemyStats[i].attackSpeedO / (1 + _sec / 1800f * 2);
         }
 
         for (int i = 0; i < Data.enemyIndexCount; i++)

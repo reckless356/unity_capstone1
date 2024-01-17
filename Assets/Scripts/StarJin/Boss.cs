@@ -240,6 +240,18 @@ public class Boss : Enemy
                 GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
             } // 11엘 2보스
 
+            print(GM.data.relicDatas[(int)Data.RelicIndex.StolenTreasure].infoI);
+            print(namedIndex + 1);
+            // 빼앗긴보물 엘리트 처치시
+            if (GM.relicManager.isStolen && GM.data.relicDatas[(int)Data.RelicIndex.StolenTreasure].infoI == namedIndex + 1)
+            {
+                GM.relicManager.isStolen = false;
+                StartCoroutine(DropCoin(GM.relicManager.stolenGold * 2, 2));
+                GM.relicEffectManager.RemoveRelicEffect(GM.relicManager.ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault());
+
+                StartCoroutine(StolenRelic(Data.RelicGrade.rare, true));
+            }
+
 
             // Indicator 파괴해주기
             Destroy(indicator.indicator.gameObject);
@@ -267,11 +279,10 @@ public class Boss : Enemy
             if (GM.relicManager.isStolen)
             {
                 GM.relicManager.isStolen = false;
-                StartCoroutine(DropCoin(dropGold, 2));
                 StartCoroutine(DropCoin(GM.relicManager.stolenGold * 2, 2));
                 GM.relicEffectManager.RemoveRelicEffect(GM.relicManager.ownedEffect[(int)Data.RelicIndex.StolenTreasure].FirstOrDefault());
 
-                StartCoroutine(StolenRelic(Data.RelicGrade.rare, isSelect));
+                StartCoroutine(StolenRelic(Data.RelicGrade.rare, true));
             }
 
             GM.bossSpawner.BossKilled();
@@ -294,7 +305,7 @@ public class Boss : Enemy
     }
 
     const float stolenDelay = 1;
-    IEnumerator StolenRelic(Data.RelicGrade grade, bool isSelect)
+    public IEnumerator StolenRelic(Data.RelicGrade grade, bool isSelect)
     {
         if (isSelect)
         {
