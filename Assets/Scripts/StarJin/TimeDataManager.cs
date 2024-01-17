@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -33,12 +34,8 @@ public class TimeDataManager : MonoBehaviour
     public float bossBerserk;
     public float eliteBerserk;
     public float enemyBerserk;
-    public double difficultToDPS = 0.3f;
-    public float[] difficulties = { 0.8f, 1f, 1.2f };
 
     // 구글 시트 미연동 변수
-
-    public int difficultSelect = 1; // 0, 1, 2를 선택하자
 
     public double goldPerSec;
     public double goldTotal;
@@ -139,8 +136,8 @@ public class TimeDataManager : MonoBehaviour
         // Enemy Data 연동 (일반 적만)
         for (int i = 0; i < 6; i++)
         {
-            data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM * difficulties[difficultSelect]);
-            data.enemyStats[i].defense = (int)Math.Round(defense * data.enemyStats[i].defenseM * difficulties[difficultSelect]);
+            data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM * ascHp);
+            data.enemyStats[i].defense = (int)Math.Round(defense * data.enemyStats[i].defenseM * ascHp);
             data.enemyStats[i].damage = (int)Math.Round(damage * data.enemyStats[i].damageM);
             if (data.enemyStats[i].damage < 1) data.enemyStats[i].damage = 1;
             data.enemyStats[i].gold = (float)dropGold;
@@ -155,16 +152,16 @@ public class TimeDataManager : MonoBehaviour
         }
     }
 
+
     // 난이도는 적과 보스의 체력, 방어력, 공격력, 무게, 그리고 후반 난이도에 영향을 끼침
     void SetBossDifficulty()
     {
         for (int i = 6; i < Data.enemyIndexCount; i++)
         {
-            data.enemyStats[i].originHp = Mathf.RoundToInt(data.enemyStats[i].originHp * difficulties[difficultSelect]);
-            data.enemyStats[i].defense = Mathf.RoundToInt(data.enemyStats[i].defense * difficulties[difficultSelect]);
-            data.enemyStats[i].weightM = data.enemyStats[i].weightM * difficulties[difficultSelect];
+            data.enemyStats[i].originHp = Mathf.RoundToInt(data.enemyStats[i].originHp * ascHp * ascNamedHp);
+            data.enemyStats[i].defense = Mathf.RoundToInt(data.enemyStats[i].defense * ascHp * ascNamedHp);
+            data.enemyStats[i].weightM = data.enemyStats[i].weightM * ascWeight;
         }
-        goldToDPS30m *= Math.Pow(difficulties[difficultSelect], difficultToDPS);
     }
 
     // 적의 공격력은 그대로지만 플레이어, 소환수의 체력이 줄어들음
@@ -175,9 +172,56 @@ public class TimeDataManager : MonoBehaviour
         {
             for (int j = 0; j < 3; j++)
             {
-                data.summonDatas[i].star[j].statOrigin.hp = Mathf.RoundToInt(data.summonDatas[i].star[j].statOrigin.hp / difficulties[difficultSelect]);
+                data.summonDatas[i].star[j].statOrigin.hp = Mathf.RoundToInt(data.summonDatas[i].star[j].statOrigin.hp * ascSummonHp);
                 data.summonDatas[i].star[j].ReFreshStat();
             }
+        }
+    }
+
+    public float ascHp = 1, ascPlayerHp = 1, ascWeight = 1, asc30DPS = 1, ascToDPS = 1, ascSummonHp = 1, ascNamedHp = 1;
+    public void SetAscension(int ascension)
+    {
+        float param = GM.data.acsensionDatas[ascension].param;
+
+        switch (ascension)
+        {
+            case 10: break;
+
+            case 9: break;
+
+            case 8:
+                ascToDPS += param; break;
+            case 7:
+                ascHp += param; break;
+            case 6:
+                ascNamedHp += param; break;
+            case 5:
+                ascToDPS += param; break;
+            case 4:
+                ascSummonHp -= param; break;
+            case 3:
+                asc30DPS += param; break;
+            case 2:
+                ascPlayerHp -= param;
+                ascWeight += param;
+                break;
+            case 1:
+                ascHp += param; break;
+
+            case 0:
+                break;
+        }
+
+        // 하위 승천 내용도 적용
+        if (ascension > 0) SetAscension(ascension - 1);
+
+        // 최종 적용
+        else
+        {
+            SetBossDifficulty();
+            SetHpDifficulty();
+            toDPSRatio30m *= ascToDPS;
+            goldToDPS30m *= asc30DPS;
         }
     }
 
@@ -185,8 +229,6 @@ public class TimeDataManager : MonoBehaviour
     {
         GM.playerData.gold = initGold;
         GM.shopManager.Refresh();
-        SetBossDifficulty();
-        SetHpDifficulty();
 
         // 최대 40분까지
         while (sec < 2400)

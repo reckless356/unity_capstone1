@@ -226,12 +226,23 @@ public class EndingControl : MonoBehaviour
         }
 
         textInCenter[1].text = "LV" + GM.playerData.level;
-        string difficult = "";
-        if(GM.timeDataManager.difficultSelect == 0) difficult = "쉬움";
-        if (GM.timeDataManager.difficultSelect == 1) difficult = "보통";
-        if (GM.timeDataManager.difficultSelect == 2) difficult = "어려움";
 
-        textInCenter[2].text = GM.timerManager.minute.ToString("00") + ":" + GM.timerManager.second.ToString("00") + "  " + difficult;
+        string difficult;
+        if (isWin)
+        {
+            if (GM.mainScreen.curAscension == Data.maxAscension) difficult = "승천 " + GM.mainScreen.curAscension.ToString() + "단계 클리어!";
+            else
+            {
+                difficult = "승천 " + (GM.mainScreen.curAscension + 1).ToString() + "단계 해금!";
+                PlayerPrefs.SetInt("Ascension", GM.mainScreen.curAscension + 1);
+            }
+        }
+        else
+        {
+            difficult = "승천 " + GM.mainScreen.curAscension.ToString() + "단계";
+        }
+
+        textInCenter[2].text = GM.timerManager.minute.ToString("00") + ":" + GM.timerManager.second.ToString("00") + "   " + difficult;
 
         textInLeft[1].text = summonNum.ToString("N0");
         textInLeft[3].text = upgradeNum.ToString("N0");
@@ -331,7 +342,7 @@ public class EndingControl : MonoBehaviour
             }
         }
 
-        if(commonRelic.Count == 0) InitiateRelicList();
+        if (commonRelic.Count == 0) InitiateRelicList();
         for (i = 0; i < commonRelic.Count; i++)
         {
             if (GM.relicManager.ownedRelic[commonRelic[i]] != 0)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Linq;
 using System.Linq.Expressions;
 using UnityEngine;
@@ -191,6 +192,7 @@ public class Data : MonoBehaviour
     public const int normalEnemyCount = 6;
     public const int bossIndexCount = 3;
     public const int eliteIndexCount = 11;
+    public const int maxAscension = 10;
 
     // 마지막 인덱스 + 1
     /// <summary> 113 ~ 137은 신의 축복 </summary>
@@ -209,6 +211,7 @@ public class Data : MonoBehaviour
     public EnemyStat[] enemyStats = new EnemyStat[enemyIndexCount];
     public LevelData[] levelDatas = new LevelData[21];
     public RelicData[] relicDatas;
+    public AcsensionData[] acsensionDatas = new AcsensionData[maxAscension + 1];
 
     private void Awake()
     {
@@ -281,7 +284,7 @@ public class Data : MonoBehaviour
             defense = Mathf.RoundToInt((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
             float _damageM = (statBonus.damageM - 1) * statBonus.damageMM + 1;
             float _modifierM = (statBonus.modifierS + statBonus.modifierA - 1) * statBonus.modifierMM + 1;
-            damage = Mathf.RoundToInt((statOrigin.damage * _damageM + statBonus.damageA) 
+            damage = Mathf.RoundToInt((statOrigin.damage * _damageM + statBonus.damageA)
             * _modifierM * statBonus.atk1M * statBonus.atk2M * statBonus.atk3M * statBonus.atk4M);
             float _attackSpeedM = (statBonus.attackSpeedM - 1) * statBonus.attackSpeedMM + 1;
             attackSpeed = statOrigin.attackSpeed / _attackSpeedM / statBonus.attackSpeedBuff;
@@ -330,7 +333,7 @@ public class Data : MonoBehaviour
         public int projectileA = 0; // 추가투사체
 
         /// <summary> 가하는 피해량 배율 (10코, 30코 전용) </summary>
-        public float atk1M = 1; 
+        public float atk1M = 1;
         /// <summary> 가하는 피해량 배율 (신 전용) </summary>
         public float atk2M = 1;
         /// <summary> 가하는 피해량 배율 (모든 소환수 전용) </summary>
@@ -451,6 +454,13 @@ public class Data : MonoBehaviour
         public float rerollCostM = 1;
 
         public float restartCostM = 1;
+    }
+    
+    [System.Serializable]
+    public class AcsensionData
+    {
+        public float param;
+        public string info;
     }
 
     [System.Serializable]

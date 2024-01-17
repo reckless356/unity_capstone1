@@ -99,7 +99,7 @@ public class PlayerData : MonoBehaviour
     public float moveSpeedOrigin = 1.5f;
     public void RelicRefreshPlayerStat()
     {
-        int _maxHp = Mathf.RoundToInt((hpOrigin * hpM + hpA) / GM.timeDataManager.difficulties[GM.timeDataManager.difficultSelect]);
+        int _maxHp = Mathf.RoundToInt((hpOrigin * hpM + hpA) * GM.timeDataManager.ascPlayerHp);
         int moreHp = _maxHp - GM.player.maxHp;
         GM.player.maxHp = _maxHp;
         GM.player.curHp += moreHp;

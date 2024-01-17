@@ -11,7 +11,8 @@ public class GoogleSheetManager : MonoBehaviour
     const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:M21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
     const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1662099978&&range=B2:K137";
-    const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=140524691&&range=A2:B60";
+    const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=401396190&&range=A2:B60";
+    const string OtherURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1399095810&&range=A1:C9";
 
     GameManager GM;
 
@@ -48,6 +49,11 @@ public class GoogleSheetManager : MonoBehaviour
         yield return www.SendWebRequest();
         tsv = www.downloadHandler.text;
         SheetToTimeData(tsv);
+
+        www = UnityWebRequest.Get(OtherURL);
+        yield return www.SendWebRequest();
+        tsv = www.downloadHandler.text;
+        SheetToOtherData(tsv);
 
         //Debug.Log("Load Finish");
         GM.spawnSeedManager.StartCoroutine(GM.spawnSeedManager.PlayGame());
@@ -364,6 +370,47 @@ public class GoogleSheetManager : MonoBehaviour
         }
     }
 
+    void SheetToOtherData(string tsv)
+    {
+        string[] rows = tsv.Split('\n');
+        string[] fieldNames = rows[0].Split('\t');
+
+        // if (rows.Length - 1 != Data.enemyIndexCount) // 헤더를 무시한 나머지 행 수 검사
+        //     Debug.LogError("Rows count does not match Data.summonIndexCount");
+
+        // 헤더 이름을 기반으로 해당 데이터 필드에 값을 할당하는 딕셔너리
+        var dataMappings = new Dictionary<string, Action<Data.AcsensionData, string>>
+        {
+            { "KORINFO", (data, value) => data.info = value },
+            { "PARAM", (data, value) => data.param = float.Parse(value) },
+        };
+
+        // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
+        for (int i = 1; i < rows.Length; i++)
+        {
+            string[] columns = rows[i].Split('\t');
+            Data.AcsensionData rowData = data.acsensionDatas[i]; // 현재 행에 대한 SummonData 참조
+
+            // 첫 번째 열은 필드 이름이므로 데이터 매핑 시작은 두 번째 열(인덱스 1)부터
+            for (int j = 0; j < columns.Length; j++)
+            {
+                string fieldName = fieldNames[j]; // 현재 열에 해당하는 필드 이름
+                string value = columns[j]; // 현재 셀의 값
+
+                // fieldName을 키로 사용하여 데이터 매핑 딕셔너리에서 매핑 함수를 찾고 실행
+                if (dataMappings.TryGetValue(fieldName.TrimEnd(), out var setData))
+                {
+                    setData(rowData, value);
+                }
+                else
+                {
+                    // 없는 헤더도 무시
+                    //Debug.LogWarning($"Unrecognized field name '{fieldName}' in TSV data");
+                }
+            }
+        }
+    }
+
     void SheetToTimeData(string tsv)
     {
         TimeDataManager t = GM.timeDataManager;
@@ -398,10 +445,6 @@ public class GoogleSheetManager : MonoBehaviour
         t.bossBerserk = float.Parse(rows[i++].Split('\t')[1]);
         t.eliteBerserk = float.Parse(rows[i++].Split('\t')[1]);
         t.enemyBerserk = float.Parse(rows[i++].Split('\t')[1]);
-        t.difficultToDPS = double.Parse(rows[i++].Split('\t')[1]);
-        t.difficulties[0] = float.Parse(rows[i++].Split('\t')[1]);
-        t.difficulties[1] = float.Parse(rows[i++].Split('\t')[1]);
-        t.difficulties[2] = float.Parse(rows[i++].Split('\t')[1]);
         s.relicCountM = float.Parse(rows[i++].Split('\t')[1]);
     }
 }
