@@ -94,10 +94,10 @@ public class ListControl : MonoBehaviour
 
     public void UpdateThree()
     {
-        relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, -1);
+        relicManager.StarSummons(2, relicManager.atk5M, relicManager.attM_three, -1);
         relicManager.GetCurrentThree();
         int num3star = relicManager.GetCurrentThree();
-        relicManager.StarSummons(2, relicManager.damageM, relicManager.attM_three, 1);
+        relicManager.StarSummons(2, relicManager.atk5M, relicManager.attM_three, 1);
         var relicEffect = relicManager.ownedEffect[(int)Data.RelicIndex.GoldenCollector].FirstOrDefault();
         if (relicEffect) relicEffect.RefreshEffectPercent(relicManager.attM_three, num3star);
         relicEffect = relicManager.ownedEffect[(int)Data.RelicIndex.GoldenPalace].FirstOrDefault();

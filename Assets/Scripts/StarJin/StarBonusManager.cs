@@ -48,7 +48,7 @@ public class StarBonusManager : MonoBehaviour
                 for (int i = 0; i < Data.summonIndexCount; i++)
                 {
                     if (GM.data.summonDatas[i].star[0].multi == 1 && GM.data.summonDatas[i].star[0].projectileNum == 1)
-                        RM.SpecificSummons(i, RM.modifierA, param[0], plus);
+                        RM.SpecificSummons(i, RM.damageM, param[0], plus);
                 }
                 break;
             case Data.SummonIndex.groundFrog:

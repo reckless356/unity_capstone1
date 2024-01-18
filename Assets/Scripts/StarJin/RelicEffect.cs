@@ -89,8 +89,8 @@ public class RelicEffect : MonoBehaviour
 
     public void RefreshEffectPercent(float f, int m = 0)
     {
-        int nearestInt = Mathf.RoundToInt(f * 100);
-        timeText.text = $"{nearestInt}%";
+        float percent = f * 100;
+        timeText.text = percent.ToString("0.#") + "%";
         RefreshEffectInfo(m);
     }
 
@@ -135,6 +135,9 @@ public class RelicEffect : MonoBehaviour
         int sec = delay;
         loopCount = 0;
 
+        int demter = (int)GM.relicManager.demterGrowM;
+        int demterNext;
+
         while (true)
         {
             if (sec == 0)
@@ -167,6 +170,18 @@ public class RelicEffect : MonoBehaviour
 
             yield return Util.wait1sec;
             sec--;
+
+            if (myIndex == Data.RelicIndex.StrangeSaplings)
+            {
+                // 작물 성장속도 변경시 남은 초 줄어들게
+                demterNext = (int)GM.relicManager.demterGrowM;
+                if (demter != demterNext)
+                {
+                    sec = sec * demter / demterNext;
+                    delay = delay * demter / demterNext;
+                    demter = demterNext;
+                }
+            }
         }
 
         GM.relicEffectManager.RemoveRelicEffect(this);
@@ -210,6 +225,8 @@ public class RelicEffect : MonoBehaviour
     public IEnumerator WaitingRelic(int waitSec)
     {
         int sec = waitSec;
+        int demter = (int)GM.relicManager.demterGrowM;
+        int demterNext;
 
         while (gameObject.activeSelf)
         {
@@ -218,6 +235,17 @@ public class RelicEffect : MonoBehaviour
 
             yield return Util.wait1sec;
             sec--;
+
+            if (myIndex == Data.RelicIndex.StrangeSeeds || myIndex == Data.RelicIndex.UnripenedFruit)
+            {
+                // 작물 성장속도 변경시 남은 초 줄어들게
+                demterNext = (int)GM.relicManager.demterGrowM;
+                if (demter != demterNext)
+                {
+                    sec = sec * demter / demterNext;
+                    demter = demterNext;
+                }
+            }
         }
 
         if (myIndex == Data.RelicIndex.StrangeSeeds)

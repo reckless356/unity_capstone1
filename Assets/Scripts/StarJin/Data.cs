@@ -285,7 +285,7 @@ public class Data : MonoBehaviour
             float _damageM = (statBonus.damageM - 1) * statBonus.damageMM + 1;
             float _modifierM = (statBonus.modifierS + statBonus.modifierA - 1) * statBonus.modifierMM + 1;
             damage = Mathf.RoundToInt((statOrigin.damage * _damageM + statBonus.damageA)
-            * _modifierM * statBonus.atk1M * statBonus.atk2M * statBonus.atk3M * statBonus.atk4M);
+            * _modifierM * statBonus.atkM[0] * statBonus.atkM[1] * statBonus.atkM[2] * statBonus.atkM[3] * statBonus.atkM[4]);
             float _attackSpeedM = (statBonus.attackSpeedM - 1) * statBonus.attackSpeedMM + 1;
             attackSpeed = statOrigin.attackSpeed / _attackSpeedM / statBonus.attackSpeedBuff;
             power = statOrigin.power * statBonus.powerM;
@@ -332,14 +332,8 @@ public class Data : MonoBehaviour
         public float attackAreaM = 1; // 공격범위
         public int projectileA = 0; // 추가투사체
 
-        /// <summary> 가하는 피해량 배율 (10코, 30코 전용) </summary>
-        public float atk1M = 1;
-        /// <summary> 가하는 피해량 배율 (신 전용) </summary>
-        public float atk2M = 1;
-        /// <summary> 가하는 피해량 배율 (모든 소환수 전용) </summary>
-        public float atk3M = 1;
-        /// <summary> 가하는 피해량 배율 (아라크네 효과 전용) </summary>
-        public float atk4M = 1;
+        /// <summary> 가하는 피해량 배율 (10코, 30코 전용) (신 전용) (모든 소환수 전용) (아라크네 효과 전용) (황금수집가 전용) </summary>
+        public float[] atkM = {1, 1, 1, 1, 1};
 
         public float attackSpeedBuff = 1; // 최종 공격속도 배율
         public float hpBuff1 = 1; // 최종 체력 배율, Setter로 조절

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class RelicDropsSpawner : MonoBehaviour
 {
@@ -32,8 +33,6 @@ public class RelicDropsSpawner : MonoBehaviour
     {
         while (sec <= 2400)
         {
-            DisableRelic(Data.RelicIndex.Restart, 20);
-
             PlusRelic(Data.RelicIndex.SmallRelicFragments, 11, 1);
             PlusRelic(Data.RelicIndex.SmallRelicFragments, 16, 1);
             PlusRelic(Data.RelicIndex.SmallRelicFragments, 21, 1);
@@ -202,7 +201,7 @@ public class RelicDropsSpawner : MonoBehaviour
     public void SpawnRelic(Data.RelicIndex index, Vector2 position)
     {
         var relic = Instantiate(relicDropsPrefab, position, Quaternion.identity);
-        var relicSR = relic.GetComponentInChildren<SpriteRenderer>();
+        Image relicSR = relic.GetComponentInChildren<Image>();
         relicSR.sprite = sprites[(int)index];
 
         var relicData = GM.data.relicDatas[(int)index];

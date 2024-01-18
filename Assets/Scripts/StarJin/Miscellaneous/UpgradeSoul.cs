@@ -36,7 +36,8 @@ public class UpgradeSoul : MonoBehaviour
             float currentSpeed = Mathf.Clamp(acceleration * moveTime, 0, maxSpeed);
             float t = currentSpeed * moveTime / Vector2.Distance(start, target.position);
 
-            transform.position = Vector2.Lerp(start, target.position, t);
+            Vector2 temp = Vector2.Lerp(start, target.position, t);
+            if (!float.IsNaN(temp.x)) transform.position = temp;
 
             if (moveTime >= arrivalTime || (target.position - transform.position).sqrMagnitude < 0.1f)
             {

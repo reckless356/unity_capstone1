@@ -230,11 +230,15 @@ public class EndingControl : MonoBehaviour
         string difficult;
         if (isWin)
         {
-            if (GM.mainScreen.curAscension == Data.maxAscension) difficult = "승천 " + GM.mainScreen.curAscension.ToString() + "단계 클리어!";
+            int myMaxAscension = PlayerPrefs.GetInt("Ascension");
+
+            // 최대 승천에서 클리어하거나 최고 승천에서 플레이 하지 않았다면
+            if (GM.mainScreen.curAscension == Data.maxAscension || GM.mainScreen.curAscension != myMaxAscension) difficult = "승천 " + GM.mainScreen.curAscension.ToString() + "단계 클리어!";
             else
             {
                 difficult = "승천 " + (GM.mainScreen.curAscension + 1).ToString() + "단계 해금!";
                 PlayerPrefs.SetInt("Ascension", GM.mainScreen.curAscension + 1);
+                PlayerPrefs.SetInt("CurAscension", GM.mainScreen.curAscension + 1);
             }
         }
         else
@@ -399,6 +403,10 @@ public class EndingControl : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.K))
         {
             PrintEnding();
+        }
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            isWin = !isWin;
         }
 #endif
     }

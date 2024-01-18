@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Dynamic;
@@ -61,7 +62,7 @@ public class PlayerData : MonoBehaviour
                 case 1: relicIndex = Data.RelicIndex.InvestmentGenius; break;
                 case 2: relicIndex = Data.RelicIndex.HermesGodOfCommerce; break;
             }
-            maxInterest = (int)(GM.data.relicDatas[(int)relicIndex].n * GM.timeDataManager.goldPerSec);
+            maxInterest = (int)Math.Round(GM.data.relicDatas[(int)relicIndex].n * GM.timeDataManager.goldPerSec);
 
             RelicEffect relicEffect;
             relicEffect = GM.relicManager.ownedEffect[(int)relicIndex].FirstOrDefault();

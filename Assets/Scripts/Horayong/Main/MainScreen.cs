@@ -57,8 +57,10 @@ public class MainScreen : MonoBehaviour
         if (!PlayerPrefs.HasKey("Ascension")) myAscension = 0;
         else myAscension = PlayerPrefs.GetInt("Ascension");
 
-        curAscension = myAscension;
-        SetAscensionInfo(myAscension);
+        if (!PlayerPrefs.HasKey("CurAscension")) curAscension = 0;
+        else curAscension = PlayerPrefs.GetInt("CurAscension");
+
+        SetAscensionInfo(curAscension);
         if (curAscension == myAscension) difficultButton[2].interactable = false;
 
         GM.audioManager.PlayBgm(AudioManager.BGM.mainScreenBGM);
@@ -116,6 +118,9 @@ public class MainScreen : MonoBehaviour
     public void OnStartButtonClick()
     {
         GM.audioManager.PlayBgm(AudioManager.BGM.ingameBGM);
+
+        PlayerPrefs.SetInt("CurAscension", curAscension);
+
         GM.timeDataManager.SetAscension(curAscension); // 승천 난이도 적용
         StartCoroutine(FadeOut2()); // 게임 시작
     }

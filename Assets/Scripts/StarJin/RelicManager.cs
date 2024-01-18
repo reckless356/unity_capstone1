@@ -95,7 +95,9 @@ public partial class RelicManager : MonoBehaviour
         {
             var relicData = GM.data.relicDatas[(int)index];
 
-            relicData.RefreshInfoN();
+            // 저축 유물은 n을 고정하지 않아야함
+            if (!(index == Data.RelicIndex.SavingsBank || index == Data.RelicIndex.InvestmentGenius || index == Data.RelicIndex.HermesGodOfCommerce))
+                relicData.RefreshInfoN();
         }
 
         if (get)
@@ -147,9 +149,19 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.HeartDiamond: // case 7
                 AllSummons(hpM, param[0], plus);
+                if (get)
+                {
+                    int gold = (int)Math.Round(GM.data.relicDatas[(int)index].n * GM.timeDataManager.goldPerSec);
+                    GM.player.StartCoroutine(GM.player.DropCoin(gold, 1));
+                }
                 break;
             case Data.RelicIndex.BraceletOfLife: // case 8
                 AllSummons(regenM, param[0], plus);
+                if (get)
+                {
+                    GM.playerSummon.AddSummon(Data.SummonIndex.slime, 2);
+                    GM.shopManager.Refresh();
+                }
                 break;
             case Data.RelicIndex.ProtectionOfLife: // case 9
                 AllSummons(hpM, param[0], plus);
@@ -225,7 +237,7 @@ public partial class RelicManager : MonoBehaviour
                 GM.listControl.flagThree = true;
                 attM = param[0];
                 int num3star = GetCurrentThree();
-                StarSummons(2, damageM, attM_three, plus);
+                StarSummons(2, atk5M, attM_three, plus);
 
                 if (get)
                 {
@@ -250,7 +262,7 @@ public partial class RelicManager : MonoBehaviour
                 GM.listControl.flagThree = true;
                 attM = param[2];
                 num3star = GetCurrentThree();
-                StarSummons(2, damageM, attM_three, plus);
+                StarSummons(2, atk5M, attM_three, plus);
 
                 if (get)
                 {
@@ -263,11 +275,11 @@ public partial class RelicManager : MonoBehaviour
                 TypeSummons(Data.SummonType.melee, defenseM, param[0], plus);
                 break;
             case Data.RelicIndex.Latecomers: // case 31
-                TypeSummons(Data.SummonType.ranger, critA, param[0], plus);
+                TypeSummons(Data.SummonType.ranger, attackSpeedM, param[0], plus);
                 break;
             case Data.RelicIndex.Scout: // case 32
                 TypeSummons(Data.SummonType.flight, moveSpeedM, param[0], plus);
-                TypeSummons(Data.SummonType.flight, attackSpeedM, param[0], plus);
+                TypeSummons(Data.SummonType.flight, critA, param[0] * 100, plus);
                 break;
             case Data.RelicIndex.PerfectTeamWork: // case 33
                 AllSummons(hpM, param[0], plus);
@@ -305,9 +317,9 @@ public partial class RelicManager : MonoBehaviour
                 CostSummons(1, hpM, param[0], plus);
                 CostSummons(2, hpM, param[1], plus);
                 CostSummons(3, hpM, param[2], plus);
-                CostSummons(1, attackSpeedM, param[0], plus);
-                CostSummons(2, attackSpeedM, param[1], plus);
-                CostSummons(3, attackSpeedM, param[2], plus);
+                CostSummons(1, modifierA, param[0], plus);
+                CostSummons(2, modifierA, param[1], plus);
+                CostSummons(3, modifierA, param[2], plus);
                 break;
             case Data.RelicIndex.SmallArmor: // case 35
                 CostSummons(1, defenseA, param[0], plus);
@@ -326,9 +338,9 @@ public partial class RelicManager : MonoBehaviour
                 CostSummons(1, hpM, param[0], plus);
                 CostSummons(2, hpM, param[1], plus);
                 CostSummons(3, hpM, param[2], plus);
-                CostSummons(1, attackSpeedM, param[0], plus);
-                CostSummons(2, attackSpeedM, param[1], plus);
-                CostSummons(3, attackSpeedM, param[2], plus);
+                CostSummons(1, modifierA, param[0], plus);
+                CostSummons(2, modifierA, param[1], plus);
+                CostSummons(3, modifierA, param[2], plus);
                 CostSummons(1, defenseA, param[3], plus);
                 CostSummons(2, defenseA, param[4], plus);
                 CostSummons(3, defenseA, param[5], plus);
@@ -621,8 +633,9 @@ public partial class RelicManager : MonoBehaviour
 
             case Data.RelicIndex.Voracity:
                 GM.playerData.hpM += param[0] * plus;
-                GM.playerData.moveSpeedM -= param[1] * plus;
                 GM.playerData.RelicRefreshPlayerStat();
+
+                if (get) GetRelic(Data.RelicIndex.WellRipenedFruit, true);
                 break;
 
             case Data.RelicIndex.Trot:
@@ -995,10 +1008,10 @@ public partial class RelicManager : MonoBehaviour
                 CostSummons(2, hpM, param[4], plus);
                 CostSummons(3, hpM, param[5], plus);
                 CostSummons(4, hpM, param[6], plus);
-                CostSummons(1, attackSpeedM, param[3], plus);
-                CostSummons(2, attackSpeedM, param[4], plus);
-                CostSummons(3, attackSpeedM, param[5], plus);
-                CostSummons(4, attackSpeedM, param[6], plus);
+                CostSummons(1, modifierA, param[3], plus);
+                CostSummons(2, modifierA, param[4], plus);
+                CostSummons(3, modifierA, param[5], plus);
+                CostSummons(4, modifierA, param[6], plus);
                 CostSummons(1, defenseA, param[7], plus);
                 CostSummons(2, defenseA, param[8], plus);
                 CostSummons(3, defenseA, param[9], plus);
@@ -1021,7 +1034,7 @@ public partial class RelicManager : MonoBehaviour
 
                 GM.listControl.flagThree = true;
                 num3star = GetCurrentThree();
-                StarSummons(2, damageM, attM_three, plus);
+                StarSummons(2, atk5M, attM_three, plus);
 
                 if (get)
                 {
@@ -1061,22 +1074,27 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.Restart: // case 89
-                //if (get) GM.listControl.SellAllUnit(1.5f); 다시시작은 더이상 모든유닛을 팔지 않는다
-                isRestart = true;
+                if (get)
+                {
+                    restartLevel += (int)param[0];
+                    restartM *= (int)param[1];
+                    summonRestart *= param[2];
+                    if (restartLevel < 10) GM.relicDropsSpawner.AddToPool(Data.RelicIndex.Restart);
+                }
 
-                GM.playerData.level = (int)param[0];
-                GM.data.levelDataBonus.maxSummonA += (int)param[1] * (int)plus;
-                GM.playerData.hpA = (int)param[2];
-                GM.playerData.hpOrigin = 50;
-                GM.playerData.moveSpeedOrigin = 1.5f * (1 + param[3]);
-                GM.data.levelDataBonus.restartCostM = param[4];
-                GM.data.levelDataBonus.rerollCostM = param[4];
-                restartMax = (int)param[5];
+                // GM.playerData.level = (int)param[0]; 다시시작이 더이상 레벨을 초기화하지 않음
+                // GM.data.levelDataBonus.maxSummonA += (int)param[1] * (int)plus;
+                // GM.playerData.hpA = (int)param[2];
+                // GM.playerData.hpOrigin = 50;
+                // GM.playerData.moveSpeedOrigin = 1.5f * (1 + param[3]);
+                // GM.data.levelDataBonus.restartCostM = param[4];
+                // GM.data.levelDataBonus.rerollCostM = param[4];
+                // restartMax = (int)param[5];
 
-                foreach (var levelData in GM.data.levelDatas)
-                    levelData.RefreshBonus();
-                GM.playerData.RelicRefreshPlayerStat();
-                GM.shopManager.Refresh();
+                // foreach (var levelData in GM.data.levelDatas)
+                //     levelData.RefreshBonus();
+                // GM.playerData.RelicRefreshPlayerStat();
+                // GM.shopManager.Refresh();
                 break;
 
             case Data.RelicIndex.EmptyRoom:
@@ -1254,7 +1272,7 @@ public partial class RelicManager : MonoBehaviour
             case Data.RelicIndex.DemtersGrowth:
                 if (get)
                 {
-                    float more = param[0] - 2;
+                    float more = param[1];
                     demterGrowM += more;
                     param2[0] = param3[0];
                     param3[0] = param2[0] + more;

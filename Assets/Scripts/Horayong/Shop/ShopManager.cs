@@ -101,19 +101,24 @@ public class ShopManager : MonoBehaviour
         else
         {
             remainFreeRerollObject.SetActive(false);
-            rerollPrice.text = data.levelDatas[playerData.level].rerollCost.ToString();
+            rerollPrice.text = Mathf.RoundToInt(data.levelDatas[playerData.level].rerollCost * rerollM).ToString();
             rerollButton.image.material = null;
         }
-        int maxLevel = GM.relicManager.isRestart ? GM.relicManager.restartMax : playerData.maxLevel;
+        int maxLevel = playerData.maxLevel;
 
         if (playerData.level < maxLevel)
             levelUpPrice.text = data.levelDatas[playerData.level].levelUpCost.ToString();
         else
             levelUpPrice.text = "Max";
-        percent[0].text = data.levelDatas[playerData.level].pCost10.ToString() + "%";
-        percent[1].text = data.levelDatas[playerData.level].pCost30.ToString() + "%";
-        percent[2].text = data.levelDatas[playerData.level].pCost100.ToString() + "%";
-        percent[3].text = data.levelDatas[playerData.level].pCost300.ToString() + "%";
+
+        int level = playerData.level;
+        if (GM.relicManager.restartLevel != 0) level -= GM.relicManager.restartLevel;
+        if (level < 1) level = 1;
+        var L = data.levelDatas[level];
+        percent[0].text = L.pCost10.ToString() + "%";
+        percent[1].text = L.pCost30.ToString() + "%";
+        percent[2].text = L.pCost100.ToString() + "%";
+        percent[3].text = L.pCost300.ToString() + "%";
         percent[4].text = (data.levelDatas[playerData.level].pRelic * pRelicM).ToString() + "%";
 
 
@@ -191,6 +196,7 @@ public class ShopManager : MonoBehaviour
             {
                 currentPrice *= 1 - RM.summonDiscount;
                 currentPrice *= 1 - RM.summonDiscount2;
+                currentPrice *= RM.summonRestart;
             }
             else
             {
@@ -324,8 +330,11 @@ public class ShopManager : MonoBehaviour
     {
         int tmp = Random.Range(0, 100);
 
-        var L = data.levelDatas[playerData.level];
-        int select = Util.RandomSelect5(L.pCost10, L.pCost30, L.pCost100, L.pCost300, L.pRelic * pRelicM);
+        int level = playerData.level;
+        if (GM.relicManager.restartLevel != 0) level -= GM.relicManager.restartLevel;
+        if (level < 1) level = 1;
+        var L = data.levelDatas[level];
+        int select = Util.RandomSelect5(L.pCost10, L.pCost30, L.pCost100, L.pCost300, data.levelDatas[playerData.level].pRelic * pRelicM);
 
         switch (select)
         {
@@ -338,7 +347,7 @@ public class ShopManager : MonoBehaviour
             case 3:
                 return Random.Range(18, 21);
             case 4:
-                return GM.relicDropsSpawner.GetRandomRelic((Data.RelicGrade)Util.RandomSelect3(37, 31, 19), 1, 3).FirstOrDefault() + 21;
+                return GM.relicDropsSpawner.GetRandomRelic((Data.RelicGrade)Util.RandomSelect3(34, 27, 16), 1, 3).FirstOrDefault() + 21;
         }
 
         return 0;
@@ -383,7 +392,8 @@ public class ShopManager : MonoBehaviour
                 playerData.gold -= summonPrices[buttonIndex];
                 if (summonIndex[buttonIndex] < 21)
                 {
-                    Summon buySummon = playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrices[buttonIndex]);
+                    for (int i = 0; i < GM.relicManager.restartM; i++)
+                        playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrices[buttonIndex]);
                     GM.googleSheetPlayLog.summonBuyNum[summonIndex[buttonIndex]]++;
                     GM.googleSheetPlayLog.summonGoldTotal += originPrices[buttonIndex];
                 }
@@ -456,16 +466,18 @@ public class ShopManager : MonoBehaviour
         }
         Refresh();
     }
+
+    public float rerollM = 1f;
     public void OnRerollButtonClick()
     {
         // 보유 골드 검사 or 뒷 일은 나중에 or 무료 리롤
-        if (playerData.gold >= data.levelDatas[playerData.level].rerollCost
+        if (playerData.gold >= Mathf.RoundToInt(data.levelDatas[playerData.level].rerollCost * rerollM)
         || isThinkAboutItLater != 0 || freeReroll > 0)
         {
             if (freeReroll > 0)
                 freeReroll--;
             else
-                playerData.gold -= data.levelDatas[playerData.level].rerollCost;
+                playerData.gold -= Mathf.RoundToInt(data.levelDatas[playerData.level].rerollCost * rerollM);
 
             GM.googleSheetPlayLog.rerollGoldTotal += data.levelDatas[playerData.level].rerollCostO;
 
@@ -481,10 +493,11 @@ public class ShopManager : MonoBehaviour
             sellParticle.Play();
             GM.audioManager.PlaySfx(AudioManager.Sfx.rerollShop);
             StartCoroutine(RerollEffect());
+            rerollM += GM.timeDataManager.ascReroll;
         }
         else
         {
-            if (playerData.gold < data.levelDatas[playerData.level].rerollCost && doingAnimation1 == false)
+            if (playerData.gold < Mathf.RoundToInt(data.levelDatas[playerData.level].rerollCost * rerollM) && doingAnimation1 == false)
             {
                 doingAnimation1 = true;
                 StartCoroutine(FailClickButton(goldPanel, currentGold, 1));
@@ -498,7 +511,7 @@ public class ShopManager : MonoBehaviour
     }
     public void OnLevelUpButtonClick()
     {
-        int maxLevel = GM.relicManager.isRestart ? GM.relicManager.restartMax : playerData.maxLevel;
+        int maxLevel = playerData.maxLevel;
         if (playerData.gold >= data.levelDatas[playerData.level].levelUpCost && playerData.level < maxLevel)
         {
             playerData.gold -= data.levelDatas[playerData.level].levelUpCost;

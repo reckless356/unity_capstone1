@@ -34,6 +34,9 @@ public class TimeDataManager : MonoBehaviour
     public float bossBerserk;
     public float eliteBerserk;
     public float enemyBerserk;
+    public int bossCombatTime;
+    public int eliteCombatTime;
+    public double bossPOW;
 
     // 구글 시트 미연동 변수
 
@@ -78,7 +81,7 @@ public class TimeDataManager : MonoBehaviour
         data = GameManager.instance.data;
     }
 
-    void CalculateValue(int _sec)
+    void CalculateValue(int _sec, bool isSet = true)
     {
         if (_sec < 0) _sec = 0;
         int min = _sec / 60;
@@ -121,7 +124,7 @@ public class TimeDataManager : MonoBehaviour
         // 최종 적 골드
         dropGold = goldPerSec * spDelay * moreGold;
         // 최종 적 방어력
-        defense = dpsPerOne * 0.1d / attackMult * moreDMGDEF;
+        defense = dpsPerOne * 0.1d / attackMult;
         // 최종 적 이동속도
         moveSpeed = (float)(_sec / 1800d * 1.3d + 1);
         // 최종 적 크기
@@ -133,11 +136,16 @@ public class TimeDataManager : MonoBehaviour
 
         spDelay /= moreSpawn;
 
+        if (isSet) SetValue(_sec);
+    }
+
+    void SetValue(int _sec)
+    {
         // Enemy Data 연동 (일반 적만)
         for (int i = 0; i < 6; i++)
         {
             data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM * ascHp);
-            data.enemyStats[i].defense = (int)Math.Round(defense * data.enemyStats[i].defenseM * ascHp);
+            data.enemyStats[i].defense = (int)Math.Round(defense * moreDMGDEF * data.enemyStats[i].defenseM * ascHp);
             data.enemyStats[i].damage = (int)Math.Round(damage * data.enemyStats[i].damageM);
             if (data.enemyStats[i].damage < 1) data.enemyStats[i].damage = 1;
             data.enemyStats[i].gold = (float)dropGold;
@@ -158,11 +166,27 @@ public class TimeDataManager : MonoBehaviour
     // 난이도는 적과 보스의 체력, 방어력, 공격력, 무게, 그리고 후반 난이도에 영향을 끼침
     void SetBossDifficulty()
     {
-        for (int i = 6; i < Data.enemyIndexCount; i++)
+        int i = 6;
+        int min = 0;
+        for (; i < 6 + Data.bossIndexCount; i++)
         {
-            data.enemyStats[i].originHp = Mathf.RoundToInt(data.enemyStats[i].originHp * ascHp * ascNamedHp);
-            data.enemyStats[i].defense = Mathf.RoundToInt(data.enemyStats[i].defense * ascHp * ascNamedHp);
+            min += 10;
+            CalculateValue(min * 60, false);
+            data.enemyStats[i].originHp = (int)Math.Round(dpsTotal * data.enemyStats[i].hpM * bossCombatTime / Math.Pow(attackMult, bossPOW) * ascHp * ascNamedHp);
+            data.enemyStats[i].defense = (int)Math.Round(defense * ascHp * ascNamedHp);
             data.enemyStats[i].weightM = data.enemyStats[i].weightM * ascWeight;
+        }
+
+        min = 2;
+        for (; i < Data.enemyIndexCount; i++)
+        {
+            if (i == Data.enemyIndexCount - 1) min--; // 11엘리트는 너무 강해서 1분 전의 스탯으로 설정
+
+            CalculateValue(min * 60, false);
+            data.enemyStats[i].originHp = (int)Math.Round(dpsTotal * data.enemyStats[i].hpM * eliteCombatTime / Math.Pow(attackMult, bossPOW) * ascHp * ascNamedHp);
+            data.enemyStats[i].defense = (int)Math.Round(defense * ascHp * ascNamedHp);
+            data.enemyStats[i].weightM = data.enemyStats[i].weightM * ascWeight;
+            min += 3;
         }
     }
 
@@ -180,7 +204,7 @@ public class TimeDataManager : MonoBehaviour
         }
     }
 
-    public float ascHp = 1, ascPlayerHp = 1, ascWeight = 1, asc30DPS = 1, ascToDPS = 1, ascSummonHp = 1, ascNamedHp = 1;
+    public float ascHp = 1, ascPlayerHp = 1, ascWeight = 1, asc30DPS = 1, ascToDPS = 1, ascSummonHp = 1, ascNamedHp = 1, ascReroll = 0;
     public void SetAscension(int ascension)
     {
         float param = GM.data.acsensionDatas[ascension].param;
@@ -189,10 +213,10 @@ public class TimeDataManager : MonoBehaviour
         {
             case 10: break;
 
-            case 9: break;
-
-            case 8:
+            case 9:
                 ascToDPS += param; break;
+            case 8:
+                ascReroll = param * 0.01f; break;
             case 7:
                 ascHp += param; break;
             case 6:
@@ -220,10 +244,10 @@ public class TimeDataManager : MonoBehaviour
         // 최종 적용
         else
         {
-            SetBossDifficulty();
-            SetHpDifficulty();
             toDPSRatio30m *= ascToDPS;
             goldToDPS30m *= asc30DPS;
+            SetBossDifficulty();
+            SetHpDifficulty();
         }
     }
 

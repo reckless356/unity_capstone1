@@ -12,7 +12,7 @@ public class GoogleSheetManager : MonoBehaviour
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
     const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1662099978&&range=B2:K137";
     const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=401396190&&range=A2:B60";
-    const string OtherURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1399095810&&range=A1:C9";
+    const string OtherURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1399095810&&range=A1:C11";
 
     GameManager GM;
 
@@ -202,10 +202,10 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].statOrigin.moveSpeed = rowData.star[nextStar - 1].statOrigin.moveSpeed * 1.1f;
             rowData.star[nextStar].statOrigin.sight = rowData.star[nextStar - 1].statOrigin.sight * 1.05f;
             rowData.star[nextStar].statOrigin.weight = rowData.star[nextStar - 1].statOrigin.weight * 2.5f;
-            rowData.star[nextStar].statOrigin.hp = (int)(rowData.star[nextStar - 1].statOrigin.hp * (nextStar == 1 ? 2f : 1.5f));
+            rowData.star[nextStar].statOrigin.hp = Mathf.RoundToInt(rowData.star[nextStar - 1].statOrigin.hp * (nextStar == 1 ? 2f : 1.5f));
             rowData.star[nextStar].statOrigin.regen = rowData.star[nextStar - 1].statOrigin.regen;
             rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense + 1;
-            rowData.star[nextStar].statOrigin.damage = (int)(rowData.star[nextStar - 1].statOrigin.damage * (nextStar == 1 ? 3.5f : 4f));
+            rowData.star[nextStar].statOrigin.damage = Mathf.RoundToInt(rowData.star[nextStar - 1].statOrigin.damage * (nextStar == 1 ? 3.5f : 4f));
             rowData.star[nextStar].statOrigin.attackSpeed = rowData.star[nextStar - 1].statOrigin.attackSpeed / (nextStar == 1 ? 1.05f : 1.1f);
             rowData.star[nextStar].statOrigin.power = rowData.star[nextStar - 1].statOrigin.power * 1.5f;
             rowData.star[nextStar].statOrigin.crit = rowData.star[nextStar - 1].statOrigin.crit;
@@ -446,6 +446,9 @@ public class GoogleSheetManager : MonoBehaviour
         t.eliteBerserk = float.Parse(rows[i++].Split('\t')[1]);
         t.enemyBerserk = float.Parse(rows[i++].Split('\t')[1]);
         s.relicCountM = float.Parse(rows[i++].Split('\t')[1]);
+        t.bossCombatTime = (int)double.Parse(rows[i++].Split('\t')[1]);
+        t.eliteCombatTime = (int)double.Parse(rows[i++].Split('\t')[1]);
+        t.bossPOW = double.Parse(rows[i++].Split('\t')[1]);
     }
 }
 
