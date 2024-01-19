@@ -94,6 +94,11 @@ public class ButtonOver : MonoBehaviour
         index = num / 3;
         star = num % 3;
         listControl.ButtonOver(index, star);
+        listControl.isInfo = true;
+        listControl.index = index;
+        listControl.star = star;
+        // 이미 쉬프트를 누른상태에서 마우스를 옮기면 정보 갱신
+        if (listControl.moreInfo.activeSelf) GameManager.instance.data.summonDatas[index].star[2].RefreshMoreStat();
 
         if (listControl.summonList[index, star].Count > 0)
         {
@@ -146,6 +151,8 @@ public class ButtonOver : MonoBehaviour
     {
         listControl.DisplaySellIcon(false);
         listControl.ButtonOut(index, star);
+        listControl.isInfo = false;
+
         canvasPanel.alpha = 0.0f;
     }
 }

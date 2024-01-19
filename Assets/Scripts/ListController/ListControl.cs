@@ -30,6 +30,9 @@ public class ListControl : MonoBehaviour
     public RectTransform listPanelRect;
     public CanvasGroup canvasPanel;
     public TextMeshProUGUI[] textInChild = new TextMeshProUGUI[8];
+    public TextMeshProUGUI[] moreInfoText = new TextMeshProUGUI[7];
+    public GameObject moreInfo;
+
     public Image summonImage;
     public Image typeImage;
     public Sprite typeMelee, typeRanger, typeFlight;
@@ -608,6 +611,35 @@ public class ListControl : MonoBehaviour
         }
     }
 
+    public bool isInfo = false;
+    public int index, star;
+    public void RefreshMoreInfo(float damage, float atkspd, float crit, float critD, float modifier, float final, float totalDPS)
+    {
+        moreInfoText[0].text = MoreInfoFtoS(damage);
+        moreInfoText[1].text = MoreInfoFtoS(atkspd);
+        moreInfoText[2].text = MoreInfoItoS(crit);
+        moreInfoText[3].text = MoreInfoItoS(critD);
+        moreInfoText[4].text = MoreInfoFtoS(modifier);
+        moreInfoText[5].text = final.ToString("0.##") + "배";
+        moreInfoText[6].text = totalDPS.ToString("F2") + "배";
+    }
+
+    // 1일때 0%
+    string MoreInfoFtoS(float value)
+    {
+        if (value == 1) return "0%";
+        else if (value < 1) return Mathf.RoundToInt((value - 1) * 100).ToString() + "%";
+        else return "+" + Mathf.RoundToInt((value - 1) * 100).ToString() + "%";
+    }
+
+    // 0일때 0%
+    string MoreInfoItoS(float value)
+    {
+        if (value == 0) return "0%";
+        else if (value < 0) return Mathf.RoundToInt((value - 1) * 100).ToString() + "%";
+        else return "+" + Mathf.RoundToInt(value).ToString() + "%";
+    }
+
     public GameObject sellIcon;
     public RectTransform sellRect;
     public TextMeshProUGUI sellText;
@@ -622,6 +654,22 @@ public class ListControl : MonoBehaviour
         else
         {
             sellIcon.SetActive(false);
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKey(KeyCode.LeftShift) && isInfo)
+        {
+            if (!moreInfo.activeSelf)
+            {
+                moreInfo.SetActive(true);
+                GM.data.summonDatas[index].star[2].RefreshMoreStat();
+            }
+        }
+        else if (Input.GetKeyUp(KeyCode.LeftShift))
+        {
+            moreInfo.SetActive(false);
         }
     }
 }

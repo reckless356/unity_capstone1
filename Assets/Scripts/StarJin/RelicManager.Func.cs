@@ -250,7 +250,7 @@ public partial class RelicManager : MonoBehaviour
     public float firstDiscount = 0;
     public bool isDiscount = false;
 
-    public float emptyBonus = 0.01f;
+    public float emptyBonus = 0f;
     public bool isEmptyRelic = false;
     public void UpdateEmptyPopulation()
     {

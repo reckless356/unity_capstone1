@@ -307,6 +307,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -324,6 +325,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -341,6 +343,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -358,6 +361,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -375,6 +379,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -392,6 +397,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -409,6 +415,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -426,6 +433,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -443,6 +451,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -460,6 +469,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -477,6 +487,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -494,6 +505,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -511,6 +523,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -528,6 +541,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -545,6 +559,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -562,6 +577,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -579,6 +595,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -596,6 +613,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -613,6 +631,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -630,6 +649,7 @@ MonoBehaviour:
     weightM: 0
     scale: 0
     damage: 0
+    attackSpeedO: 0
     attackSpeed: 0
     power: 0
     multi: 0
@@ -898,7 +918,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -908,7 +931,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -918,7 +944,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -928,7 +957,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -938,7 +970,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -948,7 +983,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -958,7 +996,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -968,7 +1009,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -978,7 +1022,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -988,7 +1035,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -998,7 +1048,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1008,7 +1061,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1018,7 +1074,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1028,7 +1087,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1038,7 +1100,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1048,7 +1113,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1058,7 +1126,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1068,7 +1139,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1078,7 +1152,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1088,7 +1165,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1098,7 +1178,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1108,7 +1191,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1118,7 +1204,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1128,7 +1217,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1138,7 +1230,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1148,7 +1243,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1158,7 +1256,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1168,7 +1269,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1178,7 +1282,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1188,7 +1295,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1198,7 +1308,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1208,7 +1321,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1218,7 +1334,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1228,7 +1347,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1238,7 +1360,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1248,7 +1373,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1258,7 +1386,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1268,7 +1399,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1278,7 +1412,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1288,7 +1425,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1298,7 +1438,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1308,7 +1451,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1318,7 +1464,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1328,7 +1477,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1338,7 +1490,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1348,7 +1503,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1358,7 +1516,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1368,7 +1529,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1378,7 +1542,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1388,7 +1555,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1398,7 +1568,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1408,7 +1581,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1418,7 +1594,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1428,7 +1607,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1438,7 +1620,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1448,7 +1633,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1458,7 +1646,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1468,7 +1659,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1478,7 +1672,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1488,7 +1685,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1498,7 +1698,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1508,7 +1711,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1518,7 +1724,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1528,7 +1737,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1538,7 +1750,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1548,7 +1763,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1558,7 +1776,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1568,7 +1789,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1578,7 +1802,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1588,7 +1815,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1598,7 +1828,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1608,7 +1841,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1618,7 +1854,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1628,7 +1867,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1638,7 +1880,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1648,7 +1893,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1658,7 +1906,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1668,7 +1919,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1678,7 +1932,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1688,7 +1945,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1698,7 +1958,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1708,7 +1971,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1718,7 +1984,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1728,7 +1997,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1738,7 +2010,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1748,7 +2023,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1758,7 +2036,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1768,7 +2049,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1778,7 +2062,10 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
   - index: 0
     name: 
@@ -1788,8 +2075,34 @@ MonoBehaviour:
     combines: 
     dropNum: 0
     n: 0
+    infoI: 0
     param: []
+    param2: []
+    param3: []
     isInfoFixed: 0
+  acsensionDatas:
+  - param: 0
+    info: 
+  - param: 0
+    info: 
+  - param: 0
+    info: 
+  - param: 0
+    info: 
+  - param: 0
+    info: 
+  - param: 0
+    info: 
+  - param: 0
+    info: 
+  - param: 0
+    info: 
+  - param: 0
+    info: 
+  - param: 0
+    info: 
+  - param: 0
+    info: 
 --- !u!1 &4655184493611940328
 GameObject:
   m_ObjectHideFlags: 0
@@ -1857,12 +2170,9 @@ MonoBehaviour:
   bossBerserk: 0
   eliteBerserk: 0
   enemyBerserk: 0
-  difficultToDPS: 0.30000001192092896
-  difficulties:
-  - 0.8
-  - 1
-  - 1.2
-  difficultSelect: 1
+  bossCombatTime: 0
+  eliteCombatTime: 0
+  bossPOW: 0
   goldPerSec: 0
   goldTotal: 0
   goldToDPS: 0
@@ -1885,6 +2195,14 @@ MonoBehaviour:
   moreGold: 1
   moreDMGDEF: 1
   sec: 0
+  ascHp: 1
+  ascPlayerHp: 1
+  ascWeight: 1
+  asc30DPS: 1
+  ascToDPS: 1
+  ascSummonHp: 1
+  ascNamedHp: 1
+  ascReroll: 0
 --- !u!1 &5585282345191740802
 GameObject:
   m_ObjectHideFlags: 0
@@ -2113,6 +2431,31 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 938e80accb5f8ff43b845d0244300ce5, type: 3}
   - {fileID: 21300000, guid: a47cc57b7d7e29c4fab22ef277dcaf53, type: 3}
   - {fileID: 21300000, guid: 34e387b2ca7fdf74f81ee6c000d87c1d, type: 3}
+  - {fileID: 21300000, guid: 6d15a4c06101f084d8773fbced4cd223, type: 3}
+  - {fileID: 21300000, guid: 37204e16d5811204085a05c5102f0bd2, type: 3}
+  - {fileID: 21300000, guid: a775d11db44b2b44cad9c3f246cb6abf, type: 3}
+  - {fileID: 21300000, guid: 3dad9c37789febf418771ef5550b9e2c, type: 3}
+  - {fileID: 21300000, guid: 77efc7a4bc62eb242b4b4320b4de5140, type: 3}
+  - {fileID: 21300000, guid: bae2369edaedc8546b7ebdf28de2556b, type: 3}
+  - {fileID: 21300000, guid: c163802a237f4834ab142fc80bc8c0ff, type: 3}
+  - {fileID: 21300000, guid: 12ebb7fe9a2446243a30c88ac6f4a44c, type: 3}
+  - {fileID: 21300000, guid: 24493749e4ba2ab458818882d4ce8f7b, type: 3}
+  - {fileID: 21300000, guid: f60803d64606b8a4ca2a77d846adff13, type: 3}
+  - {fileID: 21300000, guid: 18ab8a7a5b68a4c4299f70d2f0aab008, type: 3}
+  - {fileID: 21300000, guid: bc3be4ff990ddfa4ea2ea909ffcab7cd, type: 3}
+  - {fileID: 21300000, guid: c13d783dcc4ac044d936c77d7400e042, type: 3}
+  - {fileID: 21300000, guid: c8965c720f8f090428ed557493cf40fd, type: 3}
+  - {fileID: 21300000, guid: 0c2a66b7a7528c04a85c59190a47235d, type: 3}
+  - {fileID: 21300000, guid: 8923f960d8fcb4a46990d848c6c86155, type: 3}
+  - {fileID: 21300000, guid: dbabe3559bbf9f548b5229810e9f17e3, type: 3}
+  - {fileID: 21300000, guid: 938f56c0231bb3c4897f3d83810346a2, type: 3}
+  - {fileID: 21300000, guid: 7163aee04fc2015419e3b2d84767918a, type: 3}
+  - {fileID: 21300000, guid: 76bef6d8850c94a43997be38b1a1c675, type: 3}
+  - {fileID: 21300000, guid: 72e07313c4c46844ea5a1f8c4b72c0ba, type: 3}
+  - {fileID: 21300000, guid: 7fe08f44366ce014ea6943ab34d942b7, type: 3}
+  - {fileID: 21300000, guid: d89c90ae10666ad4cb41ad52f96f855a, type: 3}
+  - {fileID: 21300000, guid: 74adb468793fb6648a6c55f76bcdc832, type: 3}
+  - {fileID: 21300000, guid: 682df235581e41b4199e61518da251c7, type: 3}
   gradeMaterials:
   - {fileID: 2100000, guid: f2bc654230f343749a95dbd98936b507, type: 2}
   - {fileID: 2100000, guid: 289c556831d685645979ade5679a9523, type: 2}
@@ -2284,6 +2627,9 @@ MonoBehaviour:
   attM_three: 0
   mvUnit: -1
   mvR: 0
+  zeusCritDamageA: 0
+  zeusModifierA: 0
+  zeusAtkM: 0
   isZeus: 0
   mhUnit: -1
   mhUnitNum: 0
@@ -2293,14 +2639,19 @@ MonoBehaviour:
   relicDiscount: 0
   firstDiscount: 0
   isDiscount: 0
-  emptyBonus: 0.01
+  emptyBonus: 0
   isEmptyRelic: 0
   rebirthFlag: 0
   fragmentDiscount: 0
   demterGrowM: 1
   isNike: 0
-  isRestart: 0
-  restartMax: 10
+  restartLevel: 0
+  restartM: 1
+  relicDiscount2: 0
+  summonDiscount2: 0
+  summonRestart: 1
+  forthDiscount: 0
+  secondDiscount: 0
 --- !u!114 &5106456412280973800
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2327,6 +2678,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98ed1e222a02cfd43b766a6dd46126ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shopPriceM: 1
 --- !u!114 &5772757136414658285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2401,6 +2753,7 @@ MonoBehaviour:
   bossCirclePrefab: {fileID: 6435717460213779294, guid: a210f97049275e849bc6a7ed3e690ce0, type: 3}
   spawnIndex: 0
   curElites: 0
+  eliteIndex: 0
   curBoss: {fileID: 0}
   lastElite: {fileID: 0}
   leftTime: 60

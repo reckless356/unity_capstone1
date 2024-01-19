@@ -272,6 +272,7 @@ public class Data : MonoBehaviour
         public StatBonus statBonus = new StatBonus();
         public StatOrigin statOrigin = new StatOrigin();
 
+        float damagef, _damageM, _modifierM, _attackSpeedM;
         public void ReFreshStat()
         {
             multi = statOrigin.multi;
@@ -282,17 +283,41 @@ public class Data : MonoBehaviour
             hp = Mathf.RoundToInt((statOrigin.hp + statBonus.hpA) * statBonus.hpM * statBonus.hpBuff1 * statBonus.hpBuff2);
             regen = statOrigin.regen * statBonus.regenM;
             defense = Mathf.RoundToInt((statOrigin.defense + statBonus.defenseA) * statBonus.defenseM);
-            float _damageM = (statBonus.damageM - 1) * statBonus.damageMM + 1;
-            float _modifierM = (statBonus.modifierS + statBonus.modifierA - 1) * statBonus.modifierMM + 1;
-            damage = Mathf.RoundToInt((statOrigin.damage * _damageM + statBonus.damageA)
-            * _modifierM * statBonus.atkM[0] * statBonus.atkM[1] * statBonus.atkM[2] * statBonus.atkM[3] * statBonus.atkM[4]);
-            float _attackSpeedM = (statBonus.attackSpeedM - 1) * statBonus.attackSpeedMM + 1;
+            _damageM = (statBonus.damageM - 1) * statBonus.damageMM + 1;
+            _modifierM = (statBonus.modifierS + statBonus.modifierA - 1) * statBonus.modifierMM + 1;
+            damagef = (statOrigin.damage * _damageM + statBonus.damageA)
+            * _modifierM * statBonus.atkM[0] * statBonus.atkM[1] * statBonus.atkM[2] * statBonus.atkM[3] * statBonus.atkM[4];
+            damage = Mathf.RoundToInt(damagef);
+            _attackSpeedM = (statBonus.attackSpeedM - 1) * statBonus.attackSpeedMM + 1;
             attackSpeed = statOrigin.attackSpeed / _attackSpeedM / statBonus.attackSpeedBuff;
             power = statOrigin.power * statBonus.powerM;
             crit = statOrigin.crit + Mathf.RoundToInt(statBonus.critA * statBonus.critAM) + statBonus.critBuffA;
             critDamage = 200 + Mathf.RoundToInt(statBonus.critDamageA * statBonus.critDamageAM);
             lifesteal = statOrigin.lifesteal + statBonus.lifestealA;
             range = statOrigin.range * statBonus.rangeM;
+
+            ListControl lc = GameManager.instance.listControl;
+            // 추가 정보 창이 열려있을때, 현재 열려있는 소환수가 나라면 실시간 갱신 (3성 기준)
+            if (star == 2 && lc.index == (int)index && lc.moreInfo.activeSelf)
+                RefreshMoreStat();
+        }
+
+        public void RefreshMoreStat()
+        {
+            ListControl lc = GameManager.instance.listControl;
+            int crit100 = crit > 100 ? 100 : crit;
+            // 승리의 타격 발동 확률
+            int crit200 = GameManager.instance.relicManager.isNike ? crit - 100 : 0;
+            if (crit200 > 100) crit200 = 100;
+            else if (crit200 < 0) crit200 = 0;
+
+            float origin = statOrigin.damage / statOrigin.attackSpeed * (statOrigin.crit * 0.02f + (1 - statOrigin.crit * 0.01f));
+            float total = damagef / attackSpeed * (crit100 * critDamage * 0.0001f + (1 - crit100 * 0.01f));
+            total *= crit200 * 0.02f + (1 - crit200 * 0.01f);
+
+            lc.RefreshMoreInfo(_damageM, _attackSpeedM * statBonus.attackSpeedBuff,
+            Mathf.RoundToInt(statBonus.critA * statBonus.critAM) + statBonus.critBuffA, Mathf.RoundToInt(statBonus.critDamageA * statBonus.critDamageAM),
+            _modifierM, statBonus.atkM[0] * statBonus.atkM[1] * statBonus.atkM[2] * statBonus.atkM[3] * statBonus.atkM[4], total / origin);
         }
     }
 
@@ -333,7 +358,7 @@ public class Data : MonoBehaviour
         public int projectileA = 0; // 추가투사체
 
         /// <summary> 가하는 피해량 배율 (10코, 30코 전용) (신 전용) (모든 소환수 전용) (아라크네 효과 전용) (황금수집가 전용) </summary>
-        public float[] atkM = {1, 1, 1, 1, 1};
+        public float[] atkM = { 1, 1, 1, 1, 1 };
 
         public float attackSpeedBuff = 1; // 최종 공격속도 배율
         public float hpBuff1 = 1; // 최종 체력 배율, Setter로 조절
