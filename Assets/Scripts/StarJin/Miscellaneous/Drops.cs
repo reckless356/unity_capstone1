@@ -164,7 +164,7 @@ public class Drops : MonoBehaviour
 
         float theta = UnityEngine.Random.Range(0, 2 * Mathf.PI);
         float randomX = radiusX * Mathf.Cos(theta) * UnityEngine.Random.Range(0, 1f);
-        float randomY = radiusY * (Mathf.Sin(theta) + 1.5f) * UnityEngine.Random.Range(0, 1f);
+        float randomY = radiusY * (Mathf.Sin(theta) + 1.5f) * UnityEngine.Random.Range(0.2f, 1f);
         rb.velocity = new Vector2(randomX, randomY);
 
         groundPos = transform.position.y - _groundDistance;

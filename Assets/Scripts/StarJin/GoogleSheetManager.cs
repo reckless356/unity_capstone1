@@ -8,7 +8,7 @@ using System.Linq;
 public class GoogleSheetManager : MonoBehaviour
 {
     const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1781083479&range=A1:Y22";
-    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:M21";
+    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:N21";
     const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
     const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1662099978&&range=B2:K137";
     const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=401396190&&range=A2:B60";
@@ -136,6 +136,19 @@ public class GoogleSheetManager : MonoBehaviour
         SetNextStar(2);
     }
 
+    List<string> StringToReward(string str)
+    {
+        List<string> reward = new List<string>();
+
+        string[] splits = str.TrimEnd().Split(',');
+        for (int i = 0; i < splits.Length; i++)
+        {
+            reward.Add(splits[i]);
+        }
+
+        return reward;
+    }
+
     void SheetToEnemyData(string tsv)
     {
         string[] rows = tsv.Split('\n');
@@ -158,7 +171,8 @@ public class GoogleSheetManager : MonoBehaviour
             { "GOLD", (data, value) => data.gold = float.Parse(value) },
             { "ATKMULT", (data, value) => data.damageM = float.Parse(value) },
             { "HPMULT", (data, value) => data.hpM = float.Parse(value) },
-            { "DEFMULT", (data, value) => data.defenseM = float.Parse(value) }
+            { "DEFMULT", (data, value) => data.defenseM = float.Parse(value) },
+            { "RELIC", (data, value) => data.reward = StringToReward(value) }
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
@@ -204,7 +218,7 @@ public class GoogleSheetManager : MonoBehaviour
             rowData.star[nextStar].statOrigin.weight = rowData.star[nextStar - 1].statOrigin.weight * 2.5f;
             rowData.star[nextStar].statOrigin.hp = Mathf.RoundToInt(rowData.star[nextStar - 1].statOrigin.hp * (nextStar == 1 ? 2f : 1.5f));
             rowData.star[nextStar].statOrigin.regen = rowData.star[nextStar - 1].statOrigin.regen;
-            rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense + 1;
+            rowData.star[nextStar].statOrigin.defense = rowData.star[nextStar - 1].statOrigin.defense + 2;
             rowData.star[nextStar].statOrigin.damage = Mathf.RoundToInt(rowData.star[nextStar - 1].statOrigin.damage * (nextStar == 1 ? 3.5f : 4f));
             rowData.star[nextStar].statOrigin.attackSpeed = rowData.star[nextStar - 1].statOrigin.attackSpeed / (nextStar == 1 ? 1.05f : 1.1f);
             rowData.star[nextStar].statOrigin.power = rowData.star[nextStar - 1].statOrigin.power * 1.5f;
@@ -434,7 +448,7 @@ public class GoogleSheetManager : MonoBehaviour
         t.difficult = double.Parse(rows[i++].Split('\t')[1]);
         t.meleeRatio = double.Parse(rows[i++].Split('\t')[1]);
         t.earningSec = (int)double.Parse(rows[i++].Split('\t')[1]);
-        t.expectDefenseCoe = double.Parse(rows[i++].Split('\t')[1]);
+        t.baseDamage = double.Parse(rows[i++].Split('\t')[1]);
         p.hpM15 = float.Parse(rows[i++].Split('\t')[1]);
         p.hpM20 = float.Parse(rows[i++].Split('\t')[1]);
         p.moveSpeedM20 = float.Parse(rows[i++].Split('\t')[1]);

@@ -196,7 +196,7 @@ public class ShopManager : MonoBehaviour
             {
                 currentPrice *= 1 - RM.summonDiscount;
                 currentPrice *= 1 - RM.summonDiscount2;
-                currentPrice *= RM.summonRestart;
+                currentPrice *= RM.restartDiscount;
             }
             else
             {
@@ -369,7 +369,7 @@ public class ShopManager : MonoBehaviour
             float smallSummon = GM.relicManager.smallFoods[c - 1];
             afterBuy = playerSummon.GetSummonCount() + smallSummon;
         }
-        else afterBuy = playerSummon.GetSummonCount() + 1;
+        else afterBuy = playerSummon.GetSummonCount() + 1 * GM.relicManager.restartFoodM;
 
         //구매했을 때 업그레이드 되는지 체크
         if (summonIndex[buttonIndex] < 21)
@@ -392,7 +392,7 @@ public class ShopManager : MonoBehaviour
                 playerData.gold -= summonPrices[buttonIndex];
                 if (summonIndex[buttonIndex] < 21)
                 {
-                    for (int i = 0; i < GM.relicManager.restartM; i++)
+                    for (int i = 0; i < GM.relicManager.restartSummons; i++)
                         playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrices[buttonIndex]);
                     GM.googleSheetPlayLog.summonBuyNum[summonIndex[buttonIndex]]++;
                     GM.googleSheetPlayLog.summonGoldTotal += originPrices[buttonIndex];

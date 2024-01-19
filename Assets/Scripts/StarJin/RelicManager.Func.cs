@@ -339,11 +339,12 @@ public partial class RelicManager : MonoBehaviour
     public bool isNike = false;
 
     public int restartLevel = 0;
-    public int restartM = 1;
+    public int restartSummons = 1;
+    public float restartFoodM = 1;
 
     public float relicDiscount2 = 0;
     public float summonDiscount2 = 0;
-    public float summonRestart = 1;
+    public float restartDiscount = 1;
 
     public float forthDiscount = 0;
     public float secondDiscount = 0;

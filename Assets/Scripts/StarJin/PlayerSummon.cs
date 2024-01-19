@@ -77,9 +77,9 @@ public class PlayerSummon : MonoBehaviour
     public float GetSummonCount()
     {
         if (!GM.relicManager.isSmallFood)
-            return summons.Count;
+            return summons.Count * GM.relicManager.restartFoodM;
         else
-            return summonPopulation;
+            return summonPopulation * GM.relicManager.restartFoodM;
     }
 
     // 소환수가 Add되거나 Delete될 때만 새로 계산하자

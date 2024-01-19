@@ -93,6 +93,13 @@ public class ListControl : MonoBehaviour
             listImage[1, i] = listTwoStarImage[i];
             listImage[2, i] = listThreeStarImage[i];
         }
+
+        // 추가 수치 정보 토글설정 불러오기
+        if (PlayerPrefs.GetInt("IsMoreInfo") == 1)
+        {
+            moreInfo.SetActive(true);
+            GM.data.summonDatas[0].star[2].RefreshMoreStat();
+        }
     }
 
     public void UpdateThree()
@@ -659,17 +666,34 @@ public class ListControl : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKey(KeyCode.LeftShift) && isInfo)
+        // 프레스 방식
+        // if (Input.GetKey(KeyCode.LeftShift) && isInfo)
+        // {
+        //     if (!moreInfo.activeSelf)
+        //     {
+        //         moreInfo.SetActive(true);
+        //         GM.data.summonDatas[index].star[2].RefreshMoreStat();
+        //     }
+        // }
+        // else if (Input.GetKeyUp(KeyCode.LeftShift))
+        // {
+        //     moreInfo.SetActive(false);
+        // }
+
+        // 토글 방식
+        if (Input.GetKeyDown(KeyCode.LeftShift) && isInfo)
         {
             if (!moreInfo.activeSelf)
             {
                 moreInfo.SetActive(true);
+                PlayerPrefs.SetInt("IsMoreInfo", 1);
                 GM.data.summonDatas[index].star[2].RefreshMoreStat();
             }
-        }
-        else if (Input.GetKeyUp(KeyCode.LeftShift))
-        {
-            moreInfo.SetActive(false);
+            else
+            {
+                moreInfo.SetActive(false);
+                PlayerPrefs.SetInt("IsMoreInfo", 0);
+            }
         }
     }
 }

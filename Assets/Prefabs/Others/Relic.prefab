@@ -134,8 +134,8 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: -1093493701
+  m_SortingOrder: 5
   m_TargetDisplay: 0
 --- !u!114 &6160081025162067956
 MonoBehaviour:
@@ -195,11 +195,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1241725192745477521, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.6770942
+      value: -0.22705686
       objectReference: {fileID: 0}
     - target: {fileID: 1241725192745477521, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.561895
+      value: -0.11268738
       objectReference: {fileID: 0}
     - target: {fileID: 1241725192745477521, guid: 7621fc6f0c92ab94d8a2319f9cc3d5fc, type: 3}
       propertyPath: m_LocalPosition.z

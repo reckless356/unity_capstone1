@@ -26,7 +26,7 @@ public class TimeDataManager : MonoBehaviour
     public double difficult = 0.6f;
     public double meleeRatio = 0.4d;
     public int earningSec = 10;
-    public double expectDefenseCoe = 0.25;
+    public double baseDamage = 0.25;
     public double relicDivide = 30;
     public double toDPSRatio0m = 1;
     public double toDPSRatio30m = 1.2;
@@ -51,7 +51,6 @@ public class TimeDataManager : MonoBehaviour
     public double summonHpPerOne;
     public double summonHptotal;
     public double hpBonus;
-    double expectDefense;
     double toDPSRatio;
 
     public double spDelay = 5;
@@ -113,12 +112,11 @@ public class TimeDataManager : MonoBehaviour
         goldToDPS = goldToDPS0m * Math.Pow(goldToDPS30m / goldToDPS0m, _sec * toDPSRatio / 1800d);
         dpsTotal = goldTotal * goldToDPS * difficult;
         dpsPerOne = dpsTotal / maxSummon;
-        expectDefense = min * expectDefenseCoe;
 
         // 적 생성 간격
         spDelay = spDelay0m * Math.Pow(spDelay30m / spDelay0m, _sec / 1800d);
         // 최종 적 공격력
-        damage = (summonHptotal * Math.Pow(spDelay, attackSpdelayPow) * damage0m / 250.205d + expectDefense) * moreDMGDEF;
+        damage = (summonHptotal * Math.Pow(spDelay, attackSpdelayPow) * damage0m / 250.205d + baseDamage) * moreDMGDEF;
         // 최종 적 체력
         hp = (int)(spDelay * dpsTotal * moreHp);
         // 최종 적 골드

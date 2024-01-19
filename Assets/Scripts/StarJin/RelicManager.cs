@@ -1077,8 +1077,9 @@ public partial class RelicManager : MonoBehaviour
                 if (get)
                 {
                     restartLevel += (int)param[0];
-                    restartM *= (int)param[1];
-                    summonRestart *= param[2];
+                    restartFoodM -= param[1];
+                    restartDiscount *= param[2];
+                    restartSummons *= (int)param[3];
                     if (restartLevel < 10) GM.relicDropsSpawner.AddToPool(Data.RelicIndex.Restart);
                 }
 

@@ -410,6 +410,7 @@ public class Data : MonoBehaviour
         public float moveSpeed;
         public float weight;
         public float gold; // 처치 보상
+        public List<string> reward; // 처치 보상 유물 알파벳 (c,u,r, s,g,b)
     }
 
     [System.Serializable]
