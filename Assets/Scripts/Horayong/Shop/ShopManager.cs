@@ -33,6 +33,7 @@ public class ShopManager : MonoBehaviour
     public int currentRelicPrice = 0;
 
     public Material cost10Material, cost30Material, cost100Material, cost300Material, rerlicMaterial;
+    public Material silver, gold, silverWeak, goldWeak;
     int buyFlag = 0;
     int forthBuyCount = 1;
     public int freeReroll = 0;
@@ -70,9 +71,7 @@ public class ShopManager : MonoBehaviour
         Refresh();
     }
 
-    float[] relicBuyCount = { 0, 0, 0 };
-    public float relicCountM = 1.05f; // 한번 살수록 비싸지는 배율
-    public void Refresh()
+    public void RefreshPopulation()
     {
         float summonCount = playerSummon.GetSummonCount();
         string summonCountStr = summonCount.ToString(summonCount % 1 == 0 ? "F0" : "F1");
@@ -88,6 +87,14 @@ public class ShopManager : MonoBehaviour
         {
             numberOfSummon.color = Color.white;
         }
+    }
+
+    float[] relicBuyCount = { 0, 0, 0 };
+    public float relicCountM = 1.05f; // 한번 살수록 비싸지는 배율
+    int[] sameSummon = new int[3]; // 상점에 똑같은 소환수가 여러개 떴을때
+    public void Refresh()
+    {
+        RefreshPopulation();
 
         // 무료 리롤 체크
         if (freeReroll > 0)
@@ -124,6 +131,7 @@ public class ShopManager : MonoBehaviour
 
         float currentPrice;
         int originPrice;
+
         for (int i = 0; i < 3; i++)
         {
             if (summonIndex[i] < 21)
@@ -132,23 +140,28 @@ public class ShopManager : MonoBehaviour
                 portrait[i].material = null;
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
                 originPrice = (int)currentPrice;
-                if (GM.listControl.summonList[summonIndex[i], 0].Count == 2)
+
+                // 구매시 바로 조합될때 버튼 테두리 색 표시
+                if (GM.listControl.summonList[summonIndex[i], 0].Count >= 3 - sameSummon[i])
                 {
-                    if (GM.listControl.summonList[summonIndex[i], 1].Count == 2)
+                    if (GM.listControl.summonList[summonIndex[i], 1].Count >= 2)
                     {
-                        buyButton[i].image.material = cost300Material;
-                        //upgradeShaderImage[i].material = cost300Material;
+                        if (GM.listControl.summonList[summonIndex[i], 0].Count == 2)
+                            buyButton[i].image.material = gold; // 3성 조합
+                        else
+                            buyButton[i].image.material = goldWeak; // 2개사면 3성 조합 
                     }
                     else
                     {
-                        buyButton[i].image.material = GM.lvEvent.commonMaterial;
-                        //upgradeShaderImage[i].material = GM.lvEvent.commonMaterial;
+                        if (GM.listControl.summonList[summonIndex[i], 0].Count == 2)
+                            buyButton[i].image.material = silver; // 2성 조합
+                        else
+                            buyButton[i].image.material = silverWeak; // 2개사면 2성 조합 
                     }
                 }
                 else
                 {
                     buyButton[i].image.material = null;
-                    //upgradeShaderImage[i].material = null;
                 }
             }
             else
@@ -274,7 +287,27 @@ public class ShopManager : MonoBehaviour
         }
         buyFlag = 0;
 
+        SetSameSummon();
         Refresh();
+    }
+
+    // 각 버튼에 존재하는 소환수가 각각 몇개 겹쳤는지 확인
+    void SetSameSummon()
+    {
+        for (int i = 0; i < 3; i++)
+            sameSummon[i] = 1;
+        if (buyButton[0].interactable && buyButton[1].interactable && summonIndex[0] == summonIndex[1])
+        {
+            sameSummon[0]++; sameSummon[1]++;
+        }
+        if (buyButton[1].interactable && buyButton[2].interactable && summonIndex[1] == summonIndex[2])
+        {
+            sameSummon[1]++; sameSummon[2]++;
+        }
+        if (buyButton[2].interactable && buyButton[0].interactable && summonIndex[2] == summonIndex[0])
+        {
+            sameSummon[2]++; sameSummon[0]++;
+        }
     }
 
     int isThinkAboutItLater = 0; // 1에서 첫 3개의 유물을 보여주고, 2에서 다음 3개의 유물, 3에서 유물효과 종료
@@ -362,7 +395,7 @@ public class ShopManager : MonoBehaviour
     {
         // 구매 후의 소환수 개수가 최대 개수를 넘지 않는지
         float afterBuy;
-        bool upgradeFlag = false;
+        int upgradeFlag = 0;
         if (GM.relicManager.isSmallFood && summonIndex[buttonIndex] < 21)
         {
             int c = data.summonDatas[summonIndex[buttonIndex]].star[0].cost;
@@ -374,19 +407,17 @@ public class ShopManager : MonoBehaviour
         //구매했을 때 업그레이드 되는지 체크
         if (summonIndex[buttonIndex] < 21)
         {
-            if (GM.listControl.summonList[summonIndex[buttonIndex], 0].Count == 2)
+            if (GM.listControl.summonList[summonIndex[buttonIndex], 0].Count >= 3 - sameSummon[buttonIndex])
             {
-                upgradeFlag = true;
+                upgradeFlag = sameSummon[buttonIndex];
             }
         }
 
-
         // 최대 소환수 검사 또는 유물 구매일 경우 또는 구매했을때 업그레이드 되는경우
-        if (afterBuy <= data.levelDatas[playerData.level].maxSummon || summonIndex[buttonIndex] >= 21 || upgradeFlag == true)
+        if (afterBuy <= data.levelDatas[playerData.level].maxSummon || summonIndex[buttonIndex] >= 21 || upgradeFlag != 0)
         {
             // 보유 골드 검사 or 뒷 일은 나중에
-            if (playerData.gold >= summonPrices[buttonIndex]
-            || isThinkAboutItLater != 0)
+            if (playerData.gold >= summonPrices[buttonIndex] || isThinkAboutItLater != 0)
             {
                 buyButtonCanvas[buttonIndex].alpha = 0.0f;
                 playerData.gold -= summonPrices[buttonIndex];
@@ -394,6 +425,7 @@ public class ShopManager : MonoBehaviour
                 {
                     for (int i = 0; i < GM.relicManager.restartSummons; i++)
                         playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrices[buttonIndex]);
+
                     GM.googleSheetPlayLog.summonBuyNum[summonIndex[buttonIndex]]++;
                     GM.googleSheetPlayLog.summonGoldTotal += originPrices[buttonIndex];
                 }
@@ -430,6 +462,7 @@ public class ShopManager : MonoBehaviour
                     GM.googleSheetPlayLog.relicGoldTotal += originPrices[buttonIndex];
                 }
                 buyButton[buttonIndex].interactable = false;
+                SetSameSummon();
                 //summonPopUp.SetActive(false);
                 //relicPopUp.SetActive(false);
                 summonPopUp.alpha = 0;

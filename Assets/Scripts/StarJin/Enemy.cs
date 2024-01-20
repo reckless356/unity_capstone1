@@ -124,8 +124,8 @@ public class Enemy : Entity
                     boostDuration = GM.timeDataManager.boostOrigin * 0.5f;
                     break;
                 case SpawnSeedManager.Special.anger:
-                    damage = (int)(damage * 3f);
-                    power *= 2f;
+                    damage = (int)(damage * 2f);
+                    power *= 3f;
                     break;
                 case SpawnSeedManager.Special.relic:
                     maxHp = maxHp * 2 + 20;

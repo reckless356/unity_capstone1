@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
     public AnalysticManager analysticManager;
     public GoogleSheetPlayLog googleSheetPlayLog;
     public LoginManager loginManager;
+    public BloodEffect bloodEffect;
 
     public ShopManager shopManager;
     public ListControl listControl;

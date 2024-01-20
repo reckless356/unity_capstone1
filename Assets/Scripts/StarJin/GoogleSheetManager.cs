@@ -463,6 +463,7 @@ public class GoogleSheetManager : MonoBehaviour
         t.bossCombatTime = (int)double.Parse(rows[i++].Split('\t')[1]);
         t.eliteCombatTime = (int)double.Parse(rows[i++].Split('\t')[1]);
         t.bossPOW = double.Parse(rows[i++].Split('\t')[1]);
+        p.hpOrigin = int.Parse(rows[i++].Split('\t')[1]);
     }
 }
 

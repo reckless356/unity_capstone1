@@ -29,6 +29,7 @@ public class MainScreen : MonoBehaviour
         optionButton.interactable = false;
         patchNoteButton.interactable = false;
         exitButton.interactable = false;
+        difficultButton[1].interactable = false;
 
         difficultButton[0].onClick.AddListener(() => OnPrevButtonClick());
         difficultButton[1].onClick.AddListener(() => OnStartButtonClick());
@@ -77,6 +78,8 @@ public class MainScreen : MonoBehaviour
         optionButton.interactable = true;
         patchNoteButton.interactable = true;
         exitButton.interactable = true;
+        difficultButton[1].interactable = true;
+
         flag = 0;
     }
     IEnumerator FadeOut2()
@@ -117,6 +120,8 @@ public class MainScreen : MonoBehaviour
     public Color[] ascColors = new Color[Data.maxAscension + 1];
     public void OnStartButtonClick()
     {
+        difficultButton[1].interactable = false;
+
         GM.audioManager.PlayBgm(AudioManager.BGM.ingameBGM);
 
         PlayerPrefs.SetInt("CurAscension", curAscension);

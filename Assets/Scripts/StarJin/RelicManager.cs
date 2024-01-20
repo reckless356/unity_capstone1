@@ -177,13 +177,13 @@ public partial class RelicManager : MonoBehaviour
                 AllSummons(damageM, param[0], plus);
                 break;
             case Data.RelicIndex.Needle: // case 13
-                AllSummons(damageA, param[0], plus);
+                AllSummons(atk6M, param[0], plus);
                 break;
             case Data.RelicIndex.Spear: // case 14
-                AllSummons(damageA, param[0], plus);
+                AllSummons(atk6M, param[0], plus);
                 break;
             case Data.RelicIndex.SpearOfLonginus: // case 15
-                AllSummons(damageA, param[0], plus);
+                AllSummons(atk6M, param[0], plus);
                 break;
             case Data.RelicIndex.WoodenShield: // case 16
                 AllSummons(defenseA, param[0], plus);
@@ -198,7 +198,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.AresGodOfWar: // case 19
                 AllSummons(damageM, param[0], plus);
-                AllSummons(damageA, param[1], plus);
+                AllSummons(atk6M, param[1], plus);
                 AllSummons(defenseA, param[2], plus);
                 TypeSummons(Data.SummonType.melee, defenseA, param[3], plus);
 

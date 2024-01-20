@@ -286,7 +286,7 @@ public class Data : MonoBehaviour
             _damageM = (statBonus.damageM - 1) * statBonus.damageMM + 1;
             _modifierM = (statBonus.modifierS + statBonus.modifierA - 1) * statBonus.modifierMM + 1;
             damagef = (statOrigin.damage * _damageM + statBonus.damageA)
-            * _modifierM * statBonus.atkM[0] * statBonus.atkM[1] * statBonus.atkM[2] * statBonus.atkM[3] * statBonus.atkM[4];
+            * _modifierM * statBonus.atkM[0] * statBonus.atkM[1] * statBonus.atkM[2] * statBonus.atkM[3] * statBonus.atkM[4] * statBonus.atkM[5];
             damage = Mathf.RoundToInt(damagef);
             _attackSpeedM = (statBonus.attackSpeedM - 1) * statBonus.attackSpeedMM + 1;
             attackSpeed = statOrigin.attackSpeed / _attackSpeedM / statBonus.attackSpeedBuff;
@@ -306,6 +306,8 @@ public class Data : MonoBehaviour
         {
             ListControl lc = GameManager.instance.listControl;
             int crit100 = crit > 100 ? 100 : crit;
+            if (crit100 < 0) crit100 = 0;
+
             // 승리의 타격 발동 확률
             int crit200 = GameManager.instance.relicManager.isNike ? crit - 100 : 0;
             if (crit200 > 100) crit200 = 100;
@@ -317,7 +319,7 @@ public class Data : MonoBehaviour
 
             lc.RefreshMoreInfo(_damageM, _attackSpeedM * statBonus.attackSpeedBuff,
             Mathf.RoundToInt(statBonus.critA * statBonus.critAM) + statBonus.critBuffA, Mathf.RoundToInt(statBonus.critDamageA * statBonus.critDamageAM),
-            _modifierM, statBonus.atkM[0] * statBonus.atkM[1] * statBonus.atkM[2] * statBonus.atkM[3] * statBonus.atkM[4], total / origin);
+            _modifierM, statBonus.atkM[0] * statBonus.atkM[1] * statBonus.atkM[2] * statBonus.atkM[3] * statBonus.atkM[4] * statBonus.atkM[5], total / origin);
         }
     }
 
@@ -357,8 +359,8 @@ public class Data : MonoBehaviour
         public float attackAreaM = 1; // 공격범위
         public int projectileA = 0; // 추가투사체
 
-        /// <summary> 가하는 피해량 배율 (10코, 30코 전용) (신 전용) (모든 소환수 전용) (아라크네 효과 전용) (황금수집가 전용) </summary>
-        public float[] atkM = { 1, 1, 1, 1, 1 };
+        /// <summary> 가하는 피해량 배율 (크라토스 10코, 30코) (신 전용) (제우스 정점) (아라크네 효과) (황금수집가) (바늘시리즈) </summary>
+        public float[] atkM = { 1, 1, 1, 1, 1, 1 };
 
         public float attackSpeedBuff = 1; // 최종 공격속도 배율
         public float hpBuff1 = 1; // 최종 체력 배율, Setter로 조절

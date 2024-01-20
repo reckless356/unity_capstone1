@@ -8,7 +8,7 @@ public partial class RelicManager : MonoBehaviour
     GameManager GM;
     public StatBonusDelegate moveSpeedM, hpM, hpA, regenM, defenseM, defenseA, attackAreaM,
         damageM, damageA, attackSpeedM, powerM, critA, critDamageA, lifeStealA, modifierS, modifierA, prjoectileA,
-        damageMM, attackSpeedMM, critAM, critDamageAM, modifierMM, atk1M, atk2M, atk3M, atk4M, atk5M, attackSpeedBuff, hpBuff1, hpBuff2, critBuffA;
+        damageMM, attackSpeedMM, critAM, critDamageAM, modifierMM, atk1M, atk2M, atk3M, atk4M, atk5M, atk6M, attackSpeedBuff, hpBuff1, hpBuff2, critBuffA;
 
     void Start()
     {
@@ -41,6 +41,7 @@ public partial class RelicManager : MonoBehaviour
         atk3M = new StatBonusDelegate(Atk3MBonus);
         atk4M = new StatBonusDelegate(Atk4MBonus);
         atk5M = new StatBonusDelegate(Atk5MBonus);
+        atk6M = new StatBonusDelegate(Atk6MBonus);
         attackSpeedBuff = new StatBonusDelegate(AttackSpeedBuffBonus);
         hpBuff1 = new StatBonusDelegate(HPBuff1Bonus);
         hpBuff2 = new StatBonusDelegate(HPBuff2Bonus);
@@ -296,6 +297,11 @@ public partial class RelicManager : MonoBehaviour
     public void Atk5MBonus(Data.SummonStat stat, float bonus)
     {
         stat.statBonus.atkM[4] += bonus;
+    }
+
+    public void Atk6MBonus(Data.SummonStat stat, float bonus)
+    {
+        stat.statBonus.atkM[5] += bonus;
     }
 
     // 제우스의 정점 전용 Setter

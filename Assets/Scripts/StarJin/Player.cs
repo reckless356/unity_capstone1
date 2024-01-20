@@ -111,6 +111,7 @@ public class Player : Entity
             curHp += (int)regen;
             if (curHp > maxHp) curHp = maxHp;
             RefreshHpSlider();
+            GM.bloodEffect.SetBloodEffect((float)curHp / maxHp);
         }
     }
 
@@ -118,6 +119,7 @@ public class Player : Entity
     {
         int ret = base.Damaged(damage, crit, critDamage);
         RefreshHpSlider();
+        GM.bloodEffect.SetBloodEffect((float)curHp / maxHp);
 
         // 보스에게 공격받으면 보스의 화가 풀린다.
         if (GM.playerSummon.combatBoss) GM.playerSummon.combatBoss.angerTime = 0;

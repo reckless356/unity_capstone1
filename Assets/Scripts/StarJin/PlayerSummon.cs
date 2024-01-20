@@ -219,6 +219,7 @@ public class PlayerSummon : MonoBehaviour
         RefreshInfos(summon);
         if (GM.relicManager.isSmallFood) RefreshSummonPopulation();
         if (GM.relicManager.isEmptyRelic) GM.relicManager.UpdateEmptyPopulation();
+        GM.shopManager.RefreshPopulation();
 
         if (star == 2) GM.starBonusManager.UpdateStarBonus(index, -1);
     }
