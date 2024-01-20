@@ -83,6 +83,7 @@ public partial class RelicManager : MonoBehaviour
 
     public float stolenGold = 0;
     public bool isStolen = false;
+    public int stolenShopInfo = 0;
 
     public float bountyHunterM = 1;
 

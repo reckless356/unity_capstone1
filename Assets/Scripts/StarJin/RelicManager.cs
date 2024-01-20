@@ -95,8 +95,14 @@ public partial class RelicManager : MonoBehaviour
         {
             var relicData = GM.data.relicDatas[(int)index];
 
+            // 상점에서 구매하는 빼앗긴보물은 상점 정보를 따라야함
+            if (dontRemove && index == Data.RelicIndex.StolenTreasure)
+            {
+                GM.data.relicDatas[(int)index].infoI = stolenShopInfo;
+                GM.data.relicDatas[(int)index].isInfoFixed = true;
+            }
             // 저축 유물은 n을 고정하지 않아야함
-            if (!(index == Data.RelicIndex.SavingsBank || index == Data.RelicIndex.InvestmentGenius || index == Data.RelicIndex.HermesGodOfCommerce))
+            else if (!(index == Data.RelicIndex.SavingsBank || index == Data.RelicIndex.InvestmentGenius || index == Data.RelicIndex.HermesGodOfCommerce))
                 relicData.RefreshInfoN();
         }
 
@@ -190,17 +196,17 @@ public partial class RelicManager : MonoBehaviour
                 break;
             case Data.RelicIndex.SteelShield: // case 17
                 AllSummons(defenseA, param[0], plus);
-                TypeSummons(Data.SummonType.melee, defenseA, param[1], plus);
+                AllSummons(defenseM, param[1], plus);
                 break;
             case Data.RelicIndex.Aegis: // case 18
                 AllSummons(defenseA, param[0], plus);
-                TypeSummons(Data.SummonType.melee, defenseA, param[1], plus);
+                AllSummons(defenseM, param[1], plus);
                 break;
             case Data.RelicIndex.AresGodOfWar: // case 19
                 AllSummons(damageM, param[0], plus);
                 AllSummons(atk6M, param[1], plus);
                 AllSummons(defenseA, param[2], plus);
-                TypeSummons(Data.SummonType.melee, defenseA, param[3], plus);
+                AllSummons(defenseM, param[3], plus);
 
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressLoot, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.AressSword, 2);
@@ -1049,10 +1055,10 @@ public partial class RelicManager : MonoBehaviour
 
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossUnderdog, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossMediator, 2);
-                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossPrice, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossMaster, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossUnderdog, 2);
                 GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossMediator, 2);
-                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossPrice, 2);
+                GM.relicDropsSpawner.AddToPool(Data.RelicIndex.KratossMaster, 2);
                 break;
 
             case Data.RelicIndex.PiggyBank:
@@ -1069,6 +1075,7 @@ public partial class RelicManager : MonoBehaviour
                 break;
 
             case Data.RelicIndex.ThinkAboutItLater:
+                GM.shopManager.thinkAboutRelicNum = (int)param[0];
                 GM.shopManager.thinkDiscount = param[1];
                 if (get) GM.shopManager.RelicThinkAboutItLater(false);
                 break;
@@ -1384,18 +1391,14 @@ public partial class RelicManager : MonoBehaviour
                 }
                 break;
 
-            case Data.RelicIndex.KratossPrice:
+            case Data.RelicIndex.KratossMaster:
                 if (get)
                 {
-                    summonDiscount2 -= param[0] * 0.01f;
+                    float more = param[0] - 1;
+                    CostSummons(3, atk1M, more, plus);
+                    CostSummons(4, atk1M, more, plus);
                     param2[0] = param3[0];
-                    param3[0] = param2[0] + param[0];
-
-                    AllSummons(modifierA, param[1] * 0.01f, plus);
-                    param2[1] = param3[1];
-                    param3[1] = param2[1] + param[1];
-
-                    GM.shopManager.Refresh();
+                    param3[0] = param2[0] + more;
                 }
                 break;
 

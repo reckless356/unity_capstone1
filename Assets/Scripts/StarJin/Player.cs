@@ -92,14 +92,12 @@ public class Player : Entity
     }
 
     float remainRegen;
-    const float regenBoostA = 0.02f;
+    const float regenBoostA = 0.03f;
     // 1초마다 체력 1% 회복, 플레이어는 체력이 적을수록 더 빨리 회복
     IEnumerator RegenerateHP()
     {
         while (!isDied)
         {
-            yield return Util.wait1sec;
-
             float regenBoost = 1 - (float)curHp / maxHp; // 1 ~ 0
             float regen = maxHp * ((0.01f + regenBoostA * regenBoost) * hpRegen);
             remainRegen += regen % 1;
@@ -112,6 +110,8 @@ public class Player : Entity
             if (curHp > maxHp) curHp = maxHp;
             RefreshHpSlider();
             GM.bloodEffect.SetBloodEffect((float)curHp / maxHp);
+
+            yield return Util.wait1sec;
         }
     }
 
@@ -121,8 +121,8 @@ public class Player : Entity
         RefreshHpSlider();
         GM.bloodEffect.SetBloodEffect((float)curHp / maxHp);
 
-        // 보스에게 공격받으면 보스의 화가 풀린다.
-        if (GM.playerSummon.combatBoss) GM.playerSummon.combatBoss.angerTime = 0;
+        // 보스에게 공격받으면 보스의 화가 절반으로 감소
+        if (GM.playerSummon.combatBoss) GM.playerSummon.combatBoss.angerTime *= 0.5f;
         return ret;
     }
 

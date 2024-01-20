@@ -37,6 +37,7 @@ public class Entity : MonoBehaviour
     // 이하 능력치
     public int curHp;
     public int defense;
+    public float resistance = 1; // 받는 피해 배율
     public int liststate;
 
     public Data.SummonStat stat = null;
@@ -348,6 +349,7 @@ public class Entity : MonoBehaviour
         int noDefenseDamage = realDamage;
         bool isDefensed = false;
 
+        realDamage = Mathf.RoundToInt(realDamage * resistance);
         realDamage -= _defense;
         // 데미지가 20% 미만만 적용된다면 방어된 텍스트 출력
         if (noDefenseDamage >= realDamage * 5) isDefensed = true;
@@ -356,7 +358,7 @@ public class Entity : MonoBehaviour
 
         // 방어 후 최소 데미지는 1
         realDamage = realDamage < 0 ? 1 : realDamage;
-        
+
         // 플레이어는 체력이 적을수록 받는 데미지 감소 (최대 50% 감소)
         if (isPlayer)
         {
@@ -450,6 +452,7 @@ public class Entity : MonoBehaviour
                 Die();
             // 초과된 데미지 보정
             realDamage += curHp;
+            curHp = 0;
         }
 
         // 실제로 깎은 데미지 리턴
@@ -484,7 +487,7 @@ public class Entity : MonoBehaviour
         float knockbackTime = power * knockbackMult;
         // 넉백 시간은 최대 2초
         if (knockbackTime > 2) knockbackTime = 2;
-        
+
         endStunTime = Time.time + knockbackTime;
         endImmuneTime = Time.time + knockbackTime * 0.5f;
         isStun = true;

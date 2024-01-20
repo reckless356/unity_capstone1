@@ -141,22 +141,36 @@ public class ShopManager : MonoBehaviour
                 currentPrice = data.summonDatas[summonIndex[i]].star[0].price;
                 originPrice = (int)currentPrice;
 
+                // 퇴화로 3마리씩 살때
+                if (GM.relicManager.restartSummons == 3)
+                {
+                    if (GM.listControl.summonList[summonIndex[i], 1].Count == 2)
+                        buyButton[i].image.material = gold; // 3성 조합
+                    else
+                        buyButton[i].image.material = silver; // 2성 조합
+                }
+                // 퇴화로 9마리씩 살때
+                else if (GM.relicManager.restartSummons == 9)
+                {
+                    buyButton[i].image.material = gold; // 3성 조합
+                }
+
                 // 구매시 바로 조합될때 버튼 테두리 색 표시
-                if (GM.listControl.summonList[summonIndex[i], 0].Count >= 3 - sameSummon[i])
+                else if (GM.listControl.summonList[summonIndex[i], 0].Count >= 3 - sameSummon[i])
                 {
                     if (GM.listControl.summonList[summonIndex[i], 1].Count >= 2)
                     {
                         if (GM.listControl.summonList[summonIndex[i], 0].Count == 2)
                             buyButton[i].image.material = gold; // 3성 조합
                         else
-                            buyButton[i].image.material = goldWeak; // 2개사면 3성 조합 
+                            buyButton[i].image.material = goldWeak; // 2~3개사면 3성 조합 
                     }
                     else
                     {
                         if (GM.listControl.summonList[summonIndex[i], 0].Count == 2)
                             buyButton[i].image.material = silver; // 2성 조합
                         else
-                            buyButton[i].image.material = silverWeak; // 2개사면 2성 조합 
+                            buyButton[i].image.material = silverWeak; // 2~3개사면 2성 조합 
                     }
                 }
                 else
@@ -310,6 +324,8 @@ public class ShopManager : MonoBehaviour
         }
     }
 
+    public int thinkAboutRelicNum = 0;
+    int thinkAboutNum = 0;
     int isThinkAboutItLater = 0; // 1에서 첫 3개의 유물을 보여주고, 2에서 다음 3개의 유물, 3에서 유물효과 종료
     public float thinkDiscount = 0.2f;
     List<int>[] relics = new List<int>[3];
@@ -317,22 +333,23 @@ public class ShopManager : MonoBehaviour
     {
         if (!isStarted)
         {
+            thinkAboutNum = thinkAboutRelicNum / 3;
             isThinkAboutItLater = 1;
-            freeReroll++;
-            relics[0] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, 2, 3).ToList();
-            relics[1] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon, 2, 3).ToList();
-            relics[2] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 2, 3).ToList();
+            freeReroll += thinkAboutNum - 1;
+            relics[0] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.common, thinkAboutNum, 3).ToList();
+            relics[1] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.uncommon, thinkAboutNum, 3).ToList();
+            relics[2] = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, thinkAboutNum, 3).ToList();
         }
         else isThinkAboutItLater++;
 
         // 유물효과 종료
-        if (isThinkAboutItLater == 3)
+        if (isThinkAboutItLater == thinkAboutNum + 1)
         {
             isThinkAboutItLater = 0;
             RandomizeShop();
             return;
         }
-        else if (isThinkAboutItLater == 2)
+        else if (isThinkAboutItLater >= 2)
         {
             for (int i = 0; i < 3; i++)
             {
@@ -344,10 +361,7 @@ public class ShopManager : MonoBehaviour
 
         for (int i = 0; i < 3; i++)
         {
-            if (!isStarted)
-                summonIndex[i] = relics[i][0] + 21;
-            else
-                summonIndex[i] = relics[i][1] + 21;
+            summonIndex[i] = relics[i][isThinkAboutItLater - 1] + 21;
 
             currentRelicPrice = (int)(GM.timeDataManager.relicPrice * (1 - thinkDiscount));
             buyButton[i].interactable = true;
@@ -404,10 +418,19 @@ public class ShopManager : MonoBehaviour
         }
         else afterBuy = playerSummon.GetSummonCount() + 1 * GM.relicManager.restartFoodM;
 
-        //구매했을 때 업그레이드 되는지 체크
+        // 구매했을 때 업그레이드 되는지 체크
         if (summonIndex[buttonIndex] < 21)
         {
-            if (GM.listControl.summonList[summonIndex[buttonIndex], 0].Count >= 3 - sameSummon[buttonIndex])
+            // 퇴화로 3마리씩 사질때는 3성을 만들 수 있는지만 체크
+            if (GM.relicManager.restartSummons == 3)
+            {
+                if (GM.listControl.summonList[summonIndex[buttonIndex], 1].Count >= 3 - sameSummon[buttonIndex])
+                    upgradeFlag = sameSummon[buttonIndex];
+            }
+            else if (GM.relicManager.restartSummons == 9) upgradeFlag = 0;
+
+            // 보유 1성개수 + 상점 1성개수가 3일때
+            else if (GM.listControl.summonList[summonIndex[buttonIndex], 0].Count >= 3 - sameSummon[buttonIndex])
             {
                 upgradeFlag = sameSummon[buttonIndex];
             }
@@ -421,10 +444,11 @@ public class ShopManager : MonoBehaviour
             {
                 buyButtonCanvas[buttonIndex].alpha = 0.0f;
                 playerData.gold -= summonPrices[buttonIndex];
+
                 if (summonIndex[buttonIndex] < 21)
                 {
                     for (int i = 0; i < GM.relicManager.restartSummons; i++)
-                        playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, summonPrices[buttonIndex]);
+                        playerSummon.AddSummon((Data.SummonIndex)summonIndex[buttonIndex], 0, GM.playerPos, Mathf.RoundToInt((float)summonPrices[buttonIndex] / GM.relicManager.restartSummons));
 
                     GM.googleSheetPlayLog.summonBuyNum[summonIndex[buttonIndex]]++;
                     GM.googleSheetPlayLog.summonGoldTotal += originPrices[buttonIndex];

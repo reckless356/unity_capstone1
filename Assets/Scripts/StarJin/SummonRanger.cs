@@ -186,13 +186,13 @@ public class SummonRanger : Summon
         {
             yield return new WaitForSeconds(0.2f);
 
-            if (state == State.idle)
+            if (state == State.idle || state == State.comeback)
                 FindEnemy();
         }
     }
 
     Collider2D[] hitColliders;
-    /// <summary> 가장 가까운 적을 추격 (Idle, Shooting 상태에서만 호출) </summary>
+    /// <summary> 가장 가까운 적을 추격 (Idle, comeback 상태에서만 호출) </summary>
     protected override bool FindEnemy()
     {
         hitColliders = Physics2D.OverlapCircleAll(transform.position, stat.sight * sightUse, enemyLayer);
@@ -219,7 +219,12 @@ public class SummonRanger : Summon
         // 가장 가까운 적을 추격
         Enemy closestEnemy = Dictionaries.colliderEnemyDict[closestCollider as CircleCollider2D];
 
-        StartChasing(closestEnemy);
+        // 복귀중에 발견한 적은 기억만 해두고 추격은 아직
+        if (state == State.comeback)
+        {
+            chasingEnemy = closestEnemy;
+        }
+        else StartChasing(closestEnemy);
         return true;
     }
 

@@ -162,7 +162,7 @@ public class Data : MonoBehaviour
         NikesCelebration,
         KratossUnderdog,
         KratossMediator,
-        KratossPrice,
+        KratossMaster,
         ZeussMajesty,
         ZeussPower,
         ZeussPeek,
@@ -359,7 +359,7 @@ public class Data : MonoBehaviour
         public float attackAreaM = 1; // 공격범위
         public int projectileA = 0; // 추가투사체
 
-        /// <summary> 가하는 피해량 배율 (크라토스 10코, 30코) (신 전용) (제우스 정점) (아라크네 효과) (황금수집가) (바늘시리즈) </summary>
+        /// <summary> 가하는 피해량 배율 (크라토스 1,2,3,4코) (제우스 신) (제우스 정점) (아라크네 효과) (황금수집가) (바늘시리즈) </summary>
         public float[] atkM = { 1, 1, 1, 1, 1, 1 };
 
         public float attackSpeedBuff = 1; // 최종 공격속도 배율
@@ -602,7 +602,7 @@ public class Data : MonoBehaviour
         {
             if (index == (int)RelicIndex.StolenTreasure)
             {
-                int stolenElite = GameManager.instance.bossSpawner.eliteIndex + 2;
+                int stolenElite = GameManager.instance.endingControl.eliteNum + 2;
                 if (stolenElite > eliteIndexCount) stolenElite = eliteIndexCount;
                 info = info.Replace("{i}", stolenElite.ToString());
                 infoI = stolenElite;
@@ -617,8 +617,9 @@ public class Data : MonoBehaviour
             if (index == (int)RelicIndex.StolenTreasure)
             // 다다음 엘리트 번호
             {
-                int stolenElite = GameManager.instance.bossSpawner.eliteIndex + 2;
+                int stolenElite = GameManager.instance.endingControl.eliteNum + 2;
                 if (stolenElite > eliteIndexCount) stolenElite = eliteIndexCount;
+                GameManager.instance.relicManager.stolenShopInfo = stolenElite;
                 return info.Replace("{i}", stolenElite.ToString());
             }
             else return null;

@@ -122,7 +122,7 @@ public class TimeDataManager : MonoBehaviour
         // 최종 적 골드
         dropGold = goldPerSec * spDelay * moreGold;
         // 최종 적 방어력
-        defense = dpsPerOne * 0.1d / attackMult;
+        defense = dpsPerOne * 0.1d;
         // 최종 적 이동속도
         moveSpeed = (float)(_sec / 1800d * 1.3d + 1);
         // 최종 적 크기

@@ -70,7 +70,7 @@ public class SpawnSeedManager : MonoBehaviour
 
             case Type.giant:
                 spawnHow = How.point;
-                tick = (int)(12 * sec / 1800f + 4);
+                tick = (int)(12 * sec / 1800f + 4); // 4 ~ 16
                 break;
         }
 

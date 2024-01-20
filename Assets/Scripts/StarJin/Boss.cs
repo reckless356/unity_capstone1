@@ -95,9 +95,9 @@ public class Boss : Enemy
     }
 
     float comebackM = 2;
-    public float angerTime = 0;
+    public float angerTime = 3;
     const float angerTimeMax = 10;
-    const float angerMult = 0.05f;
+    const float angerMult = 0.04f;
 
     protected override void Move()
     {
@@ -117,7 +117,7 @@ public class Boss : Enemy
                 if (isPlayerTouching)
                     rb.velocity = Vector2.zero;
                 else
-                    Util.MoveToDirection(rb, direction, moveSpeed * (1 + angerTime * angerMult) * berserkSpeed);
+                    Util.MoveToDirection(rb, direction, moveSpeed * (1 + Mathf.Pow(angerTime, 1.6f) * angerMult) * berserkSpeed);
 
             else
                 Util.MoveToDirection(rb, direction, moveSpeed * comebackM);
@@ -242,16 +242,16 @@ public class Boss : Enemy
         }
         else
         {
-            bool isSelect;
+            //bool isSelect;
             // 2번째 보스는 선택 레어
             if (enemyStat.index == 7)
             {
-                isSelect = true;
+                //isSelect = true;
                 StartCoroutine(RelicDelay());
             }
             else
             {
-                isSelect = false;
+                //isSelect = false;
                 randomRelic = GM.relicDropsSpawner.GetRandomRelic(Data.RelicGrade.rare, 1, 2).FirstOrDefault();
                 GM.relicDropsSpawner.SpawnRelic((Data.RelicIndex)randomRelic, transform.position);
             }

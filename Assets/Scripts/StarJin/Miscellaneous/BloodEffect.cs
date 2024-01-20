@@ -33,7 +33,11 @@ public class BloodEffect : MonoBehaviour
         float minus = 1 - hpRatio; // 1 ~ 0.6
 
         float alpha = Mathf.Pow(minus, 2) - minusPow; // 0.64 ~ 0.0
+
         alpha *= maxAlpha / (1 - minusPow);
+
+        // 사망시 1.2배 더 빨개지게
+        if (hpRatio == 0) alpha *= 1.2f;
 
         Color color = Color.white;
         color.a = alpha;

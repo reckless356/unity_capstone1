@@ -75,7 +75,7 @@ public class Summon : Entity
         randomComback = UnityEngine.Random.Range(-randomRange, randomRange);
         randomOriginX = UnityEngine.Random.Range(-randomRange, randomRange);
         randomOriginY = UnityEngine.Random.Range(-randomRange, randomRange);
-        comebackSpeed = 1.4f + UnityEngine.Random.Range(0f, 0.2f);
+        comebackSpeed = 1.5f + UnityEngine.Random.Range(0f, 0.2f);
         HideHpSlider();
 
         StartCoroutine(RegenerateHP());
@@ -298,7 +298,7 @@ public class Summon : Entity
 
     const float slowComeback = 0.3f;
     const float bossComback = 0.5f; // 보스 전투중에 다른 적을 추격하지 않게 복귀 거리를 좁히자
-    float comebackSpeed = 1.4f;
+    float comebackSpeed = 1.5f;
     float wallX = 9f;
     float wallY = 5f;
     protected override void Move()

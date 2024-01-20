@@ -989,7 +989,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bloodImage: {fileID: 348980089}
   maxAlpha: 0.5
-  startRatio: 0.4
+  startRatio: 0.45
 --- !u!1001 &905116721
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -117,10 +117,11 @@ public class Enemy : Entity
                 case SpawnSeedManager.Special.armor:
                     defense *= 3;
                     defense += 3;
-                    maxHp = Mathf.RoundToInt(maxHp * 1.2f);
+                    rb.mass *= 2;
+                    resistance = 0.8f;
                     break;
                 case SpawnSeedManager.Special.boots:
-                    moveSpeed *= 2f;
+                    moveSpeed *= 2.2f;
                     boostDuration = GM.timeDataManager.boostOrigin * 0.5f;
                     break;
                 case SpawnSeedManager.Special.anger:
@@ -156,7 +157,7 @@ public class Enemy : Entity
             maxHp *= n;
             defense += 2;
             gold *= n;
-            damage = (int)Mathf.Round(damage * sqrt);
+            damage *= 2;
             power *= sqrt;
             rb.mass *= n;
             transform.localScale = scale * sqrt;

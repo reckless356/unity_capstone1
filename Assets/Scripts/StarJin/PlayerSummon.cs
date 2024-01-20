@@ -252,7 +252,7 @@ public class PlayerSummon : MonoBehaviour
     public float camVar = -6;
     public float camMul = 1.5f;
     public float camPow = 0.3f;
-    const float timeMax = 1.5f;
+    const float timeMax = 1.6f;
     void RefreshInfos(Summon summon)
     {
         CalculateSummonRadius();
