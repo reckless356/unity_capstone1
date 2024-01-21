@@ -87,7 +87,7 @@ public class Enemy : Entity
         maxHp = enemyStat.hp;
         if (maxHp == 0) maxHp = enemyStat.originHp;
         defense = enemyStat.defense;
-        damage = enemyStat.damage;
+        damage = Mathf.RoundToInt(enemyStat.damage);
 
         if (enemyStat.attackSpeed == 0) enemyStat.attackSpeed = enemyStat.attackSpeedO;
         attackSpeed = enemyStat.attackSpeed;
@@ -95,7 +95,7 @@ public class Enemy : Entity
         power = enemyStat.power;
         moveSpeed = enemyStat.moveSpeed;
         multi = enemyStat.multi;
-        rb.mass = enemyStat.weight;
+        rb.mass = enemyStat.weight * enemyStat.weightM;
         knockbackMult = 0.3f / enemyStat.weight;
         gold = enemyStat.gold;
         Vector3 scale = Vector3.one * enemyStat.scale;
@@ -115,18 +115,21 @@ public class Enemy : Entity
                 case SpawnSeedManager.Special.normal:
                     break;
                 case SpawnSeedManager.Special.armor:
-                    defense *= 3;
-                    defense += 3;
+                    defense *= 4;
+                    defense += 2;
                     rb.mass *= 2;
-                    resistance = 0.8f;
+                    resistance = 0.7f;
+                    maxHp = Mathf.RoundToInt(maxHp * 1.1f);
                     break;
                 case SpawnSeedManager.Special.boots:
                     moveSpeed *= 2.2f;
                     boostDuration = GM.timeDataManager.boostOrigin * 0.5f;
+                    maxHp = Mathf.RoundToInt(maxHp * 1.1f);
                     break;
                 case SpawnSeedManager.Special.anger:
                     damage = (int)(damage * 2f);
                     power *= 3f;
+                    maxHp = Mathf.RoundToInt(maxHp * 1.1f);
                     break;
                 case SpawnSeedManager.Special.relic:
                     maxHp = maxHp * 2 + 20;

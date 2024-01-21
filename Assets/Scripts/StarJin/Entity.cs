@@ -357,7 +357,7 @@ public class Entity : MonoBehaviour
         Color color;
 
         // 방어 후 최소 데미지는 1
-        realDamage = realDamage < 0 ? 1 : realDamage;
+        realDamage = realDamage < 1 ? 1 : realDamage;
 
         // 플레이어는 체력이 적을수록 받는 데미지 감소 (최대 50% 감소)
         if (isPlayer)

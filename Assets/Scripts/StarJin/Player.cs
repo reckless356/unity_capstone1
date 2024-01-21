@@ -92,7 +92,7 @@ public class Player : Entity
     }
 
     float remainRegen;
-    const float regenBoostA = 0.03f;
+    const float regenBoostA = 0.02f;
     // 1초마다 체력 1% 회복, 플레이어는 체력이 적을수록 더 빨리 회복
     IEnumerator RegenerateHP()
     {

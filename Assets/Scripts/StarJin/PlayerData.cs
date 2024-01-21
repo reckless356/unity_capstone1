@@ -103,7 +103,7 @@ public class PlayerData : MonoBehaviour
         int _maxHp = Mathf.RoundToInt((hpOrigin * hpM + hpA) * GM.timeDataManager.ascPlayerHp);
         int moreHp = _maxHp - GM.player.maxHp;
         GM.player.maxHp = _maxHp;
-        GM.player.curHp += moreHp;
+        if (moreHp > 0) GM.player.curHp += moreHp;
 
         float _moveSpeed = moveSpeedOrigin * moveSpeedM;
         moveSpeed = _moveSpeed;

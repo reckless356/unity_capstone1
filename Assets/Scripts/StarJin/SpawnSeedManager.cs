@@ -20,6 +20,7 @@ public class SpawnSeedManager : MonoBehaviour
     float[] typePercent = { 6.5f, 1.4f, 1.4f, 0.7f };
     float[] enemyPercent = { 7.5f, 1f, 0.7f, 0.5f, 0.3f };
     float[] specialPercent = { 9f, 0.35f, 0.35f, 0.3f };
+    public bool isSpecial = false;
 
     void Start()
     {
@@ -108,8 +109,11 @@ public class SpawnSeedManager : MonoBehaviour
         }
 
         // 적들에게 어떤 특수효과를?
-        float normal = -6 * sec / 1800f + specialPercent[0];
-        special = (Special)Util.RandomSelect4(normal, specialPercent[1], specialPercent[2], specialPercent[3]);
+        float normal = -6.5f * sec / 1800f + specialPercent[0]; // 일반 적의 확률이 최대 9에서 최소 2.5까지 내려감
+
+        // 1분부터 특별 적이 생성됨
+        if (isSpecial && sec > 60) special = (Special)Util.RandomSelect4(normal, specialPercent[1], specialPercent[2], specialPercent[3]);
+        else special = Special.normal;
 
         SpawnBlock block = new SpawnBlock(spawnType, spawnHow, special, tick, enemyTypes);
         spawnThread.Add(block);

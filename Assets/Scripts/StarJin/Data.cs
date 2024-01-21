@@ -399,11 +399,11 @@ public class Data : MonoBehaviour
         public float damageM;
         public float hpM;
         public float defenseM; // 일반 적의 방어 배율
-        public float moveSpeedM;
-        public float weightM;
+        public float moveSpeedOrigin; // 일반 적의 이속
+        public float weightM = 1;
         public float scale = 1;
 
-        public int damage;
+        public float damage;
         public float attackSpeedO; // 0분 시점 공격속도
         public float attackSpeed = 0; // 실제 적용 공격속도 (일반 적 전용)
         public float power;

@@ -116,13 +116,13 @@ public class TimeDataManager : MonoBehaviour
         // 적 생성 간격
         spDelay = spDelay0m * Math.Pow(spDelay30m / spDelay0m, _sec / 1800d);
         // 최종 적 공격력
-        damage = (summonHptotal * Math.Pow(spDelay, attackSpdelayPow) * damage0m / 250.205d + baseDamage) * moreDMGDEF;
+        damage = (summonHptotal * Math.Pow(spDelay, attackSpdelayPow) * damage0m / 250.205d + baseDamage) * moreDMGDEF * ascDmg;
         // 최종 적 체력
-        hp = (int)(spDelay * dpsTotal * moreHp);
+        hp = (int)(spDelay * dpsTotal * moreHp * ascHp);
         // 최종 적 골드
         dropGold = goldPerSec * spDelay * moreGold;
         // 최종 적 방어력
-        defense = dpsPerOne * 0.1d;
+        defense = dpsPerOne * 0.1d * ascHp;
         // 최종 적 이동속도
         moveSpeed = (float)(_sec / 1800d * 1.3d + 1);
         // 최종 적 크기
@@ -142,8 +142,8 @@ public class TimeDataManager : MonoBehaviour
         // Enemy Data 연동 (일반 적만)
         for (int i = 0; i < 6; i++)
         {
-            data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM * ascHp);
-            data.enemyStats[i].defense = (int)Math.Round(defense * moreDMGDEF * data.enemyStats[i].defenseM * ascHp);
+            data.enemyStats[i].hp = (int)(data.enemyStats[i].originHp * hp / 50f * data.enemyStats[i].hpM);
+            data.enemyStats[i].defense = (int)Math.Round(defense * moreDMGDEF * data.enemyStats[i].defenseM);
             data.enemyStats[i].damage = (int)Math.Round(damage * data.enemyStats[i].damageM);
             if (data.enemyStats[i].damage < 1) data.enemyStats[i].damage = 1;
             data.enemyStats[i].gold = (float)dropGold;
@@ -155,7 +155,7 @@ public class TimeDataManager : MonoBehaviour
 
         for (int i = 0; i < Data.enemyIndexCount; i++)
         {
-            data.enemyStats[i].moveSpeed = data.enemyStats[i].moveSpeedM * moveSpeed;
+            data.enemyStats[i].moveSpeed = data.enemyStats[i].moveSpeedOrigin * moveSpeed;
             data.enemyStats[i].weight = data.enemyStats[i].weightM * weight;
         }
     }
@@ -173,6 +173,9 @@ public class TimeDataManager : MonoBehaviour
             data.enemyStats[i].originHp = (int)Math.Round(dpsTotal * data.enemyStats[i].hpM * bossCombatTime / Math.Pow(attackMult, bossPOW) * ascHp * ascNamedHp);
             data.enemyStats[i].defense = (int)Math.Round(defense * ascHp * ascNamedHp);
             data.enemyStats[i].weightM = data.enemyStats[i].weightM * ascWeight;
+            data.enemyStats[i].moveSpeedOrigin *= ascNamedSpeed;
+            data.enemyStats[i].damage = data.enemyStats[i].damage * ascDmg;
+
         }
 
         min = 2;
@@ -184,6 +187,9 @@ public class TimeDataManager : MonoBehaviour
             data.enemyStats[i].originHp = (int)Math.Round(dpsTotal * data.enemyStats[i].hpM * eliteCombatTime / Math.Pow(attackMult, bossPOW) * ascHp * ascNamedHp);
             data.enemyStats[i].defense = (int)Math.Round(defense * ascHp * ascNamedHp);
             data.enemyStats[i].weightM = data.enemyStats[i].weightM * ascWeight;
+            data.enemyStats[i].moveSpeedOrigin *= ascNamedSpeed;
+            data.enemyStats[i].damage = data.enemyStats[i].damage * ascDmg;
+
             min += 3;
         }
     }
@@ -202,36 +208,51 @@ public class TimeDataManager : MonoBehaviour
         }
     }
 
-    public float ascHp = 1, ascPlayerHp = 1, ascWeight = 1, asc30DPS = 1, ascToDPS = 1, ascSummonHp = 1, ascNamedHp = 1, ascReroll = 0;
+    public float ascHp = 1, ascDmg = 1, ascPlayerHp = 1, ascWeight = 1, asc30DPS = 1, ascToDPS = 1, ascSummonHp = 1, 
+    ascNamedHp = 1, ascNamedSpeed = 1, ascReroll = 0;
     public void SetAscension(int ascension)
     {
         float param = GM.data.acsensionDatas[ascension].param;
 
         switch (ascension)
         {
-            case 10: break;
-
+            case 10:
+                ascToDPS += param;
+                break;
             case 9:
-                ascToDPS += param; break;
+                ascToDPS += param;
+                break;
             case 8:
-                ascReroll = param * 0.01f; break;
-            case 7:
-                ascHp += param; break;
+                ascToDPS += param;
+                break;
+            case 7: 
+                ascToDPS += param;
+                break;
             case 6:
-                ascNamedHp += param; break;
+                ascToDPS += param; 
+                break;
             case 5:
-                ascToDPS += param; break;
+                ascReroll = param * 0.01f; 
+                break;
             case 4:
-                ascSummonHp -= param; break;
+                ascSummonHp -= param; 
+                ascDmg += param;
+                break;
             case 3:
-                asc30DPS += param; break;
+                ascHp += param; 
+                GM.spawnSeedManager.isSpecial = true;
+                break;
             case 2:
                 ascPlayerHp -= param;
                 ascWeight += param;
+                ascNamedHp += param;
+                ascNamedSpeed += param * 0.5f;
                 break;
             case 1:
-                ascHp += param; break;
-
+                ascHp += param; 
+                asc30DPS += param;
+                ascToDPS += param;
+                break;
             case 0:
                 break;
         }

@@ -118,6 +118,7 @@ public class MainScreen : MonoBehaviour
     public int myAscension = 0; // 현재 나의 최대 승천
     public int curAscension = 0; // 플레이할 승천
     public Color[] ascColors = new Color[Data.maxAscension + 1];
+    public Color[] pallete = new Color[Data.maxAscension + 1];
     public void OnStartButtonClick()
     {
         difficultButton[1].interactable = false;

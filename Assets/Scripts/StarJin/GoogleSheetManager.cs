@@ -161,11 +161,11 @@ public class GoogleSheetManager : MonoBehaviour
         var dataMappings = new Dictionary<string, Action<Data.EnemyStat, string>>
         {
             { "MULTI", (data, value) => data.multi = int.Parse(value) },
-            { "MOVMULT", (data, value) => data.moveSpeedM = float.Parse(value) },
+            { "MOVMULT", (data, value) => data.moveSpeedOrigin = float.Parse(value) },
             { "WEI", (data, value) => data.weightM = float.Parse(value) },
             { "HP", (data, value) => data.originHp = int.Parse(value) } ,
             { "DEF", (data, value) => data.defense = int.Parse(value) },
-            { "ATK", (data, value) => data.damage = int.Parse(value) },
+            { "ATK", (data, value) => data.damage = float.Parse(value) },
             { "ATKSPD", (data, value) => data.attackSpeedO = float.Parse(value) },
             { "POWER", (data, value) => data.power = float.Parse(value) },
             { "GOLD", (data, value) => data.gold = float.Parse(value) },
