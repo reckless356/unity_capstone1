@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using System.Linq;
+using System.Globalization;
 
 public class GoogleSheetManager : MonoBehaviour
 {
@@ -18,6 +19,8 @@ public class GoogleSheetManager : MonoBehaviour
 
     IEnumerator Start()
     {
+        // Let every active scene component finish its Start before refreshing data/UI.
+        yield return null;
         GM = GameManager.instance;
         data = GM.data;
         shopManager = GM.shopManager;
@@ -51,12 +54,20 @@ public class GoogleSheetManager : MonoBehaviour
             table = "Ascension";
             string ascension = ReadTable(table, 7, data.acsensionDatas.Length, true);
 
+            ValidateHeaders(summons, "COST TYPE PRICE MULTI MOVSPD WEI HP REGEN DEF ATK ATKSPD POWER CRIT LIFESTL RANGE SIGHT PNUM PEXPL PSPEED KORNAME INFO STARBONUS PARAM STARBONUS2", "Summons");
+            ValidateHeaders(shop, "MAXSUMMON LEVELUPCOST PCOST10 PCOST30 PCOST100 PCOST300 PRELIC SUMOFPERCENT REROLLCOST", "Shop");
+            ValidateHeaders(enemies, "MULTI MOVMULT WEI HP DEF ATK ATKSPD POWER GOLD ATKMULT HPMULT DEFMULT RELIC", "Enemies");
+            ValidateHeaders(relics, "NAME INFO EFFINFO GRADE COMBINE DROPNUM N PARAM", "Relics");
+            ValidateHeaders(ascension, "KORINFO PARAM", "Ascension");
+
             table = "Summons"; SheetToSummonData(summons);
             table = "Shop"; SheetToShopData(shop);
             table = "Enemies"; SheetToEnemyData(enemies);
             table = "Relics"; SheetToRelicData(relics);
             table = "TimeData"; SheetToTimeData(time);
             table = "Ascension"; SheetToOtherData(ascension);
+            table = "Cross-table checks"; ValidateLoadedValues();
+            data.LoadedAscensionMax = ascension.Split('\n').Length - 1;
             return true;
         }
         catch (Exception exception)
@@ -94,6 +105,71 @@ public class GoogleSheetManager : MonoBehaviour
         return content;
     }
 
+    static void ValidateHeaders(string tsv, string required, string table)
+    {
+        var headers = new HashSet<string>(StringComparer.Ordinal);
+        foreach (string raw in tsv.Split('\n')[0].Split('\t'))
+        {
+            string header = raw.Trim();
+            if (header.Length != 0 && !headers.Add(header))
+                throw new FormatException(table + ": duplicate header " + header);
+        }
+        foreach (string header in required.Split(' '))
+            if (!headers.Contains(header))
+                throw new FormatException(table + ": missing header " + header);
+    }
+
+    static int ParseInt(string value)
+    {
+        return int.Parse(value, NumberStyles.Integer, CultureInfo.InvariantCulture);
+    }
+
+    static float ParseFloat(string value)
+    {
+        float parsed = float.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture);
+        if (float.IsNaN(parsed) || float.IsInfinity(parsed))
+            throw new FormatException("Non-finite float: " + value);
+        return parsed;
+    }
+
+    static double ParseDouble(string value)
+    {
+        double parsed = double.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture);
+        if (double.IsNaN(parsed) || double.IsInfinity(parsed))
+            throw new FormatException("Non-finite double: " + value);
+        return parsed;
+    }
+
+    void ValidateLoadedValues()
+    {
+        for (int i = 0; i < data.summonDatas.Length; i++)
+        {
+            var unit = data.summonDatas[i].star[0];
+            if (unit.cost < 1 || unit.cost > 4 || !Enum.IsDefined(typeof(Data.SummonType), unit.type)
+                || unit.price <= 0 || unit.statOrigin.hp <= 0 || unit.statOrigin.attackSpeed <= 0
+                || string.IsNullOrWhiteSpace(unit.name))
+                throw new FormatException("Summons: invalid cost/type/price/HP/attack interval/name at index " + i);
+            int expectedCost = i < 6 ? 1 : i < 12 ? 2 : i < 18 ? 3 : 4;
+            if (unit.cost != expectedCost)
+                throw new FormatException("Summons: cost does not match legacy shop index group at index " + i);
+        }
+        for (int i = 1; i < data.levelDatas.Length; i++)
+        {
+            var level = data.levelDatas[i];
+            if (level.maxSummonO <= 0 || level.levelUpCostO < 0 || level.rerollCostO < 0
+                || level.pCost10 < 0 || level.pCost30 < 0 || level.pCost100 < 0
+                || level.pCost300 < 0 || level.pRelic < 0
+                || (long)level.pCost10 + level.pCost30 + level.pCost100 + level.pCost300 + level.pRelic <= 0)
+                throw new FormatException("Shop: invalid capacity, costs or selection weights at level " + i);
+        }
+        var t = GM.timeDataManager;
+        if (t.gold0m <= 0 || t.gold30m <= 0 || t.gold0m == t.gold30m
+            || t.goldToDPS0m <= 0 || t.goldToDPS30m <= 0 || t.spDelay0m <= 0 || t.spDelay30m <= 0
+            || t.hpBouns0m <= 0 || t.hpBouns30m <= 0 || t.attackMult0m <= 0 || t.attackMult30m <= 0
+            || t.toDPSRatio0m <= 0 || t.toDPSRatio30m <= 0 || t.relicDivide <= 0)
+            throw new FormatException("TimeData: invalid base/divisor for legacy growth equations.");
+    }
+
     void SheetToSummonData(string tsv)
     {
         string[] rows = tsv.Split('\n');
@@ -105,25 +181,25 @@ public class GoogleSheetManager : MonoBehaviour
         // 헤더 이름을 기반으로 해당 데이터 필드에 값을 할당하는 딕셔너리
         var dataMappings = new Dictionary<string, Action<Data.SummonData, string>>
         {
-            { "COST", (data, value) => data.star[0].cost = int.Parse(value) },
-            { "TYPE", (data, value) => data.star[0].type = (Data.SummonType)int.Parse(value) },
-            { "PRICE", (data, value) => data.star[0].price = int.Parse(value) },
-            { "MULTI", (data, value) => data.star[0].statOrigin.multi = int.Parse(value) },
-            { "MOVSPD", (data, value) => data.star[0].statOrigin.moveSpeed = float.Parse(value) },
-            { "WEI", (data, value) => data.star[0].statOrigin.weight = float.Parse(value) },
-            { "HP", (data, value) => data.star[0].statOrigin.hp = int.Parse(value) },
-            { "REGEN", (data, value) => data.star[0].statOrigin.regen = float.Parse(value) },
-            { "DEF", (data, value) => data.star[0].statOrigin.defense = int.Parse(value) },
-            { "ATK", (data, value) => data.star[0].statOrigin.damage = int.Parse(value) },
-            { "ATKSPD", (data, value) => data.star[0].statOrigin.attackSpeed = float.Parse(value) },
-            { "POWER", (data, value) => data.star[0].statOrigin.power = float.Parse(value) },
-            { "CRIT", (data, value) => data.star[0].statOrigin.crit = int.Parse(value) },
-            { "LIFESTL", (data, value) => data.star[0].statOrigin.lifesteal = int.Parse(value) },
-            { "RANGE", (data, value) => data.star[0].statOrigin.range = float.Parse(value) },
-            { "SIGHT", (data, value) => data.star[0].statOrigin.sight = float.Parse(value) },
-            { "PNUM", (data, value) => data.star[0].projectileNum = int.Parse(value) },
-            { "PEXPL", (data, value) => data.star[0].projectileExplosion = float.Parse(value) },
-            { "PSPEED", (data, value) => data.star[0].projectileSpeed = float.Parse(value) },
+            { "COST", (data, value) => data.star[0].cost = ParseInt(value) },
+            { "TYPE", (data, value) => data.star[0].type = (Data.SummonType)ParseInt(value) },
+            { "PRICE", (data, value) => data.star[0].price = ParseInt(value) },
+            { "MULTI", (data, value) => data.star[0].statOrigin.multi = ParseInt(value) },
+            { "MOVSPD", (data, value) => data.star[0].statOrigin.moveSpeed = ParseFloat(value) },
+            { "WEI", (data, value) => data.star[0].statOrigin.weight = ParseFloat(value) },
+            { "HP", (data, value) => data.star[0].statOrigin.hp = ParseInt(value) },
+            { "REGEN", (data, value) => data.star[0].statOrigin.regen = ParseFloat(value) },
+            { "DEF", (data, value) => data.star[0].statOrigin.defense = ParseInt(value) },
+            { "ATK", (data, value) => data.star[0].statOrigin.damage = ParseInt(value) },
+            { "ATKSPD", (data, value) => data.star[0].statOrigin.attackSpeed = ParseFloat(value) },
+            { "POWER", (data, value) => data.star[0].statOrigin.power = ParseFloat(value) },
+            { "CRIT", (data, value) => data.star[0].statOrigin.crit = ParseInt(value) },
+            { "LIFESTL", (data, value) => data.star[0].statOrigin.lifesteal = ParseInt(value) },
+            { "RANGE", (data, value) => data.star[0].statOrigin.range = ParseFloat(value) },
+            { "SIGHT", (data, value) => data.star[0].statOrigin.sight = ParseFloat(value) },
+            { "PNUM", (data, value) => data.star[0].projectileNum = ParseInt(value) },
+            { "PEXPL", (data, value) => data.star[0].projectileExplosion = ParseFloat(value) },
+            { "PSPEED", (data, value) => data.star[0].projectileSpeed = ParseFloat(value) },
             { "KORNAME", (data, value) => data.star[0].name = value },
             { "INFO", (data, value) => data.star[0].info = value },
             { "STARBONUS", (data, value) => data.star[0].starBonus = value },
@@ -144,7 +220,7 @@ public class GoogleSheetManager : MonoBehaviour
                 string value = columns[j]; // 현재 셀의 값
 
                 // fieldName을 키로 사용하여 데이터 매핑 딕셔너리에서 매핑 함수를 찾고 실행
-                if (dataMappings.TryGetValue(fieldName.TrimEnd(), out var setData))
+                if (dataMappings.TryGetValue(fieldName.Trim(), out var setData))
                 {
                     setData(rowData, value);
                 }
@@ -187,18 +263,18 @@ public class GoogleSheetManager : MonoBehaviour
         // 헤더 이름을 기반으로 해당 데이터 필드에 값을 할당하는 딕셔너리
         var dataMappings = new Dictionary<string, Action<Data.EnemyStat, string>>
         {
-            { "MULTI", (data, value) => data.multi = int.Parse(value) },
-            { "MOVMULT", (data, value) => data.moveSpeedOrigin = float.Parse(value) },
-            { "WEI", (data, value) => data.weightM = float.Parse(value) },
-            { "HP", (data, value) => data.originHp = int.Parse(value) } ,
-            { "DEF", (data, value) => data.defense = int.Parse(value) },
-            { "ATK", (data, value) => data.damage = float.Parse(value) },
-            { "ATKSPD", (data, value) => data.attackSpeedO = float.Parse(value) },
-            { "POWER", (data, value) => data.power = float.Parse(value) },
-            { "GOLD", (data, value) => data.gold = float.Parse(value) },
-            { "ATKMULT", (data, value) => data.damageM = float.Parse(value) },
-            { "HPMULT", (data, value) => data.hpM = float.Parse(value) },
-            { "DEFMULT", (data, value) => data.defenseM = float.Parse(value) },
+            { "MULTI", (data, value) => data.multi = ParseInt(value) },
+            { "MOVMULT", (data, value) => data.moveSpeedOrigin = ParseFloat(value) },
+            { "WEI", (data, value) => data.weightM = ParseFloat(value) },
+            { "HP", (data, value) => data.originHp = ParseInt(value) } ,
+            { "DEF", (data, value) => data.defense = ParseInt(value) },
+            { "ATK", (data, value) => data.damage = ParseFloat(value) },
+            { "ATKSPD", (data, value) => data.attackSpeedO = ParseFloat(value) },
+            { "POWER", (data, value) => data.power = ParseFloat(value) },
+            { "GOLD", (data, value) => data.gold = ParseFloat(value) },
+            { "ATKMULT", (data, value) => data.damageM = ParseFloat(value) },
+            { "HPMULT", (data, value) => data.hpM = ParseFloat(value) },
+            { "DEFMULT", (data, value) => data.defenseM = ParseFloat(value) },
             { "RELIC", (data, value) => data.reward = StringToReward(value) }
         };
 
@@ -216,7 +292,7 @@ public class GoogleSheetManager : MonoBehaviour
                 string value = columns[j]; // 현재 셀의 값
 
                 // fieldName을 키로 사용하여 데이터 매핑 딕셔너리에서 매핑 함수를 찾고 실행
-                if (dataMappings.TryGetValue(fieldName.TrimEnd(), out var setData))
+                if (dataMappings.TryGetValue(fieldName.Trim(), out var setData))
                 {
                     setData(rowData, value);
                 }
@@ -270,15 +346,15 @@ public class GoogleSheetManager : MonoBehaviour
         // 헤더 이름을 기반으로 해당 데이터 필드에 값을 할당하는 딕셔너리
         var dataMappings = new Dictionary<string, Action<Data.LevelData, string>>
         {
-            { "MAXSUMMON", (data, value) => data.maxSummonO = int.Parse(value) },
-            { "LEVELUPCOST", (data, value) => data.levelUpCostO = int.Parse(value) },
-            { "PCOST10", (data, value) => data.pCost10 = int.Parse(value) },
-            { "PCOST30", (data, value) => data.pCost30 = int.Parse(value) } ,
-            { "PCOST100", (data, value) => data.pCost100 = int.Parse(value) },
-            { "PCOST300", (data, value) => data.pCost300 = int.Parse(value) },
-            { "PRELIC", (data, value) => data.pRelic = int.Parse(value) },
-            { "SUMOFPERCENT", (data, value) => data.sumOfPercent = int.Parse(value) },
-            { "REROLLCOST", (data, value) => data.rerollCostO = int.Parse(value) },
+            { "MAXSUMMON", (data, value) => data.maxSummonO = ParseInt(value) },
+            { "LEVELUPCOST", (data, value) => data.levelUpCostO = ParseInt(value) },
+            { "PCOST10", (data, value) => data.pCost10 = ParseInt(value) },
+            { "PCOST30", (data, value) => data.pCost30 = ParseInt(value) } ,
+            { "PCOST100", (data, value) => data.pCost100 = ParseInt(value) },
+            { "PCOST300", (data, value) => data.pCost300 = ParseInt(value) },
+            { "PRELIC", (data, value) => data.pRelic = ParseInt(value) },
+            { "SUMOFPERCENT", (data, value) => data.sumOfPercent = ParseInt(value) },
+            { "REROLLCOST", (data, value) => data.rerollCostO = ParseInt(value) },
         };
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
         for (int i = 1; i < rows.Length; i++)
@@ -291,7 +367,7 @@ public class GoogleSheetManager : MonoBehaviour
                 string fieldName = fieldNames[j]; // 현재 열에 해당하는 필드 이름
                 string value = columns[j]; // 현재 셀의 값
                 // fieldName을 키로 사용하여 데이터 매핑 딕셔너리에서 매핑 함수를 찾고 실행
-                if (dataMappings.TryGetValue(fieldName.TrimEnd(), out var setData))
+                if (dataMappings.TryGetValue(fieldName.Trim(), out var setData))
                 {
                     setData(rowData, value);
                 }
@@ -306,7 +382,7 @@ public class GoogleSheetManager : MonoBehaviour
 
     Data.RelicGrade StringToGrade(string str)
     {
-        switch (str)
+        switch (str.Trim())
         {
             case "일반":
                 return Data.RelicGrade.common;
@@ -319,7 +395,7 @@ public class GoogleSheetManager : MonoBehaviour
             case "전설":
                 return Data.RelicGrade.legendary;
         }
-        return Data.RelicGrade.common;
+        throw new FormatException("Unknown relic grade: " + str);
     }
 
     List<int> StringToCombineFormula(string str, int index)
@@ -357,7 +433,7 @@ public class GoogleSheetManager : MonoBehaviour
         string[] splits = str.Split(',');
         for (int i = 0; i < splits.Length; i++)
         {
-            param.Add(float.Parse(splits[i]));
+            param.Add(ParseFloat(splits[i]));
         }
 
         return param;
@@ -379,8 +455,8 @@ public class GoogleSheetManager : MonoBehaviour
             { "EFFINFO", (data, value) => data.effectInfo = value },
             { "GRADE", (data, value) => data.grade = StringToGrade(value) },
             { "COMBINE", (data, value) => data.combines = StringToCombineFormula(value, data.index) },
-            { "DROPNUM", (data, value) => data.dropNum = int.Parse(value)},
-            { "N", (data, value) => data.n = int.Parse(value) },
+            { "DROPNUM", (data, value) => data.dropNum = ParseInt(value)},
+            { "N", (data, value) => data.n = ParseInt(value) },
             { "PARAM", (data, value) => data.param = StringToParam(value) },
         };
 
@@ -398,7 +474,7 @@ public class GoogleSheetManager : MonoBehaviour
                 string value = columns[j]; // 현재 셀의 값
 
                 // fieldName을 키로 사용하여 데이터 매핑 딕셔너리에서 매핑 함수를 찾고 실행
-                if (dataMappings.TryGetValue(fieldName.TrimEnd(), out var setData))
+                if (dataMappings.TryGetValue(fieldName.Trim(), out var setData))
                 {
                     setData(rowData, value);
                 }
@@ -423,7 +499,7 @@ public class GoogleSheetManager : MonoBehaviour
         var dataMappings = new Dictionary<string, Action<Data.AcsensionData, string>>
         {
             { "KORINFO", (data, value) => data.info = value },
-            { "PARAM", (data, value) => data.param = float.Parse(value) },
+            { "PARAM", (data, value) => data.param = ParseFloat(value) },
         };
 
         // 모든 행과 첫 열을 제외한 모든 열에 대해 반복
@@ -439,7 +515,7 @@ public class GoogleSheetManager : MonoBehaviour
                 string value = columns[j]; // 현재 셀의 값
 
                 // fieldName을 키로 사용하여 데이터 매핑 딕셔너리에서 매핑 함수를 찾고 실행
-                if (dataMappings.TryGetValue(fieldName.TrimEnd(), out var setData))
+                if (dataMappings.TryGetValue(fieldName.Trim(), out var setData))
                 {
                     setData(rowData, value);
                 }
@@ -460,37 +536,37 @@ public class GoogleSheetManager : MonoBehaviour
         string[] rows = tsv.Split('\n');
 
         int i = 0;
-        t.initGold = (int)double.Parse(rows[i++].Split('\t')[1]);
-        t.gold0m = double.Parse(rows[i++].Split('\t')[1]);
-        t.gold30m = double.Parse(rows[i++].Split('\t')[1]);
-        t.goldToDPS0m = double.Parse(rows[i++].Split('\t')[1]);
-        t.goldToDPS30m = double.Parse(rows[i++].Split('\t')[1]);
-        t.spDelay0m = double.Parse(rows[i++].Split('\t')[1]);
-        t.spDelay30m = double.Parse(rows[i++].Split('\t')[1]);
-        t.damage0m = double.Parse(rows[i++].Split('\t')[1]);
-        t.hpBouns0m = double.Parse(rows[i++].Split('\t')[1]);
-        t.hpBouns30m = double.Parse(rows[i++].Split('\t')[1]);
-        t.attackMult0m = double.Parse(rows[i++].Split('\t')[1]);
-        t.attackMult30m = double.Parse(rows[i++].Split('\t')[1]);
-        t.difficult = double.Parse(rows[i++].Split('\t')[1]);
-        t.meleeRatio = double.Parse(rows[i++].Split('\t')[1]);
-        t.earningSec = (int)double.Parse(rows[i++].Split('\t')[1]);
-        t.baseDamage = double.Parse(rows[i++].Split('\t')[1]);
-        p.hpM15 = float.Parse(rows[i++].Split('\t')[1]);
-        p.hpM20 = float.Parse(rows[i++].Split('\t')[1]);
-        p.moveSpeedM20 = float.Parse(rows[i++].Split('\t')[1]);
-        t.relicDivide = double.Parse(rows[i++].Split('\t')[1]);
-        t.toDPSRatio0m = double.Parse(rows[i++].Split('\t')[1]);
-        t.toDPSRatio30m = double.Parse(rows[i++].Split('\t')[1]);
-        t.attackSpdelayPow = double.Parse(rows[i++].Split('\t')[1]);
-        t.bossBerserk = float.Parse(rows[i++].Split('\t')[1]);
-        t.eliteBerserk = float.Parse(rows[i++].Split('\t')[1]);
-        t.enemyBerserk = float.Parse(rows[i++].Split('\t')[1]);
-        s.relicCountM = float.Parse(rows[i++].Split('\t')[1]);
-        t.bossCombatTime = (int)double.Parse(rows[i++].Split('\t')[1]);
-        t.eliteCombatTime = (int)double.Parse(rows[i++].Split('\t')[1]);
-        t.bossPOW = double.Parse(rows[i++].Split('\t')[1]);
-        p.hpOrigin = int.Parse(rows[i++].Split('\t')[1]);
+        t.initGold = (int)ParseDouble(rows[i++].Split('\t')[1]);
+        t.gold0m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.gold30m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.goldToDPS0m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.goldToDPS30m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.spDelay0m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.spDelay30m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.damage0m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.hpBouns0m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.hpBouns30m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.attackMult0m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.attackMult30m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.difficult = ParseDouble(rows[i++].Split('\t')[1]);
+        t.meleeRatio = ParseDouble(rows[i++].Split('\t')[1]);
+        t.earningSec = (int)ParseDouble(rows[i++].Split('\t')[1]);
+        t.baseDamage = ParseDouble(rows[i++].Split('\t')[1]);
+        p.hpM15 = ParseFloat(rows[i++].Split('\t')[1]);
+        p.hpM20 = ParseFloat(rows[i++].Split('\t')[1]);
+        p.moveSpeedM20 = ParseFloat(rows[i++].Split('\t')[1]);
+        t.relicDivide = ParseDouble(rows[i++].Split('\t')[1]);
+        t.toDPSRatio0m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.toDPSRatio30m = ParseDouble(rows[i++].Split('\t')[1]);
+        t.attackSpdelayPow = ParseDouble(rows[i++].Split('\t')[1]);
+        t.bossBerserk = ParseFloat(rows[i++].Split('\t')[1]);
+        t.eliteBerserk = ParseFloat(rows[i++].Split('\t')[1]);
+        t.enemyBerserk = ParseFloat(rows[i++].Split('\t')[1]);
+        s.relicCountM = ParseFloat(rows[i++].Split('\t')[1]);
+        t.bossCombatTime = (int)ParseDouble(rows[i++].Split('\t')[1]);
+        t.eliteCombatTime = (int)ParseDouble(rows[i++].Split('\t')[1]);
+        t.bossPOW = ParseDouble(rows[i++].Split('\t')[1]);
+        p.hpOrigin = ParseInt(rows[i++].Split('\t')[1]);
     }
 }
 

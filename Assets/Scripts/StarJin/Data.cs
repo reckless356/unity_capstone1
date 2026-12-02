@@ -193,6 +193,8 @@ public class Data : MonoBehaviour
     public const int bossIndexCount = 3;
     public const int eliteIndexCount = 11;
     public const int maxAscension = 10;
+    // Actual playable range comes from the successfully loaded local table.
+    public int LoadedAscensionMax { get; internal set; }
 
     // 마지막 인덱스 + 1
     /// <summary> 113 ~ 137은 신의 축복 </summary>

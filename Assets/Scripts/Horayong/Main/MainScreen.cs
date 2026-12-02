@@ -40,13 +40,13 @@ public class MainScreen : MonoBehaviour
     int ascHidden = 0;
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.L))
+        if (GM != null && GM.data.LoadedAscensionMax > 0 && Input.GetKeyDown(KeyCode.L))
         {
             ascHidden++;
             if (ascHidden == 5)
             {
                 ascHidden = 0;
-                PlayerPrefs.SetInt("Ascension", curAscension + 1);
+                PlayerPrefs.SetInt("Ascension", Mathf.Min(curAscension + 1, GM.data.LoadedAscensionMax));
                 UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);
             }
         }
@@ -61,8 +61,10 @@ public class MainScreen : MonoBehaviour
         if (!PlayerPrefs.HasKey("CurAscension")) curAscension = 0;
         else curAscension = PlayerPrefs.GetInt("CurAscension");
 
+        myAscension = Mathf.Clamp(myAscension, 0, GM.data.LoadedAscensionMax);
+        curAscension = Mathf.Clamp(curAscension, 0, myAscension);
         SetAscensionInfo(curAscension);
-        if (curAscension == myAscension) difficultButton[2].interactable = false;
+        difficultButton[2].interactable = curAscension < myAscension;
 
         GM.audioManager.PlayBgm(AudioManager.BGM.mainScreenBGM);
         float screenAlpha = 1.0f;
@@ -121,6 +123,7 @@ public class MainScreen : MonoBehaviour
     public Color[] pallete = new Color[Data.maxAscension + 1];
     public void OnStartButtonClick()
     {
+        if (GM == null || GM.data.LoadedAscensionMax == 0 || !difficultButton[1].interactable) return;
         difficultButton[1].interactable = false;
 
         GM.audioManager.PlayBgm(AudioManager.BGM.ingameBGM);
@@ -144,7 +147,7 @@ public class MainScreen : MonoBehaviour
         }
         else
         {
-            if (ascension == Data.maxAscension) difficultButton[2].gameObject.SetActive(false);
+            if (ascension == GM.data.LoadedAscensionMax) difficultButton[2].gameObject.SetActive(false);
             ascPanel.SetActive(true);
             ascNum.text = ascension.ToString() + "단계";
             ascNum.color = ascColors[ascension];
@@ -156,19 +159,21 @@ public class MainScreen : MonoBehaviour
 
     public void OnPrevButtonClick()
     {
+        if (GM == null || curAscension <= 0) return;
         curAscension--;
         if (curAscension == 0) difficultButton[0].gameObject.SetActive(false);
-        if (curAscension == Data.maxAscension - 1) difficultButton[2].gameObject.SetActive(true);
+        if (curAscension == GM.data.LoadedAscensionMax - 1) difficultButton[2].gameObject.SetActive(true);
         difficultButton[2].interactable = true;
         SetAscensionInfo(curAscension);
     }
 
     public void OnNextButtonClick()
     {
+        if (GM == null || curAscension >= myAscension || curAscension >= GM.data.LoadedAscensionMax) return;
         curAscension++;
         if (curAscension == 1) difficultButton[0].gameObject.SetActive(true);
         if (curAscension == myAscension) difficultButton[2].interactable = false;
-        if (curAscension == Data.maxAscension) difficultButton[2].gameObject.SetActive(false);
+        if (curAscension == GM.data.LoadedAscensionMax) difficultButton[2].gameObject.SetActive(false);
         SetAscensionInfo(curAscension);
     }
 
