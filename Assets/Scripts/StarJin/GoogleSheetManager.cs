@@ -1,70 +1,97 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Networking;
 using System;
 using System.Linq;
 
 public class GoogleSheetManager : MonoBehaviour
 {
-    const string SummonURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1781083479&range=A1:Y22";
-    const string EnemyURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1610156958&range=B1:N21";
-    const string ShopURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=907551537&&range=B1:J21";
-    const string RelicURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1662099978&&range=B2:K137";
-    const string TimeDataURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=401396190&&range=A2:B60";
-    const string OtherURL = "https://docs.google.com/spreadsheets/d/18CDFxA0ZAAJ3k23Ybhf2DKkVL2y8r6ymI18BTh7Od4U/export?format=tsv&gid=1399095810&&range=A1:C11";
 
     GameManager GM;
 
     public Data data;
     ShopManager shopManager;
 
+    // Keep this component and its serialized references compatible with Main.unity.
+    // The sequel consumes versioned local data, never the original team's live sheets.
+    const string DataRoot = "Summonsters2/Data/";
+
     IEnumerator Start()
     {
         GM = GameManager.instance;
-        this.data = GameManager.instance.data;
-        this.shopManager = GameManager.instance.shopManager;
+        data = GM.data;
+        shopManager = GM.shopManager;
 
-        UnityWebRequest www = UnityWebRequest.Get(SummonURL);
-        yield return www.SendWebRequest();
-        string tsv = www.downloadHandler.text;
-        SheetToSummonData(tsv);
+        if (!TryLoadLocalData())
+        {
+            Debug.LogError("[Summonsters2] Startup stopped. Restore the six local balance tables and restart the scene.", this);
+            yield break;
+        }
 
-        www = UnityWebRequest.Get(ShopURL);
-        yield return www.SendWebRequest();
-        tsv = www.downloadHandler.text;
-        SheetToShopData(tsv);
-
-        www = UnityWebRequest.Get(EnemyURL);
-        yield return www.SendWebRequest();
-        tsv = www.downloadHandler.text;
-        SheetToEnemyData(tsv);
-
-        www = UnityWebRequest.Get(RelicURL);
-        yield return www.SendWebRequest();
-        tsv = www.downloadHandler.text;
-        SheetToRelicData(tsv);
-
-        www = UnityWebRequest.Get(TimeDataURL);
-        yield return www.SendWebRequest();
-        tsv = www.downloadHandler.text;
-        SheetToTimeData(tsv);
-
-        www = UnityWebRequest.Get(OtherURL);
-        yield return www.SendWebRequest();
-        tsv = www.downloadHandler.text;
-        SheetToOtherData(tsv);
-
-        //Debug.Log("Load Finish");
         GM.spawnSeedManager.StartCoroutine(GM.spawnSeedManager.PlayGame());
-
         shopManager.RandomizeShop();
         StartCoroutine(GM.mainScreen.FadeOut1());
     }
 
-    private void Update()
+    bool TryLoadLocalData()
     {
+        string table = "Summons";
+        try
+        {
+            // Read and structurally validate every snapshot before mutating game data.
+            string summons = ReadTable(table, Data.summonIndexCount + 1, Data.summonIndexCount + 1, true);
+            table = "Shop";
+            string shop = ReadTable(table, data.levelDatas.Length, data.levelDatas.Length, true);
+            table = "Enemies";
+            string enemies = ReadTable(table, Data.enemyIndexCount + 1, Data.enemyIndexCount + 1, true);
+            table = "Relics";
+            string relics = ReadTable(table, Data.relicIndexCount - 2, Data.relicIndexCount - 2, true);
+            table = "TimeData";
+            string time = ReadTable(table, 31, 31, false);
+            table = "Ascension";
+            string ascension = ReadTable(table, 7, data.acsensionDatas.Length, true);
 
+            table = "Summons"; SheetToSummonData(summons);
+            table = "Shop"; SheetToShopData(shop);
+            table = "Enemies"; SheetToEnemyData(enemies);
+            table = "Relics"; SheetToRelicData(relics);
+            table = "TimeData"; SheetToTimeData(time);
+            table = "Ascension"; SheetToOtherData(ascension);
+            return true;
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError($"[Summonsters2] Invalid or missing balance table '{table}': {exception.Message}", this);
+            return false;
+        }
+    }
+
+    static string ReadTable(string name, int minRows, int maxRows, bool hasHeader)
+    {
+        TextAsset asset = Resources.Load<TextAsset>(DataRoot + name);
+        if (asset == null)
+            throw new InvalidOperationException("Missing Resources/" + DataRoot + name + ".txt");
+
+        string content = asset.text.TrimStart('\uFEFF').Replace("\r\n", "\n").Replace('\r', '\n').TrimEnd('\n');
+        if (string.IsNullOrWhiteSpace(content))
+            throw new FormatException("Empty table.");
+
+        string[] rows = content.Split('\n');
+        if (rows.Length < minRows || rows.Length > maxRows)
+            throw new FormatException($"Expected {minRows}–{maxRows} rows; got {rows.Length}.");
+
+        int columnCount = hasHeader ? rows[0].Split('\t').Length : 2;
+        if (columnCount < 2)
+            throw new FormatException("Expected tab-separated columns.");
+
+        for (int i = 0; i < rows.Length; i++)
+        {
+            if (string.IsNullOrWhiteSpace(rows[i]))
+                throw new FormatException($"Blank row {i + 1}.");
+            if (rows[i].Split('\t').Length != columnCount)
+                throw new FormatException($"Unexpected column count on row {i + 1}.");
+        }
+        return content;
     }
 
     void SheetToSummonData(string tsv)
